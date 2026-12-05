@@ -2,16 +2,27 @@ import PageFrame from "@/components/PageFrame";
 import PrintButton from "./PrintButton";
 import { AUTHOR, prettyDate } from "@/lib/dates";
 import { publishedDays, wordForDate } from "@/lib/store";
+import { LEVELS, LEVEL_LIST, toLevel } from "@/lib/levels";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Weekly worksheet" };
 
-export default async function Worksheet() {
-  const week = (await Promise.all((await publishedDays()).slice(0, 7).reverse().map((d) => wordForDate(d.date)))).filter((w) => w !== null);
+export default async function Worksheet({ searchParams }: { searchParams: Promise<{ level?: string }> }) {
+  const { level: levelParam } = await searchParams;
+  const level = toLevel(levelParam, 1);
+  const week = (await Promise.all((await publishedDays()).slice(0, 7).reverse().map((d) => wordForDate(d.date, level)))).filter((w) => w !== null);
   const shuffled = [...week].sort((a, b) => a.meaning.localeCompare(b.meaning));
   return (
     <PageFrame title="🖨️ Weekly worksheet">
-      <div className="no-print actions"><PrintButton /></div>
+      <div className="no-print actions">
+        <nav className="level-links" aria-label="Worksheet level">
+          {LEVEL_LIST.map((l) => (
+            <Link key={l} href={`/worksheet?level=${l}`} className={`ql ${LEVELS[l].cls} ${l === level ? "on" : ""}`}>L{l} · {LEVELS[l].en}</Link>
+          ))}
+        </nav>
+        <PrintButton />
+      </div>
       <div className="sheet">
         <h1>Word of the Day — Weekly Worksheet</h1>
         <p>AI for Better Life · Prepared by <b>{AUTHOR}</b></p>

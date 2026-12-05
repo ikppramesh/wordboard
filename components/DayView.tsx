@@ -14,10 +14,35 @@ import Tabs from "./Tabs";
 import SiteHeader from "./SiteHeader";
 import NavButtons from "./NavButtons";
 import { downloadCard } from "./shareCard";
+import LevelTabs from "./LevelTabs";
+import { atLevel, useLevelChoice } from "@/lib/levelChoice";
+import type { Level } from "@/lib/levels";
+import { LEVELS } from "@/lib/levels";
 
 type Mode = "student" | "teacher";
 
-export default function DayView({ w, days, display }: { w: DayWord; days: DaySummary[]; display: boolean }) {
+/** The Word of the Day page: the chosen level's word (L1, L2 or L3), with the level switcher above it. */
+export default function DayView({ words, days, display }: { words: Record<Level, DayWord | null>; days: DaySummary[]; display: boolean }) {
+  const [level, setLevel] = useLevelChoice();
+  const w = words[level];
+  const levelDays = useMemo(() => atLevel(days, level), [days, level]);
+  // Chips and links find a word at any level, so index every day's words, not just this level's.
+  const wordIndex = useMemo(() => Object.fromEntries(days.flatMap((d) => Object.values(d.words).map((x) => [x!.word.toLowerCase(), d.date]))), [days]);
+  const tabs = display ? null : <LevelTabs level={level} onChange={setLevel} />;
+  if (!w)
+    return (
+      <div className="day-page main" style={{ ["--hero-bg" as string]: "#5c6bd8" }}>
+        {tabs}
+        <div className="panel">
+          <h2>✍️ Not added yet</h2>
+          <p>The {LEVELS[level].en} ({LEVELS[level].te}) word for this day has not been added yet. Try another level above, or check back later.</p>
+        </div>
+      </div>
+    );
+  return <DayBody w={w} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
+}
+
+function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
   const router = useRouter();
   const { progress, ready, markLearned, saveQuiz, setStudent } = useProgress();
   const [joinOpen, setJoinOpen] = useState(false);
@@ -72,7 +97,6 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
     if (dx > 0 && older) router.push(`/day/${older.date}`);
   }
 
-  const wordIndex = useMemo(() => Object.fromEntries(days.map((d) => [d.word.toLowerCase(), d.date])), [days]);
   const pos = days.findIndex((d) => d.date === w.date);
   const newer = pos > 0 ? days[pos - 1] : null;
   const older = pos >= 0 && pos < days.length - 1 ? days[pos + 1] : null;
@@ -124,6 +148,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           </div>
         )}
 
+        {levelTabs}
         <div onTouchStart={(e) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })} onTouchEnd={onTouchEnd}>
         <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date)} />
         </div>

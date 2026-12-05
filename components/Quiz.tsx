@@ -24,7 +24,7 @@ const FILLER_WORDS = ["happy", "quick", "table", "river", "silent", "bright", "g
 
 function build(w: DayWord, pool: DaySummary[]): Q[] {
   const r = rng(w.date);
-  const others = shuffle(pool.filter((p) => p.word !== w.word), r);
+  const others = shuffle(pool.filter((p) => p.word !== w.word && p.word !== "—"), r);
   const otherWords = [...others.map((o) => o.word), ...FILLER_WORDS].filter((x) => x !== w.word);
   const pick = (n: number, from: string[], exclude: string[]) => shuffle(from.filter((x) => !exclude.includes(x)), r).slice(0, n);
 

@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { notFound } from "next/navigation";
 import DayView from "@/components/DayView";
 import { isValidDate, prettyDate, todayIST } from "@/lib/dates";
-import { publishedDays, publishToday, START_DATE, wordForDate } from "@/lib/store";
+import { publishedDays, publishToday, START_DATE, wordForDate, wordsForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -27,10 +27,10 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   if (date < START_DATE)
     return <Message title="📅 Before the course started" text={`Day 1 was ${prettyDate(START_DATE)}.`} />;
 
-  const w = await wordForDate(date);
-  if (!w) return <Message title="✍️ Word not added yet" text={`The word for ${prettyDate(date)} has not been added yet. Please check back later.`} />;
+  const words = await wordsForDate(date);
+  if (!words[1] && !words[2] && !words[3]) return <Message title="✍️ Word not added yet" text={`The words for ${prettyDate(date)} have not been added yet. Please check back later.`} />;
 
-  return <DayView w={w} days={await publishedDays()} display={display === "1"} />;
+  return <DayView words={words} days={await publishedDays()} display={display === "1"} />;
 }
 
 function Message({ title, text }: { title: string; text: string }) {

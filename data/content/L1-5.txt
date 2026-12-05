@@ -1,0 +1,63 @@
+spring|Noun|/sprɪŋ/|SPRING|The season after winter, when plants start to grow.|వసంతం|స్ప్రింగ్|season,bloom time|autumn|Flowers bloom in spring.##Birds sing happily in spring.|🌱|Spring - spring means new growth.
+summer|Noun|/ˈsʌm.ər/|SUM-er|The hot season between spring and autumn.|వేసవి|సమ్మర్|heat season|winter|We go swimming in summer.##Summer holidays are long and fun.|☀️|Summer - summer is hot like the sun.
+winter|Noun|/ˈwɪn.tər/|WIN-ter|The cold season of the year.|చలికాలం|వింటర్|cold season|summer|We wear warm clothes in winter.##Winter brings cold nights.|❄️|Winter - winter is WINdy and cold.
+season|Noun|/ˈsiː.zən/|SEE-zun|One of the four parts of the year.|ఋతువు|సీజన్|time of year|moment,day|Each season has its own weather.##Rain is a rainy season.|🍂|Season - each season is special.
+week|Noun|/wiːk/|WEEK|A set of seven days.|వారం|వీక్|seven days|day,hour|We have five school days in a week.##Next week we go to the zoo.|📅|Week - seven days make a week.
+month|Noun|/mʌnθ/|MUNTH|A period of about thirty days.|నెల|మంత్|moon period|week,day|December is the last month of the year.##There are twelve months in a year.|🗓️|Month - a month has the moon in it.
+year|Noun|/jɪər/|YEER|A period of twelve months, or 365 days.|సంవత్సరం|ఇయర్|twelve months|month,week|My birthday is once a year.##Next year I will go to a new class.|🎂|Year - a year has twelve months.
+today|Adverb|/təˈdeɪ/|tuh-DAY|This day, now.|ఈరోజు|టుడే|this day|yesterday|Today is a sunny day.##I will write my homework today.|📆|Today - to-day, this very day.
+tomorrow|Adverb|/təˈmɒr.əʊ/|tuh-MOR-oh|The day after today.|రేపు|టుమారో|next day|yesterday|Tomorrow we will have a test.##See you tomorrow!|🌅|Tomorrow - to-morrow means after today.
+yesterday|Adverb|/ˈjes.tə.deɪ/|YES-ter-day|The day before today.|నిన్న|yesterday|past day|tomorrow|Yesterday it rained all day.##I played cricket yesterday.|📜|Yesterday - yes, the day before today.
+sky|Noun|/skaɪ/|SKY|The large space above us, where the sun and clouds are.|ఆకాశం|స్కై|heaven,air|ground|The sky is blue today.##Birds fly high in the sky.|🌤️|Sky - sky is high.
+star|Noun|/stɑːr/|STAR|A bright point of light in the night sky.|నక్షత్రం|స్టార్|sun,twinkler|planet,moon|The stars shine brightly tonight.##I made a star with paper.|⭐|Star - a star twinkles.
+sea|Noun|/siː/|SEE|A large body of salty water.|సముద్రం|సీ|ocean,main|land|We swam in the sea.##The sea is blue and wide.|🌊|Sea - sea is see-able, the big blue.
+ocean|Noun|/ˈəʊ.ʃən/|OH-shun|A very large sea.|మహాసముద్రం|ఓషన్|sea,deep|land|The ocean is very deep.##Whales swim in the ocean.|🐳|Ocean - an ocean is very large.
+sand|Noun|/sænd/|SAND|Tiny grains of rock found on beaches.|ఇసుక|శాండ్|grit,dust|rock,soil|We built a castle in the sand.##Sand is warm in the sun.|🏖️|Sand - sand is soft under feet.
+stone|Noun|/stəʊn/|STOHN|A small piece of hard rock.|రాయి|స్టోన్|pebble,rock|water,cloud|I found a smooth stone on the beach.##Throw the stone into the lake.|🪨|Stone - stone is solid.
+grass|Noun|/ɡrɑːs/|GRAS|Short green plants that cover the ground.|గడ్డి|గ్రాస్|lawn,turf|tree,rock|Children sat on the green grass.##Cows eat grass in the field.|🌿|Grass - grass grows green.
+field|Noun|/fiːld/|FEELD|A large open area of land.|పొలం|ఫీల్డ్|meadow,ground|city,town|Farmers work in the field.##We play football in the field.|🌾|Field - a field is a wide space.
+farm|Noun|/fɑːm/|FARM|Land where crops and animals are grown.|పొలం (వ్యవసాయ క్షేత్రం)|ఫార్మ్|ranch,estate|city,factory|My uncle works on a farm.##Cows and goats live on the farm.|🚜|Farm - farms grow food.
+village|Noun|/ˈvɪl.ɪdʒ/|VIL-ij|A small place where people live in the countryside.|గ్రామం|విలేజ్|hamlet,town|city|Our village has a small temple.##People in the village grow rice.|🏘️|Village - a village is small.
+city|Noun|/ˈsɪt.i/|SIT-ee|A large, busy town.|నగరం|సిటీ|metropolis,town|village|The city has tall buildings.##We went to the city by bus.|🏙️|City - city is big and busy.
+market|Noun|/ˈmɑː.kɪt/|MAR-kit|A place where people buy and sell things.|మార్కెట్|మార్కెట్|bazaar,mart|home,house|We buy vegetables at the market.##The market is full of people on Sunday.|🛒|Market - market has many shops.
+shop|Noun|/ʃɒp/|SHOP|A place where things are sold.|దుకాణం|షాప్|store,outlet|home,factory|I bought a pencil at the shop.##The shop sells toys and sweets.|🏪|Shop - shop until you stop!
+park|Noun|/pɑːk/|PARK|A green place where people walk and play.|ఉద్యానవనం|పార్క్|garden,grounds|building,street|We play on the swings in the park.##The park has many trees.|🌳|Park - park your car in the park.
+bridge|Noun|/brɪdʒ/|BRIJ|A structure that carries people across water or a road.|వంతెన|బ్రిడ్జ్|crossing,span|gap,ditch|We walked over the bridge.##The bridge is very old.|🌉|Bridge - a bridge joins two sides.
+lake|Noun|/leɪk/|LAYK|A large body of water surrounded by land.|సరస్సు|లేక్|pond,reservoir|sea,desert|We rowed a boat on the lake.##Ducks swim in the lake.|🏞️|Lake - lake has water on land.
+pond|Noun|/pɒnd/|POND|A small body of still water.|చెరువు|పాండ్|pool,tank|ocean,sea|Frogs live in the pond.##A duck swam in the pond.|🦆|Pond - a pond is small and still.
+forest|Noun|/ˈfɒr.ɪst/|FOR-ist|A large area covered with trees.|అడవి|ఫారెస్ట్|woods,jungle|desert,city|Many animals live in the forest.##We walked through the green forest.|🌲|Forest - forest has many trees.
+island|Noun|/ˈaɪ.lənd/|EYE-lund|A piece of land surrounded by water.|ద్వీపం|ఐలాండ్|isle,atoll|continent,mainland|The island is in the middle of the sea.##We went to a small island by boat.|🏝️|Island - an island is land in the sea.
+valley|Noun|/ˈvæl.i/|VAL-ee|A low land between hills.|లోయ|వ్యాలీ|dale,glen|hill|The river flows through the valley.##Farms lie in the green valley.|🏞️|Valley - a valley is low land.
+kitchen|Noun|/ˈkɪtʃ.ɪn/|KICH-in|The room where food is cooked.|వంటగది|కిచెన్|cookroom,galley|bathroom,bedroom|Mother cooks in the kitchen.##The kitchen smells of hot bread.|🍳|Kitchen - kitchen has a cooker.
+roof|Noun|/ruːf/|ROOF|The top covering of a house.|పైకప్పు|రూఫ్|top,ceiling|floor|Birds sat on the roof.##Rain came through the roof.|🏠|Roof - a roof is on top.
+wall|Noun|/wɔːl/|WAWL|A vertical side of a building or room.|గోడ|వాల్|barrier,partition|door,window|Hang the picture on the wall.##A lizard sat on the wall.|🧱|Wall - a wall is tall and wide.
+floor|Noun|/flɔːr/|FLOR|The flat bottom surface of a room.|నేల|ఫ్లోర్|ground,deck|roof|Please sweep the floor.##Children sat on the floor.|🧹|Floor - we walk on the floor.
+lamp|Noun|/læmp/|LAMP|A device that gives light.|దీపం|ల్యాంప్|light,lantern|darkness,shadow|Switch on the lamp, it is dark.##The lamp gives a warm light.|💡|Lamp - a lamp lights up.
+candle|Noun|/ˈkæn.dəl/|KAN-dul|A stick of wax with a wick that gives light.|కొవ్వొత్తి|కాండిల్|taper,wick|darkness,shadow|We lit a candle for the festival.##The candle burned slowly.|🕯️|Candle - a candle has a flame.
+key|Noun|/kiː/|KEE|A metal tool that opens a lock.|తాళం చెవి|కీ|lock opener|lock,lid|I lost the key to my box.##Use the key to open the door.|🔑|Key - a key opens a lock.
+box|Noun|/bɒks/|BOKS|A container with sides and a top.|పెట్టె|బాక్స్|case,crate|bag,bottle|Put your toys in the box.##The box is full of books.|📦|Box - a box holds things.
+basket|Noun|/ˈbɑː.skɪt/|BAS-kit|A container woven from straw or cane.|బుట్ట|బాస్కెట్|hamper,pannier|box,bag|She carried fruits in a basket.##The basket is full of flowers.|🧺|Basket - a basket is woven.
+bottle|Noun|/ˈbɒt.əl/|BOT-ul|A container with a narrow neck for liquids.|సీసా|బాటిల్|flask,jar|can,tin|Fill the bottle with water.##Put the empty bottle in the bin.|🍼|Bottle - a bottle holds water.
+glass|Noun|/ɡlɑːs/|GLAS|A clear container for drinks.|గ్లాసు|గ్లాస్|tumbler,beaker|steel,metal|Pour the juice into a glass.##The window is made of glass.|🥛|Glass - glass is clear.
+soap|Noun|/səʊp/|SOHP|A bar used with water to wash.|సబ్బు|సోప్|lather,bar|dirt,mud|Wash your hands with soap.##Use soap to clean your face.|🧼|Soap - soap makes bubbles.
+comb|Noun|/kəʊm/|KOHM|A flat tool with teeth, used to arrange hair.|దువ్వెన|దువ్వెన|hairbrush,rake|brush,ruler|Use a comb to make your hair neat.##My comb has a blue handle.|🪮|Comb - comb is for hair.
+mirror|Noun|/ˈmɪr.ər/|MIR-er|A glass that shows your reflection.|అద్దం|మిర్రర్|glass,looking glass|wall,window|Look in the mirror and smile.##The mirror is on the wall.|🪞|Mirror - mirror shows you.
+broom|Noun|/bruːm/|BROOM|A brush with a long handle for sweeping.|చీపురు|బ్రూమ్|besom,sweeper|mop,duster|Use the broom to clean the floor.##The broom is by the door.|🧹|Broom - a broom sweeps.
+bucket|Noun|/ˈbʌk.ɪt/|BUK-it|A container with a handle, for carrying water.|బకెట్|బకెట్|pail,tub|jug,mug|Fill the bucket with water for the plants.##The bucket is heavy when full.|🪣|Bucket - bucket holds water.
+bell|Noun|/bel/|BEL|A metal object that rings when it is hit.|గంట|బెల్|chime,gong|silence,mute|The school bell rang at ten.##Ring the bell at the temple.|🔔|Bell - bell goes ding-dong.
+drum|Noun|/drʌm/|DRUM|A musical instrument you hit to make a sound.|డోలు|డ్రమ్|tabla,beat|flute,silence|He beat the drum loudly.##We marched to the sound of the drum.|🥁|Drum - drum goes boom.
+flute|Noun|/fluːt/|FLOOT|A thin musical instrument that you blow into.|పిల్లనగ్రోవి|ఫ్లూట్|pipe,recorder|drum,trumpet|Krishna is shown playing the flute.##She learns to play the flute.|🪈|Flute - flute is a long pipe.
+music|Noun|/ˈmjuː.zɪk/|MYOO-zik|Sounds that are arranged to be pleasant.|సంగీతం|మ్యూజిక్|tune,melody|noise|We listen to music in the car.##Music makes me happy.|🎵|Music - music makes us dance.
+game|Noun|/ɡeɪm/|GAYM|Something we play to have fun, with rules.|ఆట|గేమ్|play,sport|work,study|We play a game of kabaddi.##Chess is a game of thinking.|🎲|Game - game is fun to play.
+team|Noun|/tiːm/|TEEM|A group of people who work together.|జట్టు|టీమ్|squad,crew|individual,solo|Our team won the match.##Everyone helped as a team.|👥|Team - team means together.
+prize|Noun|/praɪz/|PRYZ|A reward given for doing well.|బహుమతి|ప్రైజ్|award,reward|punishment,loss|She won a prize for drawing.##The prize was a book.|🏆|Prize - a prize for your best work.
+gift|Noun|/ɡɪft/|GIFT|Something given to someone to show love.|బహుమతి|గిఫ్ట్|present,offering|debt,payment|I gave my friend a gift.##Thank you for the lovely gift!|🎁|Gift - a gift is a present.
+festival|Noun|/ˈfes.tɪ.vəl/|FES-ti-vul|A day or days of celebration.|పండుగ|ఫెస్టివల్|celebration,fair|normal day,weekday|Diwali is a festival of lights.##Everyone wore new clothes for the festival.|🪔|Festival - festivals are fun days.
+temple|Noun|/ˈtem.pəl/|TEM-pul|A building where people pray.|దేవాలయం|టెంపుల్|shrine,church|market,house|We go to the temple on Sunday.##The temple bell rang.|🛕|Temple - temple is a holy place.
+chalk|Noun|/tʃɔːk/|CHAWK|A soft stick used to write on a blackboard.|సుద్ద|చాక్|crayon,marker|pen,marker|The teacher writes with chalk.##Chalk dust was on my hands.|🖍️|Chalk - chalk writes on the board.
+eraser|Noun|/ɪˈreɪ.sər/|ih-RAY-ser|A rubber used to remove pencil marks.|రబ్బరు|ఎరేజర్|rubber,rubber eraser|pencil,pen|Use an eraser to fix your mistake.##My eraser is pink.|🧽|Eraser - erase the mistake.
+ruler|Noun|/ˈruː.lər/|ROO-ler|A straight tool used to measure and draw lines.|స్కేలు|రూలర్|scale,measure|compass,protractor|Use a ruler to draw a straight line.##The ruler is 15 centimetres long.|📏|Ruler - a ruler measures.
+notebook|Noun|/ˈnəʊt.bʊk/|NOHT-buk|A book with blank or lined pages for writing notes.|నోటుబుక్|నోట్‌బుక్|jotter,pad|textbook,poster|Write your homework in your notebook.##My notebook has a blue cover.|📓|Notebook - note the book.
+crayon|Noun|/ˈkreɪ.ɒn/|KRAY-on|A wax stick for colouring.|క్రేయాన్|క్రేయాన్|pastel,colour stick|pen,marker|I coloured the sun with a yellow crayon.##Put the crayons back in the box.|🖍️|Crayon - crayon is for colouring.
+globe|Noun|/ɡləʊb/|GLOHB|A round model of the Earth.|భూగోళం|గ్లోబ్|earth model,sphere|map,flat map|We find India on the globe.##The globe shows the oceans and land.|🌍|Globe - the globe is round like the earth.
+map|Noun|/mæp/|MAP|A drawing that shows places and roads.|పటం|మ్యాప్|chart,plan|globe,picture|Find our town on the map.##The map shows the river and roads.|🗺️|Map - map shows the way.

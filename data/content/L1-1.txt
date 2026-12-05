@@ -1,0 +1,72 @@
+happy|Adjective|/ˈhæp.i/|HAP-ee|Feeling good and cheerful.|సంతోషంగా ఉన్న|హ్యాపీ|glad,joyful|sad,unhappy|My little sister is happy with her new doll.##We feel happy when our friends visit us.|😊|Happy has two p's: a HAPPY party has two happy P's.
+big|Adjective|/bɪɡ/|BIG|Large in size.|పెద్ద|బిగ్|large,huge|small,tiny|An elephant is a big animal.##Our school has a big playground.|🐘|Big, bigger, biggest: the elephant is the biggest of them all.
+small|Adjective|/smɔːl/|SMAWL|Little in size.|చిన్న|స్మాల్|little,tiny|big,large|A mouse is a small animal.##I found a small seed in my hand.|🐭|Small starts with S, like a sip - a small sip.
+friend|Noun|/frend/|FREND|A person you like and trust.|స్నేహితుడు|ఫ్రెండ్|buddy,pal|enemy,foe|My best friend shares her lunch with me.##Every friend is welcome in our class.|🤝|A friend is a person who stays until the end.
+garden|Noun|/ˈɡɑː.dən/|GAR-dun|A piece of land where plants and flowers grow.|తోట|గార్డెన్|yard,park|wilderness,jungle|We grow tomatoes in our garden.##The garden is full of red roses.|🌷|GARDEN: Grow Always Rich Dreams, Every Nook.
+water|Noun|/ˈwɔː.tər/|WAW-ter|The clear liquid we drink.|నీరు|వాటర్|liquid,aqua|fire,dust|Please drink a glass of water.##Plants need water to grow.|💧|Water is wet and we need it every day.
+sun|Noun|/sʌn/|SUN|The bright star that gives us light and heat.|సూర్యుడు|సన్|sunshine,star|moon|The sun rises in the east.##We wear a cap in the hot sun.|☀️|SUN is always up in the sky.
+moon|Noun|/muːn/|MOON|The round object that shines in the night sky.|చంద్రుడు|మూన్|satellite,crescent|sun|The full moon looked big and bright.##We saw the moon over the hill.|🌙|Moon rhymes with spoon - look up at the night moon.
+book|Noun|/bʊk/|BUK|Pages with words and pictures, bound together.|పుస్తకం|బుక్|novel,volume|blank,ignorance|I read a story book every night.##The library has many books.|📚|A book is a box of stories.
+school|Noun|/skuːl/|SKOOL|A place where children learn.|పాఠశాల|స్కూల్|college,academy|home|We walk to school with our friends.##My school has a green garden.|🏫|School has two O's, like two open windows.
+teacher|Noun|/ˈtiː.tʃər/|TEE-cher|A person who helps us learn.|ఉపాధ్యాయుడు|టీచర్|educator,tutor|student,pupil|Our teacher reads a story every Friday.##The teacher writes on the board.|👩‍🏫|A teacher teaches; TEE-cher starts with TEE.
+family|Noun|/ˈfæm.əl.i/|FAM-lee|The people who live together and love each other.|కుటుంబం|ఫ్యామిలీ|household,relatives|stranger,outsider|My family eats dinner together.##Our family visits the temple on Sunday.|👨‍👩‍👧|FAMily: FAMous people love their family.
+mother|Noun|/ˈmʌð.ər/|MUTH-er|A woman who has a child.|అమ్మ|మదర్|mom,mama|father|My mother cooks tasty food.##Mother smiled at me this morning.|👩|Mother has the word MOTHER - 'mo' is for mom.
+father|Noun|/ˈfɑː.ðər/|FAH-ther|A man who has a child.|నాన్న|ఫాదర్|dad,papa|mother|My father drives me to school.##Father reads the newspaper every morning.|👨|Father and Friend both start with F.
+brother|Noun|/ˈbrʌð.ər/|BRUTH-er|A boy who has the same parents as you.|సోదరుడు|బ్రదర్|sibling,bro|sister|My brother plays cricket with me.##I share my room with my little brother.|👦|Brother - he is the boy in the family.
+sister|Noun|/ˈsɪs.tər/|SIS-ter|A girl who has the same parents as you.|సోదరి|సిస్టర్|sibling,sis|brother|My sister loves to draw pictures.##Our sister helps with the dishes.|👧|Sister starts with S, like Sita.
+play|Verb|/pleɪ/|PLAY|To do something fun for enjoyment.|ఆడు|ప్లే|game,frolic|work,rest|Children love to play in the park.##Let us play tag after lunch.|🎈|Play rhymes with day - play every day!
+run|Verb|/rʌn/|RUN|To move fast on your feet.|పరుగెత్తు|రన్|dash,race|walk,stop|I run to catch the school bus.##Dogs run fast in the field.|🏃|RUN is short and quick, like a run.
+jump|Verb|/dʒʌmp/|JUMP|To push yourself up into the air with your legs.|దూకు|జంప్|leap,hop|land,sit|Frogs jump into the pond.##Can you jump over the rope?|🦘|Jump - a kangaroo can jump high.
+smile|Verb|/smaɪl/|SMILE|To make a happy face with your mouth.|నవ్వు|స్మైల్|grin,beam|frown|My teacher gave me a big smile.##Please smile for the camera.|😄|SMILE has an I, the shape of a happy mouth.
+laugh|Verb|/læf/|LAF|To make sounds that show you are happy or amused.|నవ్వు|లాఫ్|giggle,chuckle|cry,weep|We laugh at the funny clown.##Grandpa tells jokes that make us laugh.|😂|Laugh - LA-LA-LA, a happy sound.
+sleep|Verb|/sliːp/|SLEEP|To rest with your eyes closed.|నిద్రపో|స్లీప్|rest,nap|wake|Babies sleep for many hours.##I sleep well after a long day.|😴|Sleep has two E's, two closed eyes.
+eat|Verb|/iːt/|EET|To put food in your mouth and swallow it.|తిను|ఈట్|consume,dine|fast|We eat rice and dal for lunch.##Please eat your breakfast before school.|🍽️|EAT rhymes with seat - eat while you sit.
+drink|Verb|/drɪŋk/|DRINK|To take liquid into your mouth and swallow it.|తాగు|డ్రింక్|sip,gulp|eat,hunger|Always drink clean water.##I drink milk every morning.|🥛|Drink - DRINK has the sound of a sip.
+bread|Noun|/bred/|BRED|A food made from flour and baked.|రొట్టె|బ్రెడ్|loaf,toast|hunger,fast|We eat bread and jam for breakfast.##The baker bakes fresh bread.|🍞|Bread and butter - a yummy pair.
+milk|Noun|/mɪlk/|MILK|A white drink that comes from cows.|పాలు|మిల్క్|dairy,cream|juice,water|I drink a glass of milk at night.##Milk helps our bones grow strong.|🥛|MILK - MILK comes from the cow.
+apple|Noun|/ˈæp.əl/|AP-ul|A round red or green fruit.|ఆపిల్|యాపిల్|fruit|rotten,stale|An apple a day keeps the doctor away.##She ate a red apple at recess.|🍎|APPLE has a P - a POP sound.
+mango|Noun|/ˈmæŋ.ɡoʊ/|MANG-go|A sweet, juicy fruit that is yellow inside.|మామిడి పండు|మాంగో|fruit|sour,bitter|Mango is the king of fruits.##We eat mango in summer.|🥭|Mango - the king of fruits in India.
+rice|Noun|/raɪs/|RISE|Small white grains that we cook and eat.|అన్నం|రైస్|grain,cereal|bread,flour|Mother cooked rice and sambar.##Rice grows in the wet fields.|🍚|Rice - the rice fields rise with rain.
+dog|Noun|/dɒɡ/|DOG|A friendly animal that barks and wags its tail.|కుక్క|డాగ్|pet,puppy|cat,wolf|Our dog loves to run in the park.##The dog wagged its tail.|🐶|DOG - Dogs are Our Good friends.
+cat|Noun|/kæt/|KAT|A small furry pet that says meow.|పిల్లి|క్యాట్|kitten,pet|dog,mouse|The cat drank milk from the bowl.##My cat sleeps on the sofa.|🐱|CAT has three sounds: C-A-T.
+cow|Noun|/kaʊ/|KOW|A large animal that gives us milk.|ఆవు|కౌ|cattle,bovine|bull,calf|The cow gives us fresh milk.##A brown cow stood in the field.|🐄|COW says MOO.
+bird|Noun|/bɜːd/|BURD|An animal with feathers and wings.|పక్షి|బర్డ్|fowl,sparrow|fish,beast|A bird sings in the tree.##The bird built a nest in the garden.|🐦|BIRD - a bird with wings.
+fish|Noun|/fɪʃ/|FISH|An animal that lives in water and uses fins.|చేప|ఫిష్|fishy,catch|bird,land animal|The fish swam in the pond.##We saw a red fish in the tank.|🐟|FISH - FISH swims in the water.
+tree|Noun|/triː/|TREE|A tall plant with a trunk, branches and leaves.|చెట్టు|ట్రీ|plant,wood|grass,bush|A big tree gives us shade.##We planted a mango tree.|🌳|TREE - trees need us to care for them.
+flower|Noun|/ˈflaʊ.ər/|FLOW-er|The colourful part of a plant that smells nice.|పువ్వు|ఫ్లవర్|bloom,blossom|weed,leaf|The rose is a red flower.##I picked a flower for my mother.|🌸|FLOWER - it flows with the wind.
+leaf|Noun|/liːf/|LEEF|A flat green part of a plant.|ఆకు|లీఫ్|foliage,frond|root,stem|The leaf fell from the tree.##Green leaves make food for plants.|🍃|LEAF - a leaf looks like a little flag.
+rain|Noun|/reɪn/|RAYN|Water that falls from clouds.|వర్షం|రెయిన్|shower,drizzle|sunshine|Rain fell all day on Sunday.##We played in the rain.|🌧️|RAIN - the drops fall down, like a train.
+cloud|Noun|/klaʊd/|KLOUD|A white or grey mass in the sky made of tiny water drops.|మేఘం|క్లౌడ్|mist,fog|clear sky,sun|The cloud looked like a sheep.##Dark clouds mean it may rain.|☁️|CLOUD - clouds float in the sky, loud or not.
+wind|Noun|/wɪnd/|WIND|Moving air.|గాలి|విండ్|breeze,gust|calm|The wind blew my kite high.##A cool wind came from the sea.|🌬️|WIND - the wind blows through the wind-mill.
+river|Noun|/ˈrɪv.ər/|RIV-er|A large stream of water that flows to the sea.|నది|రివర్|stream,creek|desert,lake|Boats sail on the river.##The river flows past our village.|🏞️|RIVER - RIVers flow in a long river line.
+hill|Noun|/hɪl/|HIL|A small mountain.|కొండ|హిల్|mound,slope|valley|We climbed the hill after school.##There is a temple on top of the hill.|⛰️|HILL - a hill is a small mountain with a fill of grass.
+road|Noun|/rəʊd/|ROHD|A way for cars and people to travel.|రోడ్డు|రోడ్|path,street|field,footpath|Look both ways before you cross the road.##The road to school is wide.|🛣️|ROAD - a road takes you places.
+house|Noun|/haʊs/|HOWS|A building where people live.|ఇల్లు|హౌస్|home,dwelling|tent,hut|Our house has a red door.##My friend lives in a big house.|🏠|HOUSE - we live in a house.
+door|Noun|/dɔːr/|DOR|A thing that opens and closes to enter a room.|తలుపు|డోర్|gate,entrance|wall,window|Please close the door when you leave.##The door is painted blue.|🚪|DOOR - the door opens to a room.
+window|Noun|/ˈwɪn.dəʊ/|WIN-doh|An opening in a wall with glass to let in light.|కిటికీ|విండో|pane,opening|wall,door|Open the window to get fresh air.##Birds sat on the window sill.|🪟|WINDOW - WIND can come through the window.
+table|Noun|/ˈteɪ.bəl/|TAY-bul|A flat top on legs, for eating or writing.|బల్ల|టేబుల్|desk,board|floor,ground|We eat our dinner at the table.##Put your books on the table.|🪑|TABLE - we sit at the table.
+chair|Noun|/tʃeər/|CHAIR|A seat for one person, with a back.|కుర్చీ|చెయిర్|seat,stool|bed,floor|Please sit on the chair.##My grandmother sits in her favourite chair.|🪑|CHAIR - sit on a chair and breathe air.
+bed|Noun|/bed/|BED|A soft place where we sleep.|మంచం|బెడ్|cot,couch|floor,chair|I go to bed at eight.##The baby is asleep in the bed.|🛏️|BED - we rest in our bed, red like a blanket.
+pen|Noun|/pen/|PEN|A tool we use to write with ink.|పెన్ను|పెన్|marker,biro|pencil,eraser|I wrote my name with a blue pen.##Please give me your pen.|🖊️|PEN - pen is for writing when we write again.
+paper|Noun|/ˈpeɪ.pər/|PAY-per|Thin sheets we write or draw on.|కాగితం|పేపర్|sheet,page|cloth,pencil|I drew a tree on the paper.##Paper is made from wood.|📄|PAPER - pay for paper.
+colour|Noun|/ˈkʌl.ər/|KUL-er|What we see in red, blue, green and yellow.|రంగు|కలర్|hue,shade|colourless,grey|My favourite colour is green.##The rainbow has seven colours.|🌈|COLOUR - colour is a flower of paint.
+red|Adjective|/red/|RED|The colour of blood, a rose or a tomato.|ఎరుపు|రెడ్|crimson,scarlet|green,blue|The apple is red.##Stop at a red light.|🔴|RED - red like a rose.
+blue|Adjective|/bluː/|BLOO|The colour of the sky on a sunny day.|నీలం|బ్లూ|azure,navy|red,yellow|The sky is blue today.##Blue is my favourite colour.|🔵|BLUE - blue like the sea and sky.
+green|Adjective|/ɡriːn/|GREEN|The colour of leaves and grass.|ఆకుపచ్చ|గ్రీన్|emerald,leafy|red,brown|The grass is green after rain.##Green peas are sweet.|🟢|GREEN - green like a leaf.
+yellow|Adjective|/ˈjel.əʊ/|YEL-oh|The colour of the sun and a banana.|పసుపు|ఎల్లో|golden,lemon|blue,purple|A ripe banana is yellow.##Sunflowers are bright yellow.|🟡|YELLOW - yellow like the sun, yell oh!
+white|Adjective|/waɪt/|WITE|The colour of milk and snow.|తెలుపు|వైట్|snowy,pale|black|Snow is white and soft.##My white shirt is clean.|⚪|WHITE - white like light.
+black|Adjective|/blæk/|BLAK|The darkest colour, like the night.|నలుపు|బ్లాక్|dark,jet|white|The night sky is black.##A black crow sat on the wire.|⚫|BLACK - black like the back of a cat.
+hot|Adjective|/hɒt/|HOT|Having a high temperature.|వేడి|హాట్|warm,heated|cold|Be careful - the tea is hot.##Summer days are very hot.|🔥|HOT - hot like a hot sun.
+cold|Adjective|/kəʊld/|KOHLD|Having a low temperature.|చల్లని|కోల్డ్|chilly,icy|hot,warm|Ice cream is cold and sweet.##Wear a jacket, it is cold outside.|🥶|COLD - cold like a cold drink.
+fast|Adjective|/fɑːst/|FAST|Moving quickly.|వేగంగా|ఫాస్ట్|quick,rapid|slow|The cheetah is very fast.##The train goes fast.|💨|FAST - FAST like a race car.
+slow|Adjective|/sləʊ/|SLOH|Not quick; moving at low speed.|నెమ్మదిగా|స్లో|gentle,sluggish|fast,quick|A snail moves slow.##Walk slow when it is crowded.|🐌|SLOW - a snail is very slow.
+good|Adjective|/ɡʊd/|GOOD|Nice, right, or of high quality.|మంచి|గుడ్|fine,nice|bad|Good morning, my friend!##She did a good job on her project.|👍|GOOD - a good good-morning.
+bad|Adjective|/bæd/|BAD|Not good; not nice.|చెడ్డ|బ్యాడ్|poor,wrong|good|A bad smell came from the bin.##It was a bad day for the team.|👎|BAD - bad is the opposite of good.
+nice|Adjective|/naɪs/|NICE|Pleasant and kind.|బాగుంది|నైస్|pleasant,lovely|nasty|Thank you, that is a nice gift.##Our neighbour is very nice.|😃|NICE - nice to meet you.
+kind|Adjective|/kaɪnd/|KIND|Gentle and caring towards others.|దయగల|కైండ్|gentle,caring|cruel,rude|She is kind to animals.##Be kind to your friends.|💖|KIND - a kind heart is a gift.
+clean|Adjective|/kliːn/|KLEEN|Free from dirt.|శుభ్రమైన|క్లీన్|spotless,neat|dirty,messy|Keep your hands clean.##My room is clean today.|🧼|CLEAN - clean like a sheen.
+dirty|Adjective|/ˈdɜː.ti/|DUR-tee|Covered with dirt or mess.|మురికి|డర్టీ|muddy,grimy|clean,neat|My shoes are dirty from the mud.##Wash the dirty dishes.|🧹|DIRTY - dirt is dirty.
+open|Verb|/ˈəʊ.pən/|OH-pun|To make something not closed.|తెరువు|ఓపెన్|unlock,unfold|close,shut|Please open the box.##Shops open at nine.|🔓|OPEN - a door that is open.
+close|Verb|/kləʊz/|KLOHZ|To shut or make something not open.|మూసు|క్లోజ్|shut,seal|open|Please close the door gently.##Close your book now.|🔒|CLOSE - close the door, a close shut.
+night|Noun|/naɪt/|NITE|The dark time when the sun is down.|రాత్రి|నైట్|evening,dark|day|We sleep at night.##The stars shine at night.|🌃|NIGHT - night has a light inside.
+day|Noun|/deɪ/|DAY|The time when it is light, from sunrise to sunset.|పగలు|డే|daytime,morning|night|Today is a bright sunny day.##Each day we learn something new.|🌞|DAY - a day is for play.

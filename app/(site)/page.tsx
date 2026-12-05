@@ -6,14 +6,15 @@ import Chatbot from "@/components/Chatbot";
 import { platformOf } from "@/lib/activities";
 import { todayIST } from "@/lib/dates";
 import { LEVELS } from "@/lib/levels";
-import { getActivities, wordForDate } from "@/lib/store";
+import { getActivities, wordsForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 /** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {
   const today = todayIST();
-  const [w, activities] = await Promise.all([wordForDate(today), getActivities()]);
+  const [words, activities] = await Promise.all([wordsForDate(today), getActivities()]);
+  const anyWord = words[1] ?? words[2] ?? words[3];
   const latest = activities[0];
   const latestPlatform = latest && platformOf(latest.link);
 
@@ -31,17 +32,20 @@ export default async function Home() {
               <div className="ht-te">నేటి ఆంగ్ల పదం</div>
             </div>
           </div>
-          {w ? (
+          {anyWord ? (
             <>
-              <p className="ht-main">
-                Today: <b className="ht-word">{w.word}</b>{" "}
-                <span className={`level-badge inline ${LEVELS[w.level].cls}`}>L{w.level} · {LEVELS[w.level].en}</span>
-              </p>
-              <p className="ht-desc">{w.meaning}</p>
+              <ul className="ht-levels" aria-label="Today’s words">
+                {([1, 2, 3] as const).map((lv) => words[lv] && (
+                  <li key={lv}>
+                    <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>{" "}
+                    <b className="ht-word">{words[lv]!.word}</b>
+                  </li>
+                ))}
+              </ul>
               <div className="ht-actions">
                 <Link className="btn primary" href={`/day/${today}`}>Open today’s word ▶</Link>
               </div>
-              <TodayFlyer w={w} />
+              <TodayFlyer words={words} />
             </>
           ) : (
             <p className="ht-desc">Today’s word will appear soon.</p>

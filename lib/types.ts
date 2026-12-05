@@ -17,7 +17,8 @@ export type Word = {
 };
 
 export type DayWord = Word & { date: string; day: number };
-export type DaySummary = { date: string; day: number; word: string; meaning: string; level: Level };
+/** One day: `word`/`meaning` are the Level 3 word (the default); `words` has all three levels. */
+export type DaySummary = { date: string; day: number; word: string; meaning: string; words: Partial<Record<Level, { word: string; meaning: string }>> };
 
 export type Student = { id: string; name: string; classCode: string; joined: string };
 export type ClassRoom = { code: string; name: string; created: string };

@@ -49,11 +49,26 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
+    await sql`CREATE TABLE IF NOT EXISTS word_levels (level INT NOT NULL, idx INT NOT NULL, data JSONB NOT NULL, PRIMARY KEY (level, idx))`;
+    for (const lv of LEVEL_KEYS) {
+      const [{ c }] = (await sql`SELECT count(*)::int AS c FROM word_levels WHERE level = ${lv}`) as { c: number }[];
+      if (c > 0) continue;
+      // Level 3 is the original list: take it from the old words table if it is there.
+      const legacy = lv === 3 ? ((await sql`SELECT data FROM words ORDER BY idx`) as { data: Word }[]).map((r) => r.data) : [];
+      await replaceLevelInDb(lv, legacy.length ? legacy : JSON.parse(fs.readFileSync(WORD_FILES[lv], "utf8")));
+    }
   })().catch((e) => {
     ready = null;
     throw e;
   });
   return ready;
+}
+
+async function replaceLevelInDb(level: Level, words: Word[]) {
+  await sql!.transaction([
+    sql!`DELETE FROM word_levels WHERE level = ${level}`,
+    sql!`INSERT INTO word_levels (level, idx, data) SELECT ${level}, (x->>'i')::int, x->'w' FROM jsonb_array_elements(${JSON.stringify(words.map((w, i) => ({ i, w })))}::jsonb) x`,
+  ]);
 }
 
 async function replaceWordsInDb(words: Word[]) {
@@ -75,48 +90,60 @@ function writeFileDB(db: DB) {
 
 /* ---------------- words ---------------- */
 
-let wordsCache: { at: number; words: Word[] } | null = null;
+const WORD_FILES: Record<Level, string> = { 1: path.join(DATA, "words-l1.json"), 2: path.join(DATA, "words-l2.json"), 3: WORDS_FILE };
+const LEVEL_KEYS: Level[] = [1, 2, 3];
+const wordsCache: Partial<Record<Level, { at: number; words: Word[] }>> = {};
 
-/* Words saved before levels existed have none: take it from data/words.json, else Medium. */
-const seedLevels = new Map<string, Level>(
-  (JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")) as Word[]).map((w) => [w.word, toLevel(w.level)]),
-);
-const withLevel = (w: Word): Word => ({ ...w, level: toLevel(w.level, seedLevels.get(w.word) ?? 2) });
-
-export async function getWords(): Promise<Word[]> {
-  if (!sql) return (JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")) as Word[]).map(withLevel);
-  if (wordsCache && Date.now() - wordsCache.at < 30_000) return wordsCache.words;
+/** The word list for one level. Day N of the course is index N-1 in each level's list. */
+export async function getWords(level: Level = 3): Promise<Word[]> {
+  if (!sql) return (JSON.parse(fs.readFileSync(WORD_FILES[level], "utf8")) as Word[]).map((w) => ({ ...w, level }));
+  const c = wordsCache[level];
+  if (c && Date.now() - c.at < 30_000) return c.words;
   await setup();
-  const rows = (await sql`SELECT data FROM words ORDER BY idx`) as { data: Word }[];
-  wordsCache = { at: Date.now(), words: rows.map((r) => withLevel(r.data)) };
-  return wordsCache.words;
+  const rows = (await sql`SELECT data FROM word_levels WHERE level = ${level} ORDER BY idx`) as { data: Word }[];
+  const words = rows.map((r) => ({ ...r.data, level }));
+  wordsCache[level] = { at: Date.now(), words };
+  return words;
 }
 
-export async function saveWords(words: Word[]) {
-  wordsCache = null;
-  if (!sql) return fs.writeFileSync(WORDS_FILE, JSON.stringify(words, null, 1));
+export async function saveWords(level: Level, words: Word[]) {
+  delete wordsCache[level];
+  if (!sql) return fs.writeFileSync(WORD_FILES[level], JSON.stringify(words, null, 1));
   await setup();
-  await replaceWordsInDb(words);
+  await replaceLevelInDb(level, words);
 }
 
 export function dateForIndex(i: number) {
   return addDays(START_DATE, i);
 }
 
-/** The word for a calendar date, or null if outside the course / not yet written. */
-export async function wordForDate(date: string): Promise<DayWord | null> {
+/** The word for a calendar date at one level, or null if outside the course / not yet written. */
+export async function wordForDate(date: string, level: Level = 3): Promise<DayWord | null> {
   const i = diffDays(date, START_DATE);
   if (i < 0 || i >= COURSE_DAYS) return null;
-  const w = (await getWords())[i];
-  return w ? { ...w, date, day: i + 1 } : null;
+  const w = (await getWords(level))[i];
+  return w ? { ...w, level, date, day: i + 1 } : null;
 }
 
-/** All days from the start up to today (never future), newest first. */
+/** All three words of one day (L1, L2, L3). */
+export async function wordsForDate(date: string): Promise<Record<Level, DayWord | null>> {
+  const [l1, l2, l3] = await Promise.all([wordForDate(date, 1), wordForDate(date, 2), wordForDate(date, 3)]);
+  return { 1: l1, 2: l2, 3: l3 };
+}
+
+/** All days from the start up to today (never future), newest first, with each day's three words. */
 export async function publishedDays(): Promise<DaySummary[]> {
-  const words = await getWords();
-  const last = Math.min(diffDays(todayIST(), START_DATE), words.length - 1, COURSE_DAYS - 1);
+  const [l1, l2, l3] = await Promise.all([getWords(1), getWords(2), getWords(3)]);
+  const last = Math.min(diffDays(todayIST(), START_DATE), l3.length - 1, COURSE_DAYS - 1);
   const out: DaySummary[] = [];
-  for (let i = last; i >= 0; i--) out.push({ date: dateForIndex(i), day: i + 1, word: words[i].word, meaning: words[i].meaning, level: words[i].level });
+  for (let i = last; i >= 0; i--) {
+    const pick = (w?: Word) => (w ? { word: w.word, meaning: w.meaning } : undefined);
+    const words: DaySummary["words"] = {};
+    if (pick(l1[i])) words[1] = pick(l1[i]);
+    if (pick(l2[i])) words[2] = pick(l2[i]);
+    if (pick(l3[i])) words[3] = pick(l3[i]);
+    out.push({ date: dateForIndex(i), day: i + 1, word: l3[i]?.word ?? "", meaning: l3[i]?.meaning ?? "", words });
+  }
   return out;
 }
 
@@ -289,14 +316,16 @@ export async function saveIssueIntros(v: Record<string, IssueIntro>) {
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
 
-/** The words of the day that fall in a month (up to today), in course order. */
-export async function wordsInMonth(ym: string): Promise<{ w: Word; date: string; day: number }[]> {
+/** The days of a month (up to today), each with its three words. */
+export async function wordsInMonth(ym: string): Promise<{ date: string; day: number; words: Record<Level, DayWord | null> }[]> {
   const today = todayIST();
-  const words = await getWords();
-  const out: { w: Word; date: string; day: number }[] = [];
-  words.forEach((w, i) => {
+  const [l1, l2, l3] = await Promise.all([getWords(1), getWords(2), getWords(3)]);
+  const out: { date: string; day: number; words: Record<Level, DayWord | null> }[] = [];
+  l3.forEach((_, i) => {
     const date = addDays(START_DATE, i);
-    if (date.startsWith(ym) && date <= today) out.push({ w, date, day: i + 1 });
+    if (!date.startsWith(ym) || date > today) return;
+    const at = (list: Word[], lv: Level): DayWord | null => (list[i] ? { ...list[i], level: lv, date, day: i + 1 } : null);
+    out.push({ date, day: i + 1, words: { 1: at(l1, 1), 2: at(l2, 2), 3: at(l3, 3) } });
   });
   return out;
 }

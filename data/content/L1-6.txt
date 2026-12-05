@@ -1,0 +1,49 @@
+letter|Noun|/ˈlet.ər/|LET-er|A written message sent to someone, or one sign of the alphabet.|లేఖ|లెటర్|note,message|number,picture|I wrote a letter to my grandmother.##The word cat starts with the letter C.|✉️|Letter - letters make words.
+picture|Noun|/ˈpɪk.tʃər/|PIK-cher|An image made by drawing, painting or a photo.|చిత్రం|పిక్చర్|image,drawing|word,text|She drew a picture of her house.##This picture shows our class trip.|🖼️|Picture - a picture shows a scene.
+story|Noun|/ˈstɔː.ri/|STOR-ee|A tale that tells about people or animals.|కథ|స్టోరీ|tale,narrative|fact,truth|Grandma tells a story every night.##The story had a happy ending.|📖|Story - a story has a beginning, middle and end.
+poem|Noun|/ˈpəʊ.ɪm/|POH-em|A piece of writing with rhythm, often in lines.|కవిత|పోయెమ్|verse,rhyme|prose,essay|We learned a poem about the rain.##Her poem made everyone smile.|📜|Poem - a poem rhymes.
+joke|Noun|/dʒəʊk/|JOHK|Something said to make people laugh.|జోక్|జోక్|jest,pun|truth,seriousness|Tell us a joke about a cat.##The teacher told a funny joke.|🤡|Joke - a joke makes you laugh.
+riddle|Noun|/ˈrɪd.əl/|RID-ul|A question with a clever hidden answer.|చిక్కు ప్రశ్న|రిడిల్|puzzle,brain teaser|answer,solution|The teacher asked us a fun riddle.##Can you solve this riddle?|🧠|Riddle - a riddle makes you think.
+ask|Verb|/ɑːsk/|ASK|To put a question to someone.|అడుగు|ఆస్క్|question,enquire|answer|Ask your teacher if you are not sure.##I ask my mother for help.|🙋|Ask - ask, and you will learn.
+answer|Noun|/ˈɑːn.sər/|AN-ser|A reply to a question.|సమాధానం|ఆన్సర్|reply,response|question|What is the answer to the sum?##Please give a clear answer.|✅|Answer - an answer replies to a question.
+number|Noun|/ˈnʌm.bər/|NUM-ber|A word or sign used for counting.|సంఖ్య|నంబర్|digit,figure|letter,word|Write the number seven on the board.##My phone number is on the card.|🔢|Number - a number counts.
+first|Adjective|/fɜːst/|FURST|Coming before all others.|మొదటి|ఫస్ట్|initial,opening|last|I was first in the race.##Who was the first to arrive?|🥇|First - first is number one.
+last|Adjective|/lɑːst/|LAST|Coming after all others.|చివరి|లాస్ట్|final,closing|first|I was last in the line.##This is the last page of the book.|🔚|Last - last comes at the end.
+next|Adjective|/nekst/|NEKST|Coming directly after this one.|తదుపరి|నెక్స్ట్|following,later|previous|Next, we will sing a song.##Let us meet next week.|⏭️|Next - next comes after now.
+same|Adjective|/seɪm/|SAYM|Exactly alike.|ఒకే|సేమ్|equal,identical|different|We wear the same school uniform.##Our answers are the same.|🟰|Same - same means alike.
+other|Adjective|/ˈʌð.ər/|UTH-er|Different from the one already mentioned.|ఇతర|అదర్|different,second|same|Give the other pencil to me.##Some are in the box, the other are on the table.|🔄|Other - other means another.
+many|Adjective|/ˈmen.i/|MEN-ee|A large number of things.|చాలా|మెనీ|numerous,several|few|Many birds sing in the morning.##We have many friends.|🐦|Many - many means a lot.
+few|Adjective|/fjuː/|FYOO|A small number of things.|కొన్ని|ఫ్యూ|some,several|many|There are a few apples left.##Only a few children came today.|🍎|Few - few means not many.
+all|Determiner|/ɔːl/|AWL|The whole number or amount.|అన్ని|ఆల్|every,entire|none|All children love to play.##Eat all your food.|💯|All - all means every one.
+some|Determiner|/sʌm/|SUM|An amount or number that is not exact.|కొన్ని|సమ్|several,a few|none|Some children like mangoes.##Please give me some water.|🤏|Some - some means a few.
+every|Determiner|/ˈev.ri/|EV-ree|Each one of a group, all of them.|ప్రతి|ఎవ్రీ|each,all|none|Every child must wear a hat.##I brush my teeth every day.|📅|Every - every day, every one.
+round|Adjective|/raʊnd/|ROWND|Shaped like a circle or ball.|గుండ్రని|రౌండ్|circular,spherical|square|The moon is round.##Draw a round face.|⭕|Round - round like a ring.
+square|Adjective|/skweər/|SKWAIR|Having four equal sides and four corners.|చతురస్రం|స్క్వేర్|boxy,four-sided|round|A window can be a square.##Cut the paper into a square.|🟥|Square - a square has four sides.
+circle|Noun|/ˈsɜː.kəl/|SUR-kul|A round shape with no corners.|వృత్తం|సర్కిల్|ring,loop|square,triangle|Draw a circle around the star.##We sat in a circle.|⭕|Circle - a circle has no corners.
+triangle|Noun|/ˈtraɪ.æŋ.ɡəl/|TRY-ang-ul|A shape with three sides and three corners.|త్రిభుజం|ట్రయాంగిల్|three-sided shape|square,circle|A roof can look like a triangle.##Draw a triangle with three lines.|🔺|Triangle - tri means three.
+point|Noun|/pɔɪnt/|POINT|A sharp end, or a place or mark.|బిందువు|పాయింట్|tip,dot|line,plane|Point the pencil to the paper.##Write a dot as a point.|📍|Point - a point is a tiny dot.
+line|Noun|/laɪn/|LYN|A long thin mark, or a row of people.|గీత|లైన్|stroke,row|point,curve|Draw a straight line.##Stand in line at the gate.|📏|Line - a line joins two points.
+shape|Noun|/ʃeɪp/|SHAYP|The outline or form of something.|ఆకారం|షేప్|form,figure|colour,size|A triangle is a shape.##What shape is a ball?|🔷|Shape - shape is form.
+size|Noun|/saɪz/|SYZ|How big or small something is.|పరిమాణం|సైజ్|measure,dimension|shape,colour|What size shoe do you wear?##This box is the right size.|📐|Size - size is how big.
+sound|Noun|/saʊnd/|SOWND|Something we hear.|శబ్దం|సౌండ్|noise,tone|silence|I heard a sound at the door.##The bird made a happy sound.|🔈|Sound - sound is heard.
+voice|Noun|/vɔɪs/|VOYS|The sound made when we speak or sing.|స్వరం|వాయిస్|tone,speech|silence,whisper|Her voice is sweet.##Speak in a clear voice.|🎙️|Voice - your voice speaks.
+word|Noun|/wɜːd/|WURD|A unit of language that has a meaning.|పదం|వర్డ్|term,expression|picture,number|Learn a new word every day.##What is the word for dog in Telugu?|🔤|Word - a word has meaning.
+sentence|Noun|/ˈsen.təns/|SEN-tens|A group of words that makes a full statement.|వాక్యం|సెంటెన్స్|statement,phrase|word,letter|Write one sentence about your dog.##This sentence has seven words.|📝|Sentence - a sentence makes sense.
+name|Noun|/neɪm/|NAME|The word we are called by.|పేరు|నేమ్|title,label|number,nickname|What is your name?##Please write your name on the paper.|🏷️|Name - name is what you are called.
+town|Noun|/taʊn/|TOWN|A place bigger than a village and smaller than a city.|పట్టణం|టౌన్|borough,settlement|village,countryside|Our town has a market.##We visited a town near the river.|🏘️|Town - a town is between village and city.
+country|Noun|/ˈkʌn.tri/|KUN-tree|A land with its own government and people.|దేశం|కంట్రీ|nation,land|city,world|India is a big country.##Each country has its own flag.|🌏|Country - country is our land.
+flag|Noun|/flæɡ/|FLAG|A piece of cloth with a design that shows a country.|జెండా|ఫ్లాగ్|banner,standard|pole,stick|We salute the flag on Republic Day.##The flag flies high on the pole.|🇮🇳|Flag - flags wave in the wind.
+king|Noun|/kɪŋ/|KING|A man who rules a country.|రాజు|కింగ్|ruler,monarch|queen|The king lived in a big palace.##The king was kind to his people.|👑|King - king wears a crown.
+queen|Noun|/kwiːn/|KWEEN|A woman who rules a country.|రాణి|క్వీన్|ruler,monarch|king|The queen waved to the people.##The queen wore a golden crown.|👸|Queen - queen is a woman ruler.
+doctor|Noun|/ˈdɒk.tər/|DOK-ter|A person who helps sick people get better.|వైద్యుడు|డాక్టర్|physician,medic|patient|The doctor gave me medicine.##Visit the doctor when you are ill.|🩺|Doctor - a doctor helps you heal.
+nurse|Noun|/nɜːs/|NURS|A person who cares for sick people.|నర్సు|నర్స్|carer,attendant|patient,doctor|The nurse gave the baby a bath.##Our nurse checked my temperature.|👩‍⚕️|Nurse - a nurse cares.
+farmer|Noun|/ˈfɑː.mər/|FAR-mer|A person who grows crops and raises animals.|రైతు|ఫార్మర్|grower,rancher|townsman,buyer|The farmer ploughs the field.##Farmers grow our food.|🧑‍🌾|Farmer - a farmer works on the farm.
+driver|Noun|/ˈdraɪ.vər/|DRY-ver|A person who drives a vehicle.|డ్రైవర్|డ్రైవర్|chauffeur,pilot|passenger,walker|The bus driver says good morning.##A good driver is careful.|🚕|Driver - a driver drives.
+baker|Noun|/ˈbeɪ.kər/|BAY-ker|A person who makes bread and cakes.|రొట్టెలు చేసేవాడు|బేకర్|bread maker,confectioner|customer,buyer|The baker bakes fresh bread in the morning.##Our baker sells tasty cakes.|🥖|Baker - a baker bakes.
+police|Noun|/pəˈliːs/|puh-LEES|People who keep the town safe and help us.|పోలీసు|పోలీస్|officers,constables|robber,criminal|The police help us cross the road.##Call the police if you are lost.|👮|Police - the police keep us safe.
+guard|Noun|/ɡɑːd/|GARD|A person who keeps a place safe.|కాపలాదారు|గార్డ్|sentry,warder|intruder,thief|The guard stood at the gate.##A guard watches the school at night.|💂|Guard - a guard watches over.
+singer|Noun|/ˈsɪŋ.ər/|SING-er|A person who sings.|గాయకుడు|సింగర్|vocalist,crooner|listener,audience|The singer sang a happy song.##I want to be a singer.|🎤|Singer - a singer sings.
+dancer|Noun|/ˈdɑːn.sər/|DAN-ser|A person who dances.|నర్తకి|డాన్సర్|performer,ballerina|watcher,spectator|The dancer moved gracefully.##Our dancer wore a red dress.|💃|Dancer - a dancer dances.
+painter|Noun|/ˈpeɪn.tər/|PAYN-ter|A person who paints pictures.|చిత్రకారుడు|పెయింటర్|artist,decorator|viewer,sculptor|The painter painted our wall blue.##A painter makes beautiful pictures.|🖌️|Painter - a painter paints.
+tailor|Noun|/ˈteɪ.lər/|TAY-ler|A person who sews clothes.|దర్జీ|టైలర్|seamstress,dressmaker|customer,buyer|The tailor stitched my new shirt.##Take the cloth to the tailor.|🧵|Tailor - a tailor tails clothes.
+carpenter|Noun|/ˈkɑː.pən.tər/|KAR-pun-ter|A person who makes things from wood.|వడ్రంగి|కార్పెంటర్|woodworker,joiner|mason,potter|The carpenter made a wooden chair.##Our carpenter fixed the door.|🪚|Carpenter - a carpenter builds with wood.

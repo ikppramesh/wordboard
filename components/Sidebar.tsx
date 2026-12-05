@@ -6,19 +6,20 @@ import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
-import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
+import { LEVELS } from "@/lib/levels";
+import { useLevelChoice } from "@/lib/levelChoice";
 
 export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
   const { progress, ready } = useProgress();
   const [q, setQ] = useState("");
-  const [level, setLevel] = useState<Level | 0>(0); // 0 = all levels
+  const [level] = useLevelChoice(); // the days already show this level's words (see AppShell)
   const router = useRouter();
   const today = todayIST();
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return days.filter((d) => (!level || d.level === level) && (!s || d.word.toLowerCase().includes(s) || d.meaning.toLowerCase().includes(s)));
-  }, [days, q, level]);
+    return days.filter((d) => !s || d.word.toLowerCase().includes(s) || d.meaning.toLowerCase().includes(s));
+  }, [days, q]);
 
   const groups = useMemo(() => {
     const m = new Map<string, DaySummary[]>();
@@ -51,16 +52,6 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
             <div><b>{ready ? missed : "–"}</b>missed</div>
           </div>
           <input type="search" placeholder="Search a word…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search words" />
-          {!mini && (
-            <div className="lvl-filter" role="group" aria-label="Filter by level">
-              <button className={level === 0 ? "on" : ""} onClick={() => setLevel(0)}>All</button>
-              {LEVEL_LIST.map((l) => (
-                <button key={l} className={`${LEVELS[l].cls} ${level === l ? "on" : ""}`} onClick={() => setLevel(l)} title={`Level ${l} · ${LEVELS[l].en}`}>
-                  L{l} <span className="long">{LEVELS[l].en}</span>
-                </button>
-              ))}
-            </div>
-          )}
           <input
             type="date"
             aria-label="Go to date"
@@ -86,7 +77,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
                     </span>
                     <span className="day-text">
                       <div className="w">{d.word}</div>
-                      <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })} · <span className={`lvl-dot ${LEVELS[d.level].cls}`} title={`Level ${d.level} · ${LEVELS[d.level].en}`}>L{d.level}</span></div>
+                      <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })} · <span className={`lvl-dot ${LEVELS[level].cls}`} title={`Level ${level} · ${LEVELS[level].en}`}>L{level}</span></div>
                     </span>
                     <span className="d day-num">#{d.day}</span>
                   </Link>

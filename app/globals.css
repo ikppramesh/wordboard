@@ -900,3 +900,23 @@ img, iframe, video { max-width: 100%; }
   .np-art, .np-lead { break-inside: avoid; }
   .np-thumb { break-inside: avoid; }
 }
+
+/* ---------- word levels: L1 / L2 / L3 ---------- */
+.lv1 { --lv: #2e9e55; } .lv2 { --lv: #e2a100; } .lv3 { --lv: #d63aa5; }
+.level-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; max-width: 980px; }
+.lt { flex: 1 1 0; min-width: 150px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--lv); background: #fff; color: var(--lv); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.lt b { font-weight: 800; }
+.lt .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85em; font-weight: 600; opacity: .9; }
+.lt.on { background: var(--lv); color: #fff; box-shadow: 0 10px 18px -12px rgba(0,0,0,.5); }
+.lt:focus-visible { outline: 3px solid #ffe94d; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .level-tabs { flex-wrap: nowrap; gap: 6px; }
+  .lt { min-width: 0; flex: 1 1 0; flex-direction: column; gap: 0; padding: 6px 4px; min-height: 52px; font-size: .82rem; line-height: 1.15; }
+  .lt .te { display: block; font-size: .72rem; }
+}
+.level-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.level-links .ql.lv1, .level-links .ql.lv2, .level-links .ql.lv3 { border-color: var(--lv); color: var(--lv); }
+.level-links .ql.on { background: var(--lv); color: #fff; }
+.ht-levels { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.ht-levels li { font-size: 1.05rem; }
+.ht-levels .level-badge.inline { font-size: .75rem; }

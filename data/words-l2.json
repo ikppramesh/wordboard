@@ -1,0 +1,8600 @@
+[
+ {
+  "word": "absent",
+  "pos": "Adjective",
+  "ipa": "/ˈæb.sənt/",
+  "easy": "AB-sent",
+  "meaning": "Not present in a place.",
+  "telugu": "హాజరు లేని",
+  "teluguSay": "అబ్సెంట్",
+  "synonyms": [
+   "away",
+   "missing"
+  ],
+  "antonyms": [
+   "present"
+  ],
+  "sentences": [
+   "Ravi was absent from school on Monday.",
+   "Three students were absent today."
+  ],
+  "emoji": "🚫",
+  "tip": "Absent - not here, away.",
+  "level": 2
+ },
+ {
+  "word": "acknowledge",
+  "pos": "Verb",
+  "ipa": "/əkˈnɒl.ɪdʒ/",
+  "easy": "ak-NOL-ij",
+  "meaning": "To accept or admit that something is true or that someone exists.",
+  "telugu": "అంగీకరించు",
+  "teluguSay": "అక్నాలెడ్జ్",
+  "synonyms": [
+   "admit",
+   "accept"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "She acknowledged her mistake honestly.",
+   "Please acknowledge my letter."
+  ],
+  "emoji": "🙌",
+  "tip": "Acknowledge - say you know it.",
+  "level": 2
+ },
+ {
+  "word": "adjacent",
+  "pos": "Adjective",
+  "ipa": "/əˈdʒeɪ.sənt/",
+  "easy": "uh-JAY-sent",
+  "meaning": "Next to or touching something.",
+  "telugu": "ప్రక్కనే ఉన్న",
+  "teluguSay": "అడ్జేసెంట్",
+  "synonyms": [
+   "next",
+   "neighbouring"
+  ],
+  "antonyms": [
+   "distant"
+  ],
+  "sentences": [
+   "Our house is adjacent to the school.",
+   "The two rooms are adjacent."
+  ],
+  "emoji": "🏘️",
+  "tip": "Adjacent - next door.",
+  "level": 2
+ },
+ {
+  "word": "advantage",
+  "pos": "Noun",
+  "ipa": "/ədˈvɑːn.tɪdʒ/",
+  "easy": "ad-VAN-tij",
+  "meaning": "A good thing that puts you in a better position.",
+  "telugu": "ప్రయోజనం",
+  "teluguSay": "అడ్వాంటేజ్",
+  "synonyms": [
+   "benefit",
+   "edge"
+  ],
+  "antonyms": [
+   "disadvantage"
+  ],
+  "sentences": [
+   "Reading daily is an advantage in exams.",
+   "Speed gave him an advantage in the race."
+  ],
+  "emoji": "⭐",
+  "tip": "Advantage - a plus point.",
+  "level": 2
+ },
+ {
+  "word": "advise",
+  "pos": "Verb",
+  "ipa": "/ədˈvaɪz/",
+  "easy": "ad-VYZ",
+  "meaning": "To give someone helpful suggestions about what to do.",
+  "telugu": "సలహా ఇవ్వు",
+  "teluguSay": "అడ్వైజ్",
+  "synonyms": [
+   "recommend",
+   "counsel"
+  ],
+  "antonyms": [
+   "mislead",
+   "ignore"
+  ],
+  "sentences": [
+   "The doctor advised me to rest.",
+   "I advise you to study every day."
+  ],
+  "emoji": "💡",
+  "tip": "Advise - give advice.",
+  "level": 2
+ },
+ {
+  "word": "affect",
+  "pos": "Verb",
+  "ipa": "/əˈfekt/",
+  "easy": "uh-FEKT",
+  "meaning": "To change or have an effect on something.",
+  "telugu": "ప్రభావితం చేయు",
+  "teluguSay": "అఫెక్ట్",
+  "synonyms": [
+   "influence",
+   "change"
+  ],
+  "antonyms": [
+   "leave alone",
+   "ignore"
+  ],
+  "sentences": [
+   "Too much screen time can affect your eyes.",
+   "Rain will affect the sports day."
+  ],
+  "emoji": "🌧️",
+  "tip": "Affect - to affect is to change.",
+  "level": 2
+ },
+ {
+  "word": "agree",
+  "pos": "Verb",
+  "ipa": "/əˈɡriː/",
+  "easy": "uh-GREE",
+  "meaning": "To have the same opinion as someone.",
+  "telugu": "అంగీకరించు",
+  "teluguSay": "అగ్రీ",
+  "synonyms": [
+   "consent",
+   "accept"
+  ],
+  "antonyms": [
+   "disagree",
+   "differ"
+  ],
+  "sentences": [
+   "I agree with my friend about the plan.",
+   "Everyone agreed to start early."
+  ],
+  "emoji": "🤝",
+  "tip": "Agree - agree to be free.",
+  "level": 2
+ },
+ {
+  "word": "aim",
+  "pos": "Verb",
+  "ipa": "/eɪm/",
+  "easy": "AYM",
+  "meaning": "To point or direct towards a target, or try to do something.",
+  "telugu": "గురిపెట్టు",
+  "teluguSay": "ఎయిమ్",
+  "synonyms": [
+   "target",
+   "intend"
+  ],
+  "antonyms": [
+   "miss",
+   "neglect"
+  ],
+  "sentences": [
+   "Aim the ball at the goal.",
+   "We aim to finish the project on time."
+  ],
+  "emoji": "🎯",
+  "tip": "Aim - aim for the target.",
+  "level": 2
+ },
+ {
+  "word": "alert",
+  "pos": "Adjective",
+  "ipa": "/əˈlɜːt/",
+  "easy": "uh-LURT",
+  "meaning": "Watching carefully and quick to notice things.",
+  "telugu": "అప్రమత్తంగా ఉన్న",
+  "teluguSay": "అలర్ట్",
+  "synonyms": [
+   "watchful",
+   "attentive"
+  ],
+  "antonyms": [
+   "careless"
+  ],
+  "sentences": [
+   "The guard was alert all night.",
+   "Stay alert while crossing the road."
+  ],
+  "emoji": "🚨",
+  "tip": "Alert - alert means awake and aware.",
+  "level": 2
+ },
+ {
+  "word": "allow",
+  "pos": "Verb",
+  "ipa": "/əˈlaʊ/",
+  "easy": "uh-LOW",
+  "meaning": "To let someone do something.",
+  "telugu": "అనుమతించు",
+  "teluguSay": "అలో",
+  "synonyms": [
+   "permit",
+   "let"
+  ],
+  "antonyms": [
+   "forbid",
+   "ban"
+  ],
+  "sentences": [
+   "The teacher allowed us to go outside.",
+   "Parents do not allow us to play late."
+  ],
+  "emoji": "✅",
+  "tip": "Allow - allow means let.",
+  "level": 2
+ },
+ {
+  "word": "alter",
+  "pos": "Verb",
+  "ipa": "/ˈɒl.tər/",
+  "easy": "OL-ter",
+  "meaning": "To change something a little.",
+  "telugu": "మార్చు",
+  "teluguSay": "ఆల్టర్",
+  "synonyms": [
+   "change",
+   "modify"
+  ],
+  "antonyms": [
+   "keep"
+  ],
+  "sentences": [
+   "We altered the plan at the last minute.",
+   "She altered her dress to fit."
+  ],
+  "emoji": "✂️",
+  "tip": "Alter - alter a little.",
+  "level": 2
+ },
+ {
+  "word": "amount",
+  "pos": "Noun",
+  "ipa": "/əˈmaʊnt/",
+  "easy": "uh-MOWNT",
+  "meaning": "How much or how many of something there is.",
+  "telugu": "పరిమాణం",
+  "teluguSay": "అమౌంట్",
+  "synonyms": [
+   "quantity",
+   "sum"
+  ],
+  "antonyms": [
+   "lack",
+   "scarcity"
+  ],
+  "sentences": [
+   "Add a small amount of salt.",
+   "A large amount of rain fell last night."
+  ],
+  "emoji": "⚖️",
+  "tip": "Amount - how much.",
+  "level": 2
+ },
+ {
+  "word": "ancestor",
+  "pos": "Noun",
+  "ipa": "/ˈæn.ses.tər/",
+  "easy": "AN-ses-ter",
+  "meaning": "A person from whom you are descended, such as a grandparent or earlier.",
+  "telugu": "పూర్వీకుడు",
+  "teluguSay": "ఆన్సెస్టర్",
+  "synonyms": [
+   "forefather",
+   "forebear"
+  ],
+  "antonyms": [
+   "descendant"
+  ],
+  "sentences": [
+   "Our ancestors built this old temple.",
+   "My ancestor was a farmer."
+  ],
+  "emoji": "🌳",
+  "tip": "Ancestor - a family member from long ago.",
+  "level": 2
+ },
+ {
+  "word": "anxiety",
+  "pos": "Noun",
+  "ipa": "/æŋˈzaɪ.ə.ti/",
+  "easy": "ang-ZY-uh-tee",
+  "meaning": "A feeling of worry or nervousness.",
+  "telugu": "ఆందోళన",
+  "teluguSay": "యాంగ్జైటీ",
+  "synonyms": [
+   "worry",
+   "unease"
+  ],
+  "antonyms": [
+   "calm",
+   "peace"
+  ],
+  "sentences": [
+   "He felt anxiety before the exam.",
+   "Deep breaths can reduce anxiety."
+  ],
+  "emoji": "😟",
+  "tip": "Anxiety - a worried feeling.",
+  "level": 2
+ },
+ {
+  "word": "apparent",
+  "pos": "Adjective",
+  "ipa": "/əˈpær.ənt/",
+  "easy": "uh-PAR-ent",
+  "meaning": "Clear and easy to see or understand.",
+  "telugu": "స్పష్టమైన",
+  "teluguSay": "అపేరెంట్",
+  "synonyms": [
+   "obvious",
+   "clear"
+  ],
+  "antonyms": [
+   "hidden",
+   "unclear"
+  ],
+  "sentences": [
+   "It was apparent that she was happy.",
+   "His mistake was apparent to everyone."
+  ],
+  "emoji": "🔍",
+  "tip": "Apparent - easy to see.",
+  "level": 2
+ },
+ {
+  "word": "appear",
+  "pos": "Verb",
+  "ipa": "/əˈpɪər/",
+  "easy": "uh-PEER",
+  "meaning": "To come into view or seem to be.",
+  "telugu": "కనిపించు",
+  "teluguSay": "అపియర్",
+  "synonyms": [
+   "show",
+   "emerge"
+  ],
+  "antonyms": [
+   "disappear",
+   "vanish"
+  ],
+  "sentences": [
+   "The moon appeared behind the hill.",
+   "The students appeared very calm."
+  ],
+  "emoji": "🌕",
+  "tip": "Appear - to come into sight.",
+  "level": 2
+ },
+ {
+  "word": "apply",
+  "pos": "Verb",
+  "ipa": "/əˈplaɪ/",
+  "easy": "uh-PLY",
+  "meaning": "To ask for something formally, or put something on a surface.",
+  "telugu": "దరఖాస్తు చేయు",
+  "teluguSay": "అప్లై",
+  "synonyms": [
+   "request",
+   "use"
+  ],
+  "antonyms": [
+   "withdraw",
+   "quit"
+  ],
+  "sentences": [
+   "I will apply for the library card.",
+   "Apply cream on your skin."
+  ],
+  "emoji": "📝",
+  "tip": "Apply - apply means to ask or spread.",
+  "level": 2
+ },
+ {
+  "word": "approach",
+  "pos": "Verb",
+  "ipa": "/əˈprəʊtʃ/",
+  "easy": "uh-PROHCH",
+  "meaning": "To come near to someone or something.",
+  "telugu": "సమీపించు",
+  "teluguSay": "అప్రోచ్",
+  "synonyms": [
+   "near",
+   "advance"
+  ],
+  "antonyms": [
+   "retreat",
+   "leave"
+  ],
+  "sentences": [
+   "A bus approached the stop.",
+   "Approach the teacher politely."
+  ],
+  "emoji": "🚌",
+  "tip": "Approach - to come closer.",
+  "level": 2
+ },
+ {
+  "word": "approve",
+  "pos": "Verb",
+  "ipa": "/əˈpruːv/",
+  "easy": "uh-PROOV",
+  "meaning": "To agree to something or say it is good.",
+  "telugu": "ఆమోదించు",
+  "teluguSay": "అప్రూవ్",
+  "synonyms": [
+   "agree",
+   "endorse"
+  ],
+  "antonyms": [
+   "disapprove",
+   "reject"
+  ],
+  "sentences": [
+   "The principal approved our trip.",
+   "The committee approved the new rule."
+  ],
+  "emoji": "👍",
+  "tip": "Approve - say yes.",
+  "level": 2
+ },
+ {
+  "word": "arrange",
+  "pos": "Verb",
+  "ipa": "/əˈreɪndʒ/",
+  "easy": "uh-RAYNJ",
+  "meaning": "To put things in order, or plan something.",
+  "telugu": "అమర్చు",
+  "teluguSay": "అరేంజ్",
+  "synonyms": [
+   "organize",
+   "plan"
+  ],
+  "antonyms": [
+   "disorder"
+  ],
+  "sentences": [
+   "Let us arrange the books on the shelf.",
+   "We arranged a picnic for Sunday."
+  ],
+  "emoji": "🪴",
+  "tip": "Arrange - arrange in order.",
+  "level": 2
+ },
+ {
+  "word": "arrive",
+  "pos": "Verb",
+  "ipa": "/əˈraɪv/",
+  "easy": "uh-RYV",
+  "meaning": "To reach a place.",
+  "telugu": "చేరుకో",
+  "teluguSay": "అరైవ్",
+  "synonyms": [
+   "reach",
+   "land"
+  ],
+  "antonyms": [
+   "leave",
+   "depart"
+  ],
+  "sentences": [
+   "The train arrived on time.",
+   "We arrive at school at eight."
+  ],
+  "emoji": "🛬",
+  "tip": "Arrive - to reach a place.",
+  "level": 2
+ },
+ {
+  "word": "assist",
+  "pos": "Verb",
+  "ipa": "/əˈsɪst/",
+  "easy": "uh-SIST",
+  "meaning": "To help someone do something.",
+  "telugu": "సహాయం చేయు",
+  "teluguSay": "అసిస్ట్",
+  "synonyms": [
+   "help",
+   "aid"
+  ],
+  "antonyms": [
+   "hinder"
+  ],
+  "sentences": [
+   "The nurse assisted the doctor.",
+   "Please assist me with this box."
+  ],
+  "emoji": "🤲",
+  "tip": "Assist - assist means help.",
+  "level": 2
+ },
+ {
+  "word": "assume",
+  "pos": "Verb",
+  "ipa": "/əˈsjuːm/",
+  "easy": "uh-SYOOM",
+  "meaning": "To suppose that something is true without proof.",
+  "telugu": "భావించు",
+  "teluguSay": "అసూమ్",
+  "synonyms": [
+   "suppose",
+   "presume"
+  ],
+  "antonyms": [
+   "know"
+  ],
+  "sentences": [
+   "I assume you will come to the party.",
+   "Do not assume that everyone knows the answer."
+  ],
+  "emoji": "🤔",
+  "tip": "Assume - to suppose.",
+  "level": 2
+ },
+ {
+  "word": "attach",
+  "pos": "Verb",
+  "ipa": "/əˈtætʃ/",
+  "easy": "uh-TACH",
+  "meaning": "To fix or join one thing to another.",
+  "telugu": "జతచేయు",
+  "teluguSay": "అటాచ్",
+  "synonyms": [
+   "fasten",
+   "join"
+  ],
+  "antonyms": [
+   "detach",
+   "remove"
+  ],
+  "sentences": [
+   "Attach the label to the box.",
+   "She attached a photo to her letter."
+  ],
+  "emoji": "📎",
+  "tip": "Attach - to attach is to fasten.",
+  "level": 2
+ },
+ {
+  "word": "attempt",
+  "pos": "Verb",
+  "ipa": "/əˈtempt/",
+  "easy": "uh-TEMPT",
+  "meaning": "To try to do something.",
+  "telugu": "ప్రయత్నించు",
+  "teluguSay": "అటెంప్ట్",
+  "synonyms": [
+   "try",
+   "endeavour"
+  ],
+  "antonyms": [
+   "give up"
+  ],
+  "sentences": [
+   "She attempted the difficult puzzle.",
+   "Every student should attempt all questions."
+  ],
+  "emoji": "🏹",
+  "tip": "Attempt - a try.",
+  "level": 2
+ },
+ {
+  "word": "attract",
+  "pos": "Verb",
+  "ipa": "/əˈtrækt/",
+  "easy": "uh-TRAKT",
+  "meaning": "To draw someone or something towards you.",
+  "telugu": "ఆకర్షించు",
+  "teluguSay": "అట్రాక్ట్",
+  "synonyms": [
+   "draw",
+   "lure"
+  ],
+  "antonyms": [
+   "repel"
+  ],
+  "sentences": [
+   "Bright flowers attract bees.",
+   "Magnets attract iron."
+  ],
+  "emoji": "🧲",
+  "tip": "Attract - to pull towards.",
+  "level": 2
+ },
+ {
+  "word": "average",
+  "pos": "Adjective",
+  "ipa": "/ˈæv.ər.ɪdʒ/",
+  "easy": "AV-er-ij",
+  "meaning": "Normal, typical, or the middle value.",
+  "telugu": "సగటు",
+  "teluguSay": "యావరేజ్",
+  "synonyms": [
+   "normal",
+   "ordinary"
+  ],
+  "antonyms": [
+   "exceptional"
+  ],
+  "sentences": [
+   "The average temperature in May is high.",
+   "Her marks were about average."
+  ],
+  "emoji": "📊",
+  "tip": "Average - the usual middle.",
+  "level": 2
+ },
+ {
+  "word": "awkward",
+  "pos": "Adjective",
+  "ipa": "/ˈɔː.kwəd/",
+  "easy": "AWK-wud",
+  "meaning": "Difficult or uncomfortable to handle.",
+  "telugu": "ఇబ్బందికరమైన",
+  "teluguSay": "ఆక్వర్డ్",
+  "synonyms": [
+   "clumsy",
+   "embarrassing"
+  ],
+  "antonyms": [
+   "graceful"
+  ],
+  "sentences": [
+   "It was an awkward moment in class.",
+   "The box was awkward to carry."
+  ],
+  "emoji": "😬",
+  "tip": "Awkward - awkward like a clumsy step.",
+  "level": 2
+ },
+ {
+  "word": "barrier",
+  "pos": "Noun",
+  "ipa": "/ˈbær.i.ər/",
+  "easy": "BAR-ee-er",
+  "meaning": "Something that stops you from going forward.",
+  "telugu": "అడ్డంకి",
+  "teluguSay": "బారియర్",
+  "synonyms": [
+   "obstacle",
+   "wall"
+  ],
+  "antonyms": [
+   "opening"
+  ],
+  "sentences": [
+   "A fence is a barrier around the field.",
+   "Language can be a barrier to learning."
+  ],
+  "emoji": "🚧",
+  "tip": "Barrier - a barrier blocks the way.",
+  "level": 2
+ },
+ {
+  "word": "bargain",
+  "pos": "Noun",
+  "ipa": "/ˈbɑː.ɡɪn/",
+  "easy": "BAR-gin",
+  "meaning": "A good deal where you pay less than usual.",
+  "telugu": "చౌకగా కొనుగోలు",
+  "teluguSay": "బార్గెన్",
+  "synonyms": [
+   "deal",
+   "steal"
+  ],
+  "antonyms": [
+   "expensive",
+   "rip-off"
+  ],
+  "sentences": [
+   "I bought a book at a bargain price.",
+   "The market had many bargains."
+  ],
+  "emoji": "🏷️",
+  "tip": "Bargain - a good price.",
+  "level": 2
+ },
+ {
+  "word": "behave",
+  "pos": "Verb",
+  "ipa": "/bɪˈheɪv/",
+  "easy": "bih-HAYV",
+  "meaning": "To act in a certain way.",
+  "telugu": "ప్రవర్తించు",
+  "teluguSay": "బిహేవ్",
+  "synonyms": [
+   "act",
+   "conduct"
+  ],
+  "antonyms": [
+   "misbehave"
+  ],
+  "sentences": [
+   "Please behave well in the library.",
+   "He behaved kindly to the new student."
+  ],
+  "emoji": "🙇",
+  "tip": "Behave - act well.",
+  "level": 2
+ },
+ {
+  "word": "benefit",
+  "pos": "Noun",
+  "ipa": "/ˈben.ɪ.fɪt/",
+  "easy": "BEN-ih-fit",
+  "meaning": "Something good that you gain from something.",
+  "telugu": "ప్రయోజనం",
+  "teluguSay": "బెనిఫిట్",
+  "synonyms": [
+   "advantage",
+   "gain"
+  ],
+  "antonyms": [
+   "harm",
+   "loss"
+  ],
+  "sentences": [
+   "Exercise has many benefits for health.",
+   "Reading gives us great benefit."
+  ],
+  "emoji": "🌟",
+  "tip": "Benefit - a gain.",
+  "level": 2
+ },
+ {
+  "word": "border",
+  "pos": "Noun",
+  "ipa": "/ˈbɔː.dər/",
+  "easy": "BOR-der",
+  "meaning": "The line that separates two countries or areas.",
+  "telugu": "సరిహద్దు",
+  "teluguSay": "బోర్డర్",
+  "synonyms": [
+   "edge",
+   "boundary"
+  ],
+  "antonyms": [
+   "centre"
+  ],
+  "sentences": [
+   "The river forms the border between two states.",
+   "Walk along the border of the field."
+  ],
+  "emoji": "🗺️",
+  "tip": "Border - the edge of a land.",
+  "level": 2
+ },
+ {
+  "word": "bother",
+  "pos": "Verb",
+  "ipa": "/ˈbɒð.ər/",
+  "easy": "BOTH-er",
+  "meaning": "To worry or trouble someone.",
+  "telugu": "ఇబ్బంది పెట్టు",
+  "teluguSay": "బాదర్",
+  "synonyms": [
+   "disturb",
+   "annoy"
+  ],
+  "antonyms": [
+   "help"
+  ],
+  "sentences": [
+   "Do not bother the sleeping dog.",
+   "The noise bothered the students."
+  ],
+  "emoji": "😖",
+  "tip": "Bother - a little annoyance.",
+  "level": 2
+ },
+ {
+  "word": "brief",
+  "pos": "Adjective",
+  "ipa": "/briːf/",
+  "easy": "BREEF",
+  "meaning": "Short in time or length.",
+  "telugu": "క్లుప్తమైన",
+  "teluguSay": "బ్రీఫ్",
+  "synonyms": [
+   "short",
+   "concise"
+  ],
+  "antonyms": [
+   "long"
+  ],
+  "sentences": [
+   "The teacher gave a brief speech.",
+   "Her answer was brief and clear."
+  ],
+  "emoji": "⏱️",
+  "tip": "Brief - short and quick.",
+  "level": 2
+ },
+ {
+  "word": "broad",
+  "pos": "Adjective",
+  "ipa": "/brɔːd/",
+  "easy": "BRAWD",
+  "meaning": "Wide from side to side.",
+  "telugu": "విశాలమైన",
+  "teluguSay": "బ్రాడ్",
+  "synonyms": [
+   "wide",
+   "extensive"
+  ],
+  "antonyms": [
+   "narrow"
+  ],
+  "sentences": [
+   "The road is broad and smooth.",
+   "He has broad shoulders."
+  ],
+  "emoji": "🛣️",
+  "tip": "Broad - broad means wide.",
+  "level": 2
+ },
+ {
+  "word": "bulky",
+  "pos": "Adjective",
+  "ipa": "/ˈbʌl.ki/",
+  "easy": "BUL-kee",
+  "meaning": "Large and hard to carry or move.",
+  "telugu": "భారీ",
+  "teluguSay": "బల్కీ",
+  "synonyms": [
+   "large",
+   "heavy"
+  ],
+  "antonyms": [
+   "slim",
+   "compact"
+  ],
+  "sentences": [
+   "The bulky bag was hard to lift.",
+   "A coat can be bulky in winter."
+  ],
+  "emoji": "🧳",
+  "tip": "Bulky - large and heavy.",
+  "level": 2
+ },
+ {
+  "word": "calculate",
+  "pos": "Verb",
+  "ipa": "/ˈkæl.kjʊ.leɪt/",
+  "easy": "KAL-kyoo-layt",
+  "meaning": "To work out an answer using numbers.",
+  "telugu": "లెక్కించు",
+  "teluguSay": "కాలిక్యులేట్",
+  "synonyms": [
+   "compute",
+   "work out"
+  ],
+  "antonyms": [
+   "guess"
+  ],
+  "sentences": [
+   "Calculate the total cost of the books.",
+   "Can you calculate the area?"
+  ],
+  "emoji": "🧮",
+  "tip": "Calculate - calculate is to compute.",
+  "level": 2
+ },
+ {
+  "word": "capacity",
+  "pos": "Noun",
+  "ipa": "/kəˈpæs.ɪ.ti/",
+  "easy": "kuh-PAS-ih-tee",
+  "meaning": "The amount that something can hold.",
+  "telugu": "సామర్థ్యం",
+  "teluguSay": "కెపాసిటీ",
+  "synonyms": [
+   "volume",
+   "limit"
+  ],
+  "antonyms": [
+   "emptiness",
+   "lack"
+  ],
+  "sentences": [
+   "The bottle has a capacity of one litre.",
+   "The hall has a capacity of 200 people."
+  ],
+  "emoji": "🥤",
+  "tip": "Capacity - how much it can hold.",
+  "level": 2
+ },
+ {
+  "word": "capture",
+  "pos": "Verb",
+  "ipa": "/ˈkæp.tʃər/",
+  "easy": "KAP-cher",
+  "meaning": "To take hold of something, or record it in a photo.",
+  "telugu": "పట్టుకో",
+  "teluguSay": "క్యాప్చర్",
+  "synonyms": [
+   "catch",
+   "seize"
+  ],
+  "antonyms": [
+   "release"
+  ],
+  "sentences": [
+   "The camera captured the sunset.",
+   "The boy captured a butterfly."
+  ],
+  "emoji": "📸",
+  "tip": "Capture - capture a moment.",
+  "level": 2
+ },
+ {
+  "word": "cargo",
+  "pos": "Noun",
+  "ipa": "/ˈkɑː.ɡəʊ/",
+  "easy": "KAR-goh",
+  "meaning": "Goods carried by a ship, plane or lorry.",
+  "telugu": "సరుకు",
+  "teluguSay": "కార్గో",
+  "synonyms": [
+   "freight",
+   "load"
+  ],
+  "antonyms": [
+   "passengers",
+   "empty"
+  ],
+  "sentences": [
+   "The ship carried cargo across the sea.",
+   "The truck's cargo was rice bags."
+  ],
+  "emoji": "🚢",
+  "tip": "Cargo - goods on a ship.",
+  "level": 2
+ },
+ {
+  "word": "channel",
+  "pos": "Noun",
+  "ipa": "/ˈtʃæn.əl/",
+  "easy": "CHAN-ul",
+  "meaning": "A way or path for water, or a TV station.",
+  "telugu": "కాలువ",
+  "teluguSay": "ఛానల్",
+  "synonyms": [
+   "canal",
+   "stream"
+  ],
+  "antonyms": [
+   "dam",
+   "barrier"
+  ],
+  "sentences": [
+   "Water flows through the channel to the field.",
+   "Our favourite channel shows science videos."
+  ],
+  "emoji": "📺",
+  "tip": "Channel - a path for water or TV.",
+  "level": 2
+ },
+ {
+  "word": "character",
+  "pos": "Noun",
+  "ipa": "/ˈkær.ək.tər/",
+  "easy": "KAR-ik-ter",
+  "meaning": "The qualities that make a person who they are.",
+  "telugu": "స్వభావం",
+  "teluguSay": "క్యారెక్టర్",
+  "synonyms": [
+   "nature",
+   "personality"
+  ],
+  "antonyms": [
+   "appearance",
+   "weakness"
+  ],
+  "sentences": [
+   "Honesty is a sign of good character.",
+   "The story's main character is a clever fox."
+  ],
+  "emoji": "🦊",
+  "tip": "Character - a person's nature.",
+  "level": 2
+ },
+ {
+  "word": "charge",
+  "pos": "Verb",
+  "ipa": "/tʃɑːdʒ/",
+  "easy": "CHARJ",
+  "meaning": "To ask for money, or to fill a battery with power.",
+  "telugu": "ఛార్జ్ చేయు",
+  "teluguSay": "చార్జ్",
+  "synonyms": [
+   "fee",
+   "cost"
+  ],
+  "antonyms": [
+   "free",
+   "discharge"
+  ],
+  "sentences": [
+   "The shop will charge for the bag.",
+   "Charge the phone before the trip."
+  ],
+  "emoji": "🔋",
+  "tip": "Charge - to fill with power.",
+  "level": 2
+ },
+ {
+  "word": "chase",
+  "pos": "Verb",
+  "ipa": "/tʃeɪs/",
+  "easy": "CHAYS",
+  "meaning": "To run after someone or something to catch them.",
+  "telugu": "వెంటాడు",
+  "teluguSay": "ఛేజ్",
+  "synonyms": [
+   "pursue",
+   "follow"
+  ],
+  "antonyms": [
+   "escape"
+  ],
+  "sentences": [
+   "The dog chased the ball across the field.",
+   "Police chased the thief."
+  ],
+  "emoji": "🏃‍♂️",
+  "tip": "Chase - chase to catch.",
+  "level": 2
+ },
+ {
+  "word": "circulate",
+  "pos": "Verb",
+  "ipa": "/ˈsɜː.kjʊ.leɪt/",
+  "easy": "SUR-kyoo-layt",
+  "meaning": "To move around or pass from one person to another.",
+  "telugu": "తిరుగు",
+  "teluguSay": "సర్క్యులేట్",
+  "synonyms": [
+   "move",
+   "flow"
+  ],
+  "antonyms": [
+   "stop",
+   "stagnate"
+  ],
+  "sentences": [
+   "Blood circulates around the body.",
+   "The notice circulated among parents."
+  ],
+  "emoji": "🔄",
+  "tip": "Circulate - to go around.",
+  "level": 2
+ },
+ {
+  "word": "citizen",
+  "pos": "Noun",
+  "ipa": "/ˈsɪt.ɪ.zən/",
+  "easy": "SIT-ih-zun",
+  "meaning": "A person who belongs to a country and has rights there.",
+  "telugu": "పౌరుడు",
+  "teluguSay": "సిటిజన్",
+  "synonyms": [
+   "resident",
+   "national"
+  ],
+  "antonyms": [
+   "alien"
+  ],
+  "sentences": [
+   "Every citizen should vote when they can.",
+   "She is a proud citizen of India."
+  ],
+  "emoji": "🇮🇳",
+  "tip": "Citizen - a member of a country.",
+  "level": 2
+ },
+ {
+  "word": "claim",
+  "pos": "Verb",
+  "ipa": "/kleɪm/",
+  "easy": "KLAYM",
+  "meaning": "To say that something is true or belongs to you.",
+  "telugu": "వాదించు",
+  "teluguSay": "క్లెయిమ్",
+  "synonyms": [
+   "assert",
+   "state"
+  ],
+  "antonyms": [
+   "deny"
+  ],
+  "sentences": [
+   "He claimed the book was his.",
+   "She claimed to have seen a tiger."
+  ],
+  "emoji": "📣",
+  "tip": "Claim - to say something is yours.",
+  "level": 2
+ },
+ {
+  "word": "clarify",
+  "pos": "Verb",
+  "ipa": "/ˈklær.ɪ.faɪ/",
+  "easy": "KLAR-ih-fy",
+  "meaning": "To make something clear and easy to understand.",
+  "telugu": "స్పష్టం చేయు",
+  "teluguSay": "క్లారిఫై",
+  "synonyms": [
+   "explain",
+   "clear up"
+  ],
+  "antonyms": [
+   "confuse"
+  ],
+  "sentences": [
+   "Please clarify your answer.",
+   "The teacher clarified the rule."
+  ],
+  "emoji": "🔎",
+  "tip": "Clarify - make clear.",
+  "level": 2
+ },
+ {
+  "word": "classify",
+  "pos": "Verb",
+  "ipa": "/ˈklæs.ɪ.faɪ/",
+  "easy": "KLAS-ih-fy",
+  "meaning": "To put things into groups based on what they have in common.",
+  "telugu": "వర్గీకరించు",
+  "teluguSay": "క్లాసిఫై",
+  "synonyms": [
+   "sort",
+   "categorize"
+  ],
+  "antonyms": [
+   "mix"
+  ],
+  "sentences": [
+   "Classify the animals into birds and fish.",
+   "Scientists classify plants by their leaves."
+  ],
+  "emoji": "🗂️",
+  "tip": "Classify - put in classes.",
+  "level": 2
+ },
+ {
+  "word": "collapse",
+  "pos": "Verb",
+  "ipa": "/kəˈlæps/",
+  "easy": "kuh-LAPS",
+  "meaning": "To fall down or break down suddenly.",
+  "telugu": "కూలిపోవు",
+  "teluguSay": "కొలాప్స్",
+  "synonyms": [
+   "fall",
+   "crumble"
+  ],
+  "antonyms": [
+   "stand"
+  ],
+  "sentences": [
+   "The old wall collapsed in the rain.",
+   "The tent collapsed in the wind."
+  ],
+  "emoji": "🏚️",
+  "tip": "Collapse - to fall down.",
+  "level": 2
+ },
+ {
+  "word": "colleague",
+  "pos": "Noun",
+  "ipa": "/ˈkɒl.iːɡ/",
+  "easy": "KOL-eeg",
+  "meaning": "A person you work with.",
+  "telugu": "సహోద్యోగి",
+  "teluguSay": "కొలీగ్",
+  "synonyms": [
+   "co-worker",
+   "partner"
+  ],
+  "antonyms": [
+   "rival",
+   "stranger"
+  ],
+  "sentences": [
+   "My colleague helped me finish the job.",
+   "Our colleague is a doctor."
+  ],
+  "emoji": "🧑‍💼",
+  "tip": "Colleague - a co-worker.",
+  "level": 2
+ },
+ {
+  "word": "collect",
+  "pos": "Verb",
+  "ipa": "/kəˈlekt/",
+  "easy": "kuh-LEKT",
+  "meaning": "To bring things together into one place.",
+  "telugu": "సేకరించు",
+  "teluguSay": "కలెక్ట్",
+  "synonyms": [
+   "gather",
+   "assemble"
+  ],
+  "antonyms": [
+   "scatter"
+  ],
+  "sentences": [
+   "I collect stamps from many countries.",
+   "Please collect your books at the desk."
+  ],
+  "emoji": "📮",
+  "tip": "Collect - to gather.",
+  "level": 2
+ },
+ {
+  "word": "combine",
+  "pos": "Verb",
+  "ipa": "/kəmˈbaɪn/",
+  "easy": "kum-BYN",
+  "meaning": "To join two or more things together.",
+  "telugu": "కలుపు",
+  "teluguSay": "కంబైన్",
+  "synonyms": [
+   "mix",
+   "merge"
+  ],
+  "antonyms": [
+   "separate"
+  ],
+  "sentences": [
+   "Combine flour and water to make dough.",
+   "Combine the two lists into one."
+  ],
+  "emoji": "🥣",
+  "tip": "Combine - to join.",
+  "level": 2
+ },
+ {
+  "word": "comfort",
+  "pos": "Noun",
+  "ipa": "/ˈkʌm.fət/",
+  "easy": "KUM-fert",
+  "meaning": "A feeling of being relaxed and well.",
+  "telugu": "సౌకర్యం",
+  "teluguSay": "కంఫర్ట్",
+  "synonyms": [
+   "ease",
+   "relief"
+  ],
+  "antonyms": [
+   "discomfort"
+  ],
+  "sentences": [
+   "The soft bed gave me comfort.",
+   "Grandma brings comfort to us."
+  ],
+  "emoji": "🛋️",
+  "tip": "Comfort - a cosy feeling.",
+  "level": 2
+ },
+ {
+  "word": "commerce",
+  "pos": "Noun",
+  "ipa": "/ˈkɒm.ɜːs/",
+  "easy": "KOM-urs",
+  "meaning": "The buying and selling of goods.",
+  "telugu": "వాణిజ్యం",
+  "teluguSay": "కామర్స్",
+  "synonyms": [
+   "trade",
+   "business"
+  ],
+  "antonyms": [
+   "charity",
+   "gift"
+  ],
+  "sentences": [
+   "Commerce helps the economy grow.",
+   "The market is a centre of commerce."
+  ],
+  "emoji": "💰",
+  "tip": "Commerce - buying and selling.",
+  "level": 2
+ },
+ {
+  "word": "commit",
+  "pos": "Verb",
+  "ipa": "/kəˈmɪt/",
+  "easy": "kuh-MIT",
+  "meaning": "To promise to do something, or to do something wrong.",
+  "telugu": "కట్టుబడి ఉండు",
+  "teluguSay": "కమిట్",
+  "synonyms": [
+   "promise",
+   "pledge"
+  ],
+  "antonyms": [
+   "refrain",
+   "avoid"
+  ],
+  "sentences": [
+   "I commit to finishing my homework.",
+   "Do not commit a crime."
+  ],
+  "emoji": "🤞",
+  "tip": "Commit - to promise.",
+  "level": 2
+ },
+ {
+  "word": "compare",
+  "pos": "Verb",
+  "ipa": "/kəmˈpeər/",
+  "easy": "kum-PAIR",
+  "meaning": "To look at two things to see how they are alike or different.",
+  "telugu": "పోల్చు",
+  "teluguSay": "కంపేర్",
+  "synonyms": [
+   "contrast",
+   "weigh"
+  ],
+  "antonyms": [
+   "ignore",
+   "separate"
+  ],
+  "sentences": [
+   "Compare the two pictures.",
+   "Let us compare our answers."
+  ],
+  "emoji": "⚖️",
+  "tip": "Compare - look at both.",
+  "level": 2
+ },
+ {
+  "word": "compete",
+  "pos": "Verb",
+  "ipa": "/kəmˈpiːt/",
+  "easy": "kum-PEET",
+  "meaning": "To try to win against others.",
+  "telugu": "పోటీపడు",
+  "teluguSay": "కంపీట్",
+  "synonyms": [
+   "contend",
+   "vie"
+  ],
+  "antonyms": [
+   "cooperate"
+  ],
+  "sentences": [
+   "The two teams compete in the final.",
+   "Students compete in the quiz."
+  ],
+  "emoji": "🏅",
+  "tip": "Compete - to race against others.",
+  "level": 2
+ },
+ {
+  "word": "complain",
+  "pos": "Verb",
+  "ipa": "/kəmˈpleɪn/",
+  "easy": "kum-PLAYN",
+  "meaning": "To say that you are not happy about something.",
+  "telugu": "ఫిర్యాదు చేయు",
+  "teluguSay": "కంప్లెయిన్",
+  "synonyms": [
+   "grumble",
+   "object"
+  ],
+  "antonyms": [
+   "praise"
+  ],
+  "sentences": [
+   "I complained about the cold food.",
+   "Do not complain without a reason."
+  ],
+  "emoji": "😠",
+  "tip": "Complain - to say you are unhappy.",
+  "level": 2
+ },
+ {
+  "word": "complete",
+  "pos": "Verb",
+  "ipa": "/kəmˈpliːt/",
+  "easy": "kum-PLEET",
+  "meaning": "To finish something, or make it whole.",
+  "telugu": "పూర్తిచేయు",
+  "teluguSay": "కంప్లీట్",
+  "synonyms": [
+   "finish",
+   "end"
+  ],
+  "antonyms": [
+   "start"
+  ],
+  "sentences": [
+   "Complete your homework before dinner.",
+   "She completed the puzzle quickly."
+  ],
+  "emoji": "✔️",
+  "tip": "Complete - to finish.",
+  "level": 2
+ },
+ {
+  "word": "compose",
+  "pos": "Verb",
+  "ipa": "/kəmˈpəʊz/",
+  "easy": "kum-POHZ",
+  "meaning": "To write or create something, like a song or poem.",
+  "telugu": "కూర్చు",
+  "teluguSay": "కంపోజ్",
+  "synonyms": [
+   "create",
+   "write"
+  ],
+  "antonyms": [
+   "destroy",
+   "decompose"
+  ],
+  "sentences": [
+   "He composed a song for his mother.",
+   "She composed a short poem."
+  ],
+  "emoji": "🎼",
+  "tip": "Compose - to write music or poetry.",
+  "level": 2
+ },
+ {
+  "word": "concern",
+  "pos": "Noun",
+  "ipa": "/kənˈsɜːn/",
+  "easy": "kun-SURN",
+  "meaning": "A worry, or something that matters to you.",
+  "telugu": "ఆందోళన",
+  "teluguSay": "కన్సర్న్",
+  "synonyms": [
+   "worry",
+   "interest"
+  ],
+  "antonyms": [
+   "indifference"
+  ],
+  "sentences": [
+   "My concern is that we will be late.",
+   "The safety of children is our concern."
+  ],
+  "emoji": "🤨",
+  "tip": "Concern - something you care about.",
+  "level": 2
+ },
+ {
+  "word": "conclude",
+  "pos": "Verb",
+  "ipa": "/kənˈkluːd/",
+  "easy": "kun-KLOOD",
+  "meaning": "To come to a decision or end something.",
+  "telugu": "ముగించు",
+  "teluguSay": "కన్‌క్లూడ్",
+  "synonyms": [
+   "end",
+   "finish"
+  ],
+  "antonyms": [
+   "begin"
+  ],
+  "sentences": [
+   "The judge concluded the case.",
+   "We can conclude that the plant needs sun."
+  ],
+  "emoji": "🏁",
+  "tip": "Conclude - to finish with a decision.",
+  "level": 2
+ },
+ {
+  "word": "condition",
+  "pos": "Noun",
+  "ipa": "/kənˈdɪʃ.ən/",
+  "easy": "kun-DISH-un",
+  "meaning": "The state or situation of something.",
+  "telugu": "పరిస్థితి",
+  "teluguSay": "కండిషన్",
+  "synonyms": [
+   "state",
+   "situation"
+  ],
+  "antonyms": [
+   "ease",
+   "comfort"
+  ],
+  "sentences": [
+   "The road is in good condition.",
+   "Your health is an important condition for sports."
+  ],
+  "emoji": "🩺",
+  "tip": "Condition - the state of things.",
+  "level": 2
+ },
+ {
+  "word": "confirm",
+  "pos": "Verb",
+  "ipa": "/kənˈfɜːm/",
+  "easy": "kun-FURM",
+  "meaning": "To show that something is true or correct.",
+  "telugu": "నిర్ధారించు",
+  "teluguSay": "కన్‌ఫర్మ్",
+  "synonyms": [
+   "verify",
+   "prove"
+  ],
+  "antonyms": [
+   "deny"
+  ],
+  "sentences": [
+   "Please confirm your seat on the bus.",
+   "The test confirmed the result."
+  ],
+  "emoji": "✅",
+  "tip": "Confirm - to make sure it is true.",
+  "level": 2
+ },
+ {
+  "word": "confuse",
+  "pos": "Verb",
+  "ipa": "/kənˈfjuːz/",
+  "easy": "kun-FYOOZ",
+  "meaning": "To make someone unable to think clearly.",
+  "telugu": "గందరగోళపరచు",
+  "teluguSay": "కన్‌ఫ్యూజ్",
+  "synonyms": [
+   "puzzle",
+   "baffle"
+  ],
+  "antonyms": [
+   "clarify"
+  ],
+  "sentences": [
+   "The long question confused the students.",
+   "Do not confuse the two words."
+  ],
+  "emoji": "😵",
+  "tip": "Confuse - to mix up.",
+  "level": 2
+ },
+ {
+  "word": "connect",
+  "pos": "Verb",
+  "ipa": "/kəˈnekt/",
+  "easy": "kuh-NEKT",
+  "meaning": "To join or link things together.",
+  "telugu": "కలుపు",
+  "teluguSay": "కనెక్ట్",
+  "synonyms": [
+   "join",
+   "link"
+  ],
+  "antonyms": [
+   "separate"
+  ],
+  "sentences": [
+   "Connect the wire to the lamp.",
+   "The bridge connects the two towns."
+  ],
+  "emoji": "🔌",
+  "tip": "Connect - to join.",
+  "level": 2
+ },
+ {
+  "word": "consider",
+  "pos": "Verb",
+  "ipa": "/kənˈsɪd.ər/",
+  "easy": "kun-SID-er",
+  "meaning": "To think about something carefully.",
+  "telugu": "పరిగణించు",
+  "teluguSay": "కన్‌సిడర్",
+  "synonyms": [
+   "think",
+   "ponder"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "Consider all the options before you decide.",
+   "We considered your idea."
+  ],
+  "emoji": "🧐",
+  "tip": "Consider - think it over.",
+  "level": 2
+ },
+ {
+  "word": "constant",
+  "pos": "Adjective",
+  "ipa": "/ˈkɒn.stənt/",
+  "easy": "KON-stunt",
+  "meaning": "Never stopping or changing.",
+  "telugu": "నిరంతరంగా",
+  "teluguSay": "కాన్‌స్టెంట్",
+  "synonyms": [
+   "steady",
+   "continual"
+  ],
+  "antonyms": [
+   "changing"
+  ],
+  "sentences": [
+   "The fan made a constant noise.",
+   "She is a constant friend."
+  ],
+  "emoji": "♾️",
+  "tip": "Constant - always there.",
+  "level": 2
+ },
+ {
+  "word": "construct",
+  "pos": "Verb",
+  "ipa": "/kənˈstrʌkt/",
+  "easy": "kun-STRUKT",
+  "meaning": "To build something from parts.",
+  "telugu": "నిర్మించు",
+  "teluguSay": "కన్‌స్ట్రక్ట్",
+  "synonyms": [
+   "build",
+   "assemble"
+  ],
+  "antonyms": [
+   "demolish"
+  ],
+  "sentences": [
+   "The workers construct a new school.",
+   "We construct a model of a bridge."
+  ],
+  "emoji": "🏗️",
+  "tip": "Construct - to build.",
+  "level": 2
+ },
+ {
+  "word": "contain",
+  "pos": "Verb",
+  "ipa": "/kənˈteɪn/",
+  "easy": "kun-TAYN",
+  "meaning": "To have something inside, or hold it.",
+  "telugu": "కలిగి ఉండు",
+  "teluguSay": "కంటైన్",
+  "synonyms": [
+   "hold",
+   "include"
+  ],
+  "antonyms": [
+   "release",
+   "empty"
+  ],
+  "sentences": [
+   "This box contains old letters.",
+   "The bottle can contain one litre."
+  ],
+  "emoji": "📦",
+  "tip": "Contain - to hold.",
+  "level": 2
+ },
+ {
+  "word": "content",
+  "pos": "Noun",
+  "ipa": "/ˈkɒn.tent/",
+  "easy": "KON-tent",
+  "meaning": "Everything inside a thing, or the subject of a book.",
+  "telugu": "విషయం",
+  "teluguSay": "కంటెంట్",
+  "synonyms": [
+   "material",
+   "substance"
+  ],
+  "antonyms": [
+   "discontent",
+   "unhappiness"
+  ],
+  "sentences": [
+   "The content of the book was interesting.",
+   "Check the content of your bag."
+  ],
+  "emoji": "📑",
+  "tip": "Content - what is inside.",
+  "level": 2
+ },
+ {
+  "word": "contrast",
+  "pos": "Noun",
+  "ipa": "/ˈkɒn.trɑːst/",
+  "easy": "KON-trast",
+  "meaning": "A big difference between two things.",
+  "telugu": "వైరుధ్యం",
+  "teluguSay": "కాంట్రాస్ట్",
+  "synonyms": [
+   "difference",
+   "variance"
+  ],
+  "antonyms": [
+   "similarity"
+  ],
+  "sentences": [
+   "There is a contrast between the hot sun and cold rain.",
+   "The contrast between light and dark is clear."
+  ],
+  "emoji": "🌗",
+  "tip": "Contrast - a clear difference.",
+  "level": 2
+ },
+ {
+  "word": "contribute",
+  "pos": "Verb",
+  "ipa": "/kənˈtrɪb.juːt/",
+  "easy": "kun-TRIB-yoot",
+  "meaning": "To give something to help a group or cause.",
+  "telugu": "సహకరించు",
+  "teluguSay": "కంట్రిబ్యూట్",
+  "synonyms": [
+   "give",
+   "add"
+  ],
+  "antonyms": [
+   "withhold"
+  ],
+  "sentences": [
+   "Everyone should contribute to the class project.",
+   "She contributed money to the library."
+  ],
+  "emoji": "🤲",
+  "tip": "Contribute - to give a share.",
+  "level": 2
+ },
+ {
+  "word": "convince",
+  "pos": "Verb",
+  "ipa": "/kənˈvɪns/",
+  "easy": "kun-VINS",
+  "meaning": "To make someone believe something.",
+  "telugu": "ఒప్పించు",
+  "teluguSay": "కన్‌విన్స్",
+  "synonyms": [
+   "persuade",
+   "assure"
+  ],
+  "antonyms": [
+   "dissuade"
+  ],
+  "sentences": [
+   "She convinced her father to visit the park.",
+   "I could not convince him that it was true."
+  ],
+  "emoji": "🙋‍♀️",
+  "tip": "Convince - to make believe.",
+  "level": 2
+ },
+ {
+  "word": "correct",
+  "pos": "Adjective",
+  "ipa": "/kəˈrekt/",
+  "easy": "kuh-REKT",
+  "meaning": "Right, with no mistakes.",
+  "telugu": "సరైన",
+  "teluguSay": "కరెక్ట్",
+  "synonyms": [
+   "right",
+   "accurate"
+  ],
+  "antonyms": [
+   "wrong",
+   "incorrect"
+  ],
+  "sentences": [
+   "Your answer is correct.",
+   "Please write the correct spelling."
+  ],
+  "emoji": "✔️",
+  "tip": "Correct - right and true.",
+  "level": 2
+ },
+ {
+  "word": "costly",
+  "pos": "Adjective",
+  "ipa": "/ˈkɒst.li/",
+  "easy": "KOST-lee",
+  "meaning": "Expensive to buy or do.",
+  "telugu": "ఖరీదైన",
+  "teluguSay": "కాస్ట్లీ",
+  "synonyms": [
+   "expensive",
+   "pricey"
+  ],
+  "antonyms": [
+   "cheap"
+  ],
+  "sentences": [
+   "A gold ring is costly.",
+   "Building a bridge is costly."
+  ],
+  "emoji": "💎",
+  "tip": "Costly - costs a lot.",
+  "level": 2
+ },
+ {
+  "word": "cultivate",
+  "pos": "Verb",
+  "ipa": "/ˈkʌl.tɪ.veɪt/",
+  "easy": "KUL-tih-vayt",
+  "meaning": "To prepare land and grow crops, or develop a skill.",
+  "telugu": "సాగు చేయు",
+  "teluguSay": "కల్టివేట్",
+  "synonyms": [
+   "grow",
+   "farm"
+  ],
+  "antonyms": [
+   "destroy",
+   "neglect"
+  ],
+  "sentences": [
+   "Farmers cultivate rice in the fields.",
+   "Cultivate good habits early."
+  ],
+  "emoji": "🌾",
+  "tip": "Cultivate - to grow or develop.",
+  "level": 2
+ },
+ {
+  "word": "currency",
+  "pos": "Noun",
+  "ipa": "/ˈkʌr.ən.si/",
+  "easy": "KUR-en-see",
+  "meaning": "The money used in a country.",
+  "telugu": "కరెన్సీ",
+  "teluguSay": "కరెన్సీ",
+  "synonyms": [
+   "money",
+   "cash"
+  ],
+  "antonyms": [
+   "barter",
+   "credit"
+  ],
+  "sentences": [
+   "The currency of India is the rupee.",
+   "Visitors must exchange their currency."
+  ],
+  "emoji": "💵",
+  "tip": "Currency - money of a country.",
+  "level": 2
+ },
+ {
+  "word": "damage",
+  "pos": "Noun",
+  "ipa": "/ˈdæm.ɪdʒ/",
+  "easy": "DAM-ij",
+  "meaning": "Harm that spoils or breaks something.",
+  "telugu": "నష్టం",
+  "teluguSay": "డ్యామేజ్",
+  "synonyms": [
+   "harm",
+   "injury"
+  ],
+  "antonyms": [
+   "repair"
+  ],
+  "sentences": [
+   "The storm did damage to the roof.",
+   "The flood caused great damage."
+  ],
+  "emoji": "💥",
+  "tip": "Damage - harm or spoil.",
+  "level": 2
+ },
+ {
+  "word": "deadline",
+  "pos": "Noun",
+  "ipa": "/ˈded.laɪn/",
+  "easy": "DED-lyn",
+  "meaning": "The last time or day by which something must be done.",
+  "telugu": "గడువు",
+  "teluguSay": "డెడ్‌లైన్",
+  "synonyms": [
+   "limit",
+   "due date"
+  ],
+  "antonyms": [
+   "start",
+   "beginning"
+  ],
+  "sentences": [
+   "The deadline for the project is Friday.",
+   "Submit your form before the deadline."
+  ],
+  "emoji": "⏰",
+  "tip": "Deadline - the last time to finish.",
+  "level": 2
+ },
+ {
+  "word": "debate",
+  "pos": "Noun",
+  "ipa": "/dɪˈbeɪt/",
+  "easy": "dih-BAYT",
+  "meaning": "A formal discussion where people argue both sides.",
+  "telugu": "చర్చ",
+  "teluguSay": "డిబేట్",
+  "synonyms": [
+   "discussion",
+   "argument"
+  ],
+  "antonyms": [
+   "agreement",
+   "consensus"
+  ],
+  "sentences": [
+   "The class had a debate on clean energy.",
+   "The debate was lively and fun."
+  ],
+  "emoji": "🗣️",
+  "tip": "Debate - a formal argument.",
+  "level": 2
+ },
+ {
+  "word": "decline",
+  "pos": "Verb",
+  "ipa": "/dɪˈklaɪn/",
+  "easy": "dih-KLYN",
+  "meaning": "To say no politely, or to become less.",
+  "telugu": "తిరస్కరించు",
+  "teluguSay": "డిక్లైన్",
+  "synonyms": [
+   "refuse",
+   "decrease"
+  ],
+  "antonyms": [
+   "accept",
+   "rise"
+  ],
+  "sentences": [
+   "She declined the second helping.",
+   "Sales declined last month."
+  ],
+  "emoji": "📉",
+  "tip": "Decline - to say no or go down.",
+  "level": 2
+ },
+ {
+  "word": "defend",
+  "pos": "Verb",
+  "ipa": "/dɪˈfend/",
+  "easy": "dih-FEND",
+  "meaning": "To protect someone or something from harm.",
+  "telugu": "రక్షించు",
+  "teluguSay": "డిఫెండ్",
+  "synonyms": [
+   "protect",
+   "guard"
+  ],
+  "antonyms": [
+   "attack"
+  ],
+  "sentences": [
+   "The dog defended its owner.",
+   "Players defend the goal in football."
+  ],
+  "emoji": "🛡️",
+  "tip": "Defend - to guard.",
+  "level": 2
+ },
+ {
+  "word": "define",
+  "pos": "Verb",
+  "ipa": "/dɪˈfaɪn/",
+  "easy": "dih-FYN",
+  "meaning": "To explain what a word or thing means.",
+  "telugu": "నిర్వచించు",
+  "teluguSay": "డిఫైన్",
+  "synonyms": [
+   "explain",
+   "describe"
+  ],
+  "antonyms": [
+   "confuse",
+   "blur"
+  ],
+  "sentences": [
+   "Define the word courage in your own words.",
+   "Please define the term."
+  ],
+  "emoji": "📚",
+  "tip": "Define - to say what it means.",
+  "level": 2
+ },
+ {
+  "word": "delay",
+  "pos": "Verb",
+  "ipa": "/dɪˈleɪ/",
+  "easy": "dih-LAY",
+  "meaning": "To make something happen later than planned.",
+  "telugu": "ఆలస్యం చేయు",
+  "teluguSay": "డిలే",
+  "synonyms": [
+   "postpone",
+   "hold up"
+  ],
+  "antonyms": [
+   "hasten"
+  ],
+  "sentences": [
+   "The rain delayed the sports day.",
+   "Do not delay your homework."
+  ],
+  "emoji": "⌛",
+  "tip": "Delay - to make late.",
+  "level": 2
+ },
+ {
+  "word": "deliberate",
+  "pos": "Adjective",
+  "ipa": "/dɪˈlɪb.ər.ət/",
+  "easy": "dih-LIB-er-ut",
+  "meaning": "Done on purpose, with care.",
+  "telugu": "ఉద్దేశపూర్వకమైన",
+  "teluguSay": "డెలిబరేట్",
+  "synonyms": [
+   "intentional",
+   "planned"
+  ],
+  "antonyms": [
+   "accidental"
+  ],
+  "sentences": [
+   "It was a deliberate choice to read the book.",
+   "He made a deliberate effort."
+  ],
+  "emoji": "🎯",
+  "tip": "Deliberate - done on purpose.",
+  "level": 2
+ },
+ {
+  "word": "demand",
+  "pos": "Noun",
+  "ipa": "/dɪˈmɑːnd/",
+  "easy": "dih-MAND",
+  "meaning": "A strong need or request for something.",
+  "telugu": "డిమాండ్",
+  "teluguSay": "డిమాండ్",
+  "synonyms": [
+   "need",
+   "request"
+  ],
+  "antonyms": [
+   "supply"
+  ],
+  "sentences": [
+   "There is a big demand for rice.",
+   "The demand for water rises in summer."
+  ],
+  "emoji": "📈",
+  "tip": "Demand - a need or request.",
+  "level": 2
+ },
+ {
+  "word": "depend",
+  "pos": "Verb",
+  "ipa": "/dɪˈpend/",
+  "easy": "dih-PEND",
+  "meaning": "To rely on someone or something.",
+  "telugu": "ఆధారపడు",
+  "teluguSay": "డిపెండ్",
+  "synonyms": [
+   "rely",
+   "count on"
+  ],
+  "antonyms": [
+   "independent",
+   "free"
+  ],
+  "sentences": [
+   "Plants depend on sunlight.",
+   "We depend on each other for help."
+  ],
+  "emoji": "🤝",
+  "tip": "Depend - to rely on.",
+  "level": 2
+ },
+ {
+  "word": "describe",
+  "pos": "Verb",
+  "ipa": "/dɪˈskraɪb/",
+  "easy": "dih-SKRYB",
+  "meaning": "To tell about something in words.",
+  "telugu": "వర్ణించు",
+  "teluguSay": "డిస్క్రైబ్",
+  "synonyms": [
+   "explain",
+   "portray"
+  ],
+  "antonyms": [
+   "hide",
+   "conceal"
+  ],
+  "sentences": [
+   "Describe your favourite place.",
+   "The poem describes a village at night."
+  ],
+  "emoji": "✍️",
+  "tip": "Describe - tell in words.",
+  "level": 2
+ },
+ {
+  "word": "deserve",
+  "pos": "Verb",
+  "ipa": "/dɪˈzɜːv/",
+  "easy": "dih-ZURV",
+  "meaning": "To earn something by what you do.",
+  "telugu": "అర్హత కలిగి ఉండు",
+  "teluguSay": "డిజర్వ్",
+  "synonyms": [
+   "merit",
+   "earn"
+  ],
+  "antonyms": [
+   "lack",
+   "forfeit"
+  ],
+  "sentences": [
+   "You deserve a prize for your hard work.",
+   "Every child deserves kindness."
+  ],
+  "emoji": "🏅",
+  "tip": "Deserve - earn it.",
+  "level": 2
+ },
+ {
+  "word": "design",
+  "pos": "Noun",
+  "ipa": "/dɪˈzaɪn/",
+  "easy": "dih-ZYN",
+  "meaning": "A plan or drawing that shows how something will look.",
+  "telugu": "నమూనా",
+  "teluguSay": "డిజైన్",
+  "synonyms": [
+   "plan",
+   "pattern"
+  ],
+  "antonyms": [
+   "chaos",
+   "mess"
+  ],
+  "sentences": [
+   "The design of the kite is very bright.",
+   "Our class made a design for the poster."
+  ],
+  "emoji": "🎨",
+  "tip": "Design - a plan for making.",
+  "level": 2
+ },
+ {
+  "word": "detect",
+  "pos": "Verb",
+  "ipa": "/dɪˈtekt/",
+  "easy": "dih-TEKT",
+  "meaning": "To find or notice something that is hidden.",
+  "telugu": "కనుగొను",
+  "teluguSay": "డిటెక్ట్",
+  "synonyms": [
+   "discover",
+   "find"
+  ],
+  "antonyms": [
+   "miss"
+  ],
+  "sentences": [
+   "The guard detected smoke in the hall.",
+   "The dog can detect a smell far away."
+  ],
+  "emoji": "🔬",
+  "tip": "Detect - find out.",
+  "level": 2
+ },
+ {
+  "word": "develop",
+  "pos": "Verb",
+  "ipa": "/dɪˈvel.əp/",
+  "easy": "dih-VEL-up",
+  "meaning": "To grow or make something better over time.",
+  "telugu": "అభివృద్ధి చేయు",
+  "teluguSay": "డెవలప్",
+  "synonyms": [
+   "grow",
+   "expand"
+  ],
+  "antonyms": [
+   "decline"
+  ],
+  "sentences": [
+   "A child develops skills by practice.",
+   "The town developed a new park."
+  ],
+  "emoji": "🌱",
+  "tip": "Develop - grow and improve.",
+  "level": 2
+ },
+ {
+  "word": "device",
+  "pos": "Noun",
+  "ipa": "/dɪˈvaɪs/",
+  "easy": "dih-VYS",
+  "meaning": "A tool or machine made for a special job.",
+  "telugu": "పరికరం",
+  "teluguSay": "డివైస్",
+  "synonyms": [
+   "tool",
+   "gadget"
+  ],
+  "antonyms": [
+   "natural",
+   "manual"
+  ],
+  "sentences": [
+   "A phone is a useful device.",
+   "The device helps measure rain."
+  ],
+  "emoji": "📟",
+  "tip": "Device - a useful tool.",
+  "level": 2
+ },
+ {
+  "word": "diagram",
+  "pos": "Noun",
+  "ipa": "/ˈdaɪ.ə.ɡræm/",
+  "easy": "DY-uh-gram",
+  "meaning": "A drawing that explains something using lines and labels.",
+  "telugu": "చిత్రపటం",
+  "teluguSay": "డయాగ్రామ్",
+  "synonyms": [
+   "chart",
+   "sketch"
+  ],
+  "antonyms": [
+   "text",
+   "description"
+  ],
+  "sentences": [
+   "Draw a diagram of the human heart.",
+   "The diagram shows how water moves."
+  ],
+  "emoji": "📐",
+  "tip": "Diagram - a labelled drawing.",
+  "level": 2
+ },
+ {
+  "word": "dilemma",
+  "pos": "Noun",
+  "ipa": "/dɪˈlem.ə/",
+  "easy": "dih-LEM-uh",
+  "meaning": "A hard choice between two difficult options.",
+  "telugu": "సందిగ్ధం",
+  "teluguSay": "డైలెమా",
+  "synonyms": [
+   "difficulty",
+   "quandary"
+  ],
+  "antonyms": [
+   "certainty",
+   "clarity"
+  ],
+  "sentences": [
+   "She faced a dilemma: play or study.",
+   "It was a dilemma to choose one friend."
+  ],
+  "emoji": "🤷",
+  "tip": "Dilemma - a hard choice.",
+  "level": 2
+ },
+ {
+  "word": "dimension",
+  "pos": "Noun",
+  "ipa": "/daɪˈmen.ʃən/",
+  "easy": "dy-MEN-shun",
+  "meaning": "A measure of size in one direction.",
+  "telugu": "కొలత",
+  "teluguSay": "డైమెన్షన్",
+  "synonyms": [
+   "measure",
+   "size"
+  ],
+  "antonyms": [
+   "flat",
+   "plane"
+  ],
+  "sentences": [
+   "The three dimensions of a box are length, width and height.",
+   "Every shape has dimensions."
+  ],
+  "emoji": "📐",
+  "tip": "Dimension - a measure.",
+  "level": 2
+ },
+ {
+  "word": "disappear",
+  "pos": "Verb",
+  "ipa": "/ˌdɪs.əˈpɪər/",
+  "easy": "dis-uh-PEER",
+  "meaning": "To go out of sight.",
+  "telugu": "అదృశ్యం అవు",
+  "teluguSay": "డిజప్పియర్",
+  "synonyms": [
+   "vanish",
+   "fade"
+  ],
+  "antonyms": [
+   "appear"
+  ],
+  "sentences": [
+   "The sun disappeared behind the cloud.",
+   "The lost pen disappeared."
+  ],
+  "emoji": "👻",
+  "tip": "Disappear - go out of sight.",
+  "level": 2
+ },
+ {
+  "word": "discipline",
+  "pos": "Noun",
+  "ipa": "/ˈdɪs.ɪ.plɪn/",
+  "easy": "DIS-ih-plin",
+  "meaning": "Training that helps you behave well and work hard.",
+  "telugu": "క్రమశిక్షణ",
+  "teluguSay": "డిసిప్లిన్",
+  "synonyms": [
+   "self-control",
+   "order"
+  ],
+  "antonyms": [
+   "disorder"
+  ],
+  "sentences": [
+   "Discipline helps you finish your work.",
+   "Good discipline makes a strong team."
+  ],
+  "emoji": "🎖️",
+  "tip": "Discipline - self-control.",
+  "level": 2
+ },
+ {
+  "word": "discuss",
+  "pos": "Verb",
+  "ipa": "/dɪˈskʌs/",
+  "easy": "dih-SKUS",
+  "meaning": "To talk about something with others.",
+  "telugu": "చర్చించు",
+  "teluguSay": "డిస్కస్",
+  "synonyms": [
+   "talk about",
+   "debate"
+  ],
+  "antonyms": [
+   "ignore",
+   "silence"
+  ],
+  "sentences": [
+   "Let us discuss the story in class.",
+   "We discussed our holiday plans."
+  ],
+  "emoji": "💬",
+  "tip": "Discuss - to talk about.",
+  "level": 2
+ },
+ {
+  "word": "dispute",
+  "pos": "Noun",
+  "ipa": "/dɪˈspjuːt/",
+  "easy": "dih-SPYOOT",
+  "meaning": "A disagreement or argument.",
+  "telugu": "వివాదం",
+  "teluguSay": "డిస్ప్యూట్",
+  "synonyms": [
+   "argument",
+   "conflict"
+  ],
+  "antonyms": [
+   "agreement"
+  ],
+  "sentences": [
+   "The two friends had a dispute about the game.",
+   "The dispute was settled by the teacher."
+  ],
+  "emoji": "⚔️",
+  "tip": "Dispute - a disagreement.",
+  "level": 2
+ },
+ {
+  "word": "distant",
+  "pos": "Adjective",
+  "ipa": "/ˈdɪs.tənt/",
+  "easy": "DIS-tunt",
+  "meaning": "Far away in space or time.",
+  "telugu": "దూరపు",
+  "teluguSay": "డిస్టెంట్",
+  "synonyms": [
+   "far",
+   "remote"
+  ],
+  "antonyms": [
+   "near"
+  ],
+  "sentences": [
+   "The village is distant from the city.",
+   "We saw a ship in the distant sea."
+  ],
+  "emoji": "🌄",
+  "tip": "Distant - far off.",
+  "level": 2
+ },
+ {
+  "word": "distinct",
+  "pos": "Adjective",
+  "ipa": "/dɪˈstɪŋkt/",
+  "easy": "dih-STINGKT",
+  "meaning": "Clearly different or separate.",
+  "telugu": "ప్రత్యేకమైన",
+  "teluguSay": "డిస్టింక్ట్",
+  "synonyms": [
+   "clear",
+   "different"
+  ],
+  "antonyms": [
+   "similar"
+  ],
+  "sentences": [
+   "The two shapes are distinct.",
+   "Each bird has a distinct song."
+  ],
+  "emoji": "🔶",
+  "tip": "Distinct - clearly different.",
+  "level": 2
+ },
+ {
+  "word": "distribute",
+  "pos": "Verb",
+  "ipa": "/dɪˈstrɪb.juːt/",
+  "easy": "dih-STRIB-yoot",
+  "meaning": "To give out things to many people.",
+  "telugu": "పంచిపెట్టు",
+  "teluguSay": "డిస్ట్రిబ్యూట్",
+  "synonyms": [
+   "share",
+   "hand out"
+  ],
+  "antonyms": [
+   "collect"
+  ],
+  "sentences": [
+   "The teacher distributed the books.",
+   "We distributed sweets at the festival."
+  ],
+  "emoji": "📦",
+  "tip": "Distribute - to give to many.",
+  "level": 2
+ },
+ {
+  "word": "district",
+  "pos": "Noun",
+  "ipa": "/ˈdɪs.trɪkt/",
+  "easy": "DIS-trikt",
+  "meaning": "An area of a town, city or country.",
+  "telugu": "జిల్లా",
+  "teluguSay": "డిస్ట్రిక్ట్",
+  "synonyms": [
+   "area",
+   "region"
+  ],
+  "antonyms": [
+   "whole",
+   "entire"
+  ],
+  "sentences": [
+   "Our district has many schools.",
+   "The market is in the old district."
+  ],
+  "emoji": "🗾",
+  "tip": "District - an area.",
+  "level": 2
+ },
+ {
+  "word": "document",
+  "pos": "Noun",
+  "ipa": "/ˈdɒk.jʊ.mənt/",
+  "easy": "DOK-yoo-ment",
+  "meaning": "A piece of paper with official or written information.",
+  "telugu": "పత్రం",
+  "teluguSay": "డాక్యుమెంట్",
+  "synonyms": [
+   "paper",
+   "record"
+  ],
+  "antonyms": [
+   "speech",
+   "rumour"
+  ],
+  "sentences": [
+   "Keep your birth certificate as an important document.",
+   "Sign the document at the end."
+  ],
+  "emoji": "📄",
+  "tip": "Document - a written paper.",
+  "level": 2
+ },
+ {
+  "word": "dominant",
+  "pos": "Adjective",
+  "ipa": "/ˈdɒm.ɪ.nənt/",
+  "easy": "DOM-ih-nunt",
+  "meaning": "Most powerful or most noticeable.",
+  "telugu": "ఆధిపత్యం కలిగిన",
+  "teluguSay": "డామినెంట్",
+  "synonyms": [
+   "powerful",
+   "leading"
+  ],
+  "antonyms": [
+   "weak"
+  ],
+  "sentences": [
+   "The red colour is dominant in the painting.",
+   "A dominant player led the team."
+  ],
+  "emoji": "👑",
+  "tip": "Dominant - the strongest.",
+  "level": 2
+ },
+ {
+  "word": "doubt",
+  "pos": "Noun",
+  "ipa": "/daʊt/",
+  "easy": "DOWT",
+  "meaning": "A feeling of not being sure.",
+  "telugu": "సందేహం",
+  "teluguSay": "డౌట్",
+  "synonyms": [
+   "uncertainty",
+   "hesitation"
+  ],
+  "antonyms": [
+   "certainty"
+  ],
+  "sentences": [
+   "I have a doubt about this sum.",
+   "Ask if you have any doubts."
+  ],
+  "emoji": "❔",
+  "tip": "Doubt - not being sure.",
+  "level": 2
+ },
+ {
+  "word": "durable",
+  "pos": "Adjective",
+  "ipa": "/ˈdjʊə.rə.bəl/",
+  "easy": "DYOOR-uh-bul",
+  "meaning": "Strong and able to last a long time.",
+  "telugu": "మన్నికైన",
+  "teluguSay": "డ్యూరబుల్",
+  "synonyms": [
+   "strong",
+   "long-lasting"
+  ],
+  "antonyms": [
+   "fragile"
+  ],
+  "sentences": [
+   "These shoes are durable and strong.",
+   "Steel is a durable metal."
+  ],
+  "emoji": "🧱",
+  "tip": "Durable - lasts long.",
+  "level": 2
+ },
+ {
+  "word": "economic",
+  "pos": "Adjective",
+  "ipa": "/ˌiː.kəˈnɒm.ɪk/",
+  "easy": "ee-kuh-NOM-ik",
+  "meaning": "Connected with money, trade and how a country earns.",
+  "telugu": "ఆర్థికపరమైన",
+  "teluguSay": "ఎకనామిక్",
+  "synonyms": [
+   "financial",
+   "commercial"
+  ],
+  "antonyms": [
+   "social",
+   "personal"
+  ],
+  "sentences": [
+   "India has an economic plan for farmers.",
+   "Trade is an economic activity."
+  ],
+  "emoji": "💹",
+  "tip": "Economic - about money in a country.",
+  "level": 2
+ },
+ {
+  "word": "edit",
+  "pos": "Verb",
+  "ipa": "/ˈed.ɪt/",
+  "easy": "ED-it",
+  "meaning": "To change and correct a piece of writing or a picture.",
+  "telugu": "సవరించు",
+  "teluguSay": "ఎడిట్",
+  "synonyms": [
+   "revise",
+   "correct"
+  ],
+  "antonyms": [
+   "publish",
+   "leave"
+  ],
+  "sentences": [
+   "Edit your essay before you hand it in.",
+   "She edited the photo to make it brighter."
+  ],
+  "emoji": "✏️",
+  "tip": "Edit - to improve writing.",
+  "level": 2
+ },
+ {
+  "word": "effect",
+  "pos": "Noun",
+  "ipa": "/ɪˈfekt/",
+  "easy": "ih-FEKT",
+  "meaning": "A result or change caused by something.",
+  "telugu": "ప్రభావం",
+  "teluguSay": "ఎఫెక్ట్",
+  "synonyms": [
+   "result",
+   "outcome"
+  ],
+  "antonyms": [
+   "cause"
+  ],
+  "sentences": [
+   "The rain had a good effect on the crops.",
+   "Smoking has bad effects on health."
+  ],
+  "emoji": "🌿",
+  "tip": "Effect - the result.",
+  "level": 2
+ },
+ {
+  "word": "elaborate",
+  "pos": "Adjective",
+  "ipa": "/ɪˈlæb.ər.ət/",
+  "easy": "ih-LAB-er-ut",
+  "meaning": "Very detailed, carefully worked out.",
+  "telugu": "విస్తృతమైన",
+  "teluguSay": "ఎలాబరేట్",
+  "synonyms": [
+   "detailed",
+   "complex"
+  ],
+  "antonyms": [
+   "simple"
+  ],
+  "sentences": [
+   "She made an elaborate rangoli design.",
+   "The plan was very elaborate."
+  ],
+  "emoji": "🎨",
+  "tip": "Elaborate - full of detail.",
+  "level": 2
+ },
+ {
+  "word": "element",
+  "pos": "Noun",
+  "ipa": "/ˈel.ɪ.mənt/",
+  "easy": "EL-ih-ment",
+  "meaning": "A basic part of something.",
+  "telugu": "మూలకం",
+  "teluguSay": "ఎలిమెంట్",
+  "synonyms": [
+   "part",
+   "component"
+  ],
+  "antonyms": [
+   "whole"
+  ],
+  "sentences": [
+   "Water is an element of life.",
+   "Every story has an important element called a plot."
+  ],
+  "emoji": "🧪",
+  "tip": "Element - a basic part.",
+  "level": 2
+ },
+ {
+  "word": "emphasis",
+  "pos": "Noun",
+  "ipa": "/ˈem.fə.sɪs/",
+  "easy": "EM-fuh-sis",
+  "meaning": "Special importance given to something.",
+  "telugu": "నొక్కి చెప్పడం",
+  "teluguSay": "ఎంఫసిస్",
+  "synonyms": [
+   "stress",
+   "weight"
+  ],
+  "antonyms": [
+   "neglect"
+  ],
+  "sentences": [
+   "The teacher put emphasis on reading.",
+   "Place emphasis on the main idea."
+  ],
+  "emoji": "📢",
+  "tip": "Emphasis - stress on something.",
+  "level": 2
+ },
+ {
+  "word": "enable",
+  "pos": "Verb",
+  "ipa": "/ɪˈneɪ.bəl/",
+  "easy": "ih-NAY-bul",
+  "meaning": "To make it possible for someone to do something.",
+  "telugu": "సాధ్యం చేయు",
+  "teluguSay": "ఎనేబుల్",
+  "synonyms": [
+   "allow",
+   "empower"
+  ],
+  "antonyms": [
+   "prevent"
+  ],
+  "sentences": [
+   "A bicycle enables us to travel faster.",
+   "The new tool enables students to learn."
+  ],
+  "emoji": "🔓",
+  "tip": "Enable - to make possible.",
+  "level": 2
+ },
+ {
+  "word": "endanger",
+  "pos": "Verb",
+  "ipa": "/ɪnˈdeɪn.dʒər/",
+  "easy": "in-DAYN-jer",
+  "meaning": "To put someone or something at risk of harm.",
+  "telugu": "ప్రమాదంలో పడవేయు",
+  "teluguSay": "ఎండేంజర్",
+  "synonyms": [
+   "risk",
+   "threaten"
+  ],
+  "antonyms": [
+   "protect"
+  ],
+  "sentences": [
+   "Pollution can endanger wildlife.",
+   "Do not endanger yourself on the road."
+  ],
+  "emoji": "⚠️",
+  "tip": "Endanger - to put at risk.",
+  "level": 2
+ },
+ {
+  "word": "enquire",
+  "pos": "Verb",
+  "ipa": "/ɪnˈkwaɪər/",
+  "easy": "in-KWYR",
+  "meaning": "To ask for information.",
+  "telugu": "విచారించు",
+  "teluguSay": "ఎంక్వైర్",
+  "synonyms": [
+   "ask",
+   "query"
+  ],
+  "antonyms": [
+   "answer",
+   "tell"
+  ],
+  "sentences": [
+   "Enquire at the counter about the bus.",
+   "I will enquire about the trip."
+  ],
+  "emoji": "🔍",
+  "tip": "Enquire - to ask.",
+  "level": 2
+ },
+ {
+  "word": "ensure",
+  "pos": "Verb",
+  "ipa": "/ɪnˈʃʊər/",
+  "easy": "in-SHOOR",
+  "meaning": "To make sure that something happens.",
+  "telugu": "నిర్ధారించు",
+  "teluguSay": "ఎన్‌ష్యూర్",
+  "synonyms": [
+   "guarantee",
+   "secure"
+  ],
+  "antonyms": [
+   "neglect"
+  ],
+  "sentences": [
+   "Please ensure the door is locked.",
+   "The rule will ensure safety."
+  ],
+  "emoji": "🔒",
+  "tip": "Ensure - make sure.",
+  "level": 2
+ },
+ {
+  "word": "entire",
+  "pos": "Adjective",
+  "ipa": "/ɪnˈtaɪər/",
+  "easy": "in-TYR",
+  "meaning": "Whole, complete.",
+  "telugu": "మొత్తం",
+  "teluguSay": "ఎంటైర్",
+  "synonyms": [
+   "whole",
+   "complete"
+  ],
+  "antonyms": [
+   "partial"
+  ],
+  "sentences": [
+   "I read the entire book in one week.",
+   "The entire class went on the trip."
+  ],
+  "emoji": "📘",
+  "tip": "Entire - the whole thing.",
+  "level": 2
+ },
+ {
+  "word": "equal",
+  "pos": "Adjective",
+  "ipa": "/ˈiː.kwəl/",
+  "easy": "EE-kwul",
+  "meaning": "The same in size, amount or value.",
+  "telugu": "సమానమైన",
+  "teluguSay": "ఈక్వల్",
+  "synonyms": [
+   "same",
+   "equivalent"
+  ],
+  "antonyms": [
+   "unequal"
+  ],
+  "sentences": [
+   "Each child got an equal share.",
+   "Two plus two is equal to four."
+  ],
+  "emoji": "⚖️",
+  "tip": "Equal - the same.",
+  "level": 2
+ },
+ {
+  "word": "error",
+  "pos": "Noun",
+  "ipa": "/ˈer.ər/",
+  "easy": "ER-er",
+  "meaning": "A mistake.",
+  "telugu": "తప్పు",
+  "teluguSay": "ఎర్రర్",
+  "synonyms": [
+   "mistake",
+   "fault"
+  ],
+  "antonyms": [
+   "correct"
+  ],
+  "sentences": [
+   "There is an error in the sum.",
+   "We found an error in the report."
+  ],
+  "emoji": "❌",
+  "tip": "Error - a mistake.",
+  "level": 2
+ },
+ {
+  "word": "escape",
+  "pos": "Verb",
+  "ipa": "/ɪˈskeɪp/",
+  "easy": "ih-SKAYP",
+  "meaning": "To get free or away from a danger.",
+  "telugu": "తప్పించుకో",
+  "teluguSay": "ఎస్కేప్",
+  "synonyms": [
+   "flee",
+   "run away"
+  ],
+  "antonyms": [
+   "trap"
+  ],
+  "sentences": [
+   "The bird escaped from the cage.",
+   "The fox escaped from the hunter."
+  ],
+  "emoji": "🏃",
+  "tip": "Escape - to get away.",
+  "level": 2
+ },
+ {
+  "word": "essay",
+  "pos": "Noun",
+  "ipa": "/ˈes.eɪ/",
+  "easy": "ES-ay",
+  "meaning": "A short piece of writing on one topic.",
+  "telugu": "వ్యాసం",
+  "teluguSay": "ఎస్సే",
+  "synonyms": [
+   "composition",
+   "article"
+  ],
+  "antonyms": [
+   "poem",
+   "story"
+  ],
+  "sentences": [
+   "Write an essay about your village.",
+   "Her essay won a prize."
+  ],
+  "emoji": "📝",
+  "tip": "Essay - a short written piece.",
+  "level": 2
+ },
+ {
+  "word": "estimate",
+  "pos": "Verb",
+  "ipa": "/ˈes.tɪ.meɪt/",
+  "easy": "ES-tih-mayt",
+  "meaning": "To guess a number or amount using what you know.",
+  "telugu": "అంచనా వేయు",
+  "teluguSay": "ఎస్టిమేట్",
+  "synonyms": [
+   "guess",
+   "approximate"
+  ],
+  "antonyms": [
+   "measure"
+  ],
+  "sentences": [
+   "Estimate how many seeds are in the jar.",
+   "I estimate the trip will take two hours."
+  ],
+  "emoji": "🧮",
+  "tip": "Estimate - guess close.",
+  "level": 2
+ },
+ {
+  "word": "evaluate",
+  "pos": "Verb",
+  "ipa": "/ɪˈvæl.ju.eɪt/",
+  "easy": "ih-VAL-yoo-ayt",
+  "meaning": "To judge the value or quality of something.",
+  "telugu": "మూల్యాంకనం చేయు",
+  "teluguSay": "ఇవాల్యుయేట్",
+  "synonyms": [
+   "assess",
+   "judge"
+  ],
+  "antonyms": [
+   "ignore",
+   "overlook"
+  ],
+  "sentences": [
+   "Evaluate your work and find ways to improve.",
+   "The teacher will evaluate the project."
+  ],
+  "emoji": "📋",
+  "tip": "Evaluate - to judge carefully.",
+  "level": 2
+ },
+ {
+  "word": "evidence",
+  "pos": "Noun",
+  "ipa": "/ˈev.ɪ.dəns/",
+  "easy": "EV-ih-duns",
+  "meaning": "Facts or signs that show something is true.",
+  "telugu": "ఆధారం",
+  "teluguSay": "ఎవిడెన్స్",
+  "synonyms": [
+   "proof",
+   "sign"
+  ],
+  "antonyms": [
+   "guess",
+   "assumption"
+  ],
+  "sentences": [
+   "The footprints were evidence that a dog passed.",
+   "There is strong evidence that exercise helps."
+  ],
+  "emoji": "🔎",
+  "tip": "Evidence - proof.",
+  "level": 2
+ },
+ {
+  "word": "examine",
+  "pos": "Verb",
+  "ipa": "/ɪɡˈzæm.ɪn/",
+  "easy": "ig-ZAM-in",
+  "meaning": "To look at something closely.",
+  "telugu": "పరిశీలించు",
+  "teluguSay": "ఇగ్జామిన్",
+  "synonyms": [
+   "inspect",
+   "check"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "The doctor examined my eyes.",
+   "Examine the leaf under the lens."
+  ],
+  "emoji": "🔬",
+  "tip": "Examine - to look closely.",
+  "level": 2
+ },
+ {
+  "word": "exceed",
+  "pos": "Verb",
+  "ipa": "/ɪkˈsiːd/",
+  "easy": "ik-SEED",
+  "meaning": "To go beyond a limit.",
+  "telugu": "మించు",
+  "teluguSay": "ఎక్సీడ్",
+  "synonyms": [
+   "surpass",
+   "outdo"
+  ],
+  "antonyms": [
+   "fall short"
+  ],
+  "sentences": [
+   "Do not exceed the speed limit.",
+   "The score exceeded our hopes."
+  ],
+  "emoji": "🚦",
+  "tip": "Exceed - to go above.",
+  "level": 2
+ },
+ {
+  "word": "exhibit",
+  "pos": "Verb",
+  "ipa": "/ɪɡˈzɪb.ɪt/",
+  "easy": "ig-ZIB-it",
+  "meaning": "To show something to the public.",
+  "telugu": "ప్రదర్శించు",
+  "teluguSay": "ఎగ్జిబిట్",
+  "synonyms": [
+   "show",
+   "display"
+  ],
+  "antonyms": [
+   "hide"
+  ],
+  "sentences": [
+   "The school will exhibit our art in the hall.",
+   "Our class exhibited the science models."
+  ],
+  "emoji": "🖼️",
+  "tip": "Exhibit - to show.",
+  "level": 2
+ },
+ {
+  "word": "expand",
+  "pos": "Verb",
+  "ipa": "/ɪkˈspænd/",
+  "easy": "ik-SPAND",
+  "meaning": "To become bigger or larger.",
+  "telugu": "విస్తరించు",
+  "teluguSay": "ఎక్స్‌పాండ్",
+  "synonyms": [
+   "grow",
+   "enlarge"
+  ],
+  "antonyms": [
+   "shrink"
+  ],
+  "sentences": [
+   "Metal expands when it is heated.",
+   "The town expanded with new houses."
+  ],
+  "emoji": "🎈",
+  "tip": "Expand - to get bigger.",
+  "level": 2
+ },
+ {
+  "word": "expect",
+  "pos": "Verb",
+  "ipa": "/ɪkˈspekt/",
+  "easy": "ik-SPEKT",
+  "meaning": "To think that something will happen.",
+  "telugu": "ఆశించు",
+  "teluguSay": "ఎక్స్‌పెక్ట్",
+  "synonyms": [
+   "anticipate",
+   "await"
+  ],
+  "antonyms": [
+   "surprise",
+   "doubt"
+  ],
+  "sentences": [
+   "I expect the bus to be late.",
+   "We expect a sunny day tomorrow."
+  ],
+  "emoji": "🔮",
+  "tip": "Expect - to think it will happen.",
+  "level": 2
+ },
+ {
+  "word": "expedition",
+  "pos": "Noun",
+  "ipa": "/ˌek.spɪˈdɪʃ.ən/",
+  "easy": "ek-spuh-DISH-un",
+  "meaning": "A journey made for a purpose, like exploring.",
+  "telugu": "యాత్ర",
+  "teluguSay": "ఎక్స్‌పెడిషన్",
+  "synonyms": [
+   "journey",
+   "voyage"
+  ],
+  "antonyms": [
+   "home",
+   "stay"
+  ],
+  "sentences": [
+   "The team went on an expedition to the mountains.",
+   "Our class planned a science expedition to the lake."
+  ],
+  "emoji": "🧭",
+  "tip": "Expedition - a trip with a purpose.",
+  "level": 2
+ },
+ {
+  "word": "experiment",
+  "pos": "Noun",
+  "ipa": "/ɪkˈsper.ɪ.mənt/",
+  "easy": "ik-SPER-ih-ment",
+  "meaning": "A test done to learn something or prove an idea.",
+  "telugu": "ప్రయోగం",
+  "teluguSay": "ఎక్స్‌పెరిమెంట్",
+  "synonyms": [
+   "test",
+   "trial"
+  ],
+  "antonyms": [
+   "theory",
+   "guess"
+  ],
+  "sentences": [
+   "We did an experiment with seeds and water.",
+   "The experiment showed that light helps plants grow."
+  ],
+  "emoji": "🧪",
+  "tip": "Experiment - a test to learn.",
+  "level": 2
+ },
+ {
+  "word": "expert",
+  "pos": "Noun",
+  "ipa": "/ˈek.spɜːt/",
+  "easy": "EK-spurt",
+  "meaning": "A person who knows a lot about a subject.",
+  "telugu": "నిపుణుడు",
+  "teluguSay": "ఎక్స్‌పర్ట్",
+  "synonyms": [
+   "specialist",
+   "authority"
+  ],
+  "antonyms": [
+   "novice"
+  ],
+  "sentences": [
+   "The expert explained how volcanoes form.",
+   "She is an expert in music."
+  ],
+  "emoji": "🎓",
+  "tip": "Expert - a knowing person.",
+  "level": 2
+ },
+ {
+  "word": "explain",
+  "pos": "Verb",
+  "ipa": "/ɪkˈspleɪn/",
+  "easy": "ik-SPLAYN",
+  "meaning": "To make something clear by giving details.",
+  "telugu": "వివరించు",
+  "teluguSay": "ఎక్స్‌ప్లెయిన్",
+  "synonyms": [
+   "describe",
+   "clarify"
+  ],
+  "antonyms": [
+   "confuse"
+  ],
+  "sentences": [
+   "Please explain the sum to me.",
+   "The teacher explained the rule clearly."
+  ],
+  "emoji": "💬",
+  "tip": "Explain - make it clear.",
+  "level": 2
+ },
+ {
+  "word": "expose",
+  "pos": "Verb",
+  "ipa": "/ɪkˈspəʊz/",
+  "easy": "ik-SPOHZ",
+  "meaning": "To uncover or make something visible, or let it be affected.",
+  "telugu": "బహిర్గతం చేయు",
+  "teluguSay": "ఎక్స్‌పోజ్",
+  "synonyms": [
+   "reveal",
+   "uncover"
+  ],
+  "antonyms": [
+   "hide",
+   "cover"
+  ],
+  "sentences": [
+   "Do not expose food to the sun.",
+   "The film exposed a secret."
+  ],
+  "emoji": "🔦",
+  "tip": "Expose - to uncover.",
+  "level": 2
+ },
+ {
+  "word": "extend",
+  "pos": "Verb",
+  "ipa": "/ɪkˈstend/",
+  "easy": "ik-STEND",
+  "meaning": "To make something longer or larger.",
+  "telugu": "పొడిగించు",
+  "teluguSay": "ఎక్స్‌టెండ్",
+  "synonyms": [
+   "lengthen",
+   "stretch"
+  ],
+  "antonyms": [
+   "shorten"
+  ],
+  "sentences": [
+   "We extended the rope to reach the tree.",
+   "The school will extend the library."
+  ],
+  "emoji": "📏",
+  "tip": "Extend - to make longer.",
+  "level": 2
+ },
+ {
+  "word": "fabric",
+  "pos": "Noun",
+  "ipa": "/ˈfæb.rɪk/",
+  "easy": "FAB-rik",
+  "meaning": "Cloth made from threads.",
+  "telugu": "వస్త్రం",
+  "teluguSay": "ఫాబ్రిక్",
+  "synonyms": [
+   "cloth",
+   "material"
+  ],
+  "antonyms": [
+   "paper",
+   "air"
+  ],
+  "sentences": [
+   "This fabric is soft and warm.",
+   "The shirt is made of cotton fabric."
+  ],
+  "emoji": "🧶",
+  "tip": "Fabric - cloth.",
+  "level": 2
+ },
+ {
+  "word": "facility",
+  "pos": "Noun",
+  "ipa": "/fəˈsɪl.ɪ.ti/",
+  "easy": "fuh-SIL-ih-tee",
+  "meaning": "A place or building made for a special use.",
+  "telugu": "సౌకర్యం",
+  "teluguSay": "ఫెసిలిటీ",
+  "synonyms": [
+   "amenity",
+   "centre"
+  ],
+  "antonyms": [
+   "hardship",
+   "lack"
+  ],
+  "sentences": [
+   "The school has a new sports facility.",
+   "The library is a useful facility."
+  ],
+  "emoji": "🏟️",
+  "tip": "Facility - a place for a need.",
+  "level": 2
+ },
+ {
+  "word": "factor",
+  "pos": "Noun",
+  "ipa": "/ˈfæk.tər/",
+  "easy": "FAK-ter",
+  "meaning": "Something that helps cause a result.",
+  "telugu": "కారణం",
+  "teluguSay": "ఫ్యాక్టర్",
+  "synonyms": [
+   "element",
+   "cause"
+  ],
+  "antonyms": [
+   "result",
+   "outcome"
+  ],
+  "sentences": [
+   "Sleep is an important factor in health.",
+   "Weather is a factor in farming."
+  ],
+  "emoji": "⚙️",
+  "tip": "Factor - a cause.",
+  "level": 2
+ },
+ {
+  "word": "fair",
+  "pos": "Adjective",
+  "ipa": "/feər/",
+  "easy": "FAIR",
+  "meaning": "Treating people equally and with honesty.",
+  "telugu": "న్యాయమైన",
+  "teluguSay": "ఫెయిర్",
+  "synonyms": [
+   "just",
+   "equal"
+  ],
+  "antonyms": [
+   "unfair"
+  ],
+  "sentences": [
+   "It is fair to share the toys.",
+   "The referee made a fair decision."
+  ],
+  "emoji": "⚖️",
+  "tip": "Fair - equal and honest.",
+  "level": 2
+ },
+ {
+  "word": "fame",
+  "pos": "Noun",
+  "ipa": "/feɪm/",
+  "easy": "FAYM",
+  "meaning": "Being known by many people.",
+  "telugu": "కీర్తి",
+  "teluguSay": "ఫేమ్",
+  "synonyms": [
+   "renown",
+   "reputation"
+  ],
+  "antonyms": [
+   "obscurity"
+  ],
+  "sentences": [
+   "The singer gained fame across the country.",
+   "Fame can come with hard work."
+  ],
+  "emoji": "🌟",
+  "tip": "Fame - being known.",
+  "level": 2
+ },
+ {
+  "word": "fee",
+  "pos": "Noun",
+  "ipa": "/fiː/",
+  "easy": "FEE",
+  "meaning": "Money paid for a service or a place.",
+  "telugu": "రుసుము",
+  "teluguSay": "ఫీ",
+  "synonyms": [
+   "charge",
+   "payment"
+  ],
+  "antonyms": [
+   "free",
+   "gift"
+  ],
+  "sentences": [
+   "The school fee is paid every term.",
+   "The library fee is small."
+  ],
+  "emoji": "💵",
+  "tip": "Fee - a payment.",
+  "level": 2
+ },
+ {
+  "word": "fiction",
+  "pos": "Noun",
+  "ipa": "/ˈfɪk.ʃən/",
+  "easy": "FIK-shun",
+  "meaning": "Stories that are made up, not true.",
+  "telugu": "కల్పిత కథలు",
+  "teluguSay": "ఫిక్షన్",
+  "synonyms": [
+   "story",
+   "novel"
+  ],
+  "antonyms": [
+   "non-fiction"
+  ],
+  "sentences": [
+   "I enjoy science fiction stories.",
+   "This book is fiction about a flying horse."
+  ],
+  "emoji": "📚",
+  "tip": "Fiction - made-up stories.",
+  "level": 2
+ },
+ {
+  "word": "figure",
+  "pos": "Noun",
+  "ipa": "/ˈfɪɡ.ər/",
+  "easy": "FIG-er",
+  "meaning": "A number, or the shape of a person or object.",
+  "telugu": "సంఖ్య",
+  "teluguSay": "ఫిగర్",
+  "synonyms": [
+   "number",
+   "shape"
+  ],
+  "antonyms": [
+   "background",
+   "ground"
+  ],
+  "sentences": [
+   "The figure on the board is seven.",
+   "A figure of a bird was on the wall."
+  ],
+  "emoji": "🔢",
+  "tip": "Figure - a number or shape.",
+  "level": 2
+ },
+ {
+  "word": "frame",
+  "pos": "Noun",
+  "ipa": "/freɪm/",
+  "easy": "FRAYM",
+  "meaning": "The outer edge that holds a picture or structure.",
+  "telugu": "చట్రం",
+  "teluguSay": "ఫ్రేమ్",
+  "synonyms": [
+   "border",
+   "structure"
+  ],
+  "antonyms": [
+   "canvas",
+   "open space"
+  ],
+  "sentences": [
+   "Put the photo in a wooden frame.",
+   "The bicycle frame is strong."
+  ],
+  "emoji": "🖼️",
+  "tip": "Frame - a border.",
+  "level": 2
+ },
+ {
+  "word": "function",
+  "pos": "Noun",
+  "ipa": "/ˈfʌŋk.ʃən/",
+  "easy": "FUNK-shun",
+  "meaning": "The job or purpose of something.",
+  "telugu": "పని",
+  "teluguSay": "ఫంక్షన్",
+  "synonyms": [
+   "purpose",
+   "role"
+  ],
+  "antonyms": [
+   "malfunction",
+   "fail"
+  ],
+  "sentences": [
+   "The function of the heart is to pump blood.",
+   "What is the function of a pen?"
+  ],
+  "emoji": "⚙️",
+  "tip": "Function - the job of a thing.",
+  "level": 2
+ },
+ {
+  "word": "fuel",
+  "pos": "Noun",
+  "ipa": "/ˈfjuː.əl/",
+  "easy": "FYOO-ul",
+  "meaning": "A material burned to make heat or power.",
+  "telugu": "ఇంధనం",
+  "teluguSay": "ఫ్యూయెల్",
+  "synonyms": [
+   "energy",
+   "petrol"
+  ],
+  "antonyms": [
+   "water",
+   "ice"
+  ],
+  "sentences": [
+   "A car needs fuel to run.",
+   "Wood is a fuel for the fire."
+  ],
+  "emoji": "⛽",
+  "tip": "Fuel - energy for machines.",
+  "level": 2
+ },
+ {
+  "word": "generate",
+  "pos": "Verb",
+  "ipa": "/ˈdʒen.ər.eɪt/",
+  "easy": "JEN-er-ayt",
+  "meaning": "To create or produce something.",
+  "telugu": "ఉత్పత్తి చేయు",
+  "teluguSay": "జనరేట్",
+  "synonyms": [
+   "produce",
+   "create"
+  ],
+  "antonyms": [
+   "consume"
+  ],
+  "sentences": [
+   "Wind mills generate electricity.",
+   "The idea generated great interest."
+  ],
+  "emoji": "⚡",
+  "tip": "Generate - to make.",
+  "level": 2
+ },
+ {
+  "word": "global",
+  "pos": "Adjective",
+  "ipa": "/ˈɡləʊ.bəl/",
+  "easy": "GLOH-bul",
+  "meaning": "Relating to the whole world.",
+  "telugu": "ప్రపంచవ్యాప్తమైన",
+  "teluguSay": "గ్లోబల్",
+  "synonyms": [
+   "worldwide",
+   "universal"
+  ],
+  "antonyms": [
+   "local"
+  ],
+  "sentences": [
+   "Climate change is a global problem.",
+   "Our school joined a global project."
+  ],
+  "emoji": "🌍",
+  "tip": "Global - the whole world.",
+  "level": 2
+ },
+ {
+  "word": "goal",
+  "pos": "Noun",
+  "ipa": "/ɡəʊl/",
+  "easy": "GOHL",
+  "meaning": "The thing you hope to achieve.",
+  "telugu": "లక్ష్యం",
+  "teluguSay": "గోల్",
+  "synonyms": [
+   "aim",
+   "target"
+  ],
+  "antonyms": [
+   "failure",
+   "beginning"
+  ],
+  "sentences": [
+   "My goal is to read ten books.",
+   "The team scored a goal."
+  ],
+  "emoji": "🥅",
+  "tip": "Goal - what you aim for.",
+  "level": 2
+ },
+ {
+  "word": "govern",
+  "pos": "Verb",
+  "ipa": "/ˈɡʌv.ən/",
+  "easy": "GUV-ern",
+  "meaning": "To control or rule a country or group.",
+  "telugu": "పాలించు",
+  "teluguSay": "గవర్న్",
+  "synonyms": [
+   "rule",
+   "administer"
+  ],
+  "antonyms": [
+   "obey"
+  ],
+  "sentences": [
+   "The elected leaders govern the state.",
+   "Rules govern how we play."
+  ],
+  "emoji": "🏛️",
+  "tip": "Govern - to rule.",
+  "level": 2
+ },
+ {
+  "word": "grant",
+  "pos": "Noun",
+  "ipa": "/ɡrɑːnt/",
+  "easy": "GRANT",
+  "meaning": "Money given to help with a purpose.",
+  "telugu": "నిధి",
+  "teluguSay": "గ్రాంట్",
+  "synonyms": [
+   "subsidy",
+   "award"
+  ],
+  "antonyms": [
+   "refuse",
+   "deny"
+  ],
+  "sentences": [
+   "The school received a grant for science labs.",
+   "A grant helped build the library."
+  ],
+  "emoji": "💰",
+  "tip": "Grant - money given.",
+  "level": 2
+ },
+ {
+  "word": "guide",
+  "pos": "Verb",
+  "ipa": "/ɡaɪd/",
+  "easy": "GYD",
+  "meaning": "To show someone the way or help them learn.",
+  "telugu": "మార్గం చూపు",
+  "teluguSay": "గైడ్",
+  "synonyms": [
+   "lead",
+   "direct"
+  ],
+  "antonyms": [
+   "follow"
+  ],
+  "sentences": [
+   "The teacher will guide us through the project.",
+   "A map can guide you in the city."
+  ],
+  "emoji": "🧭",
+  "tip": "Guide - to lead the way.",
+  "level": 2
+ },
+ {
+  "word": "habit",
+  "pos": "Noun",
+  "ipa": "/ˈhæb.ɪt/",
+  "easy": "HAB-it",
+  "meaning": "Something you do often, without thinking.",
+  "telugu": "అలవాటు",
+  "teluguSay": "హ్యాబిట్",
+  "synonyms": [
+   "custom",
+   "routine"
+  ],
+  "antonyms": [
+   "exception",
+   "surprise"
+  ],
+  "sentences": [
+   "Brushing teeth is a good habit.",
+   "Reading every night is my habit."
+  ],
+  "emoji": "🔁",
+  "tip": "Habit - something done often.",
+  "level": 2
+ },
+ {
+  "word": "handle",
+  "pos": "Verb",
+  "ipa": "/ˈhæn.dəl/",
+  "easy": "HAN-dul",
+  "meaning": "To touch, hold or deal with something.",
+  "telugu": "నిర్వహించు",
+  "teluguSay": "హ్యాండిల్",
+  "synonyms": [
+   "hold",
+   "manage"
+  ],
+  "antonyms": [
+   "drop",
+   "ignore"
+  ],
+  "sentences": [
+   "Handle the glass with care.",
+   "She handled the problem calmly."
+  ],
+  "emoji": "🫴",
+  "tip": "Handle - to hold or deal with.",
+  "level": 2
+ },
+ {
+  "word": "harsh",
+  "pos": "Adjective",
+  "ipa": "/hɑːʃ/",
+  "easy": "HARSH",
+  "meaning": "Rough, unkind, or very severe.",
+  "telugu": "కఠినమైన",
+  "teluguSay": "హార్ష్",
+  "synonyms": [
+   "severe",
+   "rough"
+  ],
+  "antonyms": [
+   "gentle"
+  ],
+  "sentences": [
+   "The winter was harsh this year.",
+   "Do not use harsh words with friends."
+  ],
+  "emoji": "🥶",
+  "tip": "Harsh - hard or rough.",
+  "level": 2
+ },
+ {
+  "word": "hazard",
+  "pos": "Noun",
+  "ipa": "/ˈhæz.əd/",
+  "easy": "HAZ-urd",
+  "meaning": "Something that may cause harm or danger.",
+  "telugu": "ప్రమాదం",
+  "teluguSay": "హజార్డ్",
+  "synonyms": [
+   "danger",
+   "risk"
+  ],
+  "antonyms": [
+   "safety"
+  ],
+  "sentences": [
+   "A wet floor is a slip hazard.",
+   "Keep chemicals away, they are a hazard."
+  ],
+  "emoji": "⚠️",
+  "tip": "Hazard - a danger.",
+  "level": 2
+ },
+ {
+  "word": "identify",
+  "pos": "Verb",
+  "ipa": "/aɪˈden.tɪ.faɪ/",
+  "easy": "eye-DEN-tih-fy",
+  "meaning": "To recognise or name something.",
+  "telugu": "గుర్తించు",
+  "teluguSay": "ఐడెంటిఫై",
+  "synonyms": [
+   "recognize",
+   "name"
+  ],
+  "antonyms": [
+   "confuse",
+   "miss"
+  ],
+  "sentences": [
+   "Can you identify this bird?",
+   "Identify the main idea of the story."
+  ],
+  "emoji": "🔍",
+  "tip": "Identify - to recognise.",
+  "level": 2
+ },
+ {
+  "word": "ignore",
+  "pos": "Verb",
+  "ipa": "/ɪɡˈnɔːr/",
+  "easy": "ig-NOR",
+  "meaning": "To take no notice of something.",
+  "telugu": "పట్టించుకోకు",
+  "teluguSay": "ఇగ్నోర్",
+  "synonyms": [
+   "disregard",
+   "overlook"
+  ],
+  "antonyms": [
+   "notice"
+  ],
+  "sentences": [
+   "Please do not ignore the warning.",
+   "I ignored the noise and kept reading."
+  ],
+  "emoji": "🙈",
+  "tip": "Ignore - to take no notice.",
+  "level": 2
+ },
+ {
+  "word": "illustrate",
+  "pos": "Verb",
+  "ipa": "/ˈɪl.ə.streɪt/",
+  "easy": "IL-uh-strayt",
+  "meaning": "To explain or show with pictures or examples.",
+  "telugu": "వివరించు",
+  "teluguSay": "ఇలస్ట్రేట్",
+  "synonyms": [
+   "depict",
+   "show"
+  ],
+  "antonyms": [
+   "hide",
+   "obscure"
+  ],
+  "sentences": [
+   "Illustrate your story with pictures.",
+   "This example illustrates the rule."
+  ],
+  "emoji": "🖍️",
+  "tip": "Illustrate - to show with pictures.",
+  "level": 2
+ },
+ {
+  "word": "impact",
+  "pos": "Noun",
+  "ipa": "/ˈɪm.pækt/",
+  "easy": "IM-pakt",
+  "meaning": "A strong effect on something.",
+  "telugu": "ప్రభావం",
+  "teluguSay": "ఇంపాక్ట్",
+  "synonyms": [
+   "effect",
+   "influence"
+  ],
+  "antonyms": [
+   "nothing",
+   "no effect"
+  ],
+  "sentences": [
+   "The new school had a big impact on the village.",
+   "Pollution has a bad impact on animals."
+  ],
+  "emoji": "💥",
+  "tip": "Impact - a strong effect.",
+  "level": 2
+ },
+ {
+  "word": "imply",
+  "pos": "Verb",
+  "ipa": "/ɪmˈplaɪ/",
+  "easy": "im-PLY",
+  "meaning": "To suggest something without saying it directly.",
+  "telugu": "సూచించు",
+  "teluguSay": "ఇంప్లై",
+  "synonyms": [
+   "suggest",
+   "hint"
+  ],
+  "antonyms": [
+   "state"
+  ],
+  "sentences": [
+   "Her smile implied that she agreed.",
+   "Do not imply that I was wrong."
+  ],
+  "emoji": "🤫",
+  "tip": "Imply - to hint.",
+  "level": 2
+ },
+ {
+  "word": "include",
+  "pos": "Verb",
+  "ipa": "/ɪnˈkluːd/",
+  "easy": "in-KLOOD",
+  "meaning": "To have something as part of a whole.",
+  "telugu": "చేర్చు",
+  "teluguSay": "ఇన్‌క్లూడ్",
+  "synonyms": [
+   "contain",
+   "involve"
+  ],
+  "antonyms": [
+   "exclude"
+  ],
+  "sentences": [
+   "The price includes lunch.",
+   "Include your name on the form."
+  ],
+  "emoji": "➕",
+  "tip": "Include - to take in.",
+  "level": 2
+ },
+ {
+  "word": "income",
+  "pos": "Noun",
+  "ipa": "/ˈɪn.kʌm/",
+  "easy": "IN-kum",
+  "meaning": "The money that a person earns.",
+  "telugu": "ఆదాయం",
+  "teluguSay": "ఇన్‌కమ్",
+  "synonyms": [
+   "earnings",
+   "revenue"
+  ],
+  "antonyms": [
+   "expense"
+  ],
+  "sentences": [
+   "A farmer's income depends on rain.",
+   "The shop's income rose this year."
+  ],
+  "emoji": "💰",
+  "tip": "Income - money coming in.",
+  "level": 2
+ },
+ {
+  "word": "increase",
+  "pos": "Verb",
+  "ipa": "/ɪnˈkriːs/",
+  "easy": "in-KREES",
+  "meaning": "To make or become bigger or more.",
+  "telugu": "పెంచు",
+  "teluguSay": "ఇంక్రీజ్",
+  "synonyms": [
+   "grow",
+   "rise"
+  ],
+  "antonyms": [
+   "decrease"
+  ],
+  "sentences": [
+   "Practice will increase your speed.",
+   "The price of rice will increase."
+  ],
+  "emoji": "📈",
+  "tip": "Increase - to go up.",
+  "level": 2
+ },
+ {
+  "word": "indicate",
+  "pos": "Verb",
+  "ipa": "/ˈɪn.dɪ.keɪt/",
+  "easy": "IN-dih-kayt",
+  "meaning": "To point out or show something.",
+  "telugu": "సూచించు",
+  "teluguSay": "ఇండికేట్",
+  "synonyms": [
+   "show",
+   "point out"
+  ],
+  "antonyms": [
+   "hide"
+  ],
+  "sentences": [
+   "The arrow indicates the way.",
+   "The red sign indicates danger."
+  ],
+  "emoji": "🧭",
+  "tip": "Indicate - to show.",
+  "level": 2
+ },
+ {
+  "word": "industry",
+  "pos": "Noun",
+  "ipa": "/ˈɪn.dəs.tri/",
+  "easy": "IN-dus-tree",
+  "meaning": "Work that makes goods in factories.",
+  "telugu": "పరిశ్రమ",
+  "teluguSay": "ఇండస్ట్రీ",
+  "synonyms": [
+   "business",
+   "manufacturing"
+  ],
+  "antonyms": [
+   "farming",
+   "leisure"
+  ],
+  "sentences": [
+   "The cloth industry employs many people.",
+   "Our town has a large sugar industry."
+  ],
+  "emoji": "🏭",
+  "tip": "Industry - making goods.",
+  "level": 2
+ },
+ {
+  "word": "inform",
+  "pos": "Verb",
+  "ipa": "/ɪnˈfɔːm/",
+  "easy": "in-FORM",
+  "meaning": "To tell someone something.",
+  "telugu": "తెలియజేయు",
+  "teluguSay": "ఇన్‌ఫార్మ్",
+  "synonyms": [
+   "tell",
+   "notify"
+  ],
+  "antonyms": [
+   "conceal"
+  ],
+  "sentences": [
+   "Please inform the teacher if you are absent.",
+   "We informed the police of the event."
+  ],
+  "emoji": "📢",
+  "tip": "Inform - to tell.",
+  "level": 2
+ },
+ {
+  "word": "initial",
+  "pos": "Adjective",
+  "ipa": "/ɪˈnɪʃ.əl/",
+  "easy": "ih-NISH-ul",
+  "meaning": "At the beginning.",
+  "telugu": "ప్రారంభ",
+  "teluguSay": "ఇనీషల్",
+  "synonyms": [
+   "first",
+   "early"
+  ],
+  "antonyms": [
+   "final"
+  ],
+  "sentences": [
+   "The initial plan was simple.",
+   "Our initial result was good."
+  ],
+  "emoji": "🏁",
+  "tip": "Initial - the first.",
+  "level": 2
+ },
+ {
+  "word": "inspect",
+  "pos": "Verb",
+  "ipa": "/ɪnˈspekt/",
+  "easy": "in-SPEKT",
+  "meaning": "To look at something carefully to check it.",
+  "telugu": "పరిశీలించు",
+  "teluguSay": "ఇన్‌స్పెక్ట్",
+  "synonyms": [
+   "examine",
+   "check"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "The doctor inspected the wound.",
+   "The officer inspected the school."
+  ],
+  "emoji": "🔎",
+  "tip": "Inspect - to check closely.",
+  "level": 2
+ },
+ {
+  "word": "instance",
+  "pos": "Noun",
+  "ipa": "/ˈɪn.stəns/",
+  "easy": "IN-stuns",
+  "meaning": "An example of something.",
+  "telugu": "ఉదాహరణ",
+  "teluguSay": "ఇన్‌స్టెన్స్",
+  "synonyms": [
+   "example",
+   "case"
+  ],
+  "antonyms": [
+   "generality",
+   "rule"
+  ],
+  "sentences": [
+   "For instance, a cat is a mammal.",
+   "This is an instance of kindness."
+  ],
+  "emoji": "📌",
+  "tip": "Instance - an example.",
+  "level": 2
+ },
+ {
+  "word": "instruct",
+  "pos": "Verb",
+  "ipa": "/ɪnˈstrʌkt/",
+  "easy": "in-STRUKT",
+  "meaning": "To teach or tell someone how to do something.",
+  "telugu": "ఆదేశించు",
+  "teluguSay": "ఇన్‌స్ట్రక్ట్",
+  "synonyms": [
+   "teach",
+   "order"
+  ],
+  "antonyms": [
+   "learn",
+   "obey"
+  ],
+  "sentences": [
+   "The teacher will instruct us on the game.",
+   "The manual instructs you to press the button."
+  ],
+  "emoji": "📘",
+  "tip": "Instruct - to tell how.",
+  "level": 2
+ },
+ {
+  "word": "intend",
+  "pos": "Verb",
+  "ipa": "/ɪnˈtend/",
+  "easy": "in-TEND",
+  "meaning": "To plan or mean to do something.",
+  "telugu": "ఉద్దేశించు",
+  "teluguSay": "ఇంటెండ్",
+  "synonyms": [
+   "plan",
+   "mean"
+  ],
+  "antonyms": [
+   "forget",
+   "avoid"
+  ],
+  "sentences": [
+   "I intend to visit my cousin this month.",
+   "She did not intend to hurt you."
+  ],
+  "emoji": "🎯",
+  "tip": "Intend - to plan.",
+  "level": 2
+ },
+ {
+  "word": "interest",
+  "pos": "Noun",
+  "ipa": "/ˈɪn.trəst/",
+  "easy": "IN-trist",
+  "meaning": "A strong wish to know or do something.",
+  "telugu": "ఆసక్తి",
+  "teluguSay": "ఇంటరెస్ట్",
+  "synonyms": [
+   "curiosity",
+   "attention"
+  ],
+  "antonyms": [
+   "boredom"
+  ],
+  "sentences": [
+   "Reading gives me interest in history.",
+   "Ravi has an interest in birds."
+  ],
+  "emoji": "🧐",
+  "tip": "Interest - a wish to know.",
+  "level": 2
+ },
+ {
+  "word": "interpret",
+  "pos": "Verb",
+  "ipa": "/ɪnˈtɜː.prɪt/",
+  "easy": "in-TUR-pret",
+  "meaning": "To explain or understand the meaning of something.",
+  "telugu": "అర్థం చేసుకో",
+  "teluguSay": "ఇంటర్‌ప్రెట్",
+  "synonyms": [
+   "explain",
+   "translate"
+  ],
+  "antonyms": [
+   "confuse",
+   "misjudge"
+  ],
+  "sentences": [
+   "Interpret the poem in your own words.",
+   "The guide interpreted the signs."
+  ],
+  "emoji": "🗣️",
+  "tip": "Interpret - to explain meaning.",
+  "level": 2
+ },
+ {
+  "word": "invest",
+  "pos": "Verb",
+  "ipa": "/ɪnˈvest/",
+  "easy": "in-VEST",
+  "meaning": "To put money or effort into something to make it grow.",
+  "telugu": "పెట్టుబడి పెట్టు",
+  "teluguSay": "ఇన్‌వెస్ట్",
+  "synonyms": [
+   "fund",
+   "commit"
+  ],
+  "antonyms": [
+   "withdraw"
+  ],
+  "sentences": [
+   "She invested her savings in a shop.",
+   "Invest time in your studies."
+  ],
+  "emoji": "📈",
+  "tip": "Invest - put in to grow.",
+  "level": 2
+ },
+ {
+  "word": "involve",
+  "pos": "Verb",
+  "ipa": "/ɪnˈvɒlv/",
+  "easy": "in-VOLV",
+  "meaning": "To include someone or something as a part.",
+  "telugu": "పాల్గొనేలా చేయు",
+  "teluguSay": "ఇన్‌వాల్వ్",
+  "synonyms": [
+   "include",
+   "entail"
+  ],
+  "antonyms": [
+   "exclude"
+  ],
+  "sentences": [
+   "The project involves the whole class.",
+   "Cooking involves many steps."
+  ],
+  "emoji": "🧩",
+  "tip": "Involve - to take part in.",
+  "level": 2
+ },
+ {
+  "word": "issue",
+  "pos": "Noun",
+  "ipa": "/ˈɪʃ.uː/",
+  "easy": "ISH-oo",
+  "meaning": "An important topic or problem to discuss.",
+  "telugu": "సమస్య",
+  "teluguSay": "ఇష్యూ",
+  "synonyms": [
+   "problem",
+   "topic"
+  ],
+  "antonyms": [
+   "answer",
+   "resolve"
+  ],
+  "sentences": [
+   "Water is an important issue in our village.",
+   "Let us discuss this issue today."
+  ],
+  "emoji": "📰",
+  "tip": "Issue - a topic or problem.",
+  "level": 2
+ },
+ {
+  "word": "joint",
+  "pos": "Adjective",
+  "ipa": "/dʒɔɪnt/",
+  "easy": "JOYNT",
+  "meaning": "Shared by two or more people.",
+  "telugu": "ఉమ్మడి",
+  "teluguSay": "జాయింట్",
+  "synonyms": [
+   "shared",
+   "combined"
+  ],
+  "antonyms": [
+   "separate"
+  ],
+  "sentences": [
+   "We made a joint decision.",
+   "The two friends had a joint project."
+  ],
+  "emoji": "🤝",
+  "tip": "Joint - shared.",
+  "level": 2
+ },
+ {
+  "word": "justify",
+  "pos": "Verb",
+  "ipa": "/ˈdʒʌs.tɪ.faɪ/",
+  "easy": "JUS-tih-fy",
+  "meaning": "To show that something is right or fair.",
+  "telugu": "సమర్థించు",
+  "teluguSay": "జస్టిఫై",
+  "synonyms": [
+   "defend",
+   "explain"
+  ],
+  "antonyms": [
+   "blame",
+   "accuse"
+  ],
+  "sentences": [
+   "Can you justify your answer?",
+   "Please justify your choice with reasons."
+  ],
+  "emoji": "⚖️",
+  "tip": "Justify - to show it is right.",
+  "level": 2
+ },
+ {
+  "word": "label",
+  "pos": "Noun",
+  "ipa": "/ˈleɪ.bəl/",
+  "easy": "LAY-bul",
+  "meaning": "A piece of paper or tag that gives information.",
+  "telugu": "లేబుల్",
+  "teluguSay": "లేబుల్",
+  "synonyms": [
+   "tag",
+   "sticker"
+  ],
+  "antonyms": [
+   "blank",
+   "unmarked"
+  ],
+  "sentences": [
+   "Read the label on the medicine box.",
+   "The jar has a red label."
+  ],
+  "emoji": "🏷️",
+  "tip": "Label - a tag.",
+  "level": 2
+ },
+ {
+  "word": "labour",
+  "pos": "Noun",
+  "ipa": "/ˈleɪ.bər/",
+  "easy": "LAY-ber",
+  "meaning": "Hard work, especially physical work.",
+  "telugu": "శ్రమ",
+  "teluguSay": "లేబర్",
+  "synonyms": [
+   "work",
+   "toil"
+  ],
+  "antonyms": [
+   "rest"
+  ],
+  "sentences": [
+   "The farmers' labour gives us food.",
+   "Building the bridge took much labour."
+  ],
+  "emoji": "🛠️",
+  "tip": "Labour - hard work.",
+  "level": 2
+ },
+ {
+  "word": "lecture",
+  "pos": "Noun",
+  "ipa": "/ˈlek.tʃər/",
+  "easy": "LEK-cher",
+  "meaning": "A talk given to teach people about a subject.",
+  "telugu": "ఉపన్యాసం",
+  "teluguSay": "లెక్చర్",
+  "synonyms": [
+   "talk",
+   "lesson"
+  ],
+  "antonyms": [
+   "discussion",
+   "silence"
+  ],
+  "sentences": [
+   "The professor gave a lecture on water.",
+   "We attended a science lecture."
+  ],
+  "emoji": "🎓",
+  "tip": "Lecture - a teaching talk.",
+  "level": 2
+ },
+ {
+  "word": "legal",
+  "pos": "Adjective",
+  "ipa": "/ˈliː.ɡəl/",
+  "easy": "LEE-gul",
+  "meaning": "Allowed by the law.",
+  "telugu": "చట్టబద్ధమైన",
+  "teluguSay": "లీగల్",
+  "synonyms": [
+   "lawful",
+   "permitted"
+  ],
+  "antonyms": [
+   "illegal"
+  ],
+  "sentences": [
+   "It is legal to ride a bicycle here.",
+   "The contract is legal."
+  ],
+  "emoji": "⚖️",
+  "tip": "Legal - allowed by law.",
+  "level": 2
+ },
+ {
+  "word": "locate",
+  "pos": "Verb",
+  "ipa": "/ləʊˈkeɪt/",
+  "easy": "loh-KAYT",
+  "meaning": "To find where something is.",
+  "telugu": "కనుగొను",
+  "teluguSay": "లొకేట్",
+  "synonyms": [
+   "find",
+   "place"
+  ],
+  "antonyms": [
+   "lose"
+  ],
+  "sentences": [
+   "Can you locate India on the map?",
+   "Locate the nearest bus stop."
+  ],
+  "emoji": "📍",
+  "tip": "Locate - to find a place.",
+  "level": 2
+ },
+ {
+  "word": "manage",
+  "pos": "Verb",
+  "ipa": "/ˈmæn.ɪdʒ/",
+  "easy": "MAN-ij",
+  "meaning": "To be in charge, or to succeed in doing something.",
+  "telugu": "నిర్వహించు",
+  "teluguSay": "మేనేజ్",
+  "synonyms": [
+   "run",
+   "handle"
+  ],
+  "antonyms": [
+   "fail"
+  ],
+  "sentences": [
+   "She manages the school library.",
+   "I managed to finish the task."
+  ],
+  "emoji": "📋",
+  "tip": "Manage - to be in charge.",
+  "level": 2
+ },
+ {
+  "word": "manner",
+  "pos": "Noun",
+  "ipa": "/ˈmæn.ər/",
+  "easy": "MAN-er",
+  "meaning": "The way in which something is done.",
+  "telugu": "విధానం",
+  "teluguSay": "మేనర్",
+  "synonyms": [
+   "way",
+   "style"
+  ],
+  "antonyms": [
+   "rudeness",
+   "roughness"
+  ],
+  "sentences": [
+   "She spoke in a polite manner.",
+   "He eats in a quiet manner."
+  ],
+  "emoji": "🙇‍♀️",
+  "tip": "Manner - a way of acting.",
+  "level": 2
+ },
+ {
+  "word": "manual",
+  "pos": "Noun",
+  "ipa": "/ˈmæn.ju.əl/",
+  "easy": "MAN-yoo-ul",
+  "meaning": "A book that explains how to use something.",
+  "telugu": "మార్గదర్శిని",
+  "teluguSay": "మాన్యువల్",
+  "synonyms": [
+   "guide",
+   "handbook"
+  ],
+  "antonyms": [
+   "automatic",
+   "machine"
+  ],
+  "sentences": [
+   "Read the manual before using the machine.",
+   "The manual shows how to set up the printer."
+  ],
+  "emoji": "📖",
+  "tip": "Manual - a guide book.",
+  "level": 2
+ },
+ {
+  "word": "mechanism",
+  "pos": "Noun",
+  "ipa": "/ˈmek.ə.nɪ.zəm/",
+  "easy": "MEK-uh-niz-um",
+  "meaning": "A set of parts that work together to do a job.",
+  "telugu": "యంత్రాంగం",
+  "teluguSay": "మెకానిజం",
+  "synonyms": [
+   "machine",
+   "device"
+  ],
+  "antonyms": [
+   "manual",
+   "hand"
+  ],
+  "sentences": [
+   "A clock has a mechanism inside.",
+   "The lock has a simple mechanism."
+  ],
+  "emoji": "⚙️",
+  "tip": "Mechanism - parts working together.",
+  "level": 2
+ },
+ {
+  "word": "medium",
+  "pos": "Noun",
+  "ipa": "/ˈmiː.di.əm/",
+  "easy": "MEE-dee-um",
+  "meaning": "A way of passing information, or the middle size.",
+  "telugu": "మాధ్యమం",
+  "teluguSay": "మీడియం",
+  "synonyms": [
+   "means",
+   "channel"
+  ],
+  "antonyms": [
+   "extreme",
+   "large"
+  ],
+  "sentences": [
+   "Television is a medium of news.",
+   "Choose a medium size shirt."
+  ],
+  "emoji": "📻",
+  "tip": "Medium - a way or middle size.",
+  "level": 2
+ },
+ {
+  "word": "mental",
+  "pos": "Adjective",
+  "ipa": "/ˈmen.təl/",
+  "easy": "MEN-tul",
+  "meaning": "Relating to the mind and thinking.",
+  "telugu": "మానసిక",
+  "teluguSay": "మెంటల్",
+  "synonyms": [
+   "intellectual",
+   "cerebral"
+  ],
+  "antonyms": [
+   "physical"
+  ],
+  "sentences": [
+   "Mental maths is fast in the head.",
+   "Puzzles give mental exercise."
+  ],
+  "emoji": "🧠",
+  "tip": "Mental - in the mind.",
+  "level": 2
+ },
+ {
+  "word": "method",
+  "pos": "Noun",
+  "ipa": "/ˈmeθ.əd/",
+  "easy": "METH-ud",
+  "meaning": "A way of doing something.",
+  "telugu": "పద్ధతి",
+  "teluguSay": "మెథడ్",
+  "synonyms": [
+   "way",
+   "system"
+  ],
+  "antonyms": [
+   "chaos",
+   "accident"
+  ],
+  "sentences": [
+   "Our method of planting is simple.",
+   "Try a new method to solve the sum."
+  ],
+  "emoji": "🛠️",
+  "tip": "Method - a way to do it.",
+  "level": 2
+ },
+ {
+  "word": "minor",
+  "pos": "Adjective",
+  "ipa": "/ˈmaɪ.nər/",
+  "easy": "MY-ner",
+  "meaning": "Small, less important.",
+  "telugu": "చిన్న",
+  "teluguSay": "మైనర్",
+  "synonyms": [
+   "small",
+   "slight"
+  ],
+  "antonyms": [
+   "major"
+  ],
+  "sentences": [
+   "It was a minor problem.",
+   "He had a minor cut on his hand."
+  ],
+  "emoji": "🔹",
+  "tip": "Minor - small.",
+  "level": 2
+ },
+ {
+  "word": "mission",
+  "pos": "Noun",
+  "ipa": "/ˈmɪʃ.ən/",
+  "easy": "MISH-un",
+  "meaning": "An important task or journey.",
+  "telugu": "కర్తవ్యం",
+  "teluguSay": "మిషన్",
+  "synonyms": [
+   "task",
+   "assignment"
+  ],
+  "antonyms": [
+   "leisure",
+   "holiday"
+  ],
+  "sentences": [
+   "The team's mission was to save the forest.",
+   "The mission to the moon was a success."
+  ],
+  "emoji": "🚀",
+  "tip": "Mission - an important task.",
+  "level": 2
+ },
+ {
+  "word": "modify",
+  "pos": "Verb",
+  "ipa": "/ˈmɒd.ɪ.faɪ/",
+  "easy": "MOD-ih-fy",
+  "meaning": "To change something slightly to improve it.",
+  "telugu": "మార్పు చేయు",
+  "teluguSay": "మాడిఫై",
+  "synonyms": [
+   "change",
+   "adjust"
+  ],
+  "antonyms": [
+   "keep"
+  ],
+  "sentences": [
+   "We modified the recipe to make it sweeter.",
+   "Modify your plan if needed."
+  ],
+  "emoji": "✏️",
+  "tip": "Modify - to change a bit.",
+  "level": 2
+ },
+ {
+  "word": "monitor",
+  "pos": "Verb",
+  "ipa": "/ˈmɒn.ɪ.tər/",
+  "easy": "MON-ih-ter",
+  "meaning": "To watch and check something over time.",
+  "telugu": "గమనించు",
+  "teluguSay": "మానిటర్",
+  "synonyms": [
+   "watch",
+   "observe"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "The nurse monitors the baby's health.",
+   "Monitor your progress each week."
+  ],
+  "emoji": "📊",
+  "tip": "Monitor - to watch closely.",
+  "level": 2
+ },
+ {
+  "word": "moral",
+  "pos": "Adjective",
+  "ipa": "/ˈmɒr.əl/",
+  "easy": "MOR-ul",
+  "meaning": "Relating to what is right and wrong.",
+  "telugu": "నైతిక",
+  "teluguSay": "మోరల్",
+  "synonyms": [
+   "ethical",
+   "righteous"
+  ],
+  "antonyms": [
+   "immoral"
+  ],
+  "sentences": [
+   "A moral story teaches kindness.",
+   "It is a moral duty to help others."
+  ],
+  "emoji": "🌟",
+  "tip": "Moral - about right and wrong.",
+  "level": 2
+ },
+ {
+  "word": "mount",
+  "pos": "Verb",
+  "ipa": "/maʊnt/",
+  "easy": "MOWNT",
+  "meaning": "To climb up, or to set up something.",
+  "telugu": "ఎక్కు",
+  "teluguSay": "మౌంట్",
+  "synonyms": [
+   "climb",
+   "ascend"
+  ],
+  "antonyms": [
+   "descend"
+  ],
+  "sentences": [
+   "We mount the stairs to the top floor.",
+   "They mounted the picture on the wall."
+  ],
+  "emoji": "🪜",
+  "tip": "Mount - to climb up.",
+  "level": 2
+ },
+ {
+  "word": "multiply",
+  "pos": "Verb",
+  "ipa": "/ˈmʌl.tɪ.plaɪ/",
+  "easy": "MUL-tih-ply",
+  "meaning": "To find the product of numbers, or to increase a lot.",
+  "telugu": "గుణించు",
+  "teluguSay": "మల్టిప్లై",
+  "synonyms": [
+   "increase",
+   "grow"
+  ],
+  "antonyms": [
+   "divide"
+  ],
+  "sentences": [
+   "Multiply 3 by 4 to get 12.",
+   "Bacteria can multiply quickly."
+  ],
+  "emoji": "✖️",
+  "tip": "Multiply - to times.",
+  "level": 2
+ },
+ {
+  "word": "navigate",
+  "pos": "Verb",
+  "ipa": "/ˈnæv.ɪ.ɡeɪt/",
+  "easy": "NAV-ih-gayt",
+  "meaning": "To find or follow a route on land, sea or air.",
+  "telugu": "మార్గం కనుగొను",
+  "teluguSay": "నావిగేట్",
+  "synonyms": [
+   "steer",
+   "guide"
+  ],
+  "antonyms": [
+   "drift",
+   "wander"
+  ],
+  "sentences": [
+   "The captain navigated the ship through the storm.",
+   "Use the map to navigate the city."
+  ],
+  "emoji": "🧭",
+  "tip": "Navigate - find your way.",
+  "level": 2
+ },
+ {
+  "word": "neglect",
+  "pos": "Verb",
+  "ipa": "/nɪˈɡlekt/",
+  "easy": "nih-GLEKT",
+  "meaning": "To fail to take care of something.",
+  "telugu": "నిర్లక్ష్యం చేయు",
+  "teluguSay": "నెగ్లెక్ట్",
+  "synonyms": [
+   "ignore",
+   "overlook"
+  ],
+  "antonyms": [
+   "care"
+  ],
+  "sentences": [
+   "Do not neglect your teeth.",
+   "The plant was neglected and died."
+  ],
+  "emoji": "🥀",
+  "tip": "Neglect - not caring enough.",
+  "level": 2
+ },
+ {
+  "word": "neutral",
+  "pos": "Adjective",
+  "ipa": "/ˈnjuː.trəl/",
+  "easy": "NOO-trul",
+  "meaning": "Not taking sides in an argument.",
+  "telugu": "తటస్థ",
+  "teluguSay": "న్యూట్రల్",
+  "synonyms": [
+   "impartial",
+   "unbiased"
+  ],
+  "antonyms": [
+   "biased"
+  ],
+  "sentences": [
+   "The judge stayed neutral during the game.",
+   "Choose a neutral colour for the wall."
+  ],
+  "emoji": "⚪",
+  "tip": "Neutral - not on any side.",
+  "level": 2
+ },
+ {
+  "word": "nutrient",
+  "pos": "Noun",
+  "ipa": "/ˈnjuː.tri.ənt/",
+  "easy": "NOO-tree-unt",
+  "meaning": "A substance that a living thing needs to grow.",
+  "telugu": "పోషకం",
+  "teluguSay": "న్యూట్రియంట్",
+  "synonyms": [
+   "nourishment",
+   "nutriment"
+  ],
+  "antonyms": [
+   "poison",
+   "toxin"
+  ],
+  "sentences": [
+   "Fruits give us many nutrients.",
+   "Plants take nutrients from the soil."
+  ],
+  "emoji": "🥦",
+  "tip": "Nutrient - food for growth.",
+  "level": 2
+ },
+ {
+  "word": "objective",
+  "pos": "Noun",
+  "ipa": "/əbˈdʒek.tɪv/",
+  "easy": "ub-JEK-tiv",
+  "meaning": "A goal or purpose you want to reach.",
+  "telugu": "లక్ష్యం",
+  "teluguSay": "ఆబ్జెక్టివ్",
+  "synonyms": [
+   "goal",
+   "aim"
+  ],
+  "antonyms": [
+   "subjective",
+   "personal"
+  ],
+  "sentences": [
+   "Our objective is to clean the park.",
+   "The objective of the lesson is to learn fractions."
+  ],
+  "emoji": "🎯",
+  "tip": "Objective - the goal.",
+  "level": 2
+ },
+ {
+  "word": "obtain",
+  "pos": "Verb",
+  "ipa": "/əbˈteɪn/",
+  "easy": "ub-TAYN",
+  "meaning": "To get something through effort.",
+  "telugu": "పొందు",
+  "teluguSay": "ఆబ్టెయిన్",
+  "synonyms": [
+   "get",
+   "acquire"
+  ],
+  "antonyms": [
+   "lose"
+  ],
+  "sentences": [
+   "You can obtain a library card at the desk.",
+   "She obtained a good grade."
+  ],
+  "emoji": "📥",
+  "tip": "Obtain - to get.",
+  "level": 2
+ },
+ {
+  "word": "occasion",
+  "pos": "Noun",
+  "ipa": "/əˈkeɪ.ʒən/",
+  "easy": "uh-KAY-zhun",
+  "meaning": "A special time or event.",
+  "telugu": "సందర్భం",
+  "teluguSay": "ఆకేషన్",
+  "synonyms": [
+   "event",
+   "time"
+  ],
+  "antonyms": [
+   "routine",
+   "everyday"
+  ],
+  "sentences": [
+   "Diwali is a special occasion for families.",
+   "Wear your best clothes for the occasion."
+  ],
+  "emoji": "🎉",
+  "tip": "Occasion - a special time.",
+  "level": 2
+ },
+ {
+  "word": "occupy",
+  "pos": "Verb",
+  "ipa": "/ˈɒk.jʊ.paɪ/",
+  "easy": "OK-yoo-py",
+  "meaning": "To fill a space or keep someone busy.",
+  "telugu": "ఆక్రమించు",
+  "teluguSay": "ఆక్యుపై",
+  "synonyms": [
+   "fill",
+   "take up"
+  ],
+  "antonyms": [
+   "vacate"
+  ],
+  "sentences": [
+   "The family occupies the top floor.",
+   "Games occupy my free time."
+  ],
+  "emoji": "🏠",
+  "tip": "Occupy - to fill.",
+  "level": 2
+ },
+ {
+  "word": "occur",
+  "pos": "Verb",
+  "ipa": "/əˈkɜːr/",
+  "easy": "uh-KUR",
+  "meaning": "To happen.",
+  "telugu": "జరుగు",
+  "teluguSay": "ఆక్యూర్",
+  "synonyms": [
+   "happen",
+   "take place"
+  ],
+  "antonyms": [
+   "vanish",
+   "stop"
+  ],
+  "sentences": [
+   "The storm occurred during the night.",
+   "Accidents can occur when we are careless."
+  ],
+  "emoji": "⚡",
+  "tip": "Occur - to happen.",
+  "level": 2
+ },
+ {
+  "word": "offend",
+  "pos": "Verb",
+  "ipa": "/əˈfend/",
+  "easy": "uh-FEND",
+  "meaning": "To hurt someone's feelings or break a rule.",
+  "telugu": "నొప్పించు",
+  "teluguSay": "ఆఫెండ్",
+  "synonyms": [
+   "insult",
+   "upset"
+  ],
+  "antonyms": [
+   "please"
+  ],
+  "sentences": [
+   "Please do not offend your friends with rude words.",
+   "The joke offended some people."
+  ],
+  "emoji": "😔",
+  "tip": "Offend - to hurt feelings.",
+  "level": 2
+ },
+ {
+  "word": "operate",
+  "pos": "Verb",
+  "ipa": "/ˈɒp.ər.eɪt/",
+  "easy": "OP-uh-rayt",
+  "meaning": "To work or run a machine, or to cut in a surgery.",
+  "telugu": "నడుపు",
+  "teluguSay": "ఆపరేట్",
+  "synonyms": [
+   "run",
+   "work"
+  ],
+  "antonyms": [
+   "stop",
+   "halt"
+  ],
+  "sentences": [
+   "Operate the fan with this switch.",
+   "The doctor will operate on the patient."
+  ],
+  "emoji": "🎛️",
+  "tip": "Operate - to run.",
+  "level": 2
+ },
+ {
+  "word": "oppose",
+  "pos": "Verb",
+  "ipa": "/əˈpəʊz/",
+  "easy": "uh-POHZ",
+  "meaning": "To disagree with or fight against something.",
+  "telugu": "వ్యతిరేకించు",
+  "teluguSay": "ఆపోజ్",
+  "synonyms": [
+   "resist",
+   "contest"
+  ],
+  "antonyms": [
+   "support"
+  ],
+  "sentences": [
+   "Many people opposed the new rule.",
+   "I oppose the idea of cutting trees."
+  ],
+  "emoji": "🚫",
+  "tip": "Oppose - to go against.",
+  "level": 2
+ },
+ {
+  "word": "option",
+  "pos": "Noun",
+  "ipa": "/ˈɒp.ʃən/",
+  "easy": "OP-shun",
+  "meaning": "A choice that you can make.",
+  "telugu": "ఎంపిక",
+  "teluguSay": "ఆప్షన్",
+  "synonyms": [
+   "choice",
+   "alternative"
+  ],
+  "antonyms": [
+   "requirement",
+   "must"
+  ],
+  "sentences": [
+   "You have two options for lunch.",
+   "Pick the best option for you."
+  ],
+  "emoji": "🔘",
+  "tip": "Option - a choice.",
+  "level": 2
+ },
+ {
+  "word": "origin",
+  "pos": "Noun",
+  "ipa": "/ˈɒr.ɪ.dʒɪn/",
+  "easy": "OR-ih-jin",
+  "meaning": "The place or point from which something begins.",
+  "telugu": "మూలం",
+  "teluguSay": "ఆరిజిన్",
+  "synonyms": [
+   "source",
+   "beginning"
+  ],
+  "antonyms": [
+   "end"
+  ],
+  "sentences": [
+   "The origin of the river is in the hills.",
+   "The word has an Indian origin."
+  ],
+  "emoji": "🌄",
+  "tip": "Origin - where it begins.",
+  "level": 2
+ },
+ {
+  "word": "outcome",
+  "pos": "Noun",
+  "ipa": "/ˈaʊt.kʌm/",
+  "easy": "OWT-kum",
+  "meaning": "The result of an action or event.",
+  "telugu": "ఫలితం",
+  "teluguSay": "ఔట్‌కమ్",
+  "synonyms": [
+   "result",
+   "consequence"
+  ],
+  "antonyms": [
+   "cause"
+  ],
+  "sentences": [
+   "The outcome of the match was a draw.",
+   "We are happy with the outcome."
+  ],
+  "emoji": "🏁",
+  "tip": "Outcome - the result.",
+  "level": 2
+ },
+ {
+  "word": "overcome",
+  "pos": "Verb",
+  "ipa": "/ˌəʊ.vəˈkʌm/",
+  "easy": "oh-ver-KUM",
+  "meaning": "To succeed in dealing with a problem.",
+  "telugu": "అధిగమించు",
+  "teluguSay": "ఓవర్‌కమ్",
+  "synonyms": [
+   "conquer",
+   "beat"
+  ],
+  "antonyms": [
+   "surrender"
+  ],
+  "sentences": [
+   "She overcame her fear of water.",
+   "We can overcome any challenge."
+  ],
+  "emoji": "💪",
+  "tip": "Overcome - to win over a problem.",
+  "level": 2
+ },
+ {
+  "word": "overlook",
+  "pos": "Verb",
+  "ipa": "/ˌəʊ.vəˈlʊk/",
+  "easy": "oh-ver-LUK",
+  "meaning": "To fail to notice, or to look over from above.",
+  "telugu": "విస్మరించు",
+  "teluguSay": "ఓవర్‌లుక్",
+  "synonyms": [
+   "miss",
+   "ignore"
+  ],
+  "antonyms": [
+   "notice"
+  ],
+  "sentences": [
+   "I overlooked the typing mistake.",
+   "The hill overlooks the village."
+  ],
+  "emoji": "👁️",
+  "tip": "Overlook - to miss.",
+  "level": 2
+ },
+ {
+  "word": "pattern",
+  "pos": "Noun",
+  "ipa": "/ˈpæt.ən/",
+  "easy": "PAT-un",
+  "meaning": "A repeated design or arrangement.",
+  "telugu": "నమూనా",
+  "teluguSay": "ప్యాటర్న్",
+  "synonyms": [
+   "design",
+   "motif"
+  ],
+  "antonyms": [
+   "randomness",
+   "chaos"
+  ],
+  "sentences": [
+   "The dress has a flower pattern.",
+   "Find the pattern in the numbers."
+  ],
+  "emoji": "🔷",
+  "tip": "Pattern - a repeating design.",
+  "level": 2
+ },
+ {
+  "word": "pause",
+  "pos": "Noun",
+  "ipa": "/pɔːz/",
+  "easy": "PAWZ",
+  "meaning": "A short stop before continuing.",
+  "telugu": "విరామం",
+  "teluguSay": "పాజ్",
+  "synonyms": [
+   "break",
+   "rest"
+  ],
+  "antonyms": [
+   "continue",
+   "proceed"
+  ],
+  "sentences": [
+   "Take a short pause before you answer.",
+   "There was a pause in the music."
+  ],
+  "emoji": "⏸️",
+  "tip": "Pause - a short stop.",
+  "level": 2
+ },
+ {
+  "word": "penalty",
+  "pos": "Noun",
+  "ipa": "/ˈpen.əl.ti/",
+  "easy": "PEN-ul-tee",
+  "meaning": "A punishment for breaking a rule.",
+  "telugu": "శిక్ష",
+  "teluguSay": "పెనాల్టీ",
+  "synonyms": [
+   "fine",
+   "punishment"
+  ],
+  "antonyms": [
+   "reward"
+  ],
+  "sentences": [
+   "The player got a penalty for the foul.",
+   "The library charges a penalty for late books."
+  ],
+  "emoji": "🚩",
+  "tip": "Penalty - a punishment.",
+  "level": 2
+ },
+ {
+  "word": "perform",
+  "pos": "Verb",
+  "ipa": "/pəˈfɔːm/",
+  "easy": "per-FORM",
+  "meaning": "To do an action, or act in front of others.",
+  "telugu": "ప్రదర్శించు",
+  "teluguSay": "పెర్ఫామ్",
+  "synonyms": [
+   "act",
+   "execute"
+  ],
+  "antonyms": [
+   "fail",
+   "neglect"
+  ],
+  "sentences": [
+   "The children performed a dance on stage.",
+   "Perform the experiment carefully."
+  ],
+  "emoji": "🎭",
+  "tip": "Perform - to do.",
+  "level": 2
+ },
+ {
+  "word": "permit",
+  "pos": "Verb",
+  "ipa": "/pəˈmɪt/",
+  "easy": "per-MIT",
+  "meaning": "To allow something to happen.",
+  "telugu": "అనుమతించు",
+  "teluguSay": "పర్మిట్",
+  "synonyms": [
+   "allow",
+   "let"
+  ],
+  "antonyms": [
+   "forbid"
+  ],
+  "sentences": [
+   "The guard does not permit visitors inside.",
+   "Parents permit us to go to the fair."
+  ],
+  "emoji": "✅",
+  "tip": "Permit - to allow.",
+  "level": 2
+ },
+ {
+  "word": "persist",
+  "pos": "Verb",
+  "ipa": "/pəˈsɪst/",
+  "easy": "per-SIST",
+  "meaning": "To keep going in spite of difficulty.",
+  "telugu": "పట్టుదలగా ఉండు",
+  "teluguSay": "పర్సిస్ట్",
+  "synonyms": [
+   "continue",
+   "endure"
+  ],
+  "antonyms": [
+   "quit"
+  ],
+  "sentences": [
+   "Persist with your practice and you will improve.",
+   "The rain persisted all day."
+  ],
+  "emoji": "🏃",
+  "tip": "Persist - to keep trying.",
+  "level": 2
+ },
+ {
+  "word": "phenomenon",
+  "pos": "Noun",
+  "ipa": "/fəˈnɒm.ɪ.nən/",
+  "easy": "fih-NOM-ih-nun",
+  "meaning": "A thing that can be seen or noticed, especially something unusual.",
+  "telugu": "దృగ్విషయం",
+  "teluguSay": "ఫెనామినన్",
+  "synonyms": [
+   "event",
+   "occurrence"
+  ],
+  "antonyms": [
+   "ordinary",
+   "usual"
+  ],
+  "sentences": [
+   "A rainbow is a beautiful phenomenon.",
+   "Earthquakes are a natural phenomenon."
+  ],
+  "emoji": "🌈",
+  "tip": "Phenomenon - a noticeable happening.",
+  "level": 2
+ },
+ {
+  "word": "policy",
+  "pos": "Noun",
+  "ipa": "/ˈpɒl.ə.si/",
+  "easy": "POL-ih-see",
+  "meaning": "A plan or set of rules that an organisation follows.",
+  "telugu": "విధానం",
+  "teluguSay": "పాలసీ",
+  "synonyms": [
+   "plan",
+   "rule"
+  ],
+  "antonyms": [
+   "chaos",
+   "disorder"
+  ],
+  "sentences": [
+   "The school has a new policy on uniforms.",
+   "Our policy is to help each other."
+  ],
+  "emoji": "📜",
+  "tip": "Policy - a set of rules.",
+  "level": 2
+ },
+ {
+  "word": "portion",
+  "pos": "Noun",
+  "ipa": "/ˈpɔː.ʃən/",
+  "easy": "POR-shun",
+  "meaning": "A part or share of something.",
+  "telugu": "భాగం",
+  "teluguSay": "పోర్షన్",
+  "synonyms": [
+   "share",
+   "part"
+  ],
+  "antonyms": [
+   "whole"
+  ],
+  "sentences": [
+   "Give a small portion of food to each child.",
+   "I ate a portion of the cake."
+  ],
+  "emoji": "🍰",
+  "tip": "Portion - a share.",
+  "level": 2
+ },
+ {
+  "word": "possess",
+  "pos": "Verb",
+  "ipa": "/pəˈzes/",
+  "easy": "puh-ZES",
+  "meaning": "To own or have something.",
+  "telugu": "కలిగి ఉండు",
+  "teluguSay": "పొసెస్",
+  "synonyms": [
+   "own",
+   "hold"
+  ],
+  "antonyms": [
+   "lack"
+  ],
+  "sentences": [
+   "She possesses a sharp mind.",
+   "He possessed a red bicycle."
+  ],
+  "emoji": "🧑",
+  "tip": "Possess - to own.",
+  "level": 2
+ },
+ {
+  "word": "potential",
+  "pos": "Noun",
+  "ipa": "/pəˈten.ʃəl/",
+  "easy": "puh-TEN-shul",
+  "meaning": "The ability to become or do something in the future.",
+  "telugu": "సామర్థ్యం",
+  "teluguSay": "పొటెన్షియల్",
+  "synonyms": [
+   "capacity",
+   "promise"
+  ],
+  "antonyms": [
+   "actual",
+   "reality"
+  ],
+  "sentences": [
+   "Every child has great potential.",
+   "This plant has the potential to grow tall."
+  ],
+  "emoji": "🌟",
+  "tip": "Potential - the ability to grow.",
+  "level": 2
+ },
+ {
+  "word": "predict",
+  "pos": "Verb",
+  "ipa": "/prɪˈdɪkt/",
+  "easy": "prih-DIKT",
+  "meaning": "To say what will happen in the future.",
+  "telugu": "ఊహించు",
+  "teluguSay": "ప్రిడిక్ట్",
+  "synonyms": [
+   "forecast",
+   "foresee"
+  ],
+  "antonyms": [
+   "remember",
+   "recall"
+  ],
+  "sentences": [
+   "Can you predict the weather tomorrow?",
+   "Scientists predict the rain will stop."
+  ],
+  "emoji": "🔮",
+  "tip": "Predict - to guess the future.",
+  "level": 2
+ },
+ {
+  "word": "prefer",
+  "pos": "Verb",
+  "ipa": "/prɪˈfɜːr/",
+  "easy": "prih-FUR",
+  "meaning": "To like one thing more than another.",
+  "telugu": "ఇష్టపడు",
+  "teluguSay": "ప్రిఫర్",
+  "synonyms": [
+   "choose",
+   "favour"
+  ],
+  "antonyms": [
+   "dislike"
+  ],
+  "sentences": [
+   "I prefer tea to coffee.",
+   "Which game do you prefer?"
+  ],
+  "emoji": "👍",
+  "tip": "Prefer - to like better.",
+  "level": 2
+ },
+ {
+  "word": "prepare",
+  "pos": "Verb",
+  "ipa": "/prɪˈpeər/",
+  "easy": "prih-PAIR",
+  "meaning": "To get ready for something.",
+  "telugu": "సిద్ధం చేయు",
+  "teluguSay": "ప్రిపేర్",
+  "synonyms": [
+   "get ready",
+   "arrange"
+  ],
+  "antonyms": [
+   "neglect"
+  ],
+  "sentences": [
+   "Prepare your bag for school.",
+   "We prepare for the test every day."
+  ],
+  "emoji": "🧳",
+  "tip": "Prepare - to get ready.",
+  "level": 2
+ },
+ {
+  "word": "pressure",
+  "pos": "Noun",
+  "ipa": "/ˈpreʃ.ər/",
+  "easy": "PRESH-er",
+  "meaning": "A force that pushes against something.",
+  "telugu": "ఒత్తిడి",
+  "teluguSay": "ప్రెషర్",
+  "synonyms": [
+   "force",
+   "strain"
+  ],
+  "antonyms": [
+   "relief",
+   "ease"
+  ],
+  "sentences": [
+   "Air pressure keeps a balloon full.",
+   "Do not put too much pressure on yourself."
+  ],
+  "emoji": "🎈",
+  "tip": "Pressure - a push.",
+  "level": 2
+ },
+ {
+  "word": "presume",
+  "pos": "Verb",
+  "ipa": "/prɪˈzjuːm/",
+  "easy": "prih-ZYOOM",
+  "meaning": "To take something as true without proof.",
+  "telugu": "భావించు",
+  "teluguSay": "ప్రిజ్యూమ్",
+  "synonyms": [
+   "assume",
+   "suppose"
+  ],
+  "antonyms": [
+   "doubt",
+   "question"
+  ],
+  "sentences": [
+   "I presume you are hungry.",
+   "Do not presume the answer is wrong."
+  ],
+  "emoji": "🤔",
+  "tip": "Presume - to assume.",
+  "level": 2
+ },
+ {
+  "word": "previous",
+  "pos": "Adjective",
+  "ipa": "/ˈpriː.vi.əs/",
+  "easy": "PREE-vee-us",
+  "meaning": "Coming before in time.",
+  "telugu": "మునుపటి",
+  "teluguSay": "ప్రీవియస్",
+  "synonyms": [
+   "earlier",
+   "former"
+  ],
+  "antonyms": [
+   "next"
+  ],
+  "sentences": [
+   "In the previous lesson we learned fractions.",
+   "The previous year was dry."
+  ],
+  "emoji": "⏪",
+  "tip": "Previous - before.",
+  "level": 2
+ },
+ {
+  "word": "primary",
+  "pos": "Adjective",
+  "ipa": "/ˈpraɪ.mər.i/",
+  "easy": "PRY-mer-ee",
+  "meaning": "First in order or most important.",
+  "telugu": "ప్రాథమిక",
+  "teluguSay": "ప్రైమరీ",
+  "synonyms": [
+   "main",
+   "chief"
+  ],
+  "antonyms": [
+   "secondary"
+  ],
+  "sentences": [
+   "The primary colours are red, blue and yellow.",
+   "Our primary goal is health."
+  ],
+  "emoji": "🥇",
+  "tip": "Primary - the first or main.",
+  "level": 2
+ },
+ {
+  "word": "principle",
+  "pos": "Noun",
+  "ipa": "/ˈprɪn.sɪ.pəl/",
+  "easy": "PRIN-sih-pul",
+  "meaning": "A basic rule or belief that guides action.",
+  "telugu": "సూత్రం",
+  "teluguSay": "ప్రిన్సిపుల్",
+  "synonyms": [
+   "rule",
+   "belief"
+  ],
+  "antonyms": [
+   "exception",
+   "violation"
+  ],
+  "sentences": [
+   "Honesty is a good principle to follow.",
+   "The principle of the lever is simple."
+  ],
+  "emoji": "📐",
+  "tip": "Principle - a basic rule.",
+  "level": 2
+ },
+ {
+  "word": "priority",
+  "pos": "Noun",
+  "ipa": "/praɪˈɒr.ə.ti/",
+  "easy": "pry-OR-ih-tee",
+  "meaning": "Something that is more important than other things.",
+  "telugu": "ప్రాధాన్యత",
+  "teluguSay": "ప్రయారిటీ",
+  "synonyms": [
+   "importance",
+   "precedence"
+  ],
+  "antonyms": [
+   "unimportance",
+   "last"
+  ],
+  "sentences": [
+   "Safety is our first priority.",
+   "Homework is my priority today."
+  ],
+  "emoji": "🥇",
+  "tip": "Priority - the most important.",
+  "level": 2
+ },
+ {
+  "word": "proceed",
+  "pos": "Verb",
+  "ipa": "/prəˈsiːd/",
+  "easy": "pruh-SEED",
+  "meaning": "To go on or continue doing something.",
+  "telugu": "కొనసాగు",
+  "teluguSay": "ప్రొసీడ్",
+  "synonyms": [
+   "continue",
+   "advance"
+  ],
+  "antonyms": [
+   "stop"
+  ],
+  "sentences": [
+   "Please proceed to the hall.",
+   "We will proceed with the plan."
+  ],
+  "emoji": "➡️",
+  "tip": "Proceed - to go forward.",
+  "level": 2
+ },
+ {
+  "word": "process",
+  "pos": "Noun",
+  "ipa": "/ˈprəʊ.ses/",
+  "easy": "PROH-ses",
+  "meaning": "A series of steps that lead to a result.",
+  "telugu": "ప్రక్రియ",
+  "teluguSay": "ప్రాసెస్",
+  "synonyms": [
+   "method",
+   "procedure"
+  ],
+  "antonyms": [
+   "result",
+   "outcome"
+  ],
+  "sentences": [
+   "The process of making bread takes time.",
+   "Learning is a slow process."
+  ],
+  "emoji": "⚙️",
+  "tip": "Process - steps to a result.",
+  "level": 2
+ },
+ {
+  "word": "produce",
+  "pos": "Verb",
+  "ipa": "/prəˈdjuːs/",
+  "easy": "pruh-DYOOS",
+  "meaning": "To make or create something.",
+  "telugu": "ఉత్పత్తి చేయు",
+  "teluguSay": "ప్రొడ్యూస్",
+  "synonyms": [
+   "make",
+   "create"
+  ],
+  "antonyms": [
+   "consume"
+  ],
+  "sentences": [
+   "The farm produces milk and eggs.",
+   "Our class produced a short play."
+  ],
+  "emoji": "🏭",
+  "tip": "Produce - to make.",
+  "level": 2
+ },
+ {
+  "word": "profit",
+  "pos": "Noun",
+  "ipa": "/ˈprɒf.ɪt/",
+  "easy": "PROF-it",
+  "meaning": "The money left after paying the costs of selling.",
+  "telugu": "లాభం",
+  "teluguSay": "ప్రాఫిట్",
+  "synonyms": [
+   "gain",
+   "earnings"
+  ],
+  "antonyms": [
+   "loss"
+  ],
+  "sentences": [
+   "The shop made a good profit.",
+   "He used the profit to buy books."
+  ],
+  "emoji": "💰",
+  "tip": "Profit - money gained.",
+  "level": 2
+ },
+ {
+  "word": "prohibit",
+  "pos": "Verb",
+  "ipa": "/prəˈhɪb.ɪt/",
+  "easy": "pruh-HIB-it",
+  "meaning": "To say that something is not allowed.",
+  "telugu": "నిషేధించు",
+  "teluguSay": "ప్రోహిబిట్",
+  "synonyms": [
+   "ban",
+   "forbid"
+  ],
+  "antonyms": [
+   "allow",
+   "permit"
+  ],
+  "sentences": [
+   "The sign prohibits smoking.",
+   "School rules prohibit running in the hall."
+  ],
+  "emoji": "🚭",
+  "tip": "Prohibit - to ban.",
+  "level": 2
+ },
+ {
+  "word": "promote",
+  "pos": "Verb",
+  "ipa": "/prəˈməʊt/",
+  "easy": "pruh-MOHT",
+  "meaning": "To encourage something, or raise someone to a higher job.",
+  "telugu": "ప్రోత్సహించు",
+  "teluguSay": "ప్రమోట్",
+  "synonyms": [
+   "encourage",
+   "advance"
+  ],
+  "antonyms": [
+   "demote"
+  ],
+  "sentences": [
+   "We promote clean water in the village.",
+   "She was promoted to head girl."
+  ],
+  "emoji": "📣",
+  "tip": "Promote - to encourage.",
+  "level": 2
+ },
+ {
+  "word": "property",
+  "pos": "Noun",
+  "ipa": "/ˈprɒp.ə.ti/",
+  "easy": "PROP-er-tee",
+  "meaning": "Something that belongs to someone.",
+  "telugu": "ఆస్తి",
+  "teluguSay": "ప్రాపర్టీ",
+  "synonyms": [
+   "possession",
+   "belonging"
+  ],
+  "antonyms": [
+   "debt",
+   "liability"
+  ],
+  "sentences": [
+   "This land is my family's property.",
+   "Return the property to its owner."
+  ],
+  "emoji": "🏡",
+  "tip": "Property - what someone owns.",
+  "level": 2
+ },
+ {
+  "word": "propose",
+  "pos": "Verb",
+  "ipa": "/prəˈpəʊz/",
+  "easy": "pruh-POHZ",
+  "meaning": "To suggest an idea or plan for others to think about.",
+  "telugu": "ప్రతిపాదించు",
+  "teluguSay": "ప్రపోజ్",
+  "synonyms": [
+   "suggest",
+   "offer"
+  ],
+  "antonyms": [
+   "reject",
+   "withdraw"
+  ],
+  "sentences": [
+   "I propose a picnic on Sunday.",
+   "She proposed a new rule for the class."
+  ],
+  "emoji": "💡",
+  "tip": "Propose - to suggest.",
+  "level": 2
+ },
+ {
+  "word": "prospect",
+  "pos": "Noun",
+  "ipa": "/ˈprɒs.pekt/",
+  "easy": "PROS-pekt",
+  "meaning": "A chance of something good happening in the future.",
+  "telugu": "అవకాశం",
+  "teluguSay": "ప్రాస్పెక్ట్",
+  "synonyms": [
+   "chance",
+   "possibility"
+  ],
+  "antonyms": [
+   "past",
+   "history"
+  ],
+  "sentences": [
+   "There is a good prospect of rain today.",
+   "He has bright prospects in music."
+  ],
+  "emoji": "🌅",
+  "tip": "Prospect - a future chance.",
+  "level": 2
+ },
+ {
+  "word": "protest",
+  "pos": "Noun",
+  "ipa": "/ˈprəʊ.test/",
+  "easy": "PROH-test",
+  "meaning": "An action to show disagreement with something.",
+  "telugu": "నిరసన",
+  "teluguSay": "ప్రొటెస్ట్",
+  "synonyms": [
+   "objection",
+   "demonstration"
+  ],
+  "antonyms": [
+   "agreement",
+   "acceptance"
+  ],
+  "sentences": [
+   "People held a protest against pollution.",
+   "The students made a peaceful protest."
+  ],
+  "emoji": "🪧",
+  "tip": "Protest - a public objection.",
+  "level": 2
+ },
+ {
+  "word": "provide",
+  "pos": "Verb",
+  "ipa": "/prəˈvaɪd/",
+  "easy": "pruh-VYD",
+  "meaning": "To give or supply something needed.",
+  "telugu": "అందించు",
+  "teluguSay": "ప్రొవైడ్",
+  "synonyms": [
+   "supply",
+   "give"
+  ],
+  "antonyms": [
+   "withhold"
+  ],
+  "sentences": [
+   "The school provides lunch for all children.",
+   "Trees provide shade."
+  ],
+  "emoji": "🎁",
+  "tip": "Provide - to supply.",
+  "level": 2
+ },
+ {
+  "word": "publish",
+  "pos": "Verb",
+  "ipa": "/ˈpʌb.lɪʃ/",
+  "easy": "PUB-lish",
+  "meaning": "To print and make a book or magazine available.",
+  "telugu": "ప్రచురించు",
+  "teluguSay": "పబ్లిష్",
+  "synonyms": [
+   "print",
+   "issue"
+  ],
+  "antonyms": [
+   "hide",
+   "suppress"
+  ],
+  "sentences": [
+   "The writer will publish a new book.",
+   "Our class will publish a magazine."
+  ],
+  "emoji": "📰",
+  "tip": "Publish - to make public.",
+  "level": 2
+ },
+ {
+  "word": "pursue",
+  "pos": "Verb",
+  "ipa": "/pəˈsjuː/",
+  "easy": "per-SOO",
+  "meaning": "To follow or chase something to achieve it.",
+  "telugu": "అనుసరించు",
+  "teluguSay": "పర్స్యూ",
+  "synonyms": [
+   "follow",
+   "chase"
+  ],
+  "antonyms": [
+   "abandon"
+  ],
+  "sentences": [
+   "She pursues her dream of becoming a doctor.",
+   "The police pursued the car."
+  ],
+  "emoji": "🏃‍♀️",
+  "tip": "Pursue - to follow.",
+  "level": 2
+ },
+ {
+  "word": "quantity",
+  "pos": "Noun",
+  "ipa": "/ˈkwɒn.tɪ.ti/",
+  "easy": "KWON-tih-tee",
+  "meaning": "How much or how many of something.",
+  "telugu": "పరిమాణం",
+  "teluguSay": "క్వాంటిటీ",
+  "synonyms": [
+   "amount",
+   "number"
+  ],
+  "antonyms": [
+   "quality",
+   "lack"
+  ],
+  "sentences": [
+   "Measure the right quantity of flour.",
+   "A large quantity of rice was bought."
+  ],
+  "emoji": "⚖️",
+  "tip": "Quantity - how much.",
+  "level": 2
+ },
+ {
+  "word": "react",
+  "pos": "Verb",
+  "ipa": "/rɪˈækt/",
+  "easy": "ree-AKT",
+  "meaning": "To do or say something in response to something else.",
+  "telugu": "స్పందించు",
+  "teluguSay": "రియాక్ట్",
+  "synonyms": [
+   "respond",
+   "answer"
+  ],
+  "antonyms": [
+   "ignore",
+   "stay calm"
+  ],
+  "sentences": [
+   "She reacted quickly when the bell rang.",
+   "Acid can react with metal."
+  ],
+  "emoji": "⚡",
+  "tip": "React - to respond.",
+  "level": 2
+ },
+ {
+  "word": "recover",
+  "pos": "Verb",
+  "ipa": "/rɪˈkʌv.ər/",
+  "easy": "rih-KUV-er",
+  "meaning": "To get better after being ill or hurt.",
+  "telugu": "కోలుకో",
+  "teluguSay": "రికవర్",
+  "synonyms": [
+   "heal",
+   "improve"
+  ],
+  "antonyms": [
+   "relapse"
+  ],
+  "sentences": [
+   "He is recovering from the fever.",
+   "It took her a week to recover."
+  ],
+  "emoji": "🩹",
+  "tip": "Recover - to get well.",
+  "level": 2
+ },
+ {
+  "word": "reduce",
+  "pos": "Verb",
+  "ipa": "/rɪˈdjuːs/",
+  "easy": "rih-DYOOS",
+  "meaning": "To make something smaller or less.",
+  "telugu": "తగ్గించు",
+  "teluguSay": "రిడ్యూస్",
+  "synonyms": [
+   "lessen",
+   "cut"
+  ],
+  "antonyms": [
+   "increase"
+  ],
+  "sentences": [
+   "We should reduce waste by using less plastic.",
+   "Reduce your speed near the school."
+  ],
+  "emoji": "📉",
+  "tip": "Reduce - to make less.",
+  "level": 2
+ },
+ {
+  "word": "refer",
+  "pos": "Verb",
+  "ipa": "/rɪˈfɜːr/",
+  "easy": "rih-FUR",
+  "meaning": "To mention something, or to send someone to a source.",
+  "telugu": "సూచించు",
+  "teluguSay": "రిఫర్",
+  "synonyms": [
+   "mention",
+   "cite"
+  ],
+  "antonyms": [
+   "ignore",
+   "avoid"
+  ],
+  "sentences": [
+   "Please refer to page ten.",
+   "The doctor referred me to a specialist."
+  ],
+  "emoji": "📖",
+  "tip": "Refer - to point to.",
+  "level": 2
+ },
+ {
+  "word": "reflect",
+  "pos": "Verb",
+  "ipa": "/rɪˈflekt/",
+  "easy": "rih-FLEKT",
+  "meaning": "To send back light, sound or heat, or think carefully.",
+  "telugu": "ప్రతిబింబించు",
+  "teluguSay": "రిఫ్లెక్ట్",
+  "synonyms": [
+   "mirror",
+   "think"
+  ],
+  "antonyms": [
+   "ignore",
+   "absorb"
+  ],
+  "sentences": [
+   "The lake reflected the mountains.",
+   "Take time to reflect on what you learned."
+  ],
+  "emoji": "🪞",
+  "tip": "Reflect - to mirror or think.",
+  "level": 2
+ },
+ {
+  "word": "reform",
+  "pos": "Verb",
+  "ipa": "/rɪˈfɔːm/",
+  "easy": "rih-FORM",
+  "meaning": "To change something to make it better.",
+  "telugu": "సంస్కరించు",
+  "teluguSay": "రిఫార్మ్",
+  "synonyms": [
+   "improve",
+   "revise"
+  ],
+  "antonyms": [
+   "worsen"
+  ],
+  "sentences": [
+   "The school reformed its lunch menu.",
+   "We must reform the old rules."
+  ],
+  "emoji": "🔧",
+  "tip": "Reform - to make better.",
+  "level": 2
+ },
+ {
+  "word": "regard",
+  "pos": "Verb",
+  "ipa": "/rɪˈɡɑːd/",
+  "easy": "rih-GARD",
+  "meaning": "To think of someone or something in a certain way.",
+  "telugu": "భావించు",
+  "teluguSay": "రిగార్డ్",
+  "synonyms": [
+   "consider",
+   "respect"
+  ],
+  "antonyms": [
+   "disregard"
+  ],
+  "sentences": [
+   "I regard my teacher as a friend.",
+   "Many people regard honesty as very important."
+  ],
+  "emoji": "🙏",
+  "tip": "Regard - to consider.",
+  "level": 2
+ },
+ {
+  "word": "region",
+  "pos": "Noun",
+  "ipa": "/ˈriː.dʒən/",
+  "easy": "REE-jun",
+  "meaning": "A large area of land with some shared features.",
+  "telugu": "ప్రాంతం",
+  "teluguSay": "రీజియన్",
+  "synonyms": [
+   "area",
+   "zone"
+  ],
+  "antonyms": [
+   "centre",
+   "core"
+  ],
+  "sentences": [
+   "The hill region is cool in summer.",
+   "Rice grows well in this region."
+  ],
+  "emoji": "🗺️",
+  "tip": "Region - a large area.",
+  "level": 2
+ },
+ {
+  "word": "register",
+  "pos": "Verb",
+  "ipa": "/ˈredʒ.ɪ.stər/",
+  "easy": "REJ-ih-ster",
+  "meaning": "To record your name or details on an official list.",
+  "telugu": "నమోదు చేయు",
+  "teluguSay": "రిజిస్టర్",
+  "synonyms": [
+   "enrol",
+   "record"
+  ],
+  "antonyms": [
+   "withdraw",
+   "leave"
+  ],
+  "sentences": [
+   "Please register for the sports day.",
+   "Register your name at the office."
+  ],
+  "emoji": "📋",
+  "tip": "Register - to write on a list.",
+  "level": 2
+ },
+ {
+  "word": "regulate",
+  "pos": "Verb",
+  "ipa": "/ˈreɡ.jʊ.leɪt/",
+  "easy": "REG-yoo-layt",
+  "meaning": "To control something according to rules.",
+  "telugu": "నియంత్రించు",
+  "teluguSay": "రెగ్యులేట్",
+  "synonyms": [
+   "control",
+   "adjust"
+  ],
+  "antonyms": [
+   "free",
+   "ignore"
+  ],
+  "sentences": [
+   "A traffic light regulates the flow of cars.",
+   "Rules regulate how the game is played."
+  ],
+  "emoji": "🚦",
+  "tip": "Regulate - to control.",
+  "level": 2
+ },
+ {
+  "word": "reject",
+  "pos": "Verb",
+  "ipa": "/rɪˈdʒekt/",
+  "easy": "rih-JEKT",
+  "meaning": "To refuse to accept something.",
+  "telugu": "తిరస్కరించు",
+  "teluguSay": "రిజెక్ట్",
+  "synonyms": [
+   "refuse",
+   "decline"
+  ],
+  "antonyms": [
+   "accept"
+  ],
+  "sentences": [
+   "The judge rejected the complaint.",
+   "She rejected the offer politely."
+  ],
+  "emoji": "🚫",
+  "tip": "Reject - to say no.",
+  "level": 2
+ },
+ {
+  "word": "relate",
+  "pos": "Verb",
+  "ipa": "/rɪˈleɪt/",
+  "easy": "rih-LAYT",
+  "meaning": "To connect or show a link between things.",
+  "telugu": "సంబంధం కలిగి ఉండు",
+  "teluguSay": "రిలేట్",
+  "synonyms": [
+   "connect",
+   "link"
+  ],
+  "antonyms": [
+   "separate",
+   "isolate"
+  ],
+  "sentences": [
+   "This story relates to our history lesson.",
+   "Tell me how the two ideas relate."
+  ],
+  "emoji": "🔗",
+  "tip": "Relate - to connect.",
+  "level": 2
+ },
+ {
+  "word": "release",
+  "pos": "Verb",
+  "ipa": "/rɪˈliːs/",
+  "easy": "rih-LEES",
+  "meaning": "To let go or set free.",
+  "telugu": "విడుదల చేయు",
+  "teluguSay": "రిలీజ్",
+  "synonyms": [
+   "free",
+   "let go"
+  ],
+  "antonyms": [
+   "capture"
+  ],
+  "sentences": [
+   "The farmer released the bird.",
+   "The company will release a new book."
+  ],
+  "emoji": "🕊️",
+  "tip": "Release - to let free.",
+  "level": 2
+ },
+ {
+  "word": "rely",
+  "pos": "Verb",
+  "ipa": "/rɪˈlaɪ/",
+  "easy": "rih-LY",
+  "meaning": "To depend on someone or something with trust.",
+  "telugu": "ఆధారపడు",
+  "teluguSay": "రిలై",
+  "synonyms": [
+   "depend",
+   "trust"
+  ],
+  "antonyms": [
+   "doubt",
+   "distrust"
+  ],
+  "sentences": [
+   "You can rely on your friends.",
+   "We rely on the sun for light."
+  ],
+  "emoji": "🤝",
+  "tip": "Rely - to depend on.",
+  "level": 2
+ },
+ {
+  "word": "remain",
+  "pos": "Verb",
+  "ipa": "/rɪˈmeɪn/",
+  "easy": "rih-MAYN",
+  "meaning": "To stay in the same place or state.",
+  "telugu": "మిగిలి ఉండు",
+  "teluguSay": "రిమైన్",
+  "synonyms": [
+   "stay",
+   "continue"
+  ],
+  "antonyms": [
+   "leave"
+  ],
+  "sentences": [
+   "Only two sweets remain in the box.",
+   "Please remain seated during the film."
+  ],
+  "emoji": "🪑",
+  "tip": "Remain - to stay.",
+  "level": 2
+ },
+ {
+  "word": "remove",
+  "pos": "Verb",
+  "ipa": "/rɪˈmuːv/",
+  "easy": "rih-MOOV",
+  "meaning": "To take something away from a place.",
+  "telugu": "తొలగించు",
+  "teluguSay": "రిమూవ్",
+  "synonyms": [
+   "take away",
+   "delete"
+  ],
+  "antonyms": [
+   "add"
+  ],
+  "sentences": [
+   "Remove your shoes at the door.",
+   "Please remove the dust from the table."
+  ],
+  "emoji": "🧹",
+  "tip": "Remove - to take away.",
+  "level": 2
+ },
+ {
+  "word": "repeat",
+  "pos": "Verb",
+  "ipa": "/rɪˈpiːt/",
+  "easy": "rih-PEET",
+  "meaning": "To say or do something again.",
+  "telugu": "తిరిగి చెప్పు",
+  "teluguSay": "రిపీట్",
+  "synonyms": [
+   "say again",
+   "duplicate"
+  ],
+  "antonyms": [
+   "vary",
+   "create"
+  ],
+  "sentences": [
+   "Please repeat the question.",
+   "Repeat the spelling three times."
+  ],
+  "emoji": "🔁",
+  "tip": "Repeat - to say again.",
+  "level": 2
+ },
+ {
+  "word": "replace",
+  "pos": "Verb",
+  "ipa": "/rɪˈpleɪs/",
+  "easy": "rih-PLAYS",
+  "meaning": "To put something new in place of the old one.",
+  "telugu": "మార్చు",
+  "teluguSay": "రిప్లేస్",
+  "synonyms": [
+   "substitute",
+   "swap"
+  ],
+  "antonyms": [
+   "keep"
+  ],
+  "sentences": [
+   "Replace the broken pencil with a new one.",
+   "We replaced the old bulb."
+  ],
+  "emoji": "🔄",
+  "tip": "Replace - to swap.",
+  "level": 2
+ },
+ {
+  "word": "represent",
+  "pos": "Verb",
+  "ipa": "/ˌrep.rɪˈzent/",
+  "easy": "rep-rih-ZENT",
+  "meaning": "To stand for or speak on behalf of someone.",
+  "telugu": "ప్రాతినిధ్యం వహించు",
+  "teluguSay": "రిప్రజెంట్",
+  "synonyms": [
+   "symbolise",
+   "stand for"
+  ],
+  "antonyms": [
+   "ignore",
+   "disown"
+  ],
+  "sentences": [
+   "The flag represents our country.",
+   "Each class sent one student to represent it."
+  ],
+  "emoji": "🏳️",
+  "tip": "Represent - to stand for.",
+  "level": 2
+ },
+ {
+  "word": "require",
+  "pos": "Verb",
+  "ipa": "/rɪˈkwaɪər/",
+  "easy": "rih-KWYR",
+  "meaning": "To need something, or to make it compulsory.",
+  "telugu": "అవసరం అవు",
+  "teluguSay": "రిక్వైర్",
+  "synonyms": [
+   "need",
+   "demand"
+  ],
+  "antonyms": [
+   "offer",
+   "give"
+  ],
+  "sentences": [
+   "This plant requires sunlight.",
+   "The school requires uniforms."
+  ],
+  "emoji": "📋",
+  "tip": "Require - to need.",
+  "level": 2
+ },
+ {
+  "word": "reserve",
+  "pos": "Verb",
+  "ipa": "/rɪˈzɜːv/",
+  "easy": "rih-ZURV",
+  "meaning": "To keep something for a particular person or use.",
+  "telugu": "రిజర్వ్ చేయు",
+  "teluguSay": "రిజర్వ్",
+  "synonyms": [
+   "book",
+   "save"
+  ],
+  "antonyms": [
+   "release"
+  ],
+  "sentences": [
+   "Please reserve a seat for me.",
+   "Reserve the last room for the guests."
+  ],
+  "emoji": "🎫",
+  "tip": "Reserve - to keep for later.",
+  "level": 2
+ },
+ {
+  "word": "resist",
+  "pos": "Verb",
+  "ipa": "/rɪˈzɪst/",
+  "easy": "rih-ZIST",
+  "meaning": "To stand against or not give in to something.",
+  "telugu": "ప్రతిఘటించు",
+  "teluguSay": "రెజిస్ట్",
+  "synonyms": [
+   "oppose",
+   "withstand"
+  ],
+  "antonyms": [
+   "yield"
+  ],
+  "sentences": [
+   "Try to resist the urge to eat sweets.",
+   "The plant resists the cold weather."
+  ],
+  "emoji": "🛡️",
+  "tip": "Resist - to stand against.",
+  "level": 2
+ },
+ {
+  "word": "respond",
+  "pos": "Verb",
+  "ipa": "/rɪˈspɒnd/",
+  "easy": "rih-SPOND",
+  "meaning": "To answer or react to something.",
+  "telugu": "స్పందించు",
+  "teluguSay": "రెస్పాండ్",
+  "synonyms": [
+   "answer",
+   "reply"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "Please respond to the invitation.",
+   "She responded with a smile."
+  ],
+  "emoji": "💬",
+  "tip": "Respond - to answer.",
+  "level": 2
+ },
+ {
+  "word": "restore",
+  "pos": "Verb",
+  "ipa": "/rɪˈstɔːr/",
+  "easy": "rih-STOR",
+  "meaning": "To bring something back to its former state.",
+  "telugu": "పునరుద్ధరించు",
+  "teluguSay": "రిస్టోర్",
+  "synonyms": [
+   "renew",
+   "repair"
+  ],
+  "antonyms": [
+   "damage"
+  ],
+  "sentences": [
+   "We restored the old temple.",
+   "The library restored the damaged books."
+  ],
+  "emoji": "🔨",
+  "tip": "Restore - to bring back.",
+  "level": 2
+ },
+ {
+  "word": "retain",
+  "pos": "Verb",
+  "ipa": "/rɪˈteɪn/",
+  "easy": "rih-TAYN",
+  "meaning": "To keep something, or remember it.",
+  "telugu": "నిలుపుకో",
+  "teluguSay": "రిటైన్",
+  "synonyms": [
+   "keep",
+   "hold"
+  ],
+  "antonyms": [
+   "lose"
+  ],
+  "sentences": [
+   "You should retain what you learn.",
+   "The box retained the heat."
+  ],
+  "emoji": "🧠",
+  "tip": "Retain - to keep.",
+  "level": 2
+ },
+ {
+  "word": "revise",
+  "pos": "Verb",
+  "ipa": "/rɪˈvaɪz/",
+  "easy": "rih-VYZ",
+  "meaning": "To study again to prepare for a test, or to change.",
+  "telugu": "సవరించు",
+  "teluguSay": "రివైజ్",
+  "synonyms": [
+   "review",
+   "correct"
+  ],
+  "antonyms": [
+   "ignore",
+   "neglect"
+  ],
+  "sentences": [
+   "Revise your lessons before the test.",
+   "We revised the plan."
+  ],
+  "emoji": "📚",
+  "tip": "Revise - to study again.",
+  "level": 2
+ },
+ {
+  "word": "rigid",
+  "pos": "Adjective",
+  "ipa": "/ˈrɪdʒ.ɪd/",
+  "easy": "RIJ-id",
+  "meaning": "Stiff and not easily bent or changed.",
+  "telugu": "దృఢమైన",
+  "teluguSay": "రిజిడ్",
+  "synonyms": [
+   "stiff",
+   "firm"
+  ],
+  "antonyms": [
+   "flexible"
+  ],
+  "sentences": [
+   "A wooden plank is rigid.",
+   "The rules were too rigid."
+  ],
+  "emoji": "🪵",
+  "tip": "Rigid - not bending.",
+  "level": 2
+ },
+ {
+  "word": "rural",
+  "pos": "Adjective",
+  "ipa": "/ˈrʊə.rəl/",
+  "easy": "ROOR-ul",
+  "meaning": "Relating to the countryside.",
+  "telugu": "గ్రామీణ",
+  "teluguSay": "రూరల్",
+  "synonyms": [
+   "country",
+   "village"
+  ],
+  "antonyms": [
+   "urban"
+  ],
+  "sentences": [
+   "Rural life is calm and green.",
+   "Our school is in a rural area."
+  ],
+  "emoji": "🌾",
+  "tip": "Rural - of the countryside.",
+  "level": 2
+ },
+ {
+  "word": "sample",
+  "pos": "Noun",
+  "ipa": "/ˈsɑːm.pəl/",
+  "easy": "SAM-pul",
+  "meaning": "A small part that shows what the whole is like.",
+  "telugu": "నమూనా",
+  "teluguSay": "శాంపుల్",
+  "synonyms": [
+   "specimen",
+   "example"
+  ],
+  "antonyms": [
+   "whole",
+   "entirety"
+  ],
+  "sentences": [
+   "Test a sample of the water.",
+   "The shop gave us a free sample."
+  ],
+  "emoji": "🧫",
+  "tip": "Sample - a small test piece.",
+  "level": 2
+ },
+ {
+  "word": "schedule",
+  "pos": "Noun",
+  "ipa": "/ˈʃedʒ.uːl/",
+  "easy": "SHED-yool",
+  "meaning": "A plan that shows when things will happen.",
+  "telugu": "కార్యక్రమ పట్టిక",
+  "teluguSay": "షెడ్యూల్",
+  "synonyms": [
+   "timetable",
+   "plan"
+  ],
+  "antonyms": [
+   "chaos",
+   "random"
+  ],
+  "sentences": [
+   "Check the school schedule for Monday.",
+   "Our bus schedule changes in winter."
+  ],
+  "emoji": "🗓️",
+  "tip": "Schedule - a timetable.",
+  "level": 2
+ },
+ {
+  "word": "scope",
+  "pos": "Noun",
+  "ipa": "/skəʊp/",
+  "easy": "SKOHP",
+  "meaning": "The range of what something covers.",
+  "telugu": "పరిధి",
+  "teluguSay": "స్కోప్",
+  "synonyms": [
+   "range",
+   "extent"
+  ],
+  "antonyms": [
+   "limit",
+   "narrowness"
+  ],
+  "sentences": [
+   "The project has a wide scope.",
+   "This topic is outside the scope of the lesson."
+  ],
+  "emoji": "🔭",
+  "tip": "Scope - the range.",
+  "level": 2
+ },
+ {
+  "word": "section",
+  "pos": "Noun",
+  "ipa": "/ˈsek.ʃən/",
+  "easy": "SEK-shun",
+  "meaning": "A part of something bigger.",
+  "telugu": "భాగం",
+  "teluguSay": "సెక్షన్",
+  "synonyms": [
+   "part",
+   "division"
+  ],
+  "antonyms": [
+   "whole",
+   "entirety"
+  ],
+  "sentences": [
+   "Read the first section of the chapter.",
+   "The school has a science section."
+  ],
+  "emoji": "📑",
+  "tip": "Section - a part.",
+  "level": 2
+ },
+ {
+  "word": "sector",
+  "pos": "Noun",
+  "ipa": "/ˈsek.tər/",
+  "easy": "SEK-ter",
+  "meaning": "A part of an economy or society.",
+  "telugu": "రంగం",
+  "teluguSay": "సెక్టార్",
+  "synonyms": [
+   "field",
+   "branch"
+  ],
+  "antonyms": [
+   "whole",
+   "complete"
+  ],
+  "sentences": [
+   "The farming sector gives many jobs.",
+   "The health sector needs more nurses."
+  ],
+  "emoji": "🏢",
+  "tip": "Sector - a part of society.",
+  "level": 2
+ },
+ {
+  "word": "select",
+  "pos": "Verb",
+  "ipa": "/sɪˈlekt/",
+  "easy": "sih-LEKT",
+  "meaning": "To choose from a group.",
+  "telugu": "ఎంచుకో",
+  "teluguSay": "సెలెక్ట్",
+  "synonyms": [
+   "choose",
+   "pick"
+  ],
+  "antonyms": [
+   "reject"
+  ],
+  "sentences": [
+   "Select one book from the shelf.",
+   "Our team selected a captain."
+  ],
+  "emoji": "✔️",
+  "tip": "Select - to choose.",
+  "level": 2
+ },
+ {
+  "word": "sensitive",
+  "pos": "Adjective",
+  "ipa": "/ˈsen.sɪ.tɪv/",
+  "easy": "SEN-sih-tiv",
+  "meaning": "Easily affected or hurt by something.",
+  "telugu": "సున్నితమైన",
+  "teluguSay": "సెన్సిటివ్",
+  "synonyms": [
+   "delicate",
+   "tender"
+  ],
+  "antonyms": [
+   "insensitive"
+  ],
+  "sentences": [
+   "My skin is sensitive to the sun.",
+   "Be sensitive to the feelings of others."
+  ],
+  "emoji": "💗",
+  "tip": "Sensitive - easily affected.",
+  "level": 2
+ },
+ {
+  "word": "separate",
+  "pos": "Verb",
+  "ipa": "/ˈsep.ər.eɪt/",
+  "easy": "SEP-uh-rayt",
+  "meaning": "To divide or keep things apart.",
+  "telugu": "వేరుచేయు",
+  "teluguSay": "సెపరేట్",
+  "synonyms": [
+   "divide",
+   "split"
+  ],
+  "antonyms": [
+   "join"
+  ],
+  "sentences": [
+   "Separate the red and green beads.",
+   "Separate your clothes into two piles."
+  ],
+  "emoji": "✂️",
+  "tip": "Separate - to keep apart.",
+  "level": 2
+ },
+ {
+  "word": "sequence",
+  "pos": "Noun",
+  "ipa": "/ˈsiː.kwəns/",
+  "easy": "SEE-kwuns",
+  "meaning": "A set of things that follow one after another.",
+  "telugu": "క్రమం",
+  "teluguSay": "సీక్వెన్స్",
+  "synonyms": [
+   "order",
+   "succession"
+  ],
+  "antonyms": [
+   "chaos",
+   "random"
+  ],
+  "sentences": [
+   "Put the pictures in the correct sequence.",
+   "Learn the sequence of the planets."
+  ],
+  "emoji": "🔢",
+  "tip": "Sequence - a order.",
+  "level": 2
+ },
+ {
+  "word": "series",
+  "pos": "Noun",
+  "ipa": "/ˈsɪə.riːz/",
+  "easy": "SEER-eez",
+  "meaning": "A group of things that come one after another.",
+  "telugu": "వరుస",
+  "teluguSay": "సిరీస్",
+  "synonyms": [
+   "sequence",
+   "run"
+  ],
+  "antonyms": [
+   "single",
+   "one"
+  ],
+  "sentences": [
+   "We watched a series of short films.",
+   "The bus stops in a series of places."
+  ],
+  "emoji": "📺",
+  "tip": "Series - a line of things.",
+  "level": 2
+ },
+ {
+  "word": "settle",
+  "pos": "Verb",
+  "ipa": "/ˈset.əl/",
+  "easy": "SET-ul",
+  "meaning": "To make a decision, or to sit down and be calm.",
+  "telugu": "స్థిరపడు",
+  "teluguSay": "సెటిల్",
+  "synonyms": [
+   "resolve",
+   "decide"
+  ],
+  "antonyms": [
+   "unsettle"
+  ],
+  "sentences": [
+   "We settled the argument peacefully.",
+   "The birds settled on the branch."
+  ],
+  "emoji": "🏡",
+  "tip": "Settle - to decide or rest.",
+  "level": 2
+ },
+ {
+  "word": "significant",
+  "pos": "Adjective",
+  "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+  "easy": "sig-NIF-ih-kunt",
+  "meaning": "Important or meaningful.",
+  "telugu": "ముఖ్యమైన",
+  "teluguSay": "సిగ్నిఫికెంట్",
+  "synonyms": [
+   "important",
+   "notable"
+  ],
+  "antonyms": [
+   "trivial"
+  ],
+  "sentences": [
+   "It was a significant day for our school.",
+   "There was a significant change in weather."
+  ],
+  "emoji": "⭐",
+  "tip": "Significant - important.",
+  "level": 2
+ },
+ {
+  "word": "signal",
+  "pos": "Noun",
+  "ipa": "/ˈsɪɡ.nəl/",
+  "easy": "SIG-nul",
+  "meaning": "A sign or light that gives a message.",
+  "telugu": "సంకేతం",
+  "teluguSay": "సిగ్నల్",
+  "synonyms": [
+   "sign",
+   "cue"
+  ],
+  "antonyms": [
+   "silence",
+   "noise"
+  ],
+  "sentences": [
+   "The green light is a signal to go.",
+   "A whistle is the signal to start the race."
+  ],
+  "emoji": "🚥",
+  "tip": "Signal - a sign to act.",
+  "level": 2
+ },
+ {
+  "word": "simulate",
+  "pos": "Verb",
+  "ipa": "/ˈsɪm.jʊ.leɪt/",
+  "easy": "SIM-yoo-layt",
+  "meaning": "To copy the way something works, often for practice.",
+  "telugu": "అనుకరించు",
+  "teluguSay": "సిమ్యులేట్",
+  "synonyms": [
+   "imitate",
+   "copy"
+  ],
+  "antonyms": [
+   "reality",
+   "real"
+  ],
+  "sentences": [
+   "The game simulates a flight in the sky.",
+   "Scientists simulate weather in labs."
+  ],
+  "emoji": "🛫",
+  "tip": "Simulate - to imitate.",
+  "level": 2
+ },
+ {
+  "word": "source",
+  "pos": "Noun",
+  "ipa": "/sɔːs/",
+  "easy": "SORS",
+  "meaning": "The place or person something comes from.",
+  "telugu": "మూలం",
+  "teluguSay": "సోర్స్",
+  "synonyms": [
+   "origin",
+   "root"
+  ],
+  "antonyms": [
+   "destination",
+   "end"
+  ],
+  "sentences": [
+   "The river has its source in the hills.",
+   "Books are a good source of knowledge."
+  ],
+  "emoji": "🌊",
+  "tip": "Source - where something starts.",
+  "level": 2
+ },
+ {
+  "word": "specific",
+  "pos": "Adjective",
+  "ipa": "/spəˈsɪf.ɪk/",
+  "easy": "spuh-SIF-ik",
+  "meaning": "Clearly and exactly stated.",
+  "telugu": "నిర్దిష్టమైన",
+  "teluguSay": "స్పెసిఫిక్",
+  "synonyms": [
+   "exact",
+   "particular"
+  ],
+  "antonyms": [
+   "general"
+  ],
+  "sentences": [
+   "Give a specific example of kindness.",
+   "The doctor gave a specific medicine."
+  ],
+  "emoji": "🎯",
+  "tip": "Specific - exact.",
+  "level": 2
+ },
+ {
+  "word": "sponsor",
+  "pos": "Noun",
+  "ipa": "/ˈspɒn.sər/",
+  "easy": "SPON-ser",
+  "meaning": "A person or company that pays for an event or project.",
+  "telugu": "స్పాన్సర్",
+  "teluguSay": "స్పాన్సర్",
+  "synonyms": [
+   "backer",
+   "supporter"
+  ],
+  "antonyms": [
+   "rival",
+   "opponent"
+  ],
+  "sentences": [
+   "A company was the sponsor of our sports day.",
+   "Our sponsor gave us new books."
+  ],
+  "emoji": "💼",
+  "tip": "Sponsor - a supporter.",
+  "level": 2
+ },
+ {
+  "word": "status",
+  "pos": "Noun",
+  "ipa": "/ˈsteɪ.təs/",
+  "easy": "STAY-tus",
+  "meaning": "The position or condition of someone or something.",
+  "telugu": "స్థితి",
+  "teluguSay": "స్టేటస్",
+  "synonyms": [
+   "position",
+   "state"
+  ],
+  "antonyms": [
+   "disgrace",
+   "downfall"
+  ],
+  "sentences": [
+   "The project's status is now complete.",
+   "He has the status of a team captain."
+  ],
+  "emoji": "📊",
+  "tip": "Status - the condition.",
+  "level": 2
+ },
+ {
+  "word": "strategy",
+  "pos": "Noun",
+  "ipa": "/ˈstræt.ə.dʒi/",
+  "easy": "STRAT-uh-jee",
+  "meaning": "A plan of action to reach a goal.",
+  "telugu": "వ్యూహం",
+  "teluguSay": "స్ట్రాటజీ",
+  "synonyms": [
+   "plan",
+   "tactic"
+  ],
+  "antonyms": [
+   "chance",
+   "accident"
+  ],
+  "sentences": [
+   "Our strategy is to practise every day.",
+   "The team changed its strategy in the match."
+  ],
+  "emoji": "♟️",
+  "tip": "Strategy - a plan.",
+  "level": 2
+ },
+ {
+  "word": "structure",
+  "pos": "Noun",
+  "ipa": "/ˈstrʌk.tʃər/",
+  "easy": "STRUK-cher",
+  "meaning": "The way parts are arranged to form a whole.",
+  "telugu": "నిర్మాణం",
+  "teluguSay": "స్ట్రక్చర్",
+  "synonyms": [
+   "framework",
+   "construction"
+  ],
+  "antonyms": [
+   "mess",
+   "disorder"
+  ],
+  "sentences": [
+   "The bridge has a strong structure.",
+   "The essay has a clear structure."
+  ],
+  "emoji": "🏗️",
+  "tip": "Structure - how things are built.",
+  "level": 2
+ },
+ {
+  "word": "submit",
+  "pos": "Verb",
+  "ipa": "/səbˈmɪt/",
+  "easy": "sub-MIT",
+  "meaning": "To give something to someone in charge.",
+  "telugu": "సమర్పించు",
+  "teluguSay": "సబ్మిట్",
+  "synonyms": [
+   "hand in",
+   "present"
+  ],
+  "antonyms": [
+   "withdraw"
+  ],
+  "sentences": [
+   "Submit your homework by Friday.",
+   "She submitted her project on time."
+  ],
+  "emoji": "📤",
+  "tip": "Submit - to hand in.",
+  "level": 2
+ },
+ {
+  "word": "subsequent",
+  "pos": "Adjective",
+  "ipa": "/ˈsʌb.sɪ.kwənt/",
+  "easy": "SUB-sih-kwunt",
+  "meaning": "Coming after something else.",
+  "telugu": "తరువాతి",
+  "teluguSay": "సబ్‌సీక్వెంట్",
+  "synonyms": [
+   "later",
+   "following"
+  ],
+  "antonyms": [
+   "previous"
+  ],
+  "sentences": [
+   "The subsequent lesson was about rivers.",
+   "In the subsequent year we grew more trees."
+  ],
+  "emoji": "➡️",
+  "tip": "Subsequent - coming after.",
+  "level": 2
+ },
+ {
+  "word": "substitute",
+  "pos": "Noun",
+  "ipa": "/ˈsʌb.stɪ.tjuːt/",
+  "easy": "SUB-stih-toot",
+  "meaning": "A person or thing used in place of another.",
+  "telugu": "ప్రత్యామ్నాయం",
+  "teluguSay": "సబ్‌స్టిట్యూట్",
+  "synonyms": [
+   "replacement",
+   "alternative"
+  ],
+  "antonyms": [
+   "original",
+   "genuine"
+  ],
+  "sentences": [
+   "Honey can be a substitute for sugar.",
+   "The coach sent in a substitute."
+  ],
+  "emoji": "🔄",
+  "tip": "Substitute - a replacement.",
+  "level": 2
+ },
+ {
+  "word": "succeed",
+  "pos": "Verb",
+  "ipa": "/səkˈsiːd/",
+  "easy": "suk-SEED",
+  "meaning": "To achieve what you wanted to do.",
+  "telugu": "విజయం సాధించు",
+  "teluguSay": "సక్సీడ్",
+  "synonyms": [
+   "win",
+   "prosper"
+  ],
+  "antonyms": [
+   "fail"
+  ],
+  "sentences": [
+   "If you practise, you will succeed.",
+   "She succeeded in the race."
+  ],
+  "emoji": "🏆",
+  "tip": "Succeed - to do well.",
+  "level": 2
+ },
+ {
+  "word": "suffer",
+  "pos": "Verb",
+  "ipa": "/ˈsʌf.ər/",
+  "easy": "SUF-er",
+  "meaning": "To feel pain, sadness or harm.",
+  "telugu": "బాధపడు",
+  "teluguSay": "సఫర్",
+  "synonyms": [
+   "endure",
+   "bear"
+  ],
+  "antonyms": [
+   "enjoy"
+  ],
+  "sentences": [
+   "Animals suffer when they are hurt.",
+   "Many people suffered during the flood."
+  ],
+  "emoji": "😣",
+  "tip": "Suffer - to feel pain.",
+  "level": 2
+ },
+ {
+  "word": "suggest",
+  "pos": "Verb",
+  "ipa": "/səˈdʒest/",
+  "easy": "suh-JEST",
+  "meaning": "To offer an idea for someone to think about.",
+  "telugu": "సూచించు",
+  "teluguSay": "సజెస్ట్",
+  "synonyms": [
+   "propose",
+   "advise"
+  ],
+  "antonyms": [
+   "deny",
+   "forbid"
+  ],
+  "sentences": [
+   "I suggest we start early.",
+   "Can you suggest a book to read?"
+  ],
+  "emoji": "💭",
+  "tip": "Suggest - to offer an idea.",
+  "level": 2
+ },
+ {
+  "word": "summary",
+  "pos": "Noun",
+  "ipa": "/ˈsʌm.ər.i/",
+  "easy": "SUM-uh-ree",
+  "meaning": "A short statement of the main points.",
+  "telugu": "సారాంశం",
+  "teluguSay": "సమ్మరీ",
+  "synonyms": [
+   "outline",
+   "digest"
+  ],
+  "antonyms": [
+   "detail",
+   "expansion"
+  ],
+  "sentences": [
+   "Write a summary of the story in three lines.",
+   "The summary helped me remember the chapter."
+  ],
+  "emoji": "📝",
+  "tip": "Summary - the main points.",
+  "level": 2
+ },
+ {
+  "word": "supply",
+  "pos": "Noun",
+  "ipa": "/səˈplaɪ/",
+  "easy": "suh-PLY",
+  "meaning": "A stock of things that are available to use.",
+  "telugu": "సరఫరా",
+  "teluguSay": "సప్లై",
+  "synonyms": [
+   "stock",
+   "provision"
+  ],
+  "antonyms": [
+   "shortage",
+   "demand"
+  ],
+  "sentences": [
+   "The shop has a good supply of rice.",
+   "Keep a supply of pencils in the drawer."
+  ],
+  "emoji": "📦",
+  "tip": "Supply - stock of things.",
+  "level": 2
+ },
+ {
+  "word": "support",
+  "pos": "Verb",
+  "ipa": "/səˈpɔːt/",
+  "easy": "suh-PORT",
+  "meaning": "To help or encourage someone, or hold up.",
+  "telugu": "మద్దతు ఇవ్వు",
+  "teluguSay": "సపోర్ట్",
+  "synonyms": [
+   "help",
+   "back"
+  ],
+  "antonyms": [
+   "oppose"
+  ],
+  "sentences": [
+   "Parents support their children in school.",
+   "The pillar supports the roof."
+  ],
+  "emoji": "🤲",
+  "tip": "Support - to help.",
+  "level": 2
+ },
+ {
+  "word": "suppose",
+  "pos": "Verb",
+  "ipa": "/səˈpəʊz/",
+  "easy": "suh-POHZ",
+  "meaning": "To think something is probably true.",
+  "telugu": "భావించు",
+  "teluguSay": "సప్పోజ్",
+  "synonyms": [
+   "assume",
+   "guess"
+  ],
+  "antonyms": [
+   "know",
+   "prove"
+  ],
+  "sentences": [
+   "Suppose you found a coin, what would you do?",
+   "I suppose it will rain today."
+  ],
+  "emoji": "🤔",
+  "tip": "Suppose - to think.",
+  "level": 2
+ },
+ {
+  "word": "surface",
+  "pos": "Noun",
+  "ipa": "/ˈsɜː.fɪs/",
+  "easy": "SUR-fis",
+  "meaning": "The top layer or outer part of something.",
+  "telugu": "ఉపరితలం",
+  "teluguSay": "సర్ఫేస్",
+  "synonyms": [
+   "top",
+   "face"
+  ],
+  "antonyms": [
+   "bottom"
+  ],
+  "sentences": [
+   "The water's surface was calm.",
+   "Wipe the surface of the table."
+  ],
+  "emoji": "🌊",
+  "tip": "Surface - the outside layer.",
+  "level": 2
+ },
+ {
+  "word": "survey",
+  "pos": "Noun",
+  "ipa": "/ˈsɜː.veɪ/",
+  "easy": "SUR-vay",
+  "meaning": "A study that asks many people questions.",
+  "telugu": "సర్వే",
+  "teluguSay": "సర్వే",
+  "synonyms": [
+   "poll",
+   "questionnaire"
+  ],
+  "antonyms": [
+   "ignore",
+   "observe"
+  ],
+  "sentences": [
+   "The class made a survey about favourite fruits.",
+   "The survey showed most students like cricket."
+  ],
+  "emoji": "📋",
+  "tip": "Survey - a study by questions.",
+  "level": 2
+ },
+ {
+  "word": "suspect",
+  "pos": "Verb",
+  "ipa": "/səˈspekt/",
+  "easy": "suh-SPEKT",
+  "meaning": "To think that something is probably true or wrong.",
+  "telugu": "అనుమానించు",
+  "teluguSay": "సస్పెక్ట్",
+  "synonyms": [
+   "doubt",
+   "think"
+  ],
+  "antonyms": [
+   "trust"
+  ],
+  "sentences": [
+   "I suspect it will rain soon.",
+   "The police suspect the man."
+  ],
+  "emoji": "🕵️",
+  "tip": "Suspect - to think likely.",
+  "level": 2
+ },
+ {
+  "word": "technique",
+  "pos": "Noun",
+  "ipa": "/tekˈniːk/",
+  "easy": "tek-NEEK",
+  "meaning": "A skilled way of doing something.",
+  "telugu": "పద్ధతి",
+  "teluguSay": "టెక్నిక్",
+  "synonyms": [
+   "method",
+   "skill"
+  ],
+  "antonyms": [
+   "guesswork",
+   "chance"
+  ],
+  "sentences": [
+   "Learn the right technique for swimming.",
+   "This is a good technique for solving sums."
+  ],
+  "emoji": "🎯",
+  "tip": "Technique - a skilled way.",
+  "level": 2
+ },
+ {
+  "word": "temporary",
+  "pos": "Adjective",
+  "ipa": "/ˈtem.pər.ər.i/",
+  "easy": "TEM-puh-rer-ee",
+  "meaning": "Lasting only for a short time.",
+  "telugu": "తాత్కాలిక",
+  "teluguSay": "టెంపరరీ",
+  "synonyms": [
+   "short-term",
+   "brief"
+  ],
+  "antonyms": [
+   "permanent"
+  ],
+  "sentences": [
+   "The school has a temporary library.",
+   "The road closure is temporary."
+  ],
+  "emoji": "⏳",
+  "tip": "Temporary - not lasting.",
+  "level": 2
+ },
+ {
+  "word": "theory",
+  "pos": "Noun",
+  "ipa": "/ˈθɪə.ri/",
+  "easy": "THEE-uh-ree",
+  "meaning": "An idea that explains how or why something happens.",
+  "telugu": "సిద్ధాంతం",
+  "teluguSay": "థియరీ",
+  "synonyms": [
+   "idea",
+   "hypothesis"
+  ],
+  "antonyms": [
+   "fact"
+  ],
+  "sentences": [
+   "The theory of gravity explains why things fall.",
+   "Scientists test each theory with experiments."
+  ],
+  "emoji": "🧠",
+  "tip": "Theory - an idea that explains.",
+  "level": 2
+ },
+ {
+  "word": "tissue",
+  "pos": "Noun",
+  "ipa": "/ˈtɪʃ.uː/",
+  "easy": "TISH-oo",
+  "meaning": "A group of cells that form part of a body or plant.",
+  "telugu": "కణజాలం",
+  "teluguSay": "టిష్యూ",
+  "synonyms": [
+   "cells",
+   "fabric"
+  ],
+  "antonyms": [
+   "whole",
+   "organ"
+  ],
+  "sentences": [
+   "Muscle is a type of tissue.",
+   "Leaves have a soft tissue inside."
+  ],
+  "emoji": "🔬",
+  "tip": "Tissue - a group of cells.",
+  "level": 2
+ },
+ {
+  "word": "trace",
+  "pos": "Verb",
+  "ipa": "/treɪs/",
+  "easy": "TRAYS",
+  "meaning": "To find or follow the path of something.",
+  "telugu": "జాడ కనుగొను",
+  "teluguSay": "ట్రేస్",
+  "synonyms": [
+   "track",
+   "follow"
+  ],
+  "antonyms": [
+   "lose",
+   "hide"
+  ],
+  "sentences": [
+   "The detective traced the footprints.",
+   "Trace the letter with your finger."
+  ],
+  "emoji": "🕵️",
+  "tip": "Trace - to follow a path.",
+  "level": 2
+ },
+ {
+  "word": "trade",
+  "pos": "Noun",
+  "ipa": "/treɪd/",
+  "easy": "TRAYD",
+  "meaning": "The buying and selling of goods.",
+  "telugu": "వ్యాపారం",
+  "teluguSay": "ట్రేడ్",
+  "synonyms": [
+   "commerce",
+   "barter"
+  ],
+  "antonyms": [
+   "charity",
+   "gift"
+  ],
+  "sentences": [
+   "Trade between towns brings new goods.",
+   "Spices were an important trade long ago."
+  ],
+  "emoji": "🛒",
+  "tip": "Trade - buying and selling.",
+  "level": 2
+ },
+ {
+  "word": "trait",
+  "pos": "Noun",
+  "ipa": "/treɪt/",
+  "easy": "TRAYT",
+  "meaning": "A special quality that a person or animal has.",
+  "telugu": "లక్షణం",
+  "teluguSay": "ట్రెయిట్",
+  "synonyms": [
+   "feature",
+   "quality"
+  ],
+  "antonyms": [
+   "flaw",
+   "defect"
+  ],
+  "sentences": [
+   "Kindness is a good trait.",
+   "Curiosity is a trait of many children."
+  ],
+  "emoji": "🧬",
+  "tip": "Trait - a quality.",
+  "level": 2
+ },
+ {
+  "word": "transfer",
+  "pos": "Verb",
+  "ipa": "/trænsˈfɜːr/",
+  "easy": "trans-FUR",
+  "meaning": "To move something from one place to another.",
+  "telugu": "బదిలీ చేయు",
+  "teluguSay": "ట్రాన్స్‌ఫర్",
+  "synonyms": [
+   "move",
+   "shift"
+  ],
+  "antonyms": [
+   "keep",
+   "hold"
+  ],
+  "sentences": [
+   "Transfer the water into a bigger pot.",
+   "She transferred to a new school."
+  ],
+  "emoji": "🔁",
+  "tip": "Transfer - to move.",
+  "level": 2
+ },
+ {
+  "word": "trend",
+  "pos": "Noun",
+  "ipa": "/trend/",
+  "easy": "TREND",
+  "meaning": "A general direction in which something is changing.",
+  "telugu": "ధోరణి",
+  "teluguSay": "ట్రెండ్",
+  "synonyms": [
+   "tendency",
+   "pattern"
+  ],
+  "antonyms": [
+   "old fashion",
+   "old"
+  ],
+  "sentences": [
+   "There is a trend towards using bicycles.",
+   "The trend of reading is growing."
+  ],
+  "emoji": "📈",
+  "tip": "Trend - a direction of change.",
+  "level": 2
+ },
+ {
+  "word": "typical",
+  "pos": "Adjective",
+  "ipa": "/ˈtɪp.ɪ.kəl/",
+  "easy": "TIP-ih-kul",
+  "meaning": "Normal or usual for a particular type.",
+  "telugu": "సాధారణమైన",
+  "teluguSay": "టిపికల్",
+  "synonyms": [
+   "usual",
+   "normal"
+  ],
+  "antonyms": [
+   "unusual"
+  ],
+  "sentences": [
+   "It is typical to eat rice in the south.",
+   "A typical day starts with breakfast."
+  ],
+  "emoji": "📅",
+  "tip": "Typical - usual.",
+  "level": 2
+ },
+ {
+  "word": "urban",
+  "pos": "Adjective",
+  "ipa": "/ˈɜː.bən/",
+  "easy": "UR-bun",
+  "meaning": "Relating to a town or city.",
+  "telugu": "నగర",
+  "teluguSay": "అర్బన్",
+  "synonyms": [
+   "city",
+   "civic"
+  ],
+  "antonyms": [
+   "rural"
+  ],
+  "sentences": [
+   "Urban areas have many buses.",
+   "Urban life is busy and fast."
+  ],
+  "emoji": "🏙️",
+  "tip": "Urban - of the city.",
+  "level": 2
+ },
+ {
+  "word": "valid",
+  "pos": "Adjective",
+  "ipa": "/ˈvæl.ɪd/",
+  "easy": "VAL-id",
+  "meaning": "Acceptable and correct according to the rules.",
+  "telugu": "చెల్లుబాటు అయ్యే",
+  "teluguSay": "వ్యాలిడ్",
+  "synonyms": [
+   "legal",
+   "acceptable"
+  ],
+  "antonyms": [
+   "invalid"
+  ],
+  "sentences": [
+   "This ticket is valid for one trip.",
+   "Your answer is valid."
+  ],
+  "emoji": "✅",
+  "tip": "Valid - accepted.",
+  "level": 2
+ },
+ {
+  "word": "vary",
+  "pos": "Verb",
+  "ipa": "/ˈveə.ri/",
+  "easy": "VAIR-ee",
+  "meaning": "To be different from one another.",
+  "telugu": "మారు",
+  "teluguSay": "వేరీ",
+  "synonyms": [
+   "differ",
+   "change"
+  ],
+  "antonyms": [
+   "stay the same"
+  ],
+  "sentences": [
+   "The weather can vary a lot in one day.",
+   "Prices vary from shop to shop."
+  ],
+  "emoji": "🎲",
+  "tip": "Vary - to change.",
+  "level": 2
+ },
+ {
+  "word": "vehicle",
+  "pos": "Noun",
+  "ipa": "/ˈviː.ə.kəl/",
+  "easy": "VEE-ih-kul",
+  "meaning": "A machine used to carry people or things.",
+  "telugu": "వాహనం",
+  "teluguSay": "వెహికల్",
+  "synonyms": [
+   "car",
+   "transport"
+  ],
+  "antonyms": [
+   "pedestrian",
+   "walker"
+  ],
+  "sentences": [
+   "A bus is a large vehicle.",
+   "Every vehicle must stop at the signal."
+  ],
+  "emoji": "🚙",
+  "tip": "Vehicle - a means of transport.",
+  "level": 2
+ },
+ {
+  "word": "vertical",
+  "pos": "Adjective",
+  "ipa": "/ˈvɜː.tɪ.kəl/",
+  "easy": "VUR-tih-kul",
+  "meaning": "Standing straight up, at right angles to the ground.",
+  "telugu": "నిలువుగా",
+  "teluguSay": "వర్టికల్",
+  "synonyms": [
+   "upright",
+   "straight"
+  ],
+  "antonyms": [
+   "horizontal"
+  ],
+  "sentences": [
+   "Draw a vertical line on the paper.",
+   "The pole is vertical."
+  ],
+  "emoji": "📏",
+  "tip": "Vertical - standing up straight.",
+  "level": 2
+ },
+ {
+  "word": "visible",
+  "pos": "Adjective",
+  "ipa": "/ˈvɪz.ɪ.bəl/",
+  "easy": "VIZ-ih-bul",
+  "meaning": "Able to be seen.",
+  "telugu": "కనిపించే",
+  "teluguSay": "విజిబుల్",
+  "synonyms": [
+   "seen",
+   "apparent"
+  ],
+  "antonyms": [
+   "invisible"
+  ],
+  "sentences": [
+   "The moon is visible tonight.",
+   "Stars are visible on a clear night."
+  ],
+  "emoji": "👀",
+  "tip": "Visible - can be seen.",
+  "level": 2
+ },
+ {
+  "word": "vital",
+  "pos": "Adjective",
+  "ipa": "/ˈvaɪ.təl/",
+  "easy": "VY-tul",
+  "meaning": "Very important and necessary.",
+  "telugu": "అత్యవసరమైన",
+  "teluguSay": "వైటల్",
+  "synonyms": [
+   "essential",
+   "key"
+  ],
+  "antonyms": [
+   "unimportant"
+  ],
+  "sentences": [
+   "Water is vital for life.",
+   "Food is vital for good health."
+  ],
+  "emoji": "❗",
+  "tip": "Vital - very necessary.",
+  "level": 2
+ },
+ {
+  "word": "volume",
+  "pos": "Noun",
+  "ipa": "/ˈvɒl.juːm/",
+  "easy": "VOL-yoom",
+  "meaning": "The amount of space something takes up, or how loud sound is.",
+  "telugu": "ఘనపరిమాణం",
+  "teluguSay": "వాల్యూమ్",
+  "synonyms": [
+   "capacity",
+   "amount"
+  ],
+  "antonyms": [
+   "mute",
+   "silence"
+  ],
+  "sentences": [
+   "The volume of the jug is one litre.",
+   "Turn down the volume on the radio."
+  ],
+  "emoji": "🔊",
+  "tip": "Volume - how much space or loud.",
+  "level": 2
+ },
+ {
+  "word": "voluntary",
+  "pos": "Adjective",
+  "ipa": "/ˈvɒl.ən.tər.i/",
+  "easy": "VOL-un-ter-ee",
+  "meaning": "Done because you want to, not because you are told.",
+  "telugu": "స్వచ్ఛందమైన",
+  "teluguSay": "వాలంటరీ",
+  "synonyms": [
+   "optional",
+   "willing"
+  ],
+  "antonyms": [
+   "compulsory"
+  ],
+  "sentences": [
+   "Joining the club is voluntary.",
+   "She did voluntary work at the hospital."
+  ],
+  "emoji": "🙋",
+  "tip": "Voluntary - done by choice.",
+  "level": 2
+ },
+ {
+  "word": "wealth",
+  "pos": "Noun",
+  "ipa": "/welθ/",
+  "easy": "WELTH",
+  "meaning": "A large amount of money or valuable things.",
+  "telugu": "సంపద",
+  "teluguSay": "వెల్త్",
+  "synonyms": [
+   "riches",
+   "fortune"
+  ],
+  "antonyms": [
+   "poverty"
+  ],
+  "sentences": [
+   "The farm brought wealth to the family.",
+   "Good health is a wealth."
+  ],
+  "emoji": "💎",
+  "tip": "Wealth - riches.",
+  "level": 2
+ },
+ {
+  "word": "widespread",
+  "pos": "Adjective",
+  "ipa": "/ˈwaɪd.spred/",
+  "easy": "WYD-spred",
+  "meaning": "Found or happening over a large area.",
+  "telugu": "విస్తృతంగా ఉన్న",
+  "teluguSay": "వైడ్‌స్ప్రెడ్",
+  "synonyms": [
+   "common",
+   "general"
+  ],
+  "antonyms": [
+   "rare"
+  ],
+  "sentences": [
+   "There is widespread joy about the rain.",
+   "The flu was widespread last year."
+  ],
+  "emoji": "🌍",
+  "tip": "Widespread - found in many places.",
+  "level": 2
+ },
+ {
+  "word": "withdraw",
+  "pos": "Verb",
+  "ipa": "/wɪðˈdrɔː/",
+  "easy": "with-DRAW",
+  "meaning": "To take something back or away.",
+  "telugu": "వెనుకకు తీసుకో",
+  "teluguSay": "విత్‌డ్రా",
+  "synonyms": [
+   "remove",
+   "retreat"
+  ],
+  "antonyms": [
+   "deposit"
+  ],
+  "sentences": [
+   "Withdraw the money from the bank.",
+   "He withdrew from the race."
+  ],
+  "emoji": "🏧",
+  "tip": "Withdraw - to take back.",
+  "level": 2
+ },
+ {
+  "word": "pioneer",
+  "pos": "Noun",
+  "ipa": "/ˌpaɪ.əˈnɪər/",
+  "easy": "py-uh-NEER",
+  "meaning": "A person who is the first to do something new.",
+  "telugu": "మార్గదర్శకుడు",
+  "teluguSay": "పయనీర్",
+  "synonyms": [
+   "innovator",
+   "leader"
+  ],
+  "antonyms": [
+   "follower"
+  ],
+  "sentences": [
+   "Marie Curie was a pioneer in science.",
+   "The pioneer built the first road."
+  ],
+  "emoji": "🚀",
+  "tip": "Pioneer - the first to try.",
+  "level": 2
+ },
+ {
+  "word": "pedestrian",
+  "pos": "Noun",
+  "ipa": "/pəˈdes.tri.ən/",
+  "easy": "puh-DES-tree-un",
+  "meaning": "A person who walks along a road.",
+  "telugu": "పాదచారి",
+  "teluguSay": "పెడెస్ట్రియన్",
+  "synonyms": [
+   "walker",
+   "foot passenger"
+  ],
+  "antonyms": [
+   "driver"
+  ],
+  "sentences": [
+   "Pedestrians should use the footpath.",
+   "A pedestrian crossed at the signal."
+  ],
+  "emoji": "🚶",
+  "tip": "Pedestrian - someone on foot.",
+  "level": 2
+ },
+ {
+  "word": "microscope",
+  "pos": "Noun",
+  "ipa": "/ˈmaɪ.krə.skəʊp/",
+  "easy": "MY-kruh-skohp",
+  "meaning": "A tool that makes very small things look bigger.",
+  "telugu": "సూక్ష్మదర్శిని",
+  "teluguSay": "మైక్రోస్కోప్",
+  "synonyms": [
+   "lens",
+   "magnifier"
+  ],
+  "antonyms": [
+   "telescope",
+   "naked eye"
+  ],
+  "sentences": [
+   "We saw cells under a microscope.",
+   "A microscope helps scientists see germs."
+  ],
+  "emoji": "🔬",
+  "tip": "Microscope - shows tiny things.",
+  "level": 2
+ },
+ {
+  "word": "telescope",
+  "pos": "Noun",
+  "ipa": "/ˈtel.ɪ.skəʊp/",
+  "easy": "TEL-ih-skohp",
+  "meaning": "A tool that makes faraway things look closer.",
+  "telugu": "దూరదర్శిని",
+  "teluguSay": "టెలిస్కోప్",
+  "synonyms": [
+   "lens",
+   "spyglass"
+  ],
+  "antonyms": [
+   "microscope",
+   "naked eye"
+  ],
+  "sentences": [
+   "We looked at the moon through a telescope.",
+   "A telescope helps us see stars."
+  ],
+  "emoji": "🔭",
+  "tip": "Telescope - shows far things.",
+  "level": 2
+ },
+ {
+  "word": "magnet",
+  "pos": "Noun",
+  "ipa": "/ˈmæɡ.nət/",
+  "easy": "MAG-nit",
+  "meaning": "A metal that pulls iron and steel towards it.",
+  "telugu": "అయస్కాంతం",
+  "teluguSay": "మాగ్నెట్",
+  "synonyms": [
+   "lodestone",
+   "attractor"
+  ],
+  "antonyms": [
+   "insulator",
+   "neutral"
+  ],
+  "sentences": [
+   "The magnet picked up the iron nail.",
+   "A magnet has a north and south pole."
+  ],
+  "emoji": "🧲",
+  "tip": "Magnet - pulls iron.",
+  "level": 2
+ },
+ {
+  "word": "electricity",
+  "pos": "Noun",
+  "ipa": "/ɪˌlekˈtrɪs.ɪ.ti/",
+  "easy": "ih-lek-TRIS-ih-tee",
+  "meaning": "A form of energy that lights and powers things.",
+  "telugu": "విద్యుత్",
+  "teluguSay": "ఎలక్ట్రిసిటీ",
+  "synonyms": [
+   "power",
+   "current"
+  ],
+  "antonyms": [
+   "darkness",
+   "silence"
+  ],
+  "sentences": [
+   "Electricity lights our homes.",
+   "Fans run on electricity."
+  ],
+  "emoji": "💡",
+  "tip": "Electricity - energy that powers.",
+  "level": 2
+ },
+ {
+  "word": "battery",
+  "pos": "Noun",
+  "ipa": "/ˈbæt.ər.i/",
+  "easy": "BAT-er-ee",
+  "meaning": "A container that stores electricity for a device.",
+  "telugu": "బ్యాటరీ",
+  "teluguSay": "బ్యాటరీ",
+  "synonyms": [
+   "cell",
+   "power pack"
+  ],
+  "antonyms": [
+   "charger",
+   "socket"
+  ],
+  "sentences": [
+   "The torch needs a new battery.",
+   "Charge the battery before the trip."
+  ],
+  "emoji": "🔋",
+  "tip": "Battery - stores power.",
+  "level": 2
+ },
+ {
+  "word": "engine",
+  "pos": "Noun",
+  "ipa": "/ˈen.dʒɪn/",
+  "easy": "EN-jin",
+  "meaning": "A machine that makes power to move something.",
+  "telugu": "ఇంజిన్",
+  "teluguSay": "ఇంజిన్",
+  "synonyms": [
+   "motor",
+   "machine"
+  ],
+  "antonyms": [
+   "brake",
+   "stop"
+  ],
+  "sentences": [
+   "The train's engine is very loud.",
+   "An engine makes the car move."
+  ],
+  "emoji": "⚙️",
+  "tip": "Engine - makes motion.",
+  "level": 2
+ },
+ {
+  "word": "gravity",
+  "pos": "Noun",
+  "ipa": "/ˈɡræv.ɪ.ti/",
+  "easy": "GRAV-ih-tee",
+  "meaning": "The force that pulls things towards the earth.",
+  "telugu": "గురుత్వాకర్షణ",
+  "teluguSay": "గ్రావిటీ",
+  "synonyms": [
+   "pull",
+   "weight force"
+  ],
+  "antonyms": [
+   "levity",
+   "lightness"
+  ],
+  "sentences": [
+   "Gravity makes an apple fall to the ground.",
+   "Without gravity we would float."
+  ],
+  "emoji": "🍎",
+  "tip": "Gravity - the force that pulls down.",
+  "level": 2
+ },
+ {
+  "word": "oxygen",
+  "pos": "Noun",
+  "ipa": "/ˈɒk.sɪ.dʒən/",
+  "easy": "OK-sih-jun",
+  "meaning": "A gas in the air that living things need to breathe.",
+  "telugu": "ఆక్సిజన్",
+  "teluguSay": "ఆక్సిజన్",
+  "synonyms": [
+   "gas",
+   "air"
+  ],
+  "antonyms": [
+   "carbon dioxide",
+   "nitrogen"
+  ],
+  "sentences": [
+   "We breathe in oxygen from the air.",
+   "Plants give us oxygen."
+  ],
+  "emoji": "🫁",
+  "tip": "Oxygen - gas for breathing.",
+  "level": 2
+ },
+ {
+  "word": "planet",
+  "pos": "Noun",
+  "ipa": "/ˈplæn.ɪt/",
+  "easy": "PLAN-it",
+  "meaning": "A large object that moves around a star.",
+  "telugu": "గ్రహం",
+  "teluguSay": "ప్లానెట్",
+  "synonyms": [
+   "world",
+   "globe"
+  ],
+  "antonyms": [
+   "moon",
+   "satellite"
+  ],
+  "sentences": [
+   "Earth is the planet we live on.",
+   "Mars is a red planet."
+  ],
+  "emoji": "🪐",
+  "tip": "Planet - a large body in space.",
+  "level": 2
+ },
+ {
+  "word": "atmosphere",
+  "pos": "Noun",
+  "ipa": "/ˈæt.mə.sfɪər/",
+  "easy": "AT-muh-sfeer",
+  "meaning": "The layer of gases around the earth.",
+  "telugu": "వాతావరణం",
+  "teluguSay": "ఆట్మాస్ఫియర్",
+  "synonyms": [
+   "air",
+   "sky"
+  ],
+  "antonyms": [
+   "vacuum",
+   "space"
+  ],
+  "sentences": [
+   "The atmosphere protects us from the sun.",
+   "Smoke pollutes the atmosphere."
+  ],
+  "emoji": "🌍",
+  "tip": "Atmosphere - the air around earth.",
+  "level": 2
+ },
+ {
+  "word": "climate",
+  "pos": "Noun",
+  "ipa": "/ˈklaɪ.mət/",
+  "easy": "KLY-mit",
+  "meaning": "The usual weather of a place over many years.",
+  "telugu": "వాతావరణ పరిస్థితి",
+  "teluguSay": "క్లైమేట్",
+  "synonyms": [
+   "weather pattern",
+   "environment"
+  ],
+  "antonyms": [
+   "weather",
+   "day"
+  ],
+  "sentences": [
+   "Our climate is hot in summer.",
+   "The climate of the hills is cool."
+  ],
+  "emoji": "🌡️",
+  "tip": "Climate - usual weather.",
+  "level": 2
+ },
+ {
+  "word": "desert",
+  "pos": "Noun",
+  "ipa": "/ˈdez.ət/",
+  "easy": "DEZ-ert",
+  "meaning": "A dry area with little rain and few plants.",
+  "telugu": "ఎడారి",
+  "teluguSay": "ఎడారి",
+  "synonyms": [
+   "wasteland",
+   "dry land"
+  ],
+  "antonyms": [
+   "rainforest",
+   "ocean"
+  ],
+  "sentences": [
+   "Camels live in the desert.",
+   "A desert is very hot during the day."
+  ],
+  "emoji": "🏜️",
+  "tip": "Desert - a dry land.",
+  "level": 2
+ },
+ {
+  "word": "glacier",
+  "pos": "Noun",
+  "ipa": "/ˈɡlæs.iər/",
+  "easy": "GLAS-ee-er",
+  "meaning": "A huge slow-moving mass of ice.",
+  "telugu": "హిమనదం",
+  "teluguSay": "గ్లేసియర్",
+  "synonyms": [
+   "ice field",
+   "ice sheet"
+  ],
+  "antonyms": [
+   "lake",
+   "river"
+  ],
+  "sentences": [
+   "The glacier melts slowly in summer.",
+   "A glacier can take many years to move."
+  ],
+  "emoji": "🧊",
+  "tip": "Glacier - a river of ice.",
+  "level": 2
+ },
+ {
+  "word": "volcano",
+  "pos": "Noun",
+  "ipa": "/vɒlˈkeɪ.nəʊ/",
+  "easy": "vol-KAY-noh",
+  "meaning": "A mountain with an opening that can throw out hot lava.",
+  "telugu": "అగ్నిపర్వతం",
+  "teluguSay": "అగ్నిపర్వతం",
+  "synonyms": [
+   "mountain of fire"
+  ],
+  "antonyms": [
+   "lake",
+   "pond"
+  ],
+  "sentences": [
+   "The volcano erupted with smoke and lava.",
+   "Scientists watch a volcano closely."
+  ],
+  "emoji": "🌋",
+  "tip": "Volcano - a mountain that erupts.",
+  "level": 2
+ },
+ {
+  "word": "earthquake",
+  "pos": "Noun",
+  "ipa": "/ˈɜːθ.kweɪk/",
+  "easy": "URTH-kwayk",
+  "meaning": "A shaking of the earth's surface.",
+  "telugu": "భూకంపం",
+  "teluguSay": "ఎర్త్‌క్వేక్",
+  "synonyms": [
+   "tremor",
+   "quake"
+  ],
+  "antonyms": [
+   "calm",
+   "stillness"
+  ],
+  "sentences": [
+   "The earthquake shook the buildings.",
+   "Stay calm during an earthquake."
+  ],
+  "emoji": "🫨",
+  "tip": "Earthquake - shaking of the ground.",
+  "level": 2
+ },
+ {
+  "word": "fossil",
+  "pos": "Noun",
+  "ipa": "/ˈfɒs.əl/",
+  "easy": "FOS-ul",
+  "meaning": "The remains or marks of a living thing from long ago, found in rock.",
+  "telugu": "శిలాజం",
+  "teluguSay": "ఫాసిల్",
+  "synonyms": [
+   "remains",
+   "relic"
+  ],
+  "antonyms": [
+   "modern",
+   "living"
+  ],
+  "sentences": [
+   "We found a fossil of a shell.",
+   "A fossil shows what animals lived long ago."
+  ],
+  "emoji": "🦴",
+  "tip": "Fossil - old remains in rock.",
+  "level": 2
+ },
+ {
+  "word": "ecosystem",
+  "pos": "Noun",
+  "ipa": "/ˈiː.kəʊ.sɪs.təm/",
+  "easy": "EE-koh-sis-tum",
+  "meaning": "A community of living things and their surroundings.",
+  "telugu": "పర్యావరణ వ్యవస్థ",
+  "teluguSay": "ఎకోసిస్టమ్",
+  "synonyms": [
+   "environment",
+   "habitat"
+  ],
+  "antonyms": [
+   "desert",
+   "barren land"
+  ],
+  "sentences": [
+   "A pond is a small ecosystem.",
+   "Every ecosystem needs water and sun."
+  ],
+  "emoji": "🌿",
+  "tip": "Ecosystem - living things and their home.",
+  "level": 2
+ },
+ {
+  "word": "pollen",
+  "pos": "Noun",
+  "ipa": "/ˈpɒl.ən/",
+  "easy": "POL-un",
+  "meaning": "A fine powder made by flowers that helps them make seeds.",
+  "telugu": "పుప్పొడి",
+  "teluguSay": "పోలెన్",
+  "synonyms": [
+   "dust",
+   "powder"
+  ],
+  "antonyms": [
+   "stigma",
+   "ovule"
+  ],
+  "sentences": [
+   "Bees carry pollen from flower to flower.",
+   "Pollen makes some people sneeze."
+  ],
+  "emoji": "🌼",
+  "tip": "Pollen - flower dust.",
+  "level": 2
+ },
+ {
+  "word": "nectar",
+  "pos": "Noun",
+  "ipa": "/ˈnek.tər/",
+  "easy": "NEK-ter",
+  "meaning": "A sweet liquid made by flowers that bees collect.",
+  "telugu": "మకరందం",
+  "teluguSay": "నెక్టార్",
+  "synonyms": [
+   "juice",
+   "sap"
+  ],
+  "antonyms": [
+   "poison",
+   "water"
+  ],
+  "sentences": [
+   "Bees drink nectar from flowers.",
+   "Honey is made from nectar."
+  ],
+  "emoji": "🍯",
+  "tip": "Nectar - sweet flower juice.",
+  "level": 2
+ },
+ {
+  "word": "mineral",
+  "pos": "Noun",
+  "ipa": "/ˈmɪn.ər.əl/",
+  "easy": "MIN-er-ul",
+  "meaning": "A natural substance found in the earth, like iron or salt.",
+  "telugu": "ఖనిజం",
+  "teluguSay": "మినరల్",
+  "synonyms": [
+   "ore",
+   "element"
+  ],
+  "antonyms": [
+   "plant",
+   "living thing"
+  ],
+  "sentences": [
+   "Iron is a useful mineral.",
+   "Milk has minerals that help bones."
+  ],
+  "emoji": "⛏️",
+  "tip": "Mineral - a natural earth substance.",
+  "level": 2
+ },
+ {
+  "word": "organism",
+  "pos": "Noun",
+  "ipa": "/ˈɔː.ɡə.nɪ.zəm/",
+  "easy": "OR-guh-niz-um",
+  "meaning": "A living thing, like a plant, animal or microbe.",
+  "telugu": "జీవి",
+  "teluguSay": "ఆర్గానిజం",
+  "synonyms": [
+   "creature",
+   "living thing"
+  ],
+  "antonyms": [
+   "non-living",
+   "stone"
+  ],
+  "sentences": [
+   "A bacterium is a tiny organism.",
+   "Every organism needs energy."
+  ],
+  "emoji": "🧬",
+  "tip": "Organism - a living thing.",
+  "level": 2
+ },
+ {
+  "word": "enzyme",
+  "pos": "Noun",
+  "ipa": "/ˈen.zaɪm/",
+  "easy": "EN-zym",
+  "meaning": "A substance in living things that speeds up a chemical reaction.",
+  "telugu": "ఎంజైమ్",
+  "teluguSay": "ఎంజైమ్",
+  "synonyms": [
+   "catalyst",
+   "protein"
+  ],
+  "antonyms": [
+   "inhibitor",
+   "blocker"
+  ],
+  "sentences": [
+   "Your body makes an enzyme to digest food.",
+   "Enzymes help break down food."
+  ],
+  "emoji": "🧪",
+  "tip": "Enzyme - a helper protein.",
+  "level": 2
+ },
+ {
+  "word": "bacteria",
+  "pos": "Noun",
+  "ipa": "/bækˈtɪə.ri.ə/",
+  "easy": "bak-TEER-ee-uh",
+  "meaning": "Tiny living things, some helpful and some harmful.",
+  "telugu": "బ్యాక్టీరియా",
+  "teluguSay": "బాక్టీరియా",
+  "synonyms": [
+   "germs",
+   "microbes"
+  ],
+  "antonyms": [
+   "virus",
+   "fungus"
+  ],
+  "sentences": [
+   "Some bacteria help us make curd.",
+   "Wash hands to remove harmful bacteria."
+  ],
+  "emoji": "🦠",
+  "tip": "Bacteria - tiny living things.",
+  "level": 2
+ },
+ {
+  "word": "virus",
+  "pos": "Noun",
+  "ipa": "/ˈvaɪ.rəs/",
+  "easy": "VY-rus",
+  "meaning": "A tiny germ that can make people sick.",
+  "telugu": "వైరస్",
+  "teluguSay": "వైరస్",
+  "synonyms": [
+   "germ",
+   "bug"
+  ],
+  "antonyms": [
+   "vaccine",
+   "cure"
+  ],
+  "sentences": [
+   "A cold is caused by a virus.",
+   "A virus is too small to see."
+  ],
+  "emoji": "🦠",
+  "tip": "Virus - a tiny germ.",
+  "level": 2
+ },
+ {
+  "word": "vaccine",
+  "pos": "Noun",
+  "ipa": "/ˈvæk.siːn/",
+  "easy": "VAK-seen",
+  "meaning": "A medicine that protects you from a disease.",
+  "telugu": "టీకా",
+  "teluguSay": "వ్యాక్సిన్",
+  "synonyms": [
+   "jab",
+   "shot"
+  ],
+  "antonyms": [
+   "poison",
+   "disease"
+  ],
+  "sentences": [
+   "The doctor gave me a vaccine.",
+   "A vaccine helps the body fight germs."
+  ],
+  "emoji": "💉",
+  "tip": "Vaccine - protects from disease.",
+  "level": 2
+ },
+ {
+  "word": "tropical",
+  "pos": "Adjective",
+  "ipa": "/ˈtrɒp.ɪ.kəl/",
+  "easy": "TROP-ih-kul",
+  "meaning": "Relating to the hot, wet areas near the equator.",
+  "telugu": "ఉష్ణమండల",
+  "teluguSay": "ట్రాపికల్",
+  "synonyms": [
+   "hot",
+   "humid"
+  ],
+  "antonyms": [
+   "polar"
+  ],
+  "sentences": [
+   "Bananas grow in tropical places.",
+   "India has a tropical climate in many parts."
+  ],
+  "emoji": "🌴",
+  "tip": "Tropical - hot and wet.",
+  "level": 2
+ },
+ {
+  "word": "monsoon",
+  "pos": "Noun",
+  "ipa": "/mɒnˈsuːn/",
+  "easy": "mon-SOON",
+  "meaning": "A season of heavy rain in South Asia.",
+  "telugu": "వర్షాకాలం",
+  "teluguSay": "మాన్సూన్",
+  "synonyms": [
+   "rainy season",
+   "rains"
+  ],
+  "antonyms": [
+   "dry season"
+  ],
+  "sentences": [
+   "The monsoon brings rain to the fields.",
+   "Children enjoy playing in the monsoon."
+  ],
+  "emoji": "🌧️",
+  "tip": "Monsoon - the rainy season.",
+  "level": 2
+ }
+]

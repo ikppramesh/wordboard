@@ -1,0 +1,59 @@
+tall|Adjective|/tɔːl/|TAWL|Having a great height from bottom to top.|ఎత్తైన|టాల్|high,lofty|short|The coconut tree is very tall.##My brother is taller than me.|🌴|TALL - a tall tower reaches the sky.
+short|Adjective|/ʃɔːt/|SHORT|Not long, or not tall.|పొట్టి|షార్ట్|brief,little|long,tall|A short pencil is easy to hold.##Our lesson was short today.|📏|SHORT - a short story is quick to read.
+long|Adjective|/lɒŋ/|LONG|Measuring a lot from end to end.|పొడవైన|లాంగ్|lengthy,extended|short|A long snake slid into the grass.##The road to the lake is long.|🐍|LONG - a long line of ants.
+young|Adjective|/jʌŋ/|YUNG|Not old; in the early part of life.|చిన్నవాడు|యంగ్|youthful,new|old,aged|The young puppy ran to me.##A young bird learns to fly.|🐥|YOUNG - young and sung.
+old|Adjective|/əʊld/|OHLD|Having lived or existed for a long time.|ముసలి|ఓల్డ్|aged,elderly|young,new|My grandfather is very old and wise.##This is an old temple in our town.|👴|OLD - an old story is told again.
+new|Adjective|/njuː/|NOO|Recently made, bought or started.|కొత్త|న్యూ|fresh,recent|old|I have a new pair of shoes.##We learned a new song today.|🆕|NEW - new is a new word.
+strong|Adjective|/strɒŋ/|STRONG|Having great power or force.|బలమైన|స్ట్రాంగ్|powerful,sturdy|weak|A strong man can lift the box.##The lion is strong.|💪|STRONG - a strong string is hard to break.
+weak|Adjective|/wiːk/|WEEK|Not strong; lacking power.|బలహీనమైన|వీక్|feeble,frail|strong|The baby is weak after the fever.##The tea was too weak.|🥀|WEAK - a week can feel weak.
+soft|Adjective|/sɒft/|SOFT|Gentle to touch; not hard.|మెత్తని|సాఫ్ట్|gentle,smooth|hard,rough|The pillow is soft and warm.##A kitten has soft fur.|🧸|SOFT - soft as cotton.
+hard|Adjective|/hɑːd/|HARD|Firm and not easy to bend.|గట్టి|హార్డ్|firm,solid|soft|A stone is hard.##Maths can be hard, but practice helps.|🪨|HARD - hard like a hard rock.
+dark|Adjective|/dɑːk/|DARK|With little or no light.|చీకటి|డార్క్|shadowy,dim|light,bright|The room was dark at night.##Do not be afraid of the dark.|🌑|DARK - dark like a dark cave.
+loud|Adjective|/laʊd/|LOWD|Making a strong sound.|పెద్ద శబ్దం|లౌడ్|noisy,booming|quiet,soft|The thunder was very loud.##Please do not talk too loud in class.|📢|LOUD - a loud crowd.
+still|Adjective|/stɪl/|STIL|Not moving; calm and quiet.|నిశ్చలంగా|స్టిల్|calm,motionless|moving|The pond was still in the morning.##Stand still for the photo.|🧘|Still - still means not moving.
+heavy|Adjective|/ˈhev.i/|HEV-ee|Weighing a lot.|బరువైన|హెవీ|weighty,hefty|light|The bag is heavy with books.##An elephant is very heavy.|🏋️|HEAVY - heavy like a heavy stone.
+empty|Adjective|/ˈemp.ti/|EMP-tee|Having nothing inside.|ఖాళీ|ఎంప్టీ|vacant,void|full|The glass is empty.##Our bus was empty in the morning.|🫙|EMPTY - an empty tin.
+full|Adjective|/fʊl/|FOOL|Holding as much as possible.|నిండిన|ఫుల్|filled,packed|empty|My tummy is full after lunch.##The jar is full of sweets.|🍯|FULL - full of fun.
+wet|Adjective|/wet/|WET|Covered or soaked with water.|తడి|వెట్|damp,soggy|dry|My clothes are wet after the rain.##The floor is wet, so walk slowly.|💦|WET - wet like water.
+dry|Adjective|/draɪ/|DRY|Without water or moisture.|ఎండిన|డ్రై|arid,parched|wet|The clothes are dry now.##The grass is dry in summer.|🏜️|DRY - dry like a dry leaf.
+thin|Adjective|/θɪn/|THIN|Having little width from side to side.|సన్నని|థిన్|slim,narrow|thick,fat|The paper is very thin.##A thin thread was tied to the kite.|🧵|THIN - thin like a thread.
+wide|Adjective|/waɪd/|WIDE|Measuring a lot from side to side.|వెడల్పైన|వైడ్|broad,spacious|narrow|The river is wide.##Open your mouth wide.|🌊|WIDE - a wide, wide road.
+deep|Adjective|/diːp/|DEEP|Going far down from the top.|లోతైన|డీప్|profound,low|shallow|The well is very deep.##The swimming pool is deep at one end.|🕳️|DEEP - a deep sleep.
+near|Preposition|/nɪər/|NEER|Close to a place or person.|దగ్గర|నియర్|close,beside|far|My house is near the school.##Sit near me.|📍|NEAR - near and dear.
+far|Adverb|/fɑːr/|FAR|At a long distance.|దూరంగా|ఫార్|distant,remote|near,close|The moon is very far away.##Our village is far from the city.|🔭|FAR - far, far away.
+early|Adverb|/ˈɜː.li/|UR-lee|Before the usual time.|త్వరగా|ఎర్లీ|soon,prompt|late|I woke up early today.##Please come to school early.|⏰|EARLY - early bird gets the worm.
+late|Adjective|/leɪt/|LATE|After the usual time.|ఆలస్యంగా|లేట్|tardy,delayed|early,prompt|I was late for the bus.##Do not be late for class.|🕰️|LATE - late means after the gate closes.
+sweet|Adjective|/swiːt/|SWEET|Tasting like sugar or honey.|తీపి|స్వీట్|sugary,candied|sour,bitter|The mango is sweet and juicy.##I like sweet tea.|🍬|SWEET - sweet as sugar.
+sour|Adjective|/ˈsaʊə/|SOW-er|Tasting sharp, like a lemon.|పులుపు|సోర్|tart,acidic|sweet|The lemon is very sour.##Curd tastes a little sour.|🍋|SOUR - sour like a sour lemon.
+salty|Adjective|/ˈsɔːl.ti/|SAWL-tee|Tasting of salt.|ఉప్పగా|సాల్టీ|briny,savoury|sweet|The chips are very salty.##Sea water is salty.|🧂|SALTY - salty like salt.
+spicy|Adjective|/ˈspaɪ.si/|SPY-see|Having a hot, strong taste.|కారంగా|స్పైసీ|hot,peppery|mild|The pickle is very spicy.##Biryani tastes spicy and good.|🌶️|SPICY - spicy like a spice.
+fresh|Adjective|/freʃ/|FRESH|Newly made or picked; not old.|తాజా|ఫ్రెష్|new,crisp|stale|The vegetables are fresh from the farm.##Fresh air makes me feel good.|🥬|FRESH - fresh as a fresh breeze.
+tasty|Adjective|/ˈteɪ.sti/|TAYS-tee|Good to eat.|రుచికరమైన|టేస్టీ|delicious,yummy|bland|The soup is tasty.##Mother cooked a tasty dinner.|😋|TASTY - tasty like a taste.
+honey|Noun|/ˈhʌn.i/|HUN-ee|A sweet, sticky food made by bees.|తేనె|హనీ|nectar,syrup|salt,vinegar|Bees make honey from flowers.##I put honey on my toast.|🍯|HONEY - honey is sweet and funny.
+sugar|Noun|/ˈʃʊɡ.ər/|SHUG-er|A sweet white powder we add to tea.|చక్కెర|షుగర్|sweetener,candy|salt|I add one spoon of sugar to my tea.##Sugar makes the lemonade sweet.|🍚|SUGAR - sugar is sweet and sugar-coated.
+salt|Noun|/sɔːlt/|SAWLT|A white powder that gives food a salty taste.|ఉప్పు|సాల్ట్|seasoning,salinity|sugar|Add a little salt to the dal.##Sea water has salt in it.|🧂|SALT - salt in the sea.
+egg|Noun|/eɡ/|EG|A round shell that a hen lays.|గుడ్డు|ఎగ్|ovum,shell|chicken,stone|I eat a boiled egg for breakfast.##A hen laid a brown egg.|🥚|EGG - egg is round like an O.
+cake|Noun|/keɪk/|KAYK|A soft, sweet food baked for parties.|కేక్|కేక్|pastry,sponge|bread,salad|We cut a birthday cake today.##The cake was chocolate.|🎂|CAKE - cake for the birthday.
+soup|Noun|/suːp/|SOOP|A warm, liquid food made from vegetables.|సూప్|సూప్|broth,stew|dessert,salad|Hot soup is good when you have a cold.##Tomato soup is tasty.|🥣|SOUP - soup is warm and hot.
+juice|Noun|/dʒuːs/|JOOS|The liquid we get from fruit.|రసం|జ్యూస్|nectar,squash|water,milk|I drank a glass of orange juice.##Fresh juice tastes great.|🧃|JUICE - juice from a juicy fruit.
+tea|Noun|/tiː/|TEE|A hot drink made from leaves in water.|టీ|టీ|chai,brew|coffee,water|My father drinks tea in the morning.##Please boil the tea.|🍵|TEA - tea is hot, drink it slow.
+cup|Noun|/kʌp/|KUP|A small container for drinking.|కప్పు|కప్|mug,glass|plate,jug|Please bring me a cup of water.##The cup is full of tea.|☕|CUP - a cup holds a cup of water.
+plate|Noun|/pleɪt/|PLAYT|A flat dish to put food on.|ప్లేట్|ప్లేట్|dish,platter|cup,glass|I put rice on my plate.##Wash the plate after you eat.|🍽️|PLATE - plate with a flat face.
+spoon|Noun|/spuːn/|SPOON|A tool with a round end for eating soup.|చెంచా|స్పూన్|ladle,scoop|fork,knife|Use a spoon to eat your soup.##The baby holds a spoon.|🥄|SPOON - spoon has two O's, like a bowl.
+bowl|Noun|/bəʊl/|BOHL|A round dish for food or water.|గిన్నె|బౌల్|basin,dish|cup,plate|Fill the bowl with rice.##The dog drinks water from a bowl.|🥣|BOWL - a bowl is round like a ball.
+knife|Noun|/naɪf/|NYF|A tool with a sharp blade for cutting.|కత్తి|నైఫ్|blade,cutter|fork,spoon|Be careful with the sharp knife.##Cut the apple with a knife.|🔪|KNIFE - a knife can cut bread.
+bag|Noun|/bæɡ/|BAG|A container for carrying things.|సంచి|బ్యాగ్|sack,pouch|box,hand|My school bag is full of books.##She put her lunch in a bag.|👜|BAG - a bag can hold things.
+shoe|Noun|/ʃuː/|SHOO|A covering for the foot, worn outside.|చెప్పు|షూ|boot,sandal|sock,glove|My shoes are new and white.##Wear your shoes to school.|👟|SHOE - shoe sounds like shoo.
+hat|Noun|/hæt/|HAT|A covering for the head.|టోపీ|హ్యాట్|cap,bonnet|shoe,scarf|I wear a hat in the sun.##The farmer has a straw hat.|🧢|HAT - a hat on the head.
+shirt|Noun|/ʃɜːt/|SHURT|A top worn on the upper body.|చొక్కా|షర్ట్|blouse,top|trouser,skirt|My shirt is blue.##He ironed his white shirt.|👕|SHIRT - shirt has an S for shiny cloth.
+sock|Noun|/sɒk/|SOK|A soft covering for the foot, worn inside a shoe.|సాక్స్|సాక్స్|hose,stocking|shoe,glove|Put on your socks before your shoes.##I lost one sock in the wash.|🧦|SOCK - sock on the foot.
+dress|Noun|/dres/|DRES|A piece of clothing for girls and women, in one piece.|గౌను|డ్రెస్|gown,frock|shirt,trouser|She wore a red dress to the party.##My dress has a yellow flower.|👗|DRESS - dress up for a party.
+coat|Noun|/kəʊt/|KOHT|A warm outer piece of clothing.|కోటు|కోట్|jacket,overcoat|shirt,vest|Wear a warm coat in winter.##He hung his coat on the hook.|🧥|COAT - a coat keeps you warm.
+ring|Noun|/rɪŋ/|RING|A small round band worn on the finger.|ఉంగరం|రింగ్|band,circle|bracelet,necklace|My aunt has a gold ring.##The ring is shiny and round.|💍|RING - ring a bell.
+clock|Noun|/klɒk/|KLOK|A machine that shows the time.|గడియారం|క్లాక్|timer,dial|calendar,ruler|The clock says it is nine.##Look at the clock before you leave.|🕐|CLOCK - clock ticks tock.
+watch|Noun|/wɒtʃ/|WOCH|A small clock worn on the wrist.|చేతి గడియారం|వాచ్|timepiece,wristwatch|calendar,clock|I check my watch before school.##My watch has a blue strap.|⌚|WATCH - watch the time on your watch.
+phone|Noun|/fəʊn/|FOHN|A device we use to call people.|ఫోన్|ఫోన్|mobile,telephone|letter,radio|My father calls us on the phone.##Please switch off your phone in class.|📱|PHONE - a phone rings to call you.
+toy|Noun|/tɔɪ/|TOY|Something children play with.|బొమ్మ|టాయ్|plaything,game|tool,work|My favourite toy is a teddy bear.##Put your toys away after playing.|🧸|TOY - toy = joy.
+ball|Noun|/bɔːl/|BAWL|A round object we throw, kick or bounce.|బంతి|బాల్|sphere,orb|cube,square|Let us kick the ball in the park.##The dog chased the red ball.|⚽|BALL - ball is round like the moon.
+kite|Noun|/kaɪt/|KYT|A light frame with paper that flies in the wind.|గాలిపటం|కైట్|paper kite|anchor,stone|We flew a kite on the beach.##The kite flew high in the sky.|🪁|KITE - kite flies high.
+doll|Noun|/dɒl/|DOL|A toy shaped like a small person.|బొమ్మ (గుడియా)|డాల్|puppet,figurine|robot,real child|My sister has a pretty doll.##I dressed the doll in a red frock.|🪆|DOLL - doll is a small dear one.

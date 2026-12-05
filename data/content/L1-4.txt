@@ -1,0 +1,66 @@
+hand|Noun|/hænd/|HAND|The part of the body at the end of the arm, with five fingers.|చేయి|హ్యాండ్|palm,paw|foot,leg|Wash your hands before you eat.##She raised her hand to answer.|✋|Hand - 'H' is for hold, and hands hold things.
+foot|Noun|/fʊt/|FOOT|The part of the leg we stand and walk on.|పాదం|ఫుట్|sole,paw|hand,head|My foot hurts after the long walk.##Keep your feet on the floor.|🦶|Foot - the foot is at the bottom of the leg.
+head|Noun|/hed/|HED|The top part of the body that holds the brain.|తల|హెడ్|skull,crown|feet|I wear a hat on my head.##Nod your head to say yes.|🗣️|Head - the head is at the top.
+eye|Noun|/aɪ/|AY|The part of the body we see with.|కన్ను|ఐ|eyeball,sight|ear,nose|Close your eyes for a minute.##She has bright brown eyes.|👁️|Eye - I see with my eye.
+ear|Noun|/ɪər/|EER|The part of the body we hear with.|చెవి|ఇయర్|lobe,hearing|eye,nose|Put your hand over your ear to listen.##Her ear is very close to the wall.|👂|Ear - ear sounds like 'here', we hear here.
+nose|Noun|/nəʊz/|NOHZ|The part of the face we smell with.|ముక్కు|నోస్|snout,beak|mouth,ear|Smell the rose with your nose.##He blew his nose with a tissue.|👃|Nose - I smell with my nose, nose goes up.
+mouth|Noun|/maʊθ/|MOWTH|The opening in the face we eat and speak through.|నోరు|మౌత్|lips,jaws|nose,ear|Open your mouth and say aah.##Chew your food with your mouth closed.|👄|Mouth - the mouth has many words in it.
+hair|Noun|/heər/|HAIR|The thin threads that grow on the head.|జుట్టు|హెయిర్|locks,tresses|skin,nail|My sister brushes her long hair.##Hair grows on our head.|💇|Hair - hair is on top of the head.
+face|Noun|/feɪs/|FAYS|The front of the head with eyes, nose and mouth.|ముఖం|ఫేస్|visage,countenance|back,heel|She had a big smile on her face.##Wash your face after playing.|🙂|Face - a face has two eyes.
+arm|Noun|/ɑːm/|ARM|The part of the body between the shoulder and the hand.|చేయి (భుజం నుండి)|ఆర్మ్|limb,wing|leg,fin|Lift your arm to ask a question.##He hurt his arm when he fell.|💪|Arm - an arm reaches out.
+leg|Noun|/leɡ/|LEG|The part of the body we use to walk.|కాలు|లెగ్|limb,shank|arm,wing|My leg is tired from football.##Stretch your leg before running.|🦵|Leg - a leg takes you places.
+finger|Noun|/ˈfɪŋ.ɡər/|FING-ger|One of the five parts at the end of a hand.|వేలు|ఫింగర్|digit,toe|toe,palm|Count on your fingers.##Point your finger at the board.|☝️|Finger - finger is five on each hand.
+knee|Noun|/niː/|NEE|The joint in the middle of the leg.|మోకాలు|నీ|joint,kneecap|elbow,ankle|I fell and scraped my knee.##Bend your knee to sit down.|🦿|Knee - kneel with your knee.
+tooth|Noun|/tuːθ/|TOOTH|One of the hard white parts in the mouth for chewing.|పన్ను|టూత్|fang,molar|gum,tongue|Brush your teeth twice a day.##My baby tooth fell out today.|🦷|Tooth - tooth is for chewing.
+heart|Noun|/hɑːt/|HART|The organ that pumps blood around the body.|గుండె|హార్ట్|core,centre|brain,liver|My heart beats fast when I run.##She has a kind heart.|❤️|Heart - the heart beats boom-boom.
+body|Noun|/ˈbɒd.i/|BOD-ee|The whole physical form of a person or animal.|శరీరం|బాడీ|frame,form|mind,soul|Exercise keeps your body strong.##A healthy body needs good food.|🧍|Body - our body needs care.
+bone|Noun|/bəʊn/|BOHN|A hard part inside the body that makes a frame.|ఎముక|బోన్|skeleton,marrow|skin,flesh|Milk helps your bones grow strong.##The dog chewed a bone.|🦴|Bone - bones hold the body up.
+skin|Noun|/skɪn/|SKIN|The outer covering of the body.|చర్మం|స్కిన్|hide,epidermis|bone,muscle|Use sunscreen to protect your skin.##Her skin is soft and smooth.|🫲|Skin - skin covers us.
+walk|Verb|/wɔːk/|WAWK|To move forward on your feet, step by step.|నడవు|వాక్|stroll,stride|run|We walk to school every day.##Please walk, do not run, in the corridor.|🚶|Walk - walk with two legs.
+sit|Verb|/sɪt/|SIT|To rest your bottom on a seat.|కూర్చో|సిట్|settle,perch|stand|Please sit down on the mat.##We sit in a circle for story time.|🪑|Sit - sit on a seat.
+stand|Verb|/stænd/|STAND|To be on your feet, upright.|నిలబడు|స్టాండ్|rise,remain|sit|Stand up when your name is called.##The tree stands tall in the field.|🧍‍♀️|Stand - stand tall.
+look|Verb|/lʊk/|LUK|To turn your eyes towards something.|చూడు|లుక్|gaze,watch|ignore,avoid|Look at the blackboard now.##Look both ways before you cross.|👀|Look - look with your eyes.
+see|Verb|/siː/|SEE|To notice something with your eyes.|చూ|సీ|notice,spot|miss,blind|Can you see the moon tonight?##I can see a bird in the tree.|👁️|See - see with eyes.
+hear|Verb|/hɪər/|HEER|To notice a sound with your ears.|వినండి|హియర్|listen,detect|mute,deaf|Can you hear the bell ring?##I heard a loud noise in the night.|🔔|Hear - hear with your ears.
+listen|Verb|/ˈlɪs.ən/|LIS-en|To pay attention to a sound or someone talking.|వినండి|లిసన్|hear,attend|ignore|Listen carefully to the teacher.##Please listen before you answer.|👂|Listen - listen with ears.
+speak|Verb|/spiːk/|SPEEK|To say words out loud.|మాట్లాడు|స్పీక్|talk,say|listen,hush|Speak clearly so everyone hears you.##Do not speak when the teacher is talking.|🗣️|Speak - speak with your mouth.
+talk|Verb|/tɔːk/|TAWK|To say things to another person.|మాట్లాడు|టాక్|chat,converse|listen|We talk with our friends at break.##Let us talk about our holiday.|💬|Talk - talk and chat.
+read|Verb|/riːd/|REED|To look at words and understand them.|చదువు|రీడ్|study,peruse|write,illiterate|I read a story every night.##Please read the next page.|📖|Read - read a book.
+write|Verb|/raɪt/|RYTE|To make letters or words on paper.|రాయు|రైట్|pen,scribble|read,erase|I write my name on every page.##Write a short letter to your friend.|✍️|Write - a silent W, but write with a pen.
+draw|Verb|/drɔː/|DRAW|To make a picture with a pencil.|గీయు|డ్రా|sketch,outline|erase,rub|I draw a house and a tree.##Can you draw a cat?|🖍️|Draw - draw a line.
+paint|Verb|/peɪnt/|PAYNT|To cover a surface with colour.|రంగు వేయు|పెయింట్|colour,tint|erase,wipe|We paint the wall yellow.##I like to paint with water colours.|🎨|Paint - paint is colourful.
+sing|Verb|/sɪŋ/|SING|To make musical sounds with your voice.|పాడు|సింగ్|chant,hum|silence,mute|We sing a song in assembly.##The birds sing in the morning.|🎤|Sing - sing a song.
+dance|Verb|/dɑːns/|DANS|To move your body to music.|నాట్యం చేయు|డాన్స్|move,groove|rest,sit|We dance to the drum beat.##Can you dance like a peacock?|💃|Dance - dance with your feet.
+clap|Verb|/klæp/|KLAP|To hit your hands together to make a sound.|చప్పట్లు కొట్టు|క్లాప్|applaud,beat|freeze,still|Let us clap for our friend.##Clap when the song ends.|👏|Clap - clap your hands.
+wave|Verb|/weɪv/|WAYV|To move your hand to say hello or goodbye.|చేయి ఊపు|వేవ్|signal,greet|stillness,stop|Wave to your friend across the road.##The children waved from the bus.|👋|Wave - wave your hand.
+hug|Verb|/hʌɡ/|HUG|To put your arms around someone to show love.|కౌగిలించు|హగ్|embrace,cuddle|push,shove|I give my mother a big hug.##We hug our grandmother when she visits.|🤗|Hug - hug is a big warm hug.
+cry|Verb|/kraɪ/|KRY|To shed tears when you are sad or hurt.|ఏడ్వు|క్రై|weep,sob|laugh|The baby began to cry.##Do not cry, we will help you.|😢|Cry - cry tears.
+wash|Verb|/wɒʃ/|WOSH|To clean with water and soap.|కడుగు|వాష్|scrub,rinse|dirty|Wash your hands before lunch.##Mother washes the clothes on Sunday.|🫧|Wash - wash with water.
+brush|Verb|/brʌʃ/|BRUSH|To clean or smooth with a brush.|బ్రష్ చేయు|బ్రష్|sweep,scrub|neglect,dirty|Brush your teeth before bed.##Brush your hair in the morning.|🪥|Brush - brush the teeth.
+cook|Verb|/kʊk/|KOOK|To make food ready by heating it.|వంట చేయు|కుక్|prepare,bake|starve,eat|My mother cooks lunch for us.##Let us cook rice in a pot.|🍳|Cook - cook in a pot.
+help|Verb|/help/|HELP|To do something to make it easier for someone.|సహాయం చేయు|హెల్ప్|assist,aid|hinder|Please help me carry this box.##Friends help each other.|🤲|Help - help a friend.
+give|Verb|/ɡɪv/|GIV|To hand something to someone.|ఇవ్వు|గివ్|hand,offer|take|Please give me the red pencil.##She gave her friend a gift.|🎁|Give - give with a gift.
+take|Verb|/teɪk/|TAYK|To get hold of something.|తీసుకో|టేక్|grab,seize|give|Take your bag and go home.##Please take a seat.|🤏|Take - take it in your hand.
+make|Verb|/meɪk/|MAYK|To create or build something.|చేయు|మేక్|build,create|break|Let us make a paper boat.##I make a card for my friend.|🛠️|Make - make a thing.
+find|Verb|/faɪnd/|FYND|To discover something that was lost.|కనుగొను|ఫైండ్|discover,locate|lose|I found my pencil under the bed.##Did you find your shoe?|🔍|Find - find it, mind it.
+catch|Verb|/kætʃ/|KACH|To take hold of something that is moving.|పట్టుకో|క్యాచ్|grab,snatch|throw,miss|Catch the ball with both hands.##The cat tried to catch the mouse.|🥎|Catch - catch a ball.
+throw|Verb|/θrəʊ/|THROH|To send something through the air with your hand.|విసురు|త్రో|toss,hurl|catch|Throw the ball to me.##He threw the paper into the bin.|🎯|Throw - throw a ball.
+kick|Verb|/kɪk/|KIK|To hit something with your foot.|తన్ను|కిక్|boot,punt|catch,pull|I kick the ball across the field.##Do not kick the box.|⚽|Kick - kick the ball.
+pull|Verb|/pʊl/|PUL|To move something towards you.|లాగు|పుల్|drag,tug|push|Pull the door to open it.##Pull the rope tight.|🪢|Pull - pull the rope.
+push|Verb|/pʊʃ/|POOSH|To move something away from you.|తోయు|పుష్|shove,thrust|pull|Push the door to close it.##Push the cart up the hill.|🫸|Push - push away.
+carry|Verb|/ˈkær.i/|KAIR-ee|To hold something and move it from one place to another.|మోయు|క్యారీ|bear,tote|drop,leave|I carry my school bag every day.##Carry the water carefully.|🎒|Carry - carry a bag.
+hold|Verb|/həʊld/|HOHLD|To keep something in your hand.|పట్టుకో|హోల్డ్|grip,clasp|release|Hold my hand when we cross the road.##Hold the cup with both hands.|🤝|Hold - hold a hand.
+drop|Verb|/drɒp/|DROP|To let something fall.|జారవిడుచు|డ్రాప్|fall,let go|pick up|Do not drop the glass.##The leaf dropped from the tree.|💧|Drop - a drop of water falls.
+pick|Verb|/pɪk/|PIK|To choose or lift something up.|ఏరు|పిక్|choose,select|drop|Pick a flower for your teacher.##Pick up your toys.|🌼|Pick - pick it up.
+wait|Verb|/weɪt/|WAYT|To stay somewhere until something happens.|వేచి ఉండు|వెయిట్|pause,stay|hurry|Please wait for me at the gate.##We wait for the bus every morning.|⏳|Wait - wait a while.
+think|Verb|/θɪŋk/|THINK|To use your mind to plan or understand.|ఆలోచించు|థింక్|ponder,reflect|forget,feel|Think before you speak.##I think the answer is seven.|🤔|Think - think with your mind.
+know|Verb|/nəʊ/|NOH|To have a fact in your mind.|తెలుసు|నో|understand,recognize|forget,doubt|I know the answer to the question.##Do you know my name?|🧠|Know - know with a silent K.
+learn|Verb|/lɜːn/|LURN|To gain knowledge or skill.|నేర్చుకో|లర్న్|study,master|forget|We learn new words every day.##I learn to swim at the pool.|📘|Learn - learn and earn.
+teach|Verb|/tiːtʃ/|TEECH|To help someone learn something.|నేర్పు|టీచ్|train,instruct|learn|My teacher will teach us maths.##Can you teach me to draw?|🧑‍🏫|Teach - teach a child.
+wake|Verb|/weɪk/|WAYK|To stop sleeping.|మేలుకో|వేక్|rise,awaken|sleep|I wake up at six every morning.##Wake up, it is time for school!|⏰|Wake - wake up.
+dream|Noun|/driːm/|DREEM|The pictures and stories we see in our mind while sleeping.|కల|డ్రీమ్|vision,fantasy|reality,truth|I had a happy dream last night.##My dream is to be a doctor.|💭|Dream - a dream is a dream.
+hope|Noun|/həʊp/|HOHP|A wish that something good will happen.|ఆశ|హోప్|wish,longing|despair|I have hope that it will rain.##Keep hope in your heart.|🌟|Hope - hope is a bright star.
+love|Noun|/lʌv/|LUV|A warm feeling of care for someone.|ప్రేమ|లవ్|affection,care|hate|Mother's love is very special.##We share our love with our pets.|❤️|Love - love is a heart.
+like|Verb|/laɪk/|LYK|To enjoy something or find it nice.|ఇష్టపడు|లైక్|enjoy,prefer|dislike|I like mangoes very much.##Do you like to draw?|👍|Like - like is to enjoy.
+want|Verb|/wɒnt/|WONT|To wish to have or do something.|కావాలి|వాంట్|desire,wish|refuse,reject|I want a red balloon.##Do you want some water?|🙏|Want - want means wish.
+need|Verb|/niːd/|NEED|To have to have something, because it is important.|అవసరం|నీడ్|require,lack|wish,extra|Every plant needs water.##We need to eat food to grow.|🔧|Need - need food and water.

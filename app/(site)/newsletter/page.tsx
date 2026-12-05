@@ -111,16 +111,22 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
               <section className="np-sec">
                 <SectionHead label="Words of the Month · ఈ నెల పదాలు" />
                 <div className="np-grid">
-                  {words.map(({ w, date, day }) => (
-                    <article key={date} className="np-art np-word">
-                      <div className="np-by">Day {day} · {shortDate(date)}</div>
-                      <h3 className="np-head np-head-word">{w.word}</h3>
-                      <span className={`level-badge inline ${LEVELS[w.level].cls}`}>L{w.level} · {LEVELS[w.level].en}</span>
-                      <p className="np-body">{w.meaning}</p>
-                      <div className="np-te te">{w.telugu}</div>
-                      <Link className="np-more" href={`/day/${date}`}>Read more ↗</Link>
-                    </article>
-                  ))}
+                  {words.flatMap(({ date, day, words: byLevel }) =>
+                    ([1, 2, 3] as const).map((lv) => {
+                      const w = byLevel[lv];
+                      if (!w) return null;
+                      return (
+                        <article key={`${date}-${lv}`} className="np-art np-word">
+                          <div className="np-by">Day {day} · {shortDate(date)}</div>
+                          <h3 className="np-head np-head-word">{w.word}</h3>
+                          <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>
+                          <p className="np-body">{w.meaning}</p>
+                          <div className="np-te te">{w.telugu}</div>
+                          <Link className="np-more" href={`/day/${date}`}>Read more ↗</Link>
+                        </article>
+                      );
+                    }),
+                  )}
                 </div>
               </section>
             )}

@@ -1,0 +1,8661 @@
+[
+ {
+  "word": "happy",
+  "pos": "Adjective",
+  "ipa": "/ˈhæp.i/",
+  "easy": "HAP-ee",
+  "meaning": "Feeling good and cheerful.",
+  "telugu": "సంతోషంగా ఉన్న",
+  "teluguSay": "హ్యాపీ",
+  "synonyms": [
+   "glad",
+   "joyful"
+  ],
+  "antonyms": [
+   "sad",
+   "unhappy"
+  ],
+  "sentences": [
+   "My little sister is happy with her new doll.",
+   "We feel happy when our friends visit us."
+  ],
+  "emoji": "😊",
+  "tip": "Happy has two p's: a HAPPY party has two happy P's.",
+  "level": 1
+ },
+ {
+  "word": "big",
+  "pos": "Adjective",
+  "ipa": "/bɪɡ/",
+  "easy": "BIG",
+  "meaning": "Large in size.",
+  "telugu": "పెద్ద",
+  "teluguSay": "బిగ్",
+  "synonyms": [
+   "large",
+   "huge"
+  ],
+  "antonyms": [
+   "small",
+   "tiny"
+  ],
+  "sentences": [
+   "An elephant is a big animal.",
+   "Our school has a big playground."
+  ],
+  "emoji": "🐘",
+  "tip": "Big, bigger, biggest: the elephant is the biggest of them all.",
+  "level": 1
+ },
+ {
+  "word": "small",
+  "pos": "Adjective",
+  "ipa": "/smɔːl/",
+  "easy": "SMAWL",
+  "meaning": "Little in size.",
+  "telugu": "చిన్న",
+  "teluguSay": "స్మాల్",
+  "synonyms": [
+   "little",
+   "tiny"
+  ],
+  "antonyms": [
+   "big",
+   "large"
+  ],
+  "sentences": [
+   "A mouse is a small animal.",
+   "I found a small seed in my hand."
+  ],
+  "emoji": "🐭",
+  "tip": "Small starts with S, like a sip - a small sip.",
+  "level": 1
+ },
+ {
+  "word": "friend",
+  "pos": "Noun",
+  "ipa": "/frend/",
+  "easy": "FREND",
+  "meaning": "A person you like and trust.",
+  "telugu": "స్నేహితుడు",
+  "teluguSay": "ఫ్రెండ్",
+  "synonyms": [
+   "buddy",
+   "pal"
+  ],
+  "antonyms": [
+   "enemy",
+   "foe"
+  ],
+  "sentences": [
+   "My best friend shares her lunch with me.",
+   "Every friend is welcome in our class."
+  ],
+  "emoji": "🤝",
+  "tip": "A friend is a person who stays until the end.",
+  "level": 1
+ },
+ {
+  "word": "garden",
+  "pos": "Noun",
+  "ipa": "/ˈɡɑː.dən/",
+  "easy": "GAR-dun",
+  "meaning": "A piece of land where plants and flowers grow.",
+  "telugu": "తోట",
+  "teluguSay": "గార్డెన్",
+  "synonyms": [
+   "yard",
+   "park"
+  ],
+  "antonyms": [
+   "wilderness",
+   "jungle"
+  ],
+  "sentences": [
+   "We grow tomatoes in our garden.",
+   "The garden is full of red roses."
+  ],
+  "emoji": "🌷",
+  "tip": "GARDEN: Grow Always Rich Dreams, Every Nook.",
+  "level": 1
+ },
+ {
+  "word": "water",
+  "pos": "Noun",
+  "ipa": "/ˈwɔː.tər/",
+  "easy": "WAW-ter",
+  "meaning": "The clear liquid we drink.",
+  "telugu": "నీరు",
+  "teluguSay": "వాటర్",
+  "synonyms": [
+   "liquid",
+   "aqua"
+  ],
+  "antonyms": [
+   "fire",
+   "dust"
+  ],
+  "sentences": [
+   "Please drink a glass of water.",
+   "Plants need water to grow."
+  ],
+  "emoji": "💧",
+  "tip": "Water is wet and we need it every day.",
+  "level": 1
+ },
+ {
+  "word": "sun",
+  "pos": "Noun",
+  "ipa": "/sʌn/",
+  "easy": "SUN",
+  "meaning": "The bright star that gives us light and heat.",
+  "telugu": "సూర్యుడు",
+  "teluguSay": "సన్",
+  "synonyms": [
+   "sunshine",
+   "star"
+  ],
+  "antonyms": [
+   "moon"
+  ],
+  "sentences": [
+   "The sun rises in the east.",
+   "We wear a cap in the hot sun."
+  ],
+  "emoji": "☀️",
+  "tip": "SUN is always up in the sky.",
+  "level": 1
+ },
+ {
+  "word": "moon",
+  "pos": "Noun",
+  "ipa": "/muːn/",
+  "easy": "MOON",
+  "meaning": "The round object that shines in the night sky.",
+  "telugu": "చంద్రుడు",
+  "teluguSay": "మూన్",
+  "synonyms": [
+   "satellite",
+   "crescent"
+  ],
+  "antonyms": [
+   "sun"
+  ],
+  "sentences": [
+   "The full moon looked big and bright.",
+   "We saw the moon over the hill."
+  ],
+  "emoji": "🌙",
+  "tip": "Moon rhymes with spoon - look up at the night moon.",
+  "level": 1
+ },
+ {
+  "word": "book",
+  "pos": "Noun",
+  "ipa": "/bʊk/",
+  "easy": "BUK",
+  "meaning": "Pages with words and pictures, bound together.",
+  "telugu": "పుస్తకం",
+  "teluguSay": "బుక్",
+  "synonyms": [
+   "novel",
+   "volume"
+  ],
+  "antonyms": [
+   "blank",
+   "ignorance"
+  ],
+  "sentences": [
+   "I read a story book every night.",
+   "The library has many books."
+  ],
+  "emoji": "📚",
+  "tip": "A book is a box of stories.",
+  "level": 1
+ },
+ {
+  "word": "school",
+  "pos": "Noun",
+  "ipa": "/skuːl/",
+  "easy": "SKOOL",
+  "meaning": "A place where children learn.",
+  "telugu": "పాఠశాల",
+  "teluguSay": "స్కూల్",
+  "synonyms": [
+   "college",
+   "academy"
+  ],
+  "antonyms": [
+   "home"
+  ],
+  "sentences": [
+   "We walk to school with our friends.",
+   "My school has a green garden."
+  ],
+  "emoji": "🏫",
+  "tip": "School has two O's, like two open windows.",
+  "level": 1
+ },
+ {
+  "word": "teacher",
+  "pos": "Noun",
+  "ipa": "/ˈtiː.tʃər/",
+  "easy": "TEE-cher",
+  "meaning": "A person who helps us learn.",
+  "telugu": "ఉపాధ్యాయుడు",
+  "teluguSay": "టీచర్",
+  "synonyms": [
+   "educator",
+   "tutor"
+  ],
+  "antonyms": [
+   "student",
+   "pupil"
+  ],
+  "sentences": [
+   "Our teacher reads a story every Friday.",
+   "The teacher writes on the board."
+  ],
+  "emoji": "👩‍🏫",
+  "tip": "A teacher teaches; TEE-cher starts with TEE.",
+  "level": 1
+ },
+ {
+  "word": "family",
+  "pos": "Noun",
+  "ipa": "/ˈfæm.əl.i/",
+  "easy": "FAM-lee",
+  "meaning": "The people who live together and love each other.",
+  "telugu": "కుటుంబం",
+  "teluguSay": "ఫ్యామిలీ",
+  "synonyms": [
+   "household",
+   "relatives"
+  ],
+  "antonyms": [
+   "stranger",
+   "outsider"
+  ],
+  "sentences": [
+   "My family eats dinner together.",
+   "Our family visits the temple on Sunday."
+  ],
+  "emoji": "👨‍👩‍👧",
+  "tip": "FAMily: FAMous people love their family.",
+  "level": 1
+ },
+ {
+  "word": "mother",
+  "pos": "Noun",
+  "ipa": "/ˈmʌð.ər/",
+  "easy": "MUTH-er",
+  "meaning": "A woman who has a child.",
+  "telugu": "అమ్మ",
+  "teluguSay": "మదర్",
+  "synonyms": [
+   "mom",
+   "mama"
+  ],
+  "antonyms": [
+   "father"
+  ],
+  "sentences": [
+   "My mother cooks tasty food.",
+   "Mother smiled at me this morning."
+  ],
+  "emoji": "👩",
+  "tip": "Mother has the word MOTHER - 'mo' is for mom.",
+  "level": 1
+ },
+ {
+  "word": "father",
+  "pos": "Noun",
+  "ipa": "/ˈfɑː.ðər/",
+  "easy": "FAH-ther",
+  "meaning": "A man who has a child.",
+  "telugu": "నాన్న",
+  "teluguSay": "ఫాదర్",
+  "synonyms": [
+   "dad",
+   "papa"
+  ],
+  "antonyms": [
+   "mother"
+  ],
+  "sentences": [
+   "My father drives me to school.",
+   "Father reads the newspaper every morning."
+  ],
+  "emoji": "👨",
+  "tip": "Father and Friend both start with F.",
+  "level": 1
+ },
+ {
+  "word": "brother",
+  "pos": "Noun",
+  "ipa": "/ˈbrʌð.ər/",
+  "easy": "BRUTH-er",
+  "meaning": "A boy who has the same parents as you.",
+  "telugu": "సోదరుడు",
+  "teluguSay": "బ్రదర్",
+  "synonyms": [
+   "sibling",
+   "bro"
+  ],
+  "antonyms": [
+   "sister"
+  ],
+  "sentences": [
+   "My brother plays cricket with me.",
+   "I share my room with my little brother."
+  ],
+  "emoji": "👦",
+  "tip": "Brother - he is the boy in the family.",
+  "level": 1
+ },
+ {
+  "word": "sister",
+  "pos": "Noun",
+  "ipa": "/ˈsɪs.tər/",
+  "easy": "SIS-ter",
+  "meaning": "A girl who has the same parents as you.",
+  "telugu": "సోదరి",
+  "teluguSay": "సిస్టర్",
+  "synonyms": [
+   "sibling",
+   "sis"
+  ],
+  "antonyms": [
+   "brother"
+  ],
+  "sentences": [
+   "My sister loves to draw pictures.",
+   "Our sister helps with the dishes."
+  ],
+  "emoji": "👧",
+  "tip": "Sister starts with S, like Sita.",
+  "level": 1
+ },
+ {
+  "word": "play",
+  "pos": "Verb",
+  "ipa": "/pleɪ/",
+  "easy": "PLAY",
+  "meaning": "To do something fun for enjoyment.",
+  "telugu": "ఆడు",
+  "teluguSay": "ప్లే",
+  "synonyms": [
+   "game",
+   "frolic"
+  ],
+  "antonyms": [
+   "work",
+   "rest"
+  ],
+  "sentences": [
+   "Children love to play in the park.",
+   "Let us play tag after lunch."
+  ],
+  "emoji": "🎈",
+  "tip": "Play rhymes with day - play every day!",
+  "level": 1
+ },
+ {
+  "word": "run",
+  "pos": "Verb",
+  "ipa": "/rʌn/",
+  "easy": "RUN",
+  "meaning": "To move fast on your feet.",
+  "telugu": "పరుగెత్తు",
+  "teluguSay": "రన్",
+  "synonyms": [
+   "dash",
+   "race"
+  ],
+  "antonyms": [
+   "walk",
+   "stop"
+  ],
+  "sentences": [
+   "I run to catch the school bus.",
+   "Dogs run fast in the field."
+  ],
+  "emoji": "🏃",
+  "tip": "RUN is short and quick, like a run.",
+  "level": 1
+ },
+ {
+  "word": "jump",
+  "pos": "Verb",
+  "ipa": "/dʒʌmp/",
+  "easy": "JUMP",
+  "meaning": "To push yourself up into the air with your legs.",
+  "telugu": "దూకు",
+  "teluguSay": "జంప్",
+  "synonyms": [
+   "leap",
+   "hop"
+  ],
+  "antonyms": [
+   "land",
+   "sit"
+  ],
+  "sentences": [
+   "Frogs jump into the pond.",
+   "Can you jump over the rope?"
+  ],
+  "emoji": "🦘",
+  "tip": "Jump - a kangaroo can jump high.",
+  "level": 1
+ },
+ {
+  "word": "smile",
+  "pos": "Verb",
+  "ipa": "/smaɪl/",
+  "easy": "SMILE",
+  "meaning": "To make a happy face with your mouth.",
+  "telugu": "నవ్వు",
+  "teluguSay": "స్మైల్",
+  "synonyms": [
+   "grin",
+   "beam"
+  ],
+  "antonyms": [
+   "frown"
+  ],
+  "sentences": [
+   "My teacher gave me a big smile.",
+   "Please smile for the camera."
+  ],
+  "emoji": "😄",
+  "tip": "SMILE has an I, the shape of a happy mouth.",
+  "level": 1
+ },
+ {
+  "word": "laugh",
+  "pos": "Verb",
+  "ipa": "/læf/",
+  "easy": "LAF",
+  "meaning": "To make sounds that show you are happy or amused.",
+  "telugu": "నవ్వు",
+  "teluguSay": "లాఫ్",
+  "synonyms": [
+   "giggle",
+   "chuckle"
+  ],
+  "antonyms": [
+   "cry",
+   "weep"
+  ],
+  "sentences": [
+   "We laugh at the funny clown.",
+   "Grandpa tells jokes that make us laugh."
+  ],
+  "emoji": "😂",
+  "tip": "Laugh - LA-LA-LA, a happy sound.",
+  "level": 1
+ },
+ {
+  "word": "sleep",
+  "pos": "Verb",
+  "ipa": "/sliːp/",
+  "easy": "SLEEP",
+  "meaning": "To rest with your eyes closed.",
+  "telugu": "నిద్రపో",
+  "teluguSay": "స్లీప్",
+  "synonyms": [
+   "rest",
+   "nap"
+  ],
+  "antonyms": [
+   "wake"
+  ],
+  "sentences": [
+   "Babies sleep for many hours.",
+   "I sleep well after a long day."
+  ],
+  "emoji": "😴",
+  "tip": "Sleep has two E's, two closed eyes.",
+  "level": 1
+ },
+ {
+  "word": "eat",
+  "pos": "Verb",
+  "ipa": "/iːt/",
+  "easy": "EET",
+  "meaning": "To put food in your mouth and swallow it.",
+  "telugu": "తిను",
+  "teluguSay": "ఈట్",
+  "synonyms": [
+   "consume",
+   "dine"
+  ],
+  "antonyms": [
+   "fast"
+  ],
+  "sentences": [
+   "We eat rice and dal for lunch.",
+   "Please eat your breakfast before school."
+  ],
+  "emoji": "🍽️",
+  "tip": "EAT rhymes with seat - eat while you sit.",
+  "level": 1
+ },
+ {
+  "word": "drink",
+  "pos": "Verb",
+  "ipa": "/drɪŋk/",
+  "easy": "DRINK",
+  "meaning": "To take liquid into your mouth and swallow it.",
+  "telugu": "తాగు",
+  "teluguSay": "డ్రింక్",
+  "synonyms": [
+   "sip",
+   "gulp"
+  ],
+  "antonyms": [
+   "eat",
+   "hunger"
+  ],
+  "sentences": [
+   "Always drink clean water.",
+   "I drink milk every morning."
+  ],
+  "emoji": "🥛",
+  "tip": "Drink - DRINK has the sound of a sip.",
+  "level": 1
+ },
+ {
+  "word": "bread",
+  "pos": "Noun",
+  "ipa": "/bred/",
+  "easy": "BRED",
+  "meaning": "A food made from flour and baked.",
+  "telugu": "రొట్టె",
+  "teluguSay": "బ్రెడ్",
+  "synonyms": [
+   "loaf",
+   "toast"
+  ],
+  "antonyms": [
+   "hunger",
+   "fast"
+  ],
+  "sentences": [
+   "We eat bread and jam for breakfast.",
+   "The baker bakes fresh bread."
+  ],
+  "emoji": "🍞",
+  "tip": "Bread and butter - a yummy pair.",
+  "level": 1
+ },
+ {
+  "word": "milk",
+  "pos": "Noun",
+  "ipa": "/mɪlk/",
+  "easy": "MILK",
+  "meaning": "A white drink that comes from cows.",
+  "telugu": "పాలు",
+  "teluguSay": "మిల్క్",
+  "synonyms": [
+   "dairy",
+   "cream"
+  ],
+  "antonyms": [
+   "juice",
+   "water"
+  ],
+  "sentences": [
+   "I drink a glass of milk at night.",
+   "Milk helps our bones grow strong."
+  ],
+  "emoji": "🥛",
+  "tip": "MILK - MILK comes from the cow.",
+  "level": 1
+ },
+ {
+  "word": "apple",
+  "pos": "Noun",
+  "ipa": "/ˈæp.əl/",
+  "easy": "AP-ul",
+  "meaning": "A round red or green fruit.",
+  "telugu": "ఆపిల్",
+  "teluguSay": "యాపిల్",
+  "synonyms": [
+   "fruit"
+  ],
+  "antonyms": [
+   "rotten",
+   "stale"
+  ],
+  "sentences": [
+   "An apple a day keeps the doctor away.",
+   "She ate a red apple at recess."
+  ],
+  "emoji": "🍎",
+  "tip": "APPLE has a P - a POP sound.",
+  "level": 1
+ },
+ {
+  "word": "mango",
+  "pos": "Noun",
+  "ipa": "/ˈmæŋ.ɡoʊ/",
+  "easy": "MANG-go",
+  "meaning": "A sweet, juicy fruit that is yellow inside.",
+  "telugu": "మామిడి పండు",
+  "teluguSay": "మాంగో",
+  "synonyms": [
+   "fruit"
+  ],
+  "antonyms": [
+   "sour",
+   "bitter"
+  ],
+  "sentences": [
+   "Mango is the king of fruits.",
+   "We eat mango in summer."
+  ],
+  "emoji": "🥭",
+  "tip": "Mango - the king of fruits in India.",
+  "level": 1
+ },
+ {
+  "word": "rice",
+  "pos": "Noun",
+  "ipa": "/raɪs/",
+  "easy": "RISE",
+  "meaning": "Small white grains that we cook and eat.",
+  "telugu": "అన్నం",
+  "teluguSay": "రైస్",
+  "synonyms": [
+   "grain",
+   "cereal"
+  ],
+  "antonyms": [
+   "bread",
+   "flour"
+  ],
+  "sentences": [
+   "Mother cooked rice and sambar.",
+   "Rice grows in the wet fields."
+  ],
+  "emoji": "🍚",
+  "tip": "Rice - the rice fields rise with rain.",
+  "level": 1
+ },
+ {
+  "word": "dog",
+  "pos": "Noun",
+  "ipa": "/dɒɡ/",
+  "easy": "DOG",
+  "meaning": "A friendly animal that barks and wags its tail.",
+  "telugu": "కుక్క",
+  "teluguSay": "డాగ్",
+  "synonyms": [
+   "pet",
+   "puppy"
+  ],
+  "antonyms": [
+   "cat",
+   "wolf"
+  ],
+  "sentences": [
+   "Our dog loves to run in the park.",
+   "The dog wagged its tail."
+  ],
+  "emoji": "🐶",
+  "tip": "DOG - Dogs are Our Good friends.",
+  "level": 1
+ },
+ {
+  "word": "cat",
+  "pos": "Noun",
+  "ipa": "/kæt/",
+  "easy": "KAT",
+  "meaning": "A small furry pet that says meow.",
+  "telugu": "పిల్లి",
+  "teluguSay": "క్యాట్",
+  "synonyms": [
+   "kitten",
+   "pet"
+  ],
+  "antonyms": [
+   "dog",
+   "mouse"
+  ],
+  "sentences": [
+   "The cat drank milk from the bowl.",
+   "My cat sleeps on the sofa."
+  ],
+  "emoji": "🐱",
+  "tip": "CAT has three sounds: C-A-T.",
+  "level": 1
+ },
+ {
+  "word": "cow",
+  "pos": "Noun",
+  "ipa": "/kaʊ/",
+  "easy": "KOW",
+  "meaning": "A large animal that gives us milk.",
+  "telugu": "ఆవు",
+  "teluguSay": "కౌ",
+  "synonyms": [
+   "cattle",
+   "bovine"
+  ],
+  "antonyms": [
+   "bull",
+   "calf"
+  ],
+  "sentences": [
+   "The cow gives us fresh milk.",
+   "A brown cow stood in the field."
+  ],
+  "emoji": "🐄",
+  "tip": "COW says MOO.",
+  "level": 1
+ },
+ {
+  "word": "bird",
+  "pos": "Noun",
+  "ipa": "/bɜːd/",
+  "easy": "BURD",
+  "meaning": "An animal with feathers and wings.",
+  "telugu": "పక్షి",
+  "teluguSay": "బర్డ్",
+  "synonyms": [
+   "fowl",
+   "sparrow"
+  ],
+  "antonyms": [
+   "fish",
+   "beast"
+  ],
+  "sentences": [
+   "A bird sings in the tree.",
+   "The bird built a nest in the garden."
+  ],
+  "emoji": "🐦",
+  "tip": "BIRD - a bird with wings.",
+  "level": 1
+ },
+ {
+  "word": "fish",
+  "pos": "Noun",
+  "ipa": "/fɪʃ/",
+  "easy": "FISH",
+  "meaning": "An animal that lives in water and uses fins.",
+  "telugu": "చేప",
+  "teluguSay": "ఫిష్",
+  "synonyms": [
+   "fishy",
+   "catch"
+  ],
+  "antonyms": [
+   "bird",
+   "land animal"
+  ],
+  "sentences": [
+   "The fish swam in the pond.",
+   "We saw a red fish in the tank."
+  ],
+  "emoji": "🐟",
+  "tip": "FISH - FISH swims in the water.",
+  "level": 1
+ },
+ {
+  "word": "tree",
+  "pos": "Noun",
+  "ipa": "/triː/",
+  "easy": "TREE",
+  "meaning": "A tall plant with a trunk, branches and leaves.",
+  "telugu": "చెట్టు",
+  "teluguSay": "ట్రీ",
+  "synonyms": [
+   "plant",
+   "wood"
+  ],
+  "antonyms": [
+   "grass",
+   "bush"
+  ],
+  "sentences": [
+   "A big tree gives us shade.",
+   "We planted a mango tree."
+  ],
+  "emoji": "🌳",
+  "tip": "TREE - trees need us to care for them.",
+  "level": 1
+ },
+ {
+  "word": "flower",
+  "pos": "Noun",
+  "ipa": "/ˈflaʊ.ər/",
+  "easy": "FLOW-er",
+  "meaning": "The colourful part of a plant that smells nice.",
+  "telugu": "పువ్వు",
+  "teluguSay": "ఫ్లవర్",
+  "synonyms": [
+   "bloom",
+   "blossom"
+  ],
+  "antonyms": [
+   "weed",
+   "leaf"
+  ],
+  "sentences": [
+   "The rose is a red flower.",
+   "I picked a flower for my mother."
+  ],
+  "emoji": "🌸",
+  "tip": "FLOWER - it flows with the wind.",
+  "level": 1
+ },
+ {
+  "word": "leaf",
+  "pos": "Noun",
+  "ipa": "/liːf/",
+  "easy": "LEEF",
+  "meaning": "A flat green part of a plant.",
+  "telugu": "ఆకు",
+  "teluguSay": "లీఫ్",
+  "synonyms": [
+   "foliage",
+   "frond"
+  ],
+  "antonyms": [
+   "root",
+   "stem"
+  ],
+  "sentences": [
+   "The leaf fell from the tree.",
+   "Green leaves make food for plants."
+  ],
+  "emoji": "🍃",
+  "tip": "LEAF - a leaf looks like a little flag.",
+  "level": 1
+ },
+ {
+  "word": "rain",
+  "pos": "Noun",
+  "ipa": "/reɪn/",
+  "easy": "RAYN",
+  "meaning": "Water that falls from clouds.",
+  "telugu": "వర్షం",
+  "teluguSay": "రెయిన్",
+  "synonyms": [
+   "shower",
+   "drizzle"
+  ],
+  "antonyms": [
+   "sunshine"
+  ],
+  "sentences": [
+   "Rain fell all day on Sunday.",
+   "We played in the rain."
+  ],
+  "emoji": "🌧️",
+  "tip": "RAIN - the drops fall down, like a train.",
+  "level": 1
+ },
+ {
+  "word": "cloud",
+  "pos": "Noun",
+  "ipa": "/klaʊd/",
+  "easy": "KLOUD",
+  "meaning": "A white or grey mass in the sky made of tiny water drops.",
+  "telugu": "మేఘం",
+  "teluguSay": "క్లౌడ్",
+  "synonyms": [
+   "mist",
+   "fog"
+  ],
+  "antonyms": [
+   "clear sky",
+   "sun"
+  ],
+  "sentences": [
+   "The cloud looked like a sheep.",
+   "Dark clouds mean it may rain."
+  ],
+  "emoji": "☁️",
+  "tip": "CLOUD - clouds float in the sky, loud or not.",
+  "level": 1
+ },
+ {
+  "word": "wind",
+  "pos": "Noun",
+  "ipa": "/wɪnd/",
+  "easy": "WIND",
+  "meaning": "Moving air.",
+  "telugu": "గాలి",
+  "teluguSay": "విండ్",
+  "synonyms": [
+   "breeze",
+   "gust"
+  ],
+  "antonyms": [
+   "calm"
+  ],
+  "sentences": [
+   "The wind blew my kite high.",
+   "A cool wind came from the sea."
+  ],
+  "emoji": "🌬️",
+  "tip": "WIND - the wind blows through the wind-mill.",
+  "level": 1
+ },
+ {
+  "word": "river",
+  "pos": "Noun",
+  "ipa": "/ˈrɪv.ər/",
+  "easy": "RIV-er",
+  "meaning": "A large stream of water that flows to the sea.",
+  "telugu": "నది",
+  "teluguSay": "రివర్",
+  "synonyms": [
+   "stream",
+   "creek"
+  ],
+  "antonyms": [
+   "desert",
+   "lake"
+  ],
+  "sentences": [
+   "Boats sail on the river.",
+   "The river flows past our village."
+  ],
+  "emoji": "🏞️",
+  "tip": "RIVER - RIVers flow in a long river line.",
+  "level": 1
+ },
+ {
+  "word": "hill",
+  "pos": "Noun",
+  "ipa": "/hɪl/",
+  "easy": "HIL",
+  "meaning": "A small mountain.",
+  "telugu": "కొండ",
+  "teluguSay": "హిల్",
+  "synonyms": [
+   "mound",
+   "slope"
+  ],
+  "antonyms": [
+   "valley"
+  ],
+  "sentences": [
+   "We climbed the hill after school.",
+   "There is a temple on top of the hill."
+  ],
+  "emoji": "⛰️",
+  "tip": "HILL - a hill is a small mountain with a fill of grass.",
+  "level": 1
+ },
+ {
+  "word": "road",
+  "pos": "Noun",
+  "ipa": "/rəʊd/",
+  "easy": "ROHD",
+  "meaning": "A way for cars and people to travel.",
+  "telugu": "రోడ్డు",
+  "teluguSay": "రోడ్",
+  "synonyms": [
+   "path",
+   "street"
+  ],
+  "antonyms": [
+   "field",
+   "footpath"
+  ],
+  "sentences": [
+   "Look both ways before you cross the road.",
+   "The road to school is wide."
+  ],
+  "emoji": "🛣️",
+  "tip": "ROAD - a road takes you places.",
+  "level": 1
+ },
+ {
+  "word": "house",
+  "pos": "Noun",
+  "ipa": "/haʊs/",
+  "easy": "HOWS",
+  "meaning": "A building where people live.",
+  "telugu": "ఇల్లు",
+  "teluguSay": "హౌస్",
+  "synonyms": [
+   "home",
+   "dwelling"
+  ],
+  "antonyms": [
+   "tent",
+   "hut"
+  ],
+  "sentences": [
+   "Our house has a red door.",
+   "My friend lives in a big house."
+  ],
+  "emoji": "🏠",
+  "tip": "HOUSE - we live in a house.",
+  "level": 1
+ },
+ {
+  "word": "door",
+  "pos": "Noun",
+  "ipa": "/dɔːr/",
+  "easy": "DOR",
+  "meaning": "A thing that opens and closes to enter a room.",
+  "telugu": "తలుపు",
+  "teluguSay": "డోర్",
+  "synonyms": [
+   "gate",
+   "entrance"
+  ],
+  "antonyms": [
+   "wall",
+   "window"
+  ],
+  "sentences": [
+   "Please close the door when you leave.",
+   "The door is painted blue."
+  ],
+  "emoji": "🚪",
+  "tip": "DOOR - the door opens to a room.",
+  "level": 1
+ },
+ {
+  "word": "window",
+  "pos": "Noun",
+  "ipa": "/ˈwɪn.dəʊ/",
+  "easy": "WIN-doh",
+  "meaning": "An opening in a wall with glass to let in light.",
+  "telugu": "కిటికీ",
+  "teluguSay": "విండో",
+  "synonyms": [
+   "pane",
+   "opening"
+  ],
+  "antonyms": [
+   "wall",
+   "door"
+  ],
+  "sentences": [
+   "Open the window to get fresh air.",
+   "Birds sat on the window sill."
+  ],
+  "emoji": "🪟",
+  "tip": "WINDOW - WIND can come through the window.",
+  "level": 1
+ },
+ {
+  "word": "table",
+  "pos": "Noun",
+  "ipa": "/ˈteɪ.bəl/",
+  "easy": "TAY-bul",
+  "meaning": "A flat top on legs, for eating or writing.",
+  "telugu": "బల్ల",
+  "teluguSay": "టేబుల్",
+  "synonyms": [
+   "desk",
+   "board"
+  ],
+  "antonyms": [
+   "floor",
+   "ground"
+  ],
+  "sentences": [
+   "We eat our dinner at the table.",
+   "Put your books on the table."
+  ],
+  "emoji": "🪑",
+  "tip": "TABLE - we sit at the table.",
+  "level": 1
+ },
+ {
+  "word": "chair",
+  "pos": "Noun",
+  "ipa": "/tʃeər/",
+  "easy": "CHAIR",
+  "meaning": "A seat for one person, with a back.",
+  "telugu": "కుర్చీ",
+  "teluguSay": "చెయిర్",
+  "synonyms": [
+   "seat",
+   "stool"
+  ],
+  "antonyms": [
+   "bed",
+   "floor"
+  ],
+  "sentences": [
+   "Please sit on the chair.",
+   "My grandmother sits in her favourite chair."
+  ],
+  "emoji": "🪑",
+  "tip": "CHAIR - sit on a chair and breathe air.",
+  "level": 1
+ },
+ {
+  "word": "bed",
+  "pos": "Noun",
+  "ipa": "/bed/",
+  "easy": "BED",
+  "meaning": "A soft place where we sleep.",
+  "telugu": "మంచం",
+  "teluguSay": "బెడ్",
+  "synonyms": [
+   "cot",
+   "couch"
+  ],
+  "antonyms": [
+   "floor",
+   "chair"
+  ],
+  "sentences": [
+   "I go to bed at eight.",
+   "The baby is asleep in the bed."
+  ],
+  "emoji": "🛏️",
+  "tip": "BED - we rest in our bed, red like a blanket.",
+  "level": 1
+ },
+ {
+  "word": "pen",
+  "pos": "Noun",
+  "ipa": "/pen/",
+  "easy": "PEN",
+  "meaning": "A tool we use to write with ink.",
+  "telugu": "పెన్ను",
+  "teluguSay": "పెన్",
+  "synonyms": [
+   "marker",
+   "biro"
+  ],
+  "antonyms": [
+   "pencil",
+   "eraser"
+  ],
+  "sentences": [
+   "I wrote my name with a blue pen.",
+   "Please give me your pen."
+  ],
+  "emoji": "🖊️",
+  "tip": "PEN - pen is for writing when we write again.",
+  "level": 1
+ },
+ {
+  "word": "paper",
+  "pos": "Noun",
+  "ipa": "/ˈpeɪ.pər/",
+  "easy": "PAY-per",
+  "meaning": "Thin sheets we write or draw on.",
+  "telugu": "కాగితం",
+  "teluguSay": "పేపర్",
+  "synonyms": [
+   "sheet",
+   "page"
+  ],
+  "antonyms": [
+   "cloth",
+   "pencil"
+  ],
+  "sentences": [
+   "I drew a tree on the paper.",
+   "Paper is made from wood."
+  ],
+  "emoji": "📄",
+  "tip": "PAPER - pay for paper.",
+  "level": 1
+ },
+ {
+  "word": "colour",
+  "pos": "Noun",
+  "ipa": "/ˈkʌl.ər/",
+  "easy": "KUL-er",
+  "meaning": "What we see in red, blue, green and yellow.",
+  "telugu": "రంగు",
+  "teluguSay": "కలర్",
+  "synonyms": [
+   "hue",
+   "shade"
+  ],
+  "antonyms": [
+   "colourless",
+   "grey"
+  ],
+  "sentences": [
+   "My favourite colour is green.",
+   "The rainbow has seven colours."
+  ],
+  "emoji": "🌈",
+  "tip": "COLOUR - colour is a flower of paint.",
+  "level": 1
+ },
+ {
+  "word": "red",
+  "pos": "Adjective",
+  "ipa": "/red/",
+  "easy": "RED",
+  "meaning": "The colour of blood, a rose or a tomato.",
+  "telugu": "ఎరుపు",
+  "teluguSay": "రెడ్",
+  "synonyms": [
+   "crimson",
+   "scarlet"
+  ],
+  "antonyms": [
+   "green",
+   "blue"
+  ],
+  "sentences": [
+   "The apple is red.",
+   "Stop at a red light."
+  ],
+  "emoji": "🔴",
+  "tip": "RED - red like a rose.",
+  "level": 1
+ },
+ {
+  "word": "blue",
+  "pos": "Adjective",
+  "ipa": "/bluː/",
+  "easy": "BLOO",
+  "meaning": "The colour of the sky on a sunny day.",
+  "telugu": "నీలం",
+  "teluguSay": "బ్లూ",
+  "synonyms": [
+   "azure",
+   "navy"
+  ],
+  "antonyms": [
+   "red",
+   "yellow"
+  ],
+  "sentences": [
+   "The sky is blue today.",
+   "Blue is my favourite colour."
+  ],
+  "emoji": "🔵",
+  "tip": "BLUE - blue like the sea and sky.",
+  "level": 1
+ },
+ {
+  "word": "green",
+  "pos": "Adjective",
+  "ipa": "/ɡriːn/",
+  "easy": "GREEN",
+  "meaning": "The colour of leaves and grass.",
+  "telugu": "ఆకుపచ్చ",
+  "teluguSay": "గ్రీన్",
+  "synonyms": [
+   "emerald",
+   "leafy"
+  ],
+  "antonyms": [
+   "red",
+   "brown"
+  ],
+  "sentences": [
+   "The grass is green after rain.",
+   "Green peas are sweet."
+  ],
+  "emoji": "🟢",
+  "tip": "GREEN - green like a leaf.",
+  "level": 1
+ },
+ {
+  "word": "yellow",
+  "pos": "Adjective",
+  "ipa": "/ˈjel.əʊ/",
+  "easy": "YEL-oh",
+  "meaning": "The colour of the sun and a banana.",
+  "telugu": "పసుపు",
+  "teluguSay": "ఎల్లో",
+  "synonyms": [
+   "golden",
+   "lemon"
+  ],
+  "antonyms": [
+   "blue",
+   "purple"
+  ],
+  "sentences": [
+   "A ripe banana is yellow.",
+   "Sunflowers are bright yellow."
+  ],
+  "emoji": "🟡",
+  "tip": "YELLOW - yellow like the sun, yell oh!",
+  "level": 1
+ },
+ {
+  "word": "white",
+  "pos": "Adjective",
+  "ipa": "/waɪt/",
+  "easy": "WITE",
+  "meaning": "The colour of milk and snow.",
+  "telugu": "తెలుపు",
+  "teluguSay": "వైట్",
+  "synonyms": [
+   "snowy",
+   "pale"
+  ],
+  "antonyms": [
+   "black"
+  ],
+  "sentences": [
+   "Snow is white and soft.",
+   "My white shirt is clean."
+  ],
+  "emoji": "⚪",
+  "tip": "WHITE - white like light.",
+  "level": 1
+ },
+ {
+  "word": "black",
+  "pos": "Adjective",
+  "ipa": "/blæk/",
+  "easy": "BLAK",
+  "meaning": "The darkest colour, like the night.",
+  "telugu": "నలుపు",
+  "teluguSay": "బ్లాక్",
+  "synonyms": [
+   "dark",
+   "jet"
+  ],
+  "antonyms": [
+   "white"
+  ],
+  "sentences": [
+   "The night sky is black.",
+   "A black crow sat on the wire."
+  ],
+  "emoji": "⚫",
+  "tip": "BLACK - black like the back of a cat.",
+  "level": 1
+ },
+ {
+  "word": "hot",
+  "pos": "Adjective",
+  "ipa": "/hɒt/",
+  "easy": "HOT",
+  "meaning": "Having a high temperature.",
+  "telugu": "వేడి",
+  "teluguSay": "హాట్",
+  "synonyms": [
+   "warm",
+   "heated"
+  ],
+  "antonyms": [
+   "cold"
+  ],
+  "sentences": [
+   "Be careful - the tea is hot.",
+   "Summer days are very hot."
+  ],
+  "emoji": "🔥",
+  "tip": "HOT - hot like a hot sun.",
+  "level": 1
+ },
+ {
+  "word": "cold",
+  "pos": "Adjective",
+  "ipa": "/kəʊld/",
+  "easy": "KOHLD",
+  "meaning": "Having a low temperature.",
+  "telugu": "చల్లని",
+  "teluguSay": "కోల్డ్",
+  "synonyms": [
+   "chilly",
+   "icy"
+  ],
+  "antonyms": [
+   "hot",
+   "warm"
+  ],
+  "sentences": [
+   "Ice cream is cold and sweet.",
+   "Wear a jacket, it is cold outside."
+  ],
+  "emoji": "🥶",
+  "tip": "COLD - cold like a cold drink.",
+  "level": 1
+ },
+ {
+  "word": "fast",
+  "pos": "Adjective",
+  "ipa": "/fɑːst/",
+  "easy": "FAST",
+  "meaning": "Moving quickly.",
+  "telugu": "వేగంగా",
+  "teluguSay": "ఫాస్ట్",
+  "synonyms": [
+   "quick",
+   "rapid"
+  ],
+  "antonyms": [
+   "slow"
+  ],
+  "sentences": [
+   "The cheetah is very fast.",
+   "The train goes fast."
+  ],
+  "emoji": "💨",
+  "tip": "FAST - FAST like a race car.",
+  "level": 1
+ },
+ {
+  "word": "slow",
+  "pos": "Adjective",
+  "ipa": "/sləʊ/",
+  "easy": "SLOH",
+  "meaning": "Not quick; moving at low speed.",
+  "telugu": "నెమ్మదిగా",
+  "teluguSay": "స్లో",
+  "synonyms": [
+   "gentle",
+   "sluggish"
+  ],
+  "antonyms": [
+   "fast",
+   "quick"
+  ],
+  "sentences": [
+   "A snail moves slow.",
+   "Walk slow when it is crowded."
+  ],
+  "emoji": "🐌",
+  "tip": "SLOW - a snail is very slow.",
+  "level": 1
+ },
+ {
+  "word": "good",
+  "pos": "Adjective",
+  "ipa": "/ɡʊd/",
+  "easy": "GOOD",
+  "meaning": "Nice, right, or of high quality.",
+  "telugu": "మంచి",
+  "teluguSay": "గుడ్",
+  "synonyms": [
+   "fine",
+   "nice"
+  ],
+  "antonyms": [
+   "bad"
+  ],
+  "sentences": [
+   "Good morning, my friend!",
+   "She did a good job on her project."
+  ],
+  "emoji": "👍",
+  "tip": "GOOD - a good good-morning.",
+  "level": 1
+ },
+ {
+  "word": "bad",
+  "pos": "Adjective",
+  "ipa": "/bæd/",
+  "easy": "BAD",
+  "meaning": "Not good; not nice.",
+  "telugu": "చెడ్డ",
+  "teluguSay": "బ్యాడ్",
+  "synonyms": [
+   "poor",
+   "wrong"
+  ],
+  "antonyms": [
+   "good"
+  ],
+  "sentences": [
+   "A bad smell came from the bin.",
+   "It was a bad day for the team."
+  ],
+  "emoji": "👎",
+  "tip": "BAD - bad is the opposite of good.",
+  "level": 1
+ },
+ {
+  "word": "nice",
+  "pos": "Adjective",
+  "ipa": "/naɪs/",
+  "easy": "NICE",
+  "meaning": "Pleasant and kind.",
+  "telugu": "బాగుంది",
+  "teluguSay": "నైస్",
+  "synonyms": [
+   "pleasant",
+   "lovely"
+  ],
+  "antonyms": [
+   "nasty"
+  ],
+  "sentences": [
+   "Thank you, that is a nice gift.",
+   "Our neighbour is very nice."
+  ],
+  "emoji": "😃",
+  "tip": "NICE - nice to meet you.",
+  "level": 1
+ },
+ {
+  "word": "kind",
+  "pos": "Adjective",
+  "ipa": "/kaɪnd/",
+  "easy": "KIND",
+  "meaning": "Gentle and caring towards others.",
+  "telugu": "దయగల",
+  "teluguSay": "కైండ్",
+  "synonyms": [
+   "gentle",
+   "caring"
+  ],
+  "antonyms": [
+   "cruel",
+   "rude"
+  ],
+  "sentences": [
+   "She is kind to animals.",
+   "Be kind to your friends."
+  ],
+  "emoji": "💖",
+  "tip": "KIND - a kind heart is a gift.",
+  "level": 1
+ },
+ {
+  "word": "clean",
+  "pos": "Adjective",
+  "ipa": "/kliːn/",
+  "easy": "KLEEN",
+  "meaning": "Free from dirt.",
+  "telugu": "శుభ్రమైన",
+  "teluguSay": "క్లీన్",
+  "synonyms": [
+   "spotless",
+   "neat"
+  ],
+  "antonyms": [
+   "dirty",
+   "messy"
+  ],
+  "sentences": [
+   "Keep your hands clean.",
+   "My room is clean today."
+  ],
+  "emoji": "🧼",
+  "tip": "CLEAN - clean like a sheen.",
+  "level": 1
+ },
+ {
+  "word": "dirty",
+  "pos": "Adjective",
+  "ipa": "/ˈdɜː.ti/",
+  "easy": "DUR-tee",
+  "meaning": "Covered with dirt or mess.",
+  "telugu": "మురికి",
+  "teluguSay": "డర్టీ",
+  "synonyms": [
+   "muddy",
+   "grimy"
+  ],
+  "antonyms": [
+   "clean",
+   "neat"
+  ],
+  "sentences": [
+   "My shoes are dirty from the mud.",
+   "Wash the dirty dishes."
+  ],
+  "emoji": "🧹",
+  "tip": "DIRTY - dirt is dirty.",
+  "level": 1
+ },
+ {
+  "word": "open",
+  "pos": "Verb",
+  "ipa": "/ˈəʊ.pən/",
+  "easy": "OH-pun",
+  "meaning": "To make something not closed.",
+  "telugu": "తెరువు",
+  "teluguSay": "ఓపెన్",
+  "synonyms": [
+   "unlock",
+   "unfold"
+  ],
+  "antonyms": [
+   "close",
+   "shut"
+  ],
+  "sentences": [
+   "Please open the box.",
+   "Shops open at nine."
+  ],
+  "emoji": "🔓",
+  "tip": "OPEN - a door that is open.",
+  "level": 1
+ },
+ {
+  "word": "close",
+  "pos": "Verb",
+  "ipa": "/kləʊz/",
+  "easy": "KLOHZ",
+  "meaning": "To shut or make something not open.",
+  "telugu": "మూసు",
+  "teluguSay": "క్లోజ్",
+  "synonyms": [
+   "shut",
+   "seal"
+  ],
+  "antonyms": [
+   "open"
+  ],
+  "sentences": [
+   "Please close the door gently.",
+   "Close your book now."
+  ],
+  "emoji": "🔒",
+  "tip": "CLOSE - close the door, a close shut.",
+  "level": 1
+ },
+ {
+  "word": "night",
+  "pos": "Noun",
+  "ipa": "/naɪt/",
+  "easy": "NITE",
+  "meaning": "The dark time when the sun is down.",
+  "telugu": "రాత్రి",
+  "teluguSay": "నైట్",
+  "synonyms": [
+   "evening",
+   "dark"
+  ],
+  "antonyms": [
+   "day"
+  ],
+  "sentences": [
+   "We sleep at night.",
+   "The stars shine at night."
+  ],
+  "emoji": "🌃",
+  "tip": "NIGHT - night has a light inside.",
+  "level": 1
+ },
+ {
+  "word": "day",
+  "pos": "Noun",
+  "ipa": "/deɪ/",
+  "easy": "DAY",
+  "meaning": "The time when it is light, from sunrise to sunset.",
+  "telugu": "పగలు",
+  "teluguSay": "డే",
+  "synonyms": [
+   "daytime",
+   "morning"
+  ],
+  "antonyms": [
+   "night"
+  ],
+  "sentences": [
+   "Today is a bright sunny day.",
+   "Each day we learn something new."
+  ],
+  "emoji": "🌞",
+  "tip": "DAY - a day is for play.",
+  "level": 1
+ },
+ {
+  "word": "tall",
+  "pos": "Adjective",
+  "ipa": "/tɔːl/",
+  "easy": "TAWL",
+  "meaning": "Having a great height from bottom to top.",
+  "telugu": "ఎత్తైన",
+  "teluguSay": "టాల్",
+  "synonyms": [
+   "high",
+   "lofty"
+  ],
+  "antonyms": [
+   "short"
+  ],
+  "sentences": [
+   "The coconut tree is very tall.",
+   "My brother is taller than me."
+  ],
+  "emoji": "🌴",
+  "tip": "TALL - a tall tower reaches the sky.",
+  "level": 1
+ },
+ {
+  "word": "short",
+  "pos": "Adjective",
+  "ipa": "/ʃɔːt/",
+  "easy": "SHORT",
+  "meaning": "Not long, or not tall.",
+  "telugu": "పొట్టి",
+  "teluguSay": "షార్ట్",
+  "synonyms": [
+   "brief",
+   "little"
+  ],
+  "antonyms": [
+   "long",
+   "tall"
+  ],
+  "sentences": [
+   "A short pencil is easy to hold.",
+   "Our lesson was short today."
+  ],
+  "emoji": "📏",
+  "tip": "SHORT - a short story is quick to read.",
+  "level": 1
+ },
+ {
+  "word": "long",
+  "pos": "Adjective",
+  "ipa": "/lɒŋ/",
+  "easy": "LONG",
+  "meaning": "Measuring a lot from end to end.",
+  "telugu": "పొడవైన",
+  "teluguSay": "లాంగ్",
+  "synonyms": [
+   "lengthy",
+   "extended"
+  ],
+  "antonyms": [
+   "short"
+  ],
+  "sentences": [
+   "A long snake slid into the grass.",
+   "The road to the lake is long."
+  ],
+  "emoji": "🐍",
+  "tip": "LONG - a long line of ants.",
+  "level": 1
+ },
+ {
+  "word": "young",
+  "pos": "Adjective",
+  "ipa": "/jʌŋ/",
+  "easy": "YUNG",
+  "meaning": "Not old; in the early part of life.",
+  "telugu": "చిన్నవాడు",
+  "teluguSay": "యంగ్",
+  "synonyms": [
+   "youthful",
+   "new"
+  ],
+  "antonyms": [
+   "old",
+   "aged"
+  ],
+  "sentences": [
+   "The young puppy ran to me.",
+   "A young bird learns to fly."
+  ],
+  "emoji": "🐥",
+  "tip": "YOUNG - young and sung.",
+  "level": 1
+ },
+ {
+  "word": "old",
+  "pos": "Adjective",
+  "ipa": "/əʊld/",
+  "easy": "OHLD",
+  "meaning": "Having lived or existed for a long time.",
+  "telugu": "ముసలి",
+  "teluguSay": "ఓల్డ్",
+  "synonyms": [
+   "aged",
+   "elderly"
+  ],
+  "antonyms": [
+   "young",
+   "new"
+  ],
+  "sentences": [
+   "My grandfather is very old and wise.",
+   "This is an old temple in our town."
+  ],
+  "emoji": "👴",
+  "tip": "OLD - an old story is told again.",
+  "level": 1
+ },
+ {
+  "word": "new",
+  "pos": "Adjective",
+  "ipa": "/njuː/",
+  "easy": "NOO",
+  "meaning": "Recently made, bought or started.",
+  "telugu": "కొత్త",
+  "teluguSay": "న్యూ",
+  "synonyms": [
+   "fresh",
+   "recent"
+  ],
+  "antonyms": [
+   "old"
+  ],
+  "sentences": [
+   "I have a new pair of shoes.",
+   "We learned a new song today."
+  ],
+  "emoji": "🆕",
+  "tip": "NEW - new is a new word.",
+  "level": 1
+ },
+ {
+  "word": "strong",
+  "pos": "Adjective",
+  "ipa": "/strɒŋ/",
+  "easy": "STRONG",
+  "meaning": "Having great power or force.",
+  "telugu": "బలమైన",
+  "teluguSay": "స్ట్రాంగ్",
+  "synonyms": [
+   "powerful",
+   "sturdy"
+  ],
+  "antonyms": [
+   "weak"
+  ],
+  "sentences": [
+   "A strong man can lift the box.",
+   "The lion is strong."
+  ],
+  "emoji": "💪",
+  "tip": "STRONG - a strong string is hard to break.",
+  "level": 1
+ },
+ {
+  "word": "weak",
+  "pos": "Adjective",
+  "ipa": "/wiːk/",
+  "easy": "WEEK",
+  "meaning": "Not strong; lacking power.",
+  "telugu": "బలహీనమైన",
+  "teluguSay": "వీక్",
+  "synonyms": [
+   "feeble",
+   "frail"
+  ],
+  "antonyms": [
+   "strong"
+  ],
+  "sentences": [
+   "The baby is weak after the fever.",
+   "The tea was too weak."
+  ],
+  "emoji": "🥀",
+  "tip": "WEAK - a week can feel weak.",
+  "level": 1
+ },
+ {
+  "word": "soft",
+  "pos": "Adjective",
+  "ipa": "/sɒft/",
+  "easy": "SOFT",
+  "meaning": "Gentle to touch; not hard.",
+  "telugu": "మెత్తని",
+  "teluguSay": "సాఫ్ట్",
+  "synonyms": [
+   "gentle",
+   "smooth"
+  ],
+  "antonyms": [
+   "hard",
+   "rough"
+  ],
+  "sentences": [
+   "The pillow is soft and warm.",
+   "A kitten has soft fur."
+  ],
+  "emoji": "🧸",
+  "tip": "SOFT - soft as cotton.",
+  "level": 1
+ },
+ {
+  "word": "hard",
+  "pos": "Adjective",
+  "ipa": "/hɑːd/",
+  "easy": "HARD",
+  "meaning": "Firm and not easy to bend.",
+  "telugu": "గట్టి",
+  "teluguSay": "హార్డ్",
+  "synonyms": [
+   "firm",
+   "solid"
+  ],
+  "antonyms": [
+   "soft"
+  ],
+  "sentences": [
+   "A stone is hard.",
+   "Maths can be hard, but practice helps."
+  ],
+  "emoji": "🪨",
+  "tip": "HARD - hard like a hard rock.",
+  "level": 1
+ },
+ {
+  "word": "dark",
+  "pos": "Adjective",
+  "ipa": "/dɑːk/",
+  "easy": "DARK",
+  "meaning": "With little or no light.",
+  "telugu": "చీకటి",
+  "teluguSay": "డార్క్",
+  "synonyms": [
+   "shadowy",
+   "dim"
+  ],
+  "antonyms": [
+   "light",
+   "bright"
+  ],
+  "sentences": [
+   "The room was dark at night.",
+   "Do not be afraid of the dark."
+  ],
+  "emoji": "🌑",
+  "tip": "DARK - dark like a dark cave.",
+  "level": 1
+ },
+ {
+  "word": "loud",
+  "pos": "Adjective",
+  "ipa": "/laʊd/",
+  "easy": "LOWD",
+  "meaning": "Making a strong sound.",
+  "telugu": "పెద్ద శబ్దం",
+  "teluguSay": "లౌడ్",
+  "synonyms": [
+   "noisy",
+   "booming"
+  ],
+  "antonyms": [
+   "quiet",
+   "soft"
+  ],
+  "sentences": [
+   "The thunder was very loud.",
+   "Please do not talk too loud in class."
+  ],
+  "emoji": "📢",
+  "tip": "LOUD - a loud crowd.",
+  "level": 1
+ },
+ {
+  "word": "still",
+  "pos": "Adjective",
+  "ipa": "/stɪl/",
+  "easy": "STIL",
+  "meaning": "Not moving; calm and quiet.",
+  "telugu": "నిశ్చలంగా",
+  "teluguSay": "స్టిల్",
+  "synonyms": [
+   "calm",
+   "motionless"
+  ],
+  "antonyms": [
+   "moving"
+  ],
+  "sentences": [
+   "The pond was still in the morning.",
+   "Stand still for the photo."
+  ],
+  "emoji": "🧘",
+  "tip": "Still - still means not moving.",
+  "level": 1
+ },
+ {
+  "word": "heavy",
+  "pos": "Adjective",
+  "ipa": "/ˈhev.i/",
+  "easy": "HEV-ee",
+  "meaning": "Weighing a lot.",
+  "telugu": "బరువైన",
+  "teluguSay": "హెవీ",
+  "synonyms": [
+   "weighty",
+   "hefty"
+  ],
+  "antonyms": [
+   "light"
+  ],
+  "sentences": [
+   "The bag is heavy with books.",
+   "An elephant is very heavy."
+  ],
+  "emoji": "🏋️",
+  "tip": "HEAVY - heavy like a heavy stone.",
+  "level": 1
+ },
+ {
+  "word": "empty",
+  "pos": "Adjective",
+  "ipa": "/ˈemp.ti/",
+  "easy": "EMP-tee",
+  "meaning": "Having nothing inside.",
+  "telugu": "ఖాళీ",
+  "teluguSay": "ఎంప్టీ",
+  "synonyms": [
+   "vacant",
+   "void"
+  ],
+  "antonyms": [
+   "full"
+  ],
+  "sentences": [
+   "The glass is empty.",
+   "Our bus was empty in the morning."
+  ],
+  "emoji": "🫙",
+  "tip": "EMPTY - an empty tin.",
+  "level": 1
+ },
+ {
+  "word": "full",
+  "pos": "Adjective",
+  "ipa": "/fʊl/",
+  "easy": "FOOL",
+  "meaning": "Holding as much as possible.",
+  "telugu": "నిండిన",
+  "teluguSay": "ఫుల్",
+  "synonyms": [
+   "filled",
+   "packed"
+  ],
+  "antonyms": [
+   "empty"
+  ],
+  "sentences": [
+   "My tummy is full after lunch.",
+   "The jar is full of sweets."
+  ],
+  "emoji": "🍯",
+  "tip": "FULL - full of fun.",
+  "level": 1
+ },
+ {
+  "word": "wet",
+  "pos": "Adjective",
+  "ipa": "/wet/",
+  "easy": "WET",
+  "meaning": "Covered or soaked with water.",
+  "telugu": "తడి",
+  "teluguSay": "వెట్",
+  "synonyms": [
+   "damp",
+   "soggy"
+  ],
+  "antonyms": [
+   "dry"
+  ],
+  "sentences": [
+   "My clothes are wet after the rain.",
+   "The floor is wet, so walk slowly."
+  ],
+  "emoji": "💦",
+  "tip": "WET - wet like water.",
+  "level": 1
+ },
+ {
+  "word": "dry",
+  "pos": "Adjective",
+  "ipa": "/draɪ/",
+  "easy": "DRY",
+  "meaning": "Without water or moisture.",
+  "telugu": "ఎండిన",
+  "teluguSay": "డ్రై",
+  "synonyms": [
+   "arid",
+   "parched"
+  ],
+  "antonyms": [
+   "wet"
+  ],
+  "sentences": [
+   "The clothes are dry now.",
+   "The grass is dry in summer."
+  ],
+  "emoji": "🏜️",
+  "tip": "DRY - dry like a dry leaf.",
+  "level": 1
+ },
+ {
+  "word": "thin",
+  "pos": "Adjective",
+  "ipa": "/θɪn/",
+  "easy": "THIN",
+  "meaning": "Having little width from side to side.",
+  "telugu": "సన్నని",
+  "teluguSay": "థిన్",
+  "synonyms": [
+   "slim",
+   "narrow"
+  ],
+  "antonyms": [
+   "thick",
+   "fat"
+  ],
+  "sentences": [
+   "The paper is very thin.",
+   "A thin thread was tied to the kite."
+  ],
+  "emoji": "🧵",
+  "tip": "THIN - thin like a thread.",
+  "level": 1
+ },
+ {
+  "word": "wide",
+  "pos": "Adjective",
+  "ipa": "/waɪd/",
+  "easy": "WIDE",
+  "meaning": "Measuring a lot from side to side.",
+  "telugu": "వెడల్పైన",
+  "teluguSay": "వైడ్",
+  "synonyms": [
+   "broad",
+   "spacious"
+  ],
+  "antonyms": [
+   "narrow"
+  ],
+  "sentences": [
+   "The river is wide.",
+   "Open your mouth wide."
+  ],
+  "emoji": "🌊",
+  "tip": "WIDE - a wide, wide road.",
+  "level": 1
+ },
+ {
+  "word": "deep",
+  "pos": "Adjective",
+  "ipa": "/diːp/",
+  "easy": "DEEP",
+  "meaning": "Going far down from the top.",
+  "telugu": "లోతైన",
+  "teluguSay": "డీప్",
+  "synonyms": [
+   "profound",
+   "low"
+  ],
+  "antonyms": [
+   "shallow"
+  ],
+  "sentences": [
+   "The well is very deep.",
+   "The swimming pool is deep at one end."
+  ],
+  "emoji": "🕳️",
+  "tip": "DEEP - a deep sleep.",
+  "level": 1
+ },
+ {
+  "word": "near",
+  "pos": "Preposition",
+  "ipa": "/nɪər/",
+  "easy": "NEER",
+  "meaning": "Close to a place or person.",
+  "telugu": "దగ్గర",
+  "teluguSay": "నియర్",
+  "synonyms": [
+   "close",
+   "beside"
+  ],
+  "antonyms": [
+   "far"
+  ],
+  "sentences": [
+   "My house is near the school.",
+   "Sit near me."
+  ],
+  "emoji": "📍",
+  "tip": "NEAR - near and dear.",
+  "level": 1
+ },
+ {
+  "word": "far",
+  "pos": "Adverb",
+  "ipa": "/fɑːr/",
+  "easy": "FAR",
+  "meaning": "At a long distance.",
+  "telugu": "దూరంగా",
+  "teluguSay": "ఫార్",
+  "synonyms": [
+   "distant",
+   "remote"
+  ],
+  "antonyms": [
+   "near",
+   "close"
+  ],
+  "sentences": [
+   "The moon is very far away.",
+   "Our village is far from the city."
+  ],
+  "emoji": "🔭",
+  "tip": "FAR - far, far away.",
+  "level": 1
+ },
+ {
+  "word": "early",
+  "pos": "Adverb",
+  "ipa": "/ˈɜː.li/",
+  "easy": "UR-lee",
+  "meaning": "Before the usual time.",
+  "telugu": "త్వరగా",
+  "teluguSay": "ఎర్లీ",
+  "synonyms": [
+   "soon",
+   "prompt"
+  ],
+  "antonyms": [
+   "late"
+  ],
+  "sentences": [
+   "I woke up early today.",
+   "Please come to school early."
+  ],
+  "emoji": "⏰",
+  "tip": "EARLY - early bird gets the worm.",
+  "level": 1
+ },
+ {
+  "word": "late",
+  "pos": "Adjective",
+  "ipa": "/leɪt/",
+  "easy": "LATE",
+  "meaning": "After the usual time.",
+  "telugu": "ఆలస్యంగా",
+  "teluguSay": "లేట్",
+  "synonyms": [
+   "tardy",
+   "delayed"
+  ],
+  "antonyms": [
+   "early",
+   "prompt"
+  ],
+  "sentences": [
+   "I was late for the bus.",
+   "Do not be late for class."
+  ],
+  "emoji": "🕰️",
+  "tip": "LATE - late means after the gate closes.",
+  "level": 1
+ },
+ {
+  "word": "sweet",
+  "pos": "Adjective",
+  "ipa": "/swiːt/",
+  "easy": "SWEET",
+  "meaning": "Tasting like sugar or honey.",
+  "telugu": "తీపి",
+  "teluguSay": "స్వీట్",
+  "synonyms": [
+   "sugary",
+   "candied"
+  ],
+  "antonyms": [
+   "sour",
+   "bitter"
+  ],
+  "sentences": [
+   "The mango is sweet and juicy.",
+   "I like sweet tea."
+  ],
+  "emoji": "🍬",
+  "tip": "SWEET - sweet as sugar.",
+  "level": 1
+ },
+ {
+  "word": "sour",
+  "pos": "Adjective",
+  "ipa": "/ˈsaʊə/",
+  "easy": "SOW-er",
+  "meaning": "Tasting sharp, like a lemon.",
+  "telugu": "పులుపు",
+  "teluguSay": "సోర్",
+  "synonyms": [
+   "tart",
+   "acidic"
+  ],
+  "antonyms": [
+   "sweet"
+  ],
+  "sentences": [
+   "The lemon is very sour.",
+   "Curd tastes a little sour."
+  ],
+  "emoji": "🍋",
+  "tip": "SOUR - sour like a sour lemon.",
+  "level": 1
+ },
+ {
+  "word": "salty",
+  "pos": "Adjective",
+  "ipa": "/ˈsɔːl.ti/",
+  "easy": "SAWL-tee",
+  "meaning": "Tasting of salt.",
+  "telugu": "ఉప్పగా",
+  "teluguSay": "సాల్టీ",
+  "synonyms": [
+   "briny",
+   "savoury"
+  ],
+  "antonyms": [
+   "sweet"
+  ],
+  "sentences": [
+   "The chips are very salty.",
+   "Sea water is salty."
+  ],
+  "emoji": "🧂",
+  "tip": "SALTY - salty like salt.",
+  "level": 1
+ },
+ {
+  "word": "spicy",
+  "pos": "Adjective",
+  "ipa": "/ˈspaɪ.si/",
+  "easy": "SPY-see",
+  "meaning": "Having a hot, strong taste.",
+  "telugu": "కారంగా",
+  "teluguSay": "స్పైసీ",
+  "synonyms": [
+   "hot",
+   "peppery"
+  ],
+  "antonyms": [
+   "mild"
+  ],
+  "sentences": [
+   "The pickle is very spicy.",
+   "Biryani tastes spicy and good."
+  ],
+  "emoji": "🌶️",
+  "tip": "SPICY - spicy like a spice.",
+  "level": 1
+ },
+ {
+  "word": "fresh",
+  "pos": "Adjective",
+  "ipa": "/freʃ/",
+  "easy": "FRESH",
+  "meaning": "Newly made or picked; not old.",
+  "telugu": "తాజా",
+  "teluguSay": "ఫ్రెష్",
+  "synonyms": [
+   "new",
+   "crisp"
+  ],
+  "antonyms": [
+   "stale"
+  ],
+  "sentences": [
+   "The vegetables are fresh from the farm.",
+   "Fresh air makes me feel good."
+  ],
+  "emoji": "🥬",
+  "tip": "FRESH - fresh as a fresh breeze.",
+  "level": 1
+ },
+ {
+  "word": "tasty",
+  "pos": "Adjective",
+  "ipa": "/ˈteɪ.sti/",
+  "easy": "TAYS-tee",
+  "meaning": "Good to eat.",
+  "telugu": "రుచికరమైన",
+  "teluguSay": "టేస్టీ",
+  "synonyms": [
+   "delicious",
+   "yummy"
+  ],
+  "antonyms": [
+   "bland"
+  ],
+  "sentences": [
+   "The soup is tasty.",
+   "Mother cooked a tasty dinner."
+  ],
+  "emoji": "😋",
+  "tip": "TASTY - tasty like a taste.",
+  "level": 1
+ },
+ {
+  "word": "honey",
+  "pos": "Noun",
+  "ipa": "/ˈhʌn.i/",
+  "easy": "HUN-ee",
+  "meaning": "A sweet, sticky food made by bees.",
+  "telugu": "తేనె",
+  "teluguSay": "హనీ",
+  "synonyms": [
+   "nectar",
+   "syrup"
+  ],
+  "antonyms": [
+   "salt",
+   "vinegar"
+  ],
+  "sentences": [
+   "Bees make honey from flowers.",
+   "I put honey on my toast."
+  ],
+  "emoji": "🍯",
+  "tip": "HONEY - honey is sweet and funny.",
+  "level": 1
+ },
+ {
+  "word": "sugar",
+  "pos": "Noun",
+  "ipa": "/ˈʃʊɡ.ər/",
+  "easy": "SHUG-er",
+  "meaning": "A sweet white powder we add to tea.",
+  "telugu": "చక్కెర",
+  "teluguSay": "షుగర్",
+  "synonyms": [
+   "sweetener",
+   "candy"
+  ],
+  "antonyms": [
+   "salt"
+  ],
+  "sentences": [
+   "I add one spoon of sugar to my tea.",
+   "Sugar makes the lemonade sweet."
+  ],
+  "emoji": "🍚",
+  "tip": "SUGAR - sugar is sweet and sugar-coated.",
+  "level": 1
+ },
+ {
+  "word": "salt",
+  "pos": "Noun",
+  "ipa": "/sɔːlt/",
+  "easy": "SAWLT",
+  "meaning": "A white powder that gives food a salty taste.",
+  "telugu": "ఉప్పు",
+  "teluguSay": "సాల్ట్",
+  "synonyms": [
+   "seasoning",
+   "salinity"
+  ],
+  "antonyms": [
+   "sugar"
+  ],
+  "sentences": [
+   "Add a little salt to the dal.",
+   "Sea water has salt in it."
+  ],
+  "emoji": "🧂",
+  "tip": "SALT - salt in the sea.",
+  "level": 1
+ },
+ {
+  "word": "egg",
+  "pos": "Noun",
+  "ipa": "/eɡ/",
+  "easy": "EG",
+  "meaning": "A round shell that a hen lays.",
+  "telugu": "గుడ్డు",
+  "teluguSay": "ఎగ్",
+  "synonyms": [
+   "ovum",
+   "shell"
+  ],
+  "antonyms": [
+   "chicken",
+   "stone"
+  ],
+  "sentences": [
+   "I eat a boiled egg for breakfast.",
+   "A hen laid a brown egg."
+  ],
+  "emoji": "🥚",
+  "tip": "EGG - egg is round like an O.",
+  "level": 1
+ },
+ {
+  "word": "cake",
+  "pos": "Noun",
+  "ipa": "/keɪk/",
+  "easy": "KAYK",
+  "meaning": "A soft, sweet food baked for parties.",
+  "telugu": "కేక్",
+  "teluguSay": "కేక్",
+  "synonyms": [
+   "pastry",
+   "sponge"
+  ],
+  "antonyms": [
+   "bread",
+   "salad"
+  ],
+  "sentences": [
+   "We cut a birthday cake today.",
+   "The cake was chocolate."
+  ],
+  "emoji": "🎂",
+  "tip": "CAKE - cake for the birthday.",
+  "level": 1
+ },
+ {
+  "word": "soup",
+  "pos": "Noun",
+  "ipa": "/suːp/",
+  "easy": "SOOP",
+  "meaning": "A warm, liquid food made from vegetables.",
+  "telugu": "సూప్",
+  "teluguSay": "సూప్",
+  "synonyms": [
+   "broth",
+   "stew"
+  ],
+  "antonyms": [
+   "dessert",
+   "salad"
+  ],
+  "sentences": [
+   "Hot soup is good when you have a cold.",
+   "Tomato soup is tasty."
+  ],
+  "emoji": "🥣",
+  "tip": "SOUP - soup is warm and hot.",
+  "level": 1
+ },
+ {
+  "word": "juice",
+  "pos": "Noun",
+  "ipa": "/dʒuːs/",
+  "easy": "JOOS",
+  "meaning": "The liquid we get from fruit.",
+  "telugu": "రసం",
+  "teluguSay": "జ్యూస్",
+  "synonyms": [
+   "nectar",
+   "squash"
+  ],
+  "antonyms": [
+   "water",
+   "milk"
+  ],
+  "sentences": [
+   "I drank a glass of orange juice.",
+   "Fresh juice tastes great."
+  ],
+  "emoji": "🧃",
+  "tip": "JUICE - juice from a juicy fruit.",
+  "level": 1
+ },
+ {
+  "word": "tea",
+  "pos": "Noun",
+  "ipa": "/tiː/",
+  "easy": "TEE",
+  "meaning": "A hot drink made from leaves in water.",
+  "telugu": "టీ",
+  "teluguSay": "టీ",
+  "synonyms": [
+   "chai",
+   "brew"
+  ],
+  "antonyms": [
+   "coffee",
+   "water"
+  ],
+  "sentences": [
+   "My father drinks tea in the morning.",
+   "Please boil the tea."
+  ],
+  "emoji": "🍵",
+  "tip": "TEA - tea is hot, drink it slow.",
+  "level": 1
+ },
+ {
+  "word": "cup",
+  "pos": "Noun",
+  "ipa": "/kʌp/",
+  "easy": "KUP",
+  "meaning": "A small container for drinking.",
+  "telugu": "కప్పు",
+  "teluguSay": "కప్",
+  "synonyms": [
+   "mug",
+   "glass"
+  ],
+  "antonyms": [
+   "plate",
+   "jug"
+  ],
+  "sentences": [
+   "Please bring me a cup of water.",
+   "The cup is full of tea."
+  ],
+  "emoji": "☕",
+  "tip": "CUP - a cup holds a cup of water.",
+  "level": 1
+ },
+ {
+  "word": "plate",
+  "pos": "Noun",
+  "ipa": "/pleɪt/",
+  "easy": "PLAYT",
+  "meaning": "A flat dish to put food on.",
+  "telugu": "ప్లేట్",
+  "teluguSay": "ప్లేట్",
+  "synonyms": [
+   "dish",
+   "platter"
+  ],
+  "antonyms": [
+   "cup",
+   "glass"
+  ],
+  "sentences": [
+   "I put rice on my plate.",
+   "Wash the plate after you eat."
+  ],
+  "emoji": "🍽️",
+  "tip": "PLATE - plate with a flat face.",
+  "level": 1
+ },
+ {
+  "word": "spoon",
+  "pos": "Noun",
+  "ipa": "/spuːn/",
+  "easy": "SPOON",
+  "meaning": "A tool with a round end for eating soup.",
+  "telugu": "చెంచా",
+  "teluguSay": "స్పూన్",
+  "synonyms": [
+   "ladle",
+   "scoop"
+  ],
+  "antonyms": [
+   "fork",
+   "knife"
+  ],
+  "sentences": [
+   "Use a spoon to eat your soup.",
+   "The baby holds a spoon."
+  ],
+  "emoji": "🥄",
+  "tip": "SPOON - spoon has two O's, like a bowl.",
+  "level": 1
+ },
+ {
+  "word": "bowl",
+  "pos": "Noun",
+  "ipa": "/bəʊl/",
+  "easy": "BOHL",
+  "meaning": "A round dish for food or water.",
+  "telugu": "గిన్నె",
+  "teluguSay": "బౌల్",
+  "synonyms": [
+   "basin",
+   "dish"
+  ],
+  "antonyms": [
+   "cup",
+   "plate"
+  ],
+  "sentences": [
+   "Fill the bowl with rice.",
+   "The dog drinks water from a bowl."
+  ],
+  "emoji": "🥣",
+  "tip": "BOWL - a bowl is round like a ball.",
+  "level": 1
+ },
+ {
+  "word": "knife",
+  "pos": "Noun",
+  "ipa": "/naɪf/",
+  "easy": "NYF",
+  "meaning": "A tool with a sharp blade for cutting.",
+  "telugu": "కత్తి",
+  "teluguSay": "నైఫ్",
+  "synonyms": [
+   "blade",
+   "cutter"
+  ],
+  "antonyms": [
+   "fork",
+   "spoon"
+  ],
+  "sentences": [
+   "Be careful with the sharp knife.",
+   "Cut the apple with a knife."
+  ],
+  "emoji": "🔪",
+  "tip": "KNIFE - a knife can cut bread.",
+  "level": 1
+ },
+ {
+  "word": "bag",
+  "pos": "Noun",
+  "ipa": "/bæɡ/",
+  "easy": "BAG",
+  "meaning": "A container for carrying things.",
+  "telugu": "సంచి",
+  "teluguSay": "బ్యాగ్",
+  "synonyms": [
+   "sack",
+   "pouch"
+  ],
+  "antonyms": [
+   "box",
+   "hand"
+  ],
+  "sentences": [
+   "My school bag is full of books.",
+   "She put her lunch in a bag."
+  ],
+  "emoji": "👜",
+  "tip": "BAG - a bag can hold things.",
+  "level": 1
+ },
+ {
+  "word": "shoe",
+  "pos": "Noun",
+  "ipa": "/ʃuː/",
+  "easy": "SHOO",
+  "meaning": "A covering for the foot, worn outside.",
+  "telugu": "చెప్పు",
+  "teluguSay": "షూ",
+  "synonyms": [
+   "boot",
+   "sandal"
+  ],
+  "antonyms": [
+   "sock",
+   "glove"
+  ],
+  "sentences": [
+   "My shoes are new and white.",
+   "Wear your shoes to school."
+  ],
+  "emoji": "👟",
+  "tip": "SHOE - shoe sounds like shoo.",
+  "level": 1
+ },
+ {
+  "word": "hat",
+  "pos": "Noun",
+  "ipa": "/hæt/",
+  "easy": "HAT",
+  "meaning": "A covering for the head.",
+  "telugu": "టోపీ",
+  "teluguSay": "హ్యాట్",
+  "synonyms": [
+   "cap",
+   "bonnet"
+  ],
+  "antonyms": [
+   "shoe",
+   "scarf"
+  ],
+  "sentences": [
+   "I wear a hat in the sun.",
+   "The farmer has a straw hat."
+  ],
+  "emoji": "🧢",
+  "tip": "HAT - a hat on the head.",
+  "level": 1
+ },
+ {
+  "word": "shirt",
+  "pos": "Noun",
+  "ipa": "/ʃɜːt/",
+  "easy": "SHURT",
+  "meaning": "A top worn on the upper body.",
+  "telugu": "చొక్కా",
+  "teluguSay": "షర్ట్",
+  "synonyms": [
+   "blouse",
+   "top"
+  ],
+  "antonyms": [
+   "trouser",
+   "skirt"
+  ],
+  "sentences": [
+   "My shirt is blue.",
+   "He ironed his white shirt."
+  ],
+  "emoji": "👕",
+  "tip": "SHIRT - shirt has an S for shiny cloth.",
+  "level": 1
+ },
+ {
+  "word": "sock",
+  "pos": "Noun",
+  "ipa": "/sɒk/",
+  "easy": "SOK",
+  "meaning": "A soft covering for the foot, worn inside a shoe.",
+  "telugu": "సాక్స్",
+  "teluguSay": "సాక్స్",
+  "synonyms": [
+   "hose",
+   "stocking"
+  ],
+  "antonyms": [
+   "shoe",
+   "glove"
+  ],
+  "sentences": [
+   "Put on your socks before your shoes.",
+   "I lost one sock in the wash."
+  ],
+  "emoji": "🧦",
+  "tip": "SOCK - sock on the foot.",
+  "level": 1
+ },
+ {
+  "word": "dress",
+  "pos": "Noun",
+  "ipa": "/dres/",
+  "easy": "DRES",
+  "meaning": "A piece of clothing for girls and women, in one piece.",
+  "telugu": "గౌను",
+  "teluguSay": "డ్రెస్",
+  "synonyms": [
+   "gown",
+   "frock"
+  ],
+  "antonyms": [
+   "shirt",
+   "trouser"
+  ],
+  "sentences": [
+   "She wore a red dress to the party.",
+   "My dress has a yellow flower."
+  ],
+  "emoji": "👗",
+  "tip": "DRESS - dress up for a party.",
+  "level": 1
+ },
+ {
+  "word": "coat",
+  "pos": "Noun",
+  "ipa": "/kəʊt/",
+  "easy": "KOHT",
+  "meaning": "A warm outer piece of clothing.",
+  "telugu": "కోటు",
+  "teluguSay": "కోట్",
+  "synonyms": [
+   "jacket",
+   "overcoat"
+  ],
+  "antonyms": [
+   "shirt",
+   "vest"
+  ],
+  "sentences": [
+   "Wear a warm coat in winter.",
+   "He hung his coat on the hook."
+  ],
+  "emoji": "🧥",
+  "tip": "COAT - a coat keeps you warm.",
+  "level": 1
+ },
+ {
+  "word": "ring",
+  "pos": "Noun",
+  "ipa": "/rɪŋ/",
+  "easy": "RING",
+  "meaning": "A small round band worn on the finger.",
+  "telugu": "ఉంగరం",
+  "teluguSay": "రింగ్",
+  "synonyms": [
+   "band",
+   "circle"
+  ],
+  "antonyms": [
+   "bracelet",
+   "necklace"
+  ],
+  "sentences": [
+   "My aunt has a gold ring.",
+   "The ring is shiny and round."
+  ],
+  "emoji": "💍",
+  "tip": "RING - ring a bell.",
+  "level": 1
+ },
+ {
+  "word": "clock",
+  "pos": "Noun",
+  "ipa": "/klɒk/",
+  "easy": "KLOK",
+  "meaning": "A machine that shows the time.",
+  "telugu": "గడియారం",
+  "teluguSay": "క్లాక్",
+  "synonyms": [
+   "timer",
+   "dial"
+  ],
+  "antonyms": [
+   "calendar",
+   "ruler"
+  ],
+  "sentences": [
+   "The clock says it is nine.",
+   "Look at the clock before you leave."
+  ],
+  "emoji": "🕐",
+  "tip": "CLOCK - clock ticks tock.",
+  "level": 1
+ },
+ {
+  "word": "watch",
+  "pos": "Noun",
+  "ipa": "/wɒtʃ/",
+  "easy": "WOCH",
+  "meaning": "A small clock worn on the wrist.",
+  "telugu": "చేతి గడియారం",
+  "teluguSay": "వాచ్",
+  "synonyms": [
+   "timepiece",
+   "wristwatch"
+  ],
+  "antonyms": [
+   "calendar",
+   "clock"
+  ],
+  "sentences": [
+   "I check my watch before school.",
+   "My watch has a blue strap."
+  ],
+  "emoji": "⌚",
+  "tip": "WATCH - watch the time on your watch.",
+  "level": 1
+ },
+ {
+  "word": "phone",
+  "pos": "Noun",
+  "ipa": "/fəʊn/",
+  "easy": "FOHN",
+  "meaning": "A device we use to call people.",
+  "telugu": "ఫోన్",
+  "teluguSay": "ఫోన్",
+  "synonyms": [
+   "mobile",
+   "telephone"
+  ],
+  "antonyms": [
+   "letter",
+   "radio"
+  ],
+  "sentences": [
+   "My father calls us on the phone.",
+   "Please switch off your phone in class."
+  ],
+  "emoji": "📱",
+  "tip": "PHONE - a phone rings to call you.",
+  "level": 1
+ },
+ {
+  "word": "toy",
+  "pos": "Noun",
+  "ipa": "/tɔɪ/",
+  "easy": "TOY",
+  "meaning": "Something children play with.",
+  "telugu": "బొమ్మ",
+  "teluguSay": "టాయ్",
+  "synonyms": [
+   "plaything",
+   "game"
+  ],
+  "antonyms": [
+   "tool",
+   "work"
+  ],
+  "sentences": [
+   "My favourite toy is a teddy bear.",
+   "Put your toys away after playing."
+  ],
+  "emoji": "🧸",
+  "tip": "TOY - toy = joy.",
+  "level": 1
+ },
+ {
+  "word": "ball",
+  "pos": "Noun",
+  "ipa": "/bɔːl/",
+  "easy": "BAWL",
+  "meaning": "A round object we throw, kick or bounce.",
+  "telugu": "బంతి",
+  "teluguSay": "బాల్",
+  "synonyms": [
+   "sphere",
+   "orb"
+  ],
+  "antonyms": [
+   "cube",
+   "square"
+  ],
+  "sentences": [
+   "Let us kick the ball in the park.",
+   "The dog chased the red ball."
+  ],
+  "emoji": "⚽",
+  "tip": "BALL - ball is round like the moon.",
+  "level": 1
+ },
+ {
+  "word": "kite",
+  "pos": "Noun",
+  "ipa": "/kaɪt/",
+  "easy": "KYT",
+  "meaning": "A light frame with paper that flies in the wind.",
+  "telugu": "గాలిపటం",
+  "teluguSay": "కైట్",
+  "synonyms": [
+   "paper kite"
+  ],
+  "antonyms": [
+   "anchor",
+   "stone"
+  ],
+  "sentences": [
+   "We flew a kite on the beach.",
+   "The kite flew high in the sky."
+  ],
+  "emoji": "🪁",
+  "tip": "KITE - kite flies high.",
+  "level": 1
+ },
+ {
+  "word": "doll",
+  "pos": "Noun",
+  "ipa": "/dɒl/",
+  "easy": "DOL",
+  "meaning": "A toy shaped like a small person.",
+  "telugu": "బొమ్మ (గుడియా)",
+  "teluguSay": "డాల్",
+  "synonyms": [
+   "puppet",
+   "figurine"
+  ],
+  "antonyms": [
+   "robot",
+   "real child"
+  ],
+  "sentences": [
+   "My sister has a pretty doll.",
+   "I dressed the doll in a red frock."
+  ],
+  "emoji": "🪆",
+  "tip": "DOLL - doll is a small dear one.",
+  "level": 1
+ },
+ {
+  "word": "swing",
+  "pos": "Noun",
+  "ipa": "/swɪŋ/",
+  "easy": "SWING",
+  "meaning": "A seat hung on ropes that moves back and forth.",
+  "telugu": "ఊయల",
+  "teluguSay": "స్వింగ్",
+  "synonyms": [
+   "rocker",
+   "seesaw"
+  ],
+  "antonyms": [
+   "slide",
+   "stillness"
+  ],
+  "sentences": [
+   "The children played on the swing.",
+   "I pushed my sister on the swing."
+  ],
+  "emoji": "🎠",
+  "tip": "SWING - swing back and forth.",
+  "level": 1
+ },
+ {
+  "word": "bus",
+  "pos": "Noun",
+  "ipa": "/bʌs/",
+  "easy": "BUS",
+  "meaning": "A big vehicle that carries many people.",
+  "telugu": "బస్సు",
+  "teluguSay": "బస్",
+  "synonyms": [
+   "coach",
+   "minibus"
+  ],
+  "antonyms": [
+   "bicycle",
+   "walk"
+  ],
+  "sentences": [
+   "I take the bus to school.",
+   "The school bus is yellow."
+  ],
+  "emoji": "🚌",
+  "tip": "BUS - a bus is a big bus.",
+  "level": 1
+ },
+ {
+  "word": "train",
+  "pos": "Noun",
+  "ipa": "/treɪn/",
+  "easy": "TRAYN",
+  "meaning": "A long vehicle that runs on tracks.",
+  "telugu": "రైలు",
+  "teluguSay": "ట్రైన్",
+  "synonyms": [
+   "rail",
+   "express"
+  ],
+  "antonyms": [
+   "bus",
+   "plane"
+  ],
+  "sentences": [
+   "The train goes to the big city.",
+   "We waved at the passing train."
+  ],
+  "emoji": "🚆",
+  "tip": "TRAIN - a train runs on a track.",
+  "level": 1
+ },
+ {
+  "word": "car",
+  "pos": "Noun",
+  "ipa": "/kɑːr/",
+  "easy": "CAR",
+  "meaning": "A vehicle with four wheels for a few people.",
+  "telugu": "కారు",
+  "teluguSay": "కార్",
+  "synonyms": [
+   "vehicle",
+   "automobile"
+  ],
+  "antonyms": [
+   "bicycle",
+   "walk"
+  ],
+  "sentences": [
+   "My uncle drives a red car.",
+   "We went to the market by car."
+  ],
+  "emoji": "🚗",
+  "tip": "CAR - car is a short ride.",
+  "level": 1
+ },
+ {
+  "word": "boat",
+  "pos": "Noun",
+  "ipa": "/bəʊt/",
+  "easy": "BOHT",
+  "meaning": "A small vehicle that floats on water.",
+  "telugu": "పడవ",
+  "teluguSay": "బోట్",
+  "synonyms": [
+   "ship",
+   "canoe"
+  ],
+  "antonyms": [
+   "car",
+   "plane"
+  ],
+  "sentences": [
+   "We rowed the boat on the lake.",
+   "A fishing boat came back at sunset."
+  ],
+  "emoji": "🚤",
+  "tip": "BOAT - boat floats on water.",
+  "level": 1
+ },
+ {
+  "word": "ship",
+  "pos": "Noun",
+  "ipa": "/ʃɪp/",
+  "easy": "SHIP",
+  "meaning": "A large boat for travelling across the sea.",
+  "telugu": "ఓడ",
+  "teluguSay": "షిప్",
+  "synonyms": [
+   "vessel",
+   "liner"
+  ],
+  "antonyms": [
+   "plane",
+   "car"
+  ],
+  "sentences": [
+   "The big ship sailed across the ocean.",
+   "A ship carried many goods."
+  ],
+  "emoji": "🚢",
+  "tip": "SHIP - a ship has a sharp keel.",
+  "level": 1
+ },
+ {
+  "word": "plane",
+  "pos": "Noun",
+  "ipa": "/pleɪn/",
+  "easy": "PLAYN",
+  "meaning": "A flying machine with wings.",
+  "telugu": "విమానం",
+  "teluguSay": "ప్లేన్",
+  "synonyms": [
+   "aeroplane",
+   "jet"
+  ],
+  "antonyms": [
+   "boat",
+   "train"
+  ],
+  "sentences": [
+   "The plane flew above the clouds.",
+   "My cousin came by plane."
+  ],
+  "emoji": "✈️",
+  "tip": "PLANE - a plane flies in the sky.",
+  "level": 1
+ },
+ {
+  "word": "bicycle",
+  "pos": "Noun",
+  "ipa": "/ˈbaɪ.sɪ.kəl/",
+  "easy": "BY-si-kul",
+  "meaning": "A vehicle with two wheels that you pedal.",
+  "telugu": "సైకిల్",
+  "teluguSay": "బైసికిల్",
+  "synonyms": [
+   "cycle",
+   "bike"
+  ],
+  "antonyms": [
+   "car",
+   "bus"
+  ],
+  "sentences": [
+   "I ride my bicycle to the park.",
+   "The bicycle has a red bell."
+  ],
+  "emoji": "🚲",
+  "tip": "BICYCLE - bi means two wheels.",
+  "level": 1
+ },
+ {
+  "word": "wheel",
+  "pos": "Noun",
+  "ipa": "/wiːl/",
+  "easy": "WEEL",
+  "meaning": "A round part that turns on a vehicle.",
+  "telugu": "చక్రం",
+  "teluguSay": "వీల్",
+  "synonyms": [
+   "circle",
+   "hoop"
+  ],
+  "antonyms": [
+   "axle",
+   "frame"
+  ],
+  "sentences": [
+   "The car has four wheels.",
+   "The cart's wheel turned slowly."
+  ],
+  "emoji": "🛞",
+  "tip": "WHEEL - a wheel turns round.",
+  "level": 1
+ },
+ {
+  "word": "horse",
+  "pos": "Noun",
+  "ipa": "/hɔːs/",
+  "easy": "HORS",
+  "meaning": "A large animal that people ride.",
+  "telugu": "గుర్రం",
+  "teluguSay": "హార్స్",
+  "synonyms": [
+   "pony",
+   "steed"
+  ],
+  "antonyms": [
+   "cow",
+   "goat"
+  ],
+  "sentences": [
+   "The horse ran across the field.",
+   "Ride a horse very carefully."
+  ],
+  "emoji": "🐴",
+  "tip": "HORSE - a horse has a long mane.",
+  "level": 1
+ },
+ {
+  "word": "goat",
+  "pos": "Noun",
+  "ipa": "/ɡəʊt/",
+  "easy": "GOHT",
+  "meaning": "A small animal with horns that gives milk.",
+  "telugu": "మేక",
+  "teluguSay": "గోట్",
+  "synonyms": [
+   "kid",
+   "billy"
+  ],
+  "antonyms": [
+   "sheep",
+   "cow"
+  ],
+  "sentences": [
+   "A goat ate the grass near the fence.",
+   "The goat gave us fresh milk."
+  ],
+  "emoji": "🐐",
+  "tip": "GOAT - goat says meh.",
+  "level": 1
+ },
+ {
+  "word": "sheep",
+  "pos": "Noun",
+  "ipa": "/ʃiːp/",
+  "easy": "SHEEP",
+  "meaning": "An animal with thick wool that says baa.",
+  "telugu": "గొర్రె",
+  "teluguSay": "షీప్",
+  "synonyms": [
+   "lamb",
+   "ewe"
+  ],
+  "antonyms": [
+   "goat",
+   "pig"
+  ],
+  "sentences": [
+   "The sheep gave us soft wool.",
+   "A white sheep grazed on the hill."
+  ],
+  "emoji": "🐑",
+  "tip": "SHEEP - sheep say baa.",
+  "level": 1
+ },
+ {
+  "word": "pig",
+  "pos": "Noun",
+  "ipa": "/pɪɡ/",
+  "easy": "PIG",
+  "meaning": "A farm animal with a snout and curly tail.",
+  "telugu": "పంది",
+  "teluguSay": "పిగ్",
+  "synonyms": [
+   "hog",
+   "swine"
+  ],
+  "antonyms": [
+   "goat",
+   "sheep"
+  ],
+  "sentences": [
+   "The pig rolled in the mud.",
+   "A pink pig lives on the farm."
+  ],
+  "emoji": "🐷",
+  "tip": "PIG - pig says oink.",
+  "level": 1
+ },
+ {
+  "word": "hen",
+  "pos": "Noun",
+  "ipa": "/hen/",
+  "easy": "HEN",
+  "meaning": "A female chicken.",
+  "telugu": "కోడి",
+  "teluguSay": "హెన్",
+  "synonyms": [
+   "chicken",
+   "fowl"
+  ],
+  "antonyms": [
+   "cock"
+  ],
+  "sentences": [
+   "The hen laid three eggs today.",
+   "A hen clucks to her chicks."
+  ],
+  "emoji": "🐔",
+  "tip": "HEN - hen cackles.",
+  "level": 1
+ },
+ {
+  "word": "duck",
+  "pos": "Noun",
+  "ipa": "/dʌk/",
+  "easy": "DUK",
+  "meaning": "A water bird with a flat bill and webbed feet.",
+  "telugu": "బాతు",
+  "teluguSay": "డక్",
+  "synonyms": [
+   "drake",
+   "mallard"
+  ],
+  "antonyms": [
+   "hen",
+   "goose"
+  ],
+  "sentences": [
+   "The duck swam across the pond.",
+   "Ducks quack loudly."
+  ],
+  "emoji": "🦆",
+  "tip": "DUCK - a duck quacks.",
+  "level": 1
+ },
+ {
+  "word": "frog",
+  "pos": "Noun",
+  "ipa": "/frɒɡ/",
+  "easy": "FROG",
+  "meaning": "A small jumping animal that lives near water.",
+  "telugu": "కప్ప",
+  "teluguSay": "ఫ్రాగ్",
+  "synonyms": [
+   "toad",
+   "amphibian"
+  ],
+  "antonyms": [
+   "fish",
+   "snake"
+  ],
+  "sentences": [
+   "The frog jumped into the pond.",
+   "We heard a frog croak at night."
+  ],
+  "emoji": "🐸",
+  "tip": "FROG - frog jumps.",
+  "level": 1
+ },
+ {
+  "word": "snake",
+  "pos": "Noun",
+  "ipa": "/sneɪk/",
+  "easy": "SNAYK",
+  "meaning": "A long animal with no legs that slithers.",
+  "telugu": "పాము",
+  "teluguSay": "స్నేక్",
+  "synonyms": [
+   "serpent",
+   "viper"
+  ],
+  "antonyms": [
+   "frog",
+   "lizard"
+  ],
+  "sentences": [
+   "A snake slid through the grass.",
+   "Snakes shed their skin."
+  ],
+  "emoji": "🐍",
+  "tip": "SNAKE - a snake sneaks.",
+  "level": 1
+ },
+ {
+  "word": "lion",
+  "pos": "Noun",
+  "ipa": "/ˈlaɪ.ən/",
+  "easy": "LY-un",
+  "meaning": "A big wild cat with a mane, called the king of the jungle.",
+  "telugu": "సింహం",
+  "teluguSay": "లయన్",
+  "synonyms": [
+   "lioness",
+   "big cat"
+  ],
+  "antonyms": [
+   "lamb",
+   "deer"
+  ],
+  "sentences": [
+   "The lion roared in the forest.",
+   "A lion is strong and brave."
+  ],
+  "emoji": "🦁",
+  "tip": "LION - lion roars loud.",
+  "level": 1
+ },
+ {
+  "word": "tiger",
+  "pos": "Noun",
+  "ipa": "/ˈtaɪ.ɡər/",
+  "easy": "TY-ger",
+  "meaning": "A big striped wild cat.",
+  "telugu": "పులి",
+  "teluguSay": "టైగర్",
+  "synonyms": [
+   "big cat",
+   "feline"
+  ],
+  "antonyms": [
+   "rabbit",
+   "deer"
+  ],
+  "sentences": [
+   "The tiger has orange and black stripes.",
+   "We saw a tiger at the zoo."
+  ],
+  "emoji": "🐯",
+  "tip": "TIGER - tiger has stripes.",
+  "level": 1
+ },
+ {
+  "word": "elephant",
+  "pos": "Noun",
+  "ipa": "/ˈel.ɪ.fənt/",
+  "easy": "EL-i-funt",
+  "meaning": "A huge animal with a long trunk.",
+  "telugu": "ఏనుగు",
+  "teluguSay": "ఎలిఫెంట్",
+  "synonyms": [
+   "jumbo",
+   "pachyderm"
+  ],
+  "antonyms": [
+   "mouse",
+   "ant"
+  ],
+  "sentences": [
+   "An elephant can lift a log with its trunk.",
+   "The elephant drank water from the river."
+  ],
+  "emoji": "🐘",
+  "tip": "ELEPHANT - elephant has a long trunk.",
+  "level": 1
+ },
+ {
+  "word": "monkey",
+  "pos": "Noun",
+  "ipa": "/ˈmʌŋ.ki/",
+  "easy": "MUNG-kee",
+  "meaning": "A clever animal that climbs trees.",
+  "telugu": "కోతి",
+  "teluguSay": "మంకీ",
+  "synonyms": [
+   "ape",
+   "primate"
+  ],
+  "antonyms": [
+   "fish",
+   "fox"
+  ],
+  "sentences": [
+   "The monkey ate a banana.",
+   "Monkeys swing from tree to tree."
+  ],
+  "emoji": "🐒",
+  "tip": "MONKEY - monkey is a funny animal.",
+  "level": 1
+ },
+ {
+  "word": "rabbit",
+  "pos": "Noun",
+  "ipa": "/ˈræb.ɪt/",
+  "easy": "RAB-it",
+  "meaning": "A small animal with long ears that hops.",
+  "telugu": "కుందేలు",
+  "teluguSay": "రాబిట్",
+  "synonyms": [
+   "bunny",
+   "hare"
+  ],
+  "antonyms": [
+   "tiger",
+   "lion"
+  ],
+  "sentences": [
+   "The rabbit hopped across the lawn.",
+   "My rabbit eats carrots."
+  ],
+  "emoji": "🐰",
+  "tip": "RABBIT - rabbit has long ears.",
+  "level": 1
+ },
+ {
+  "word": "deer",
+  "pos": "Noun",
+  "ipa": "/dɪər/",
+  "easy": "DEER",
+  "meaning": "A graceful animal with antlers.",
+  "telugu": "జింక",
+  "teluguSay": "డియర్",
+  "synonyms": [
+   "stag",
+   "doe"
+  ],
+  "antonyms": [
+   "lion",
+   "tiger"
+  ],
+  "sentences": [
+   "A deer ran into the forest.",
+   "The deer drank water from the stream."
+  ],
+  "emoji": "🦌",
+  "tip": "DEER - deer = dear.",
+  "level": 1
+ },
+ {
+  "word": "bear",
+  "pos": "Noun",
+  "ipa": "/beər/",
+  "easy": "BAIR",
+  "meaning": "A large furry animal that eats honey and fish.",
+  "telugu": "ఎలుగుబంటి",
+  "teluguSay": "బేర్",
+  "synonyms": [
+   "grizzly",
+   "bruin"
+  ],
+  "antonyms": [
+   "deer",
+   "rabbit"
+  ],
+  "sentences": [
+   "A bear sleeps in a cave in winter.",
+   "The bear ate honey from the tree."
+  ],
+  "emoji": "🐻",
+  "tip": "BEAR - bear is big and brown.",
+  "level": 1
+ },
+ {
+  "word": "mouse",
+  "pos": "Noun",
+  "ipa": "/maʊs/",
+  "easy": "MOUS",
+  "meaning": "A tiny animal with a long tail and small ears.",
+  "telugu": "ఎలుక",
+  "teluguSay": "మౌస్",
+  "synonyms": [
+   "rodent",
+   "vole"
+  ],
+  "antonyms": [
+   "elephant",
+   "cat"
+  ],
+  "sentences": [
+   "The mouse ran under the table.",
+   "A mouse squeaked in the corner."
+  ],
+  "emoji": "🐭",
+  "tip": "MOUSE - a mouse squeaks.",
+  "level": 1
+ },
+ {
+  "word": "ant",
+  "pos": "Noun",
+  "ipa": "/ænt/",
+  "easy": "ANT",
+  "meaning": "A tiny insect that lives in a group.",
+  "telugu": "చీమ",
+  "teluguSay": "ఆంట్",
+  "synonyms": [
+   "insect",
+   "worker"
+  ],
+  "antonyms": [
+   "elephant",
+   "giant"
+  ],
+  "sentences": [
+   "The ants carried sugar to their nest.",
+   "An ant walked along the wall."
+  ],
+  "emoji": "🐜",
+  "tip": "ANT - ant is a tiny worker.",
+  "level": 1
+ },
+ {
+  "word": "bee",
+  "pos": "Noun",
+  "ipa": "/biː/",
+  "easy": "BEE",
+  "meaning": "A flying insect that makes honey.",
+  "telugu": "తేనెటీగ",
+  "teluguSay": "బీ",
+  "synonyms": [
+   "honeybee",
+   "drone"
+  ],
+  "antonyms": [
+   "fly",
+   "beetle"
+  ],
+  "sentences": [
+   "The bee buzzed around the flower.",
+   "Bees live in a hive."
+  ],
+  "emoji": "🐝",
+  "tip": "BEE - bee buzzes.",
+  "level": 1
+ },
+ {
+  "word": "butterfly",
+  "pos": "Noun",
+  "ipa": "/ˈbʌt.ə.flaɪ/",
+  "easy": "BUT-er-fly",
+  "meaning": "A colourful insect with large wings.",
+  "telugu": "సీతాకోకచిలుక",
+  "teluguSay": "బటర్‌ఫ్లై",
+  "synonyms": [
+   "moth",
+   "insect"
+  ],
+  "antonyms": [
+   "caterpillar",
+   "worm"
+  ],
+  "sentences": [
+   "A butterfly landed on my hand.",
+   "The butterfly has orange wings."
+  ],
+  "emoji": "🦋",
+  "tip": "BUTTERFLY - butterfly flies by.",
+  "level": 1
+ },
+ {
+  "word": "spider",
+  "pos": "Noun",
+  "ipa": "/ˈspaɪ.dər/",
+  "easy": "SPY-der",
+  "meaning": "A small animal with eight legs that spins webs.",
+  "telugu": "సాలీడు",
+  "teluguSay": "స్పైడర్",
+  "synonyms": [
+   "arachnid",
+   "weaver"
+  ],
+  "antonyms": [
+   "bee",
+   "ant"
+  ],
+  "sentences": [
+   "The spider spun a web in the corner.",
+   "A spider has eight legs."
+  ],
+  "emoji": "🕷️",
+  "tip": "SPIDER - spider spins a web.",
+  "level": 1
+ },
+ {
+  "word": "worm",
+  "pos": "Noun",
+  "ipa": "/wɜːm/",
+  "easy": "WURM",
+  "meaning": "A small, long animal with no legs that lives in soil.",
+  "telugu": "పురుగు",
+  "teluguSay": "వార్మ్",
+  "synonyms": [
+   "grub",
+   "larva"
+  ],
+  "antonyms": [
+   "bird",
+   "fish"
+  ],
+  "sentences": [
+   "The worm wiggled in the soil.",
+   "Birds eat worms."
+  ],
+  "emoji": "🪱",
+  "tip": "WORM - a worm wiggles.",
+  "level": 1
+ },
+ {
+  "word": "crab",
+  "pos": "Noun",
+  "ipa": "/kræb/",
+  "easy": "KRAB",
+  "meaning": "A sea animal with a hard shell and claws.",
+  "telugu": "పీత",
+  "teluguSay": "క్రాబ్",
+  "synonyms": [
+   "shellfish",
+   "crustacean"
+  ],
+  "antonyms": [
+   "fish",
+   "snail"
+  ],
+  "sentences": [
+   "The crab walked sideways on the sand.",
+   "We saw a crab near the rock."
+  ],
+  "emoji": "🦀",
+  "tip": "CRAB - crab walks sideways.",
+  "level": 1
+ },
+ {
+  "word": "whale",
+  "pos": "Noun",
+  "ipa": "/weɪl/",
+  "easy": "WAYL",
+  "meaning": "A giant sea animal that breathes air.",
+  "telugu": "తిమింగలం",
+  "teluguSay": "వేల్",
+  "synonyms": [
+   "dolphin",
+   "mammal"
+  ],
+  "antonyms": [
+   "minnow",
+   "fish"
+  ],
+  "sentences": [
+   "A whale is the biggest animal in the sea.",
+   "The whale splashed in the ocean."
+  ],
+  "emoji": "🐋",
+  "tip": "WHALE - whale is a whale of a size.",
+  "level": 1
+ },
+ {
+  "word": "lizard",
+  "pos": "Noun",
+  "ipa": "/ˈlɪz.əd/",
+  "easy": "LIZ-erd",
+  "meaning": "A small reptile with a long tail that lives on walls.",
+  "telugu": "బల్లి",
+  "teluguSay": "లిజర్డ్",
+  "synonyms": [
+   "gecko",
+   "reptile"
+  ],
+  "antonyms": [
+   "frog",
+   "mouse"
+  ],
+  "sentences": [
+   "A lizard sat on the wall.",
+   "The lizard caught a fly."
+  ],
+  "emoji": "🦎",
+  "tip": "LIZARD - lizards hide on walls.",
+  "level": 1
+ },
+ {
+  "word": "turtle",
+  "pos": "Noun",
+  "ipa": "/ˈtɜː.təl/",
+  "easy": "TUR-tul",
+  "meaning": "A slow animal with a hard shell.",
+  "telugu": "తాబేలు",
+  "teluguSay": "టర్టిల్",
+  "synonyms": [
+   "tortoise",
+   "terrapin"
+  ],
+  "antonyms": [
+   "hare"
+  ],
+  "sentences": [
+   "The turtle moved slowly across the sand.",
+   "My turtle hides in its shell."
+  ],
+  "emoji": "🐢",
+  "tip": "TURTLE - turtle carries a shell.",
+  "level": 1
+ },
+ {
+  "word": "owl",
+  "pos": "Noun",
+  "ipa": "/aʊl/",
+  "easy": "OWL",
+  "meaning": "A bird that hunts at night and has big eyes.",
+  "telugu": "గుడ్లగూబ",
+  "teluguSay": "ఔల్",
+  "synonyms": [
+   "hooter",
+   "owlet"
+  ],
+  "antonyms": [
+   "hen",
+   "dove"
+  ],
+  "sentences": [
+   "An owl hooted in the tree at night.",
+   "The wise owl sat on the branch."
+  ],
+  "emoji": "🦉",
+  "tip": "OWL - owl hoots at night.",
+  "level": 1
+ },
+ {
+  "word": "parrot",
+  "pos": "Noun",
+  "ipa": "/ˈpær.ət/",
+  "easy": "PAR-ut",
+  "meaning": "A colourful bird that can copy words.",
+  "telugu": "చిలుక",
+  "teluguSay": "పారట్",
+  "synonyms": [
+   "macaw",
+   "budgie"
+  ],
+  "antonyms": [
+   "crow",
+   "pigeon"
+  ],
+  "sentences": [
+   "The parrot said hello to us.",
+   "A green parrot sat on the tree."
+  ],
+  "emoji": "🦜",
+  "tip": "PARROT - parrot repeats words.",
+  "level": 1
+ },
+ {
+  "word": "peacock",
+  "pos": "Noun",
+  "ipa": "/ˈpiː.kɒk/",
+  "easy": "PEE-kok",
+  "meaning": "A large bird with a colourful, fanned tail.",
+  "telugu": "నెమలి",
+  "teluguSay": "పీకాక్",
+  "synonyms": [
+   "peafowl",
+   "cock"
+  ],
+  "antonyms": [
+   "hen",
+   "crow"
+  ],
+  "sentences": [
+   "The peacock danced with its feathers open.",
+   "A peacock is our national bird."
+  ],
+  "emoji": "🦚",
+  "tip": "PEACOCK - peacock has a peak of feathers.",
+  "level": 1
+ },
+ {
+  "word": "crow",
+  "pos": "Noun",
+  "ipa": "/krəʊ/",
+  "easy": "KROH",
+  "meaning": "A black bird that caws.",
+  "telugu": "కాకి",
+  "teluguSay": "క్రో",
+  "synonyms": [
+   "raven",
+   "corvid"
+  ],
+  "antonyms": [
+   "dove",
+   "swan"
+  ],
+  "sentences": [
+   "A crow sat on the roof and cawed.",
+   "The crow picked up a piece of bread."
+  ],
+  "emoji": "🐦‍⬛",
+  "tip": "CROW - a crow cries caw.",
+  "level": 1
+ },
+ {
+  "word": "sparrow",
+  "pos": "Noun",
+  "ipa": "/ˈspær.əʊ/",
+  "easy": "SPAR-oh",
+  "meaning": "A small brown bird that lives near people.",
+  "telugu": "పిచ్చుక",
+  "teluguSay": "స్పారో",
+  "synonyms": [
+   "finch",
+   "bird"
+  ],
+  "antonyms": [
+   "eagle",
+   "vulture"
+  ],
+  "sentences": [
+   "A sparrow sat on the window sill.",
+   "Sparrows eat seeds and grain."
+  ],
+  "emoji": "🐦",
+  "tip": "SPARROW - sparrow is small and sparks joy.",
+  "level": 1
+ },
+ {
+  "word": "eagle",
+  "pos": "Noun",
+  "ipa": "/ˈiː.ɡəl/",
+  "easy": "EE-gul",
+  "meaning": "A large bird of prey with a sharp eye.",
+  "telugu": "గరుడ పక్షి",
+  "teluguSay": "ఈగల్",
+  "synonyms": [
+   "hawk",
+   "raptor"
+  ],
+  "antonyms": [
+   "sparrow",
+   "mouse"
+  ],
+  "sentences": [
+   "The eagle soared high above the hills.",
+   "An eagle has very good eyes."
+  ],
+  "emoji": "🦅",
+  "tip": "EAGLE - eagle flies high.",
+  "level": 1
+ },
+ {
+  "word": "camel",
+  "pos": "Noun",
+  "ipa": "/ˈkæm.əl/",
+  "easy": "KAM-ul",
+  "meaning": "A desert animal with humps on its back.",
+  "telugu": "ఒంటె",
+  "teluguSay": "కామెల్",
+  "synonyms": [
+   "dromedary",
+   "ship of the desert"
+  ],
+  "antonyms": [
+   "horse",
+   "cow"
+  ],
+  "sentences": [
+   "A camel can walk for days without water.",
+   "We rode a camel in the desert."
+  ],
+  "emoji": "🐪",
+  "tip": "CAMEL - camel has a hump.",
+  "level": 1
+ },
+ {
+  "word": "donkey",
+  "pos": "Noun",
+  "ipa": "/ˈdɒŋ.ki/",
+  "easy": "DONG-kee",
+  "meaning": "A small animal like a horse with long ears.",
+  "telugu": "గాడిద",
+  "teluguSay": "డాంకీ",
+  "synonyms": [
+   "ass",
+   "mule"
+  ],
+  "antonyms": [
+   "horse",
+   "stallion"
+  ],
+  "sentences": [
+   "The donkey carried the bag up the hill.",
+   "A donkey brayed loudly."
+  ],
+  "emoji": "🫏",
+  "tip": "DONKEY - donkey has long ears.",
+  "level": 1
+ },
+ {
+  "word": "zebra",
+  "pos": "Noun",
+  "ipa": "/ˈzeb.rə/",
+  "easy": "ZEB-ruh",
+  "meaning": "An African animal with black and white stripes.",
+  "telugu": "జీబ్రా",
+  "teluguSay": "జీబ్రా",
+  "synonyms": [
+   "horse-like animal"
+  ],
+  "antonyms": [
+   "horse",
+   "cow"
+  ],
+  "sentences": [
+   "A zebra has stripes like a fence.",
+   "The zebra ran across the grassland."
+  ],
+  "emoji": "🦓",
+  "tip": "ZEBRA - zebra has zig-zag stripes.",
+  "level": 1
+ },
+ {
+  "word": "giraffe",
+  "pos": "Noun",
+  "ipa": "/dʒɪˈrɑːf/",
+  "easy": "ji-RAF",
+  "meaning": "A very tall animal with a long neck.",
+  "telugu": "జిరాఫీ",
+  "teluguSay": "జిరాఫ్",
+  "synonyms": [
+   "camelopard",
+   "long-neck"
+  ],
+  "antonyms": [
+   "rabbit",
+   "mouse"
+  ],
+  "sentences": [
+   "The giraffe ate leaves from the top of the tree.",
+   "A giraffe has a very long neck."
+  ],
+  "emoji": "🦒",
+  "tip": "GIRAFFE - giraffe has a long neck.",
+  "level": 1
+ },
+ {
+  "word": "kangaroo",
+  "pos": "Noun",
+  "ipa": "/ˌkæŋ.ɡəˈruː/",
+  "easy": "kang-guh-ROO",
+  "meaning": "An animal from Australia that jumps and carries its baby in a pouch.",
+  "telugu": "కంగారూ",
+  "teluguSay": "కాంగారూ",
+  "synonyms": [
+   "wallaby",
+   "marsupial"
+  ],
+  "antonyms": [
+   "snail",
+   "tortoise"
+  ],
+  "sentences": [
+   "A kangaroo can jump very far.",
+   "The baby kangaroo lived in its mother's pouch."
+  ],
+  "emoji": "🦘",
+  "tip": "KANGAROO - kangaroo hops and hops.",
+  "level": 1
+ },
+ {
+  "word": "penguin",
+  "pos": "Noun",
+  "ipa": "/ˈpeŋ.ɡwɪn/",
+  "easy": "PENG-gwin",
+  "meaning": "A black and white bird that cannot fly and swims well.",
+  "telugu": "పెంగ్విన్",
+  "teluguSay": "పెంగ్విన్",
+  "synonyms": [
+   "sea bird",
+   "flightless bird"
+  ],
+  "antonyms": [
+   "eagle",
+   "parrot"
+  ],
+  "sentences": [
+   "The penguin waddled on the ice.",
+   "Penguins live in cold places."
+  ],
+  "emoji": "🐧",
+  "tip": "PENGUIN - penguin waddles.",
+  "level": 1
+ },
+ {
+  "word": "cockroach",
+  "pos": "Noun",
+  "ipa": "/ˈkɒk.rəʊtʃ/",
+  "easy": "KOK-rohch",
+  "meaning": "A brown insect that runs fast and lives in dark places.",
+  "telugu": "బొద్దింక",
+  "teluguSay": "కాక్‌రోచ్",
+  "synonyms": [
+   "roach",
+   "insect"
+  ],
+  "antonyms": [
+   "butterfly",
+   "bee"
+  ],
+  "sentences": [
+   "We saw a cockroach in the kitchen.",
+   "Keep food covered so a cockroach cannot come."
+  ],
+  "emoji": "🪳",
+  "tip": "COCKROACH - cockroach is a pest.",
+  "level": 1
+ },
+ {
+  "word": "tortoise",
+  "pos": "Noun",
+  "ipa": "/ˈtɔː.tɪs/",
+  "easy": "TOR-tus",
+  "meaning": "A slow land turtle with a domed shell.",
+  "telugu": "తాబేలు (భూచరం)",
+  "teluguSay": "టార్టస్",
+  "synonyms": [
+   "turtle",
+   "land turtle"
+  ],
+  "antonyms": [
+   "hare"
+  ],
+  "sentences": [
+   "The tortoise won the race by walking steadily.",
+   "A tortoise can live for many years."
+  ],
+  "emoji": "🐢",
+  "tip": "TORTOISE - tortoise is a slow land walker.",
+  "level": 1
+ },
+ {
+  "word": "hand",
+  "pos": "Noun",
+  "ipa": "/hænd/",
+  "easy": "HAND",
+  "meaning": "The part of the body at the end of the arm, with five fingers.",
+  "telugu": "చేయి",
+  "teluguSay": "హ్యాండ్",
+  "synonyms": [
+   "palm",
+   "paw"
+  ],
+  "antonyms": [
+   "foot",
+   "leg"
+  ],
+  "sentences": [
+   "Wash your hands before you eat.",
+   "She raised her hand to answer."
+  ],
+  "emoji": "✋",
+  "tip": "Hand - 'H' is for hold, and hands hold things.",
+  "level": 1
+ },
+ {
+  "word": "foot",
+  "pos": "Noun",
+  "ipa": "/fʊt/",
+  "easy": "FOOT",
+  "meaning": "The part of the leg we stand and walk on.",
+  "telugu": "పాదం",
+  "teluguSay": "ఫుట్",
+  "synonyms": [
+   "sole",
+   "paw"
+  ],
+  "antonyms": [
+   "hand",
+   "head"
+  ],
+  "sentences": [
+   "My foot hurts after the long walk.",
+   "Keep your feet on the floor."
+  ],
+  "emoji": "🦶",
+  "tip": "Foot - the foot is at the bottom of the leg.",
+  "level": 1
+ },
+ {
+  "word": "head",
+  "pos": "Noun",
+  "ipa": "/hed/",
+  "easy": "HED",
+  "meaning": "The top part of the body that holds the brain.",
+  "telugu": "తల",
+  "teluguSay": "హెడ్",
+  "synonyms": [
+   "skull",
+   "crown"
+  ],
+  "antonyms": [
+   "feet"
+  ],
+  "sentences": [
+   "I wear a hat on my head.",
+   "Nod your head to say yes."
+  ],
+  "emoji": "🗣️",
+  "tip": "Head - the head is at the top.",
+  "level": 1
+ },
+ {
+  "word": "eye",
+  "pos": "Noun",
+  "ipa": "/aɪ/",
+  "easy": "AY",
+  "meaning": "The part of the body we see with.",
+  "telugu": "కన్ను",
+  "teluguSay": "ఐ",
+  "synonyms": [
+   "eyeball",
+   "sight"
+  ],
+  "antonyms": [
+   "ear",
+   "nose"
+  ],
+  "sentences": [
+   "Close your eyes for a minute.",
+   "She has bright brown eyes."
+  ],
+  "emoji": "👁️",
+  "tip": "Eye - I see with my eye.",
+  "level": 1
+ },
+ {
+  "word": "ear",
+  "pos": "Noun",
+  "ipa": "/ɪər/",
+  "easy": "EER",
+  "meaning": "The part of the body we hear with.",
+  "telugu": "చెవి",
+  "teluguSay": "ఇయర్",
+  "synonyms": [
+   "lobe",
+   "hearing"
+  ],
+  "antonyms": [
+   "eye",
+   "nose"
+  ],
+  "sentences": [
+   "Put your hand over your ear to listen.",
+   "Her ear is very close to the wall."
+  ],
+  "emoji": "👂",
+  "tip": "Ear - ear sounds like 'here', we hear here.",
+  "level": 1
+ },
+ {
+  "word": "nose",
+  "pos": "Noun",
+  "ipa": "/nəʊz/",
+  "easy": "NOHZ",
+  "meaning": "The part of the face we smell with.",
+  "telugu": "ముక్కు",
+  "teluguSay": "నోస్",
+  "synonyms": [
+   "snout",
+   "beak"
+  ],
+  "antonyms": [
+   "mouth",
+   "ear"
+  ],
+  "sentences": [
+   "Smell the rose with your nose.",
+   "He blew his nose with a tissue."
+  ],
+  "emoji": "👃",
+  "tip": "Nose - I smell with my nose, nose goes up.",
+  "level": 1
+ },
+ {
+  "word": "mouth",
+  "pos": "Noun",
+  "ipa": "/maʊθ/",
+  "easy": "MOWTH",
+  "meaning": "The opening in the face we eat and speak through.",
+  "telugu": "నోరు",
+  "teluguSay": "మౌత్",
+  "synonyms": [
+   "lips",
+   "jaws"
+  ],
+  "antonyms": [
+   "nose",
+   "ear"
+  ],
+  "sentences": [
+   "Open your mouth and say aah.",
+   "Chew your food with your mouth closed."
+  ],
+  "emoji": "👄",
+  "tip": "Mouth - the mouth has many words in it.",
+  "level": 1
+ },
+ {
+  "word": "hair",
+  "pos": "Noun",
+  "ipa": "/heər/",
+  "easy": "HAIR",
+  "meaning": "The thin threads that grow on the head.",
+  "telugu": "జుట్టు",
+  "teluguSay": "హెయిర్",
+  "synonyms": [
+   "locks",
+   "tresses"
+  ],
+  "antonyms": [
+   "skin",
+   "nail"
+  ],
+  "sentences": [
+   "My sister brushes her long hair.",
+   "Hair grows on our head."
+  ],
+  "emoji": "💇",
+  "tip": "Hair - hair is on top of the head.",
+  "level": 1
+ },
+ {
+  "word": "face",
+  "pos": "Noun",
+  "ipa": "/feɪs/",
+  "easy": "FAYS",
+  "meaning": "The front of the head with eyes, nose and mouth.",
+  "telugu": "ముఖం",
+  "teluguSay": "ఫేస్",
+  "synonyms": [
+   "visage",
+   "countenance"
+  ],
+  "antonyms": [
+   "back",
+   "heel"
+  ],
+  "sentences": [
+   "She had a big smile on her face.",
+   "Wash your face after playing."
+  ],
+  "emoji": "🙂",
+  "tip": "Face - a face has two eyes.",
+  "level": 1
+ },
+ {
+  "word": "arm",
+  "pos": "Noun",
+  "ipa": "/ɑːm/",
+  "easy": "ARM",
+  "meaning": "The part of the body between the shoulder and the hand.",
+  "telugu": "చేయి (భుజం నుండి)",
+  "teluguSay": "ఆర్మ్",
+  "synonyms": [
+   "limb",
+   "wing"
+  ],
+  "antonyms": [
+   "leg",
+   "fin"
+  ],
+  "sentences": [
+   "Lift your arm to ask a question.",
+   "He hurt his arm when he fell."
+  ],
+  "emoji": "💪",
+  "tip": "Arm - an arm reaches out.",
+  "level": 1
+ },
+ {
+  "word": "leg",
+  "pos": "Noun",
+  "ipa": "/leɡ/",
+  "easy": "LEG",
+  "meaning": "The part of the body we use to walk.",
+  "telugu": "కాలు",
+  "teluguSay": "లెగ్",
+  "synonyms": [
+   "limb",
+   "shank"
+  ],
+  "antonyms": [
+   "arm",
+   "wing"
+  ],
+  "sentences": [
+   "My leg is tired from football.",
+   "Stretch your leg before running."
+  ],
+  "emoji": "🦵",
+  "tip": "Leg - a leg takes you places.",
+  "level": 1
+ },
+ {
+  "word": "finger",
+  "pos": "Noun",
+  "ipa": "/ˈfɪŋ.ɡər/",
+  "easy": "FING-ger",
+  "meaning": "One of the five parts at the end of a hand.",
+  "telugu": "వేలు",
+  "teluguSay": "ఫింగర్",
+  "synonyms": [
+   "digit",
+   "toe"
+  ],
+  "antonyms": [
+   "toe",
+   "palm"
+  ],
+  "sentences": [
+   "Count on your fingers.",
+   "Point your finger at the board."
+  ],
+  "emoji": "☝️",
+  "tip": "Finger - finger is five on each hand.",
+  "level": 1
+ },
+ {
+  "word": "knee",
+  "pos": "Noun",
+  "ipa": "/niː/",
+  "easy": "NEE",
+  "meaning": "The joint in the middle of the leg.",
+  "telugu": "మోకాలు",
+  "teluguSay": "నీ",
+  "synonyms": [
+   "joint",
+   "kneecap"
+  ],
+  "antonyms": [
+   "elbow",
+   "ankle"
+  ],
+  "sentences": [
+   "I fell and scraped my knee.",
+   "Bend your knee to sit down."
+  ],
+  "emoji": "🦿",
+  "tip": "Knee - kneel with your knee.",
+  "level": 1
+ },
+ {
+  "word": "tooth",
+  "pos": "Noun",
+  "ipa": "/tuːθ/",
+  "easy": "TOOTH",
+  "meaning": "One of the hard white parts in the mouth for chewing.",
+  "telugu": "పన్ను",
+  "teluguSay": "టూత్",
+  "synonyms": [
+   "fang",
+   "molar"
+  ],
+  "antonyms": [
+   "gum",
+   "tongue"
+  ],
+  "sentences": [
+   "Brush your teeth twice a day.",
+   "My baby tooth fell out today."
+  ],
+  "emoji": "🦷",
+  "tip": "Tooth - tooth is for chewing.",
+  "level": 1
+ },
+ {
+  "word": "heart",
+  "pos": "Noun",
+  "ipa": "/hɑːt/",
+  "easy": "HART",
+  "meaning": "The organ that pumps blood around the body.",
+  "telugu": "గుండె",
+  "teluguSay": "హార్ట్",
+  "synonyms": [
+   "core",
+   "centre"
+  ],
+  "antonyms": [
+   "brain",
+   "liver"
+  ],
+  "sentences": [
+   "My heart beats fast when I run.",
+   "She has a kind heart."
+  ],
+  "emoji": "❤️",
+  "tip": "Heart - the heart beats boom-boom.",
+  "level": 1
+ },
+ {
+  "word": "body",
+  "pos": "Noun",
+  "ipa": "/ˈbɒd.i/",
+  "easy": "BOD-ee",
+  "meaning": "The whole physical form of a person or animal.",
+  "telugu": "శరీరం",
+  "teluguSay": "బాడీ",
+  "synonyms": [
+   "frame",
+   "form"
+  ],
+  "antonyms": [
+   "mind",
+   "soul"
+  ],
+  "sentences": [
+   "Exercise keeps your body strong.",
+   "A healthy body needs good food."
+  ],
+  "emoji": "🧍",
+  "tip": "Body - our body needs care.",
+  "level": 1
+ },
+ {
+  "word": "bone",
+  "pos": "Noun",
+  "ipa": "/bəʊn/",
+  "easy": "BOHN",
+  "meaning": "A hard part inside the body that makes a frame.",
+  "telugu": "ఎముక",
+  "teluguSay": "బోన్",
+  "synonyms": [
+   "skeleton",
+   "marrow"
+  ],
+  "antonyms": [
+   "skin",
+   "flesh"
+  ],
+  "sentences": [
+   "Milk helps your bones grow strong.",
+   "The dog chewed a bone."
+  ],
+  "emoji": "🦴",
+  "tip": "Bone - bones hold the body up.",
+  "level": 1
+ },
+ {
+  "word": "skin",
+  "pos": "Noun",
+  "ipa": "/skɪn/",
+  "easy": "SKIN",
+  "meaning": "The outer covering of the body.",
+  "telugu": "చర్మం",
+  "teluguSay": "స్కిన్",
+  "synonyms": [
+   "hide",
+   "epidermis"
+  ],
+  "antonyms": [
+   "bone",
+   "muscle"
+  ],
+  "sentences": [
+   "Use sunscreen to protect your skin.",
+   "Her skin is soft and smooth."
+  ],
+  "emoji": "🫲",
+  "tip": "Skin - skin covers us.",
+  "level": 1
+ },
+ {
+  "word": "walk",
+  "pos": "Verb",
+  "ipa": "/wɔːk/",
+  "easy": "WAWK",
+  "meaning": "To move forward on your feet, step by step.",
+  "telugu": "నడవు",
+  "teluguSay": "వాక్",
+  "synonyms": [
+   "stroll",
+   "stride"
+  ],
+  "antonyms": [
+   "run"
+  ],
+  "sentences": [
+   "We walk to school every day.",
+   "Please walk, do not run, in the corridor."
+  ],
+  "emoji": "🚶",
+  "tip": "Walk - walk with two legs.",
+  "level": 1
+ },
+ {
+  "word": "sit",
+  "pos": "Verb",
+  "ipa": "/sɪt/",
+  "easy": "SIT",
+  "meaning": "To rest your bottom on a seat.",
+  "telugu": "కూర్చో",
+  "teluguSay": "సిట్",
+  "synonyms": [
+   "settle",
+   "perch"
+  ],
+  "antonyms": [
+   "stand"
+  ],
+  "sentences": [
+   "Please sit down on the mat.",
+   "We sit in a circle for story time."
+  ],
+  "emoji": "🪑",
+  "tip": "Sit - sit on a seat.",
+  "level": 1
+ },
+ {
+  "word": "stand",
+  "pos": "Verb",
+  "ipa": "/stænd/",
+  "easy": "STAND",
+  "meaning": "To be on your feet, upright.",
+  "telugu": "నిలబడు",
+  "teluguSay": "స్టాండ్",
+  "synonyms": [
+   "rise",
+   "remain"
+  ],
+  "antonyms": [
+   "sit"
+  ],
+  "sentences": [
+   "Stand up when your name is called.",
+   "The tree stands tall in the field."
+  ],
+  "emoji": "🧍‍♀️",
+  "tip": "Stand - stand tall.",
+  "level": 1
+ },
+ {
+  "word": "look",
+  "pos": "Verb",
+  "ipa": "/lʊk/",
+  "easy": "LUK",
+  "meaning": "To turn your eyes towards something.",
+  "telugu": "చూడు",
+  "teluguSay": "లుక్",
+  "synonyms": [
+   "gaze",
+   "watch"
+  ],
+  "antonyms": [
+   "ignore",
+   "avoid"
+  ],
+  "sentences": [
+   "Look at the blackboard now.",
+   "Look both ways before you cross."
+  ],
+  "emoji": "👀",
+  "tip": "Look - look with your eyes.",
+  "level": 1
+ },
+ {
+  "word": "see",
+  "pos": "Verb",
+  "ipa": "/siː/",
+  "easy": "SEE",
+  "meaning": "To notice something with your eyes.",
+  "telugu": "చూ",
+  "teluguSay": "సీ",
+  "synonyms": [
+   "notice",
+   "spot"
+  ],
+  "antonyms": [
+   "miss",
+   "blind"
+  ],
+  "sentences": [
+   "Can you see the moon tonight?",
+   "I can see a bird in the tree."
+  ],
+  "emoji": "👁️",
+  "tip": "See - see with eyes.",
+  "level": 1
+ },
+ {
+  "word": "hear",
+  "pos": "Verb",
+  "ipa": "/hɪər/",
+  "easy": "HEER",
+  "meaning": "To notice a sound with your ears.",
+  "telugu": "వినండి",
+  "teluguSay": "హియర్",
+  "synonyms": [
+   "listen",
+   "detect"
+  ],
+  "antonyms": [
+   "mute",
+   "deaf"
+  ],
+  "sentences": [
+   "Can you hear the bell ring?",
+   "I heard a loud noise in the night."
+  ],
+  "emoji": "🔔",
+  "tip": "Hear - hear with your ears.",
+  "level": 1
+ },
+ {
+  "word": "listen",
+  "pos": "Verb",
+  "ipa": "/ˈlɪs.ən/",
+  "easy": "LIS-en",
+  "meaning": "To pay attention to a sound or someone talking.",
+  "telugu": "వినండి",
+  "teluguSay": "లిసన్",
+  "synonyms": [
+   "hear",
+   "attend"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "sentences": [
+   "Listen carefully to the teacher.",
+   "Please listen before you answer."
+  ],
+  "emoji": "👂",
+  "tip": "Listen - listen with ears.",
+  "level": 1
+ },
+ {
+  "word": "speak",
+  "pos": "Verb",
+  "ipa": "/spiːk/",
+  "easy": "SPEEK",
+  "meaning": "To say words out loud.",
+  "telugu": "మాట్లాడు",
+  "teluguSay": "స్పీక్",
+  "synonyms": [
+   "talk",
+   "say"
+  ],
+  "antonyms": [
+   "listen",
+   "hush"
+  ],
+  "sentences": [
+   "Speak clearly so everyone hears you.",
+   "Do not speak when the teacher is talking."
+  ],
+  "emoji": "🗣️",
+  "tip": "Speak - speak with your mouth.",
+  "level": 1
+ },
+ {
+  "word": "talk",
+  "pos": "Verb",
+  "ipa": "/tɔːk/",
+  "easy": "TAWK",
+  "meaning": "To say things to another person.",
+  "telugu": "మాట్లాడు",
+  "teluguSay": "టాక్",
+  "synonyms": [
+   "chat",
+   "converse"
+  ],
+  "antonyms": [
+   "listen"
+  ],
+  "sentences": [
+   "We talk with our friends at break.",
+   "Let us talk about our holiday."
+  ],
+  "emoji": "💬",
+  "tip": "Talk - talk and chat.",
+  "level": 1
+ },
+ {
+  "word": "read",
+  "pos": "Verb",
+  "ipa": "/riːd/",
+  "easy": "REED",
+  "meaning": "To look at words and understand them.",
+  "telugu": "చదువు",
+  "teluguSay": "రీడ్",
+  "synonyms": [
+   "study",
+   "peruse"
+  ],
+  "antonyms": [
+   "write",
+   "illiterate"
+  ],
+  "sentences": [
+   "I read a story every night.",
+   "Please read the next page."
+  ],
+  "emoji": "📖",
+  "tip": "Read - read a book.",
+  "level": 1
+ },
+ {
+  "word": "write",
+  "pos": "Verb",
+  "ipa": "/raɪt/",
+  "easy": "RYTE",
+  "meaning": "To make letters or words on paper.",
+  "telugu": "రాయు",
+  "teluguSay": "రైట్",
+  "synonyms": [
+   "pen",
+   "scribble"
+  ],
+  "antonyms": [
+   "read",
+   "erase"
+  ],
+  "sentences": [
+   "I write my name on every page.",
+   "Write a short letter to your friend."
+  ],
+  "emoji": "✍️",
+  "tip": "Write - a silent W, but write with a pen.",
+  "level": 1
+ },
+ {
+  "word": "draw",
+  "pos": "Verb",
+  "ipa": "/drɔː/",
+  "easy": "DRAW",
+  "meaning": "To make a picture with a pencil.",
+  "telugu": "గీయు",
+  "teluguSay": "డ్రా",
+  "synonyms": [
+   "sketch",
+   "outline"
+  ],
+  "antonyms": [
+   "erase",
+   "rub"
+  ],
+  "sentences": [
+   "I draw a house and a tree.",
+   "Can you draw a cat?"
+  ],
+  "emoji": "🖍️",
+  "tip": "Draw - draw a line.",
+  "level": 1
+ },
+ {
+  "word": "paint",
+  "pos": "Verb",
+  "ipa": "/peɪnt/",
+  "easy": "PAYNT",
+  "meaning": "To cover a surface with colour.",
+  "telugu": "రంగు వేయు",
+  "teluguSay": "పెయింట్",
+  "synonyms": [
+   "colour",
+   "tint"
+  ],
+  "antonyms": [
+   "erase",
+   "wipe"
+  ],
+  "sentences": [
+   "We paint the wall yellow.",
+   "I like to paint with water colours."
+  ],
+  "emoji": "🎨",
+  "tip": "Paint - paint is colourful.",
+  "level": 1
+ },
+ {
+  "word": "sing",
+  "pos": "Verb",
+  "ipa": "/sɪŋ/",
+  "easy": "SING",
+  "meaning": "To make musical sounds with your voice.",
+  "telugu": "పాడు",
+  "teluguSay": "సింగ్",
+  "synonyms": [
+   "chant",
+   "hum"
+  ],
+  "antonyms": [
+   "silence",
+   "mute"
+  ],
+  "sentences": [
+   "We sing a song in assembly.",
+   "The birds sing in the morning."
+  ],
+  "emoji": "🎤",
+  "tip": "Sing - sing a song.",
+  "level": 1
+ },
+ {
+  "word": "dance",
+  "pos": "Verb",
+  "ipa": "/dɑːns/",
+  "easy": "DANS",
+  "meaning": "To move your body to music.",
+  "telugu": "నాట్యం చేయు",
+  "teluguSay": "డాన్స్",
+  "synonyms": [
+   "move",
+   "groove"
+  ],
+  "antonyms": [
+   "rest",
+   "sit"
+  ],
+  "sentences": [
+   "We dance to the drum beat.",
+   "Can you dance like a peacock?"
+  ],
+  "emoji": "💃",
+  "tip": "Dance - dance with your feet.",
+  "level": 1
+ },
+ {
+  "word": "clap",
+  "pos": "Verb",
+  "ipa": "/klæp/",
+  "easy": "KLAP",
+  "meaning": "To hit your hands together to make a sound.",
+  "telugu": "చప్పట్లు కొట్టు",
+  "teluguSay": "క్లాప్",
+  "synonyms": [
+   "applaud",
+   "beat"
+  ],
+  "antonyms": [
+   "freeze",
+   "still"
+  ],
+  "sentences": [
+   "Let us clap for our friend.",
+   "Clap when the song ends."
+  ],
+  "emoji": "👏",
+  "tip": "Clap - clap your hands.",
+  "level": 1
+ },
+ {
+  "word": "wave",
+  "pos": "Verb",
+  "ipa": "/weɪv/",
+  "easy": "WAYV",
+  "meaning": "To move your hand to say hello or goodbye.",
+  "telugu": "చేయి ఊపు",
+  "teluguSay": "వేవ్",
+  "synonyms": [
+   "signal",
+   "greet"
+  ],
+  "antonyms": [
+   "stillness",
+   "stop"
+  ],
+  "sentences": [
+   "Wave to your friend across the road.",
+   "The children waved from the bus."
+  ],
+  "emoji": "👋",
+  "tip": "Wave - wave your hand.",
+  "level": 1
+ },
+ {
+  "word": "hug",
+  "pos": "Verb",
+  "ipa": "/hʌɡ/",
+  "easy": "HUG",
+  "meaning": "To put your arms around someone to show love.",
+  "telugu": "కౌగిలించు",
+  "teluguSay": "హగ్",
+  "synonyms": [
+   "embrace",
+   "cuddle"
+  ],
+  "antonyms": [
+   "push",
+   "shove"
+  ],
+  "sentences": [
+   "I give my mother a big hug.",
+   "We hug our grandmother when she visits."
+  ],
+  "emoji": "🤗",
+  "tip": "Hug - hug is a big warm hug.",
+  "level": 1
+ },
+ {
+  "word": "cry",
+  "pos": "Verb",
+  "ipa": "/kraɪ/",
+  "easy": "KRY",
+  "meaning": "To shed tears when you are sad or hurt.",
+  "telugu": "ఏడ్వు",
+  "teluguSay": "క్రై",
+  "synonyms": [
+   "weep",
+   "sob"
+  ],
+  "antonyms": [
+   "laugh"
+  ],
+  "sentences": [
+   "The baby began to cry.",
+   "Do not cry, we will help you."
+  ],
+  "emoji": "😢",
+  "tip": "Cry - cry tears.",
+  "level": 1
+ },
+ {
+  "word": "wash",
+  "pos": "Verb",
+  "ipa": "/wɒʃ/",
+  "easy": "WOSH",
+  "meaning": "To clean with water and soap.",
+  "telugu": "కడుగు",
+  "teluguSay": "వాష్",
+  "synonyms": [
+   "scrub",
+   "rinse"
+  ],
+  "antonyms": [
+   "dirty"
+  ],
+  "sentences": [
+   "Wash your hands before lunch.",
+   "Mother washes the clothes on Sunday."
+  ],
+  "emoji": "🫧",
+  "tip": "Wash - wash with water.",
+  "level": 1
+ },
+ {
+  "word": "brush",
+  "pos": "Verb",
+  "ipa": "/brʌʃ/",
+  "easy": "BRUSH",
+  "meaning": "To clean or smooth with a brush.",
+  "telugu": "బ్రష్ చేయు",
+  "teluguSay": "బ్రష్",
+  "synonyms": [
+   "sweep",
+   "scrub"
+  ],
+  "antonyms": [
+   "neglect",
+   "dirty"
+  ],
+  "sentences": [
+   "Brush your teeth before bed.",
+   "Brush your hair in the morning."
+  ],
+  "emoji": "🪥",
+  "tip": "Brush - brush the teeth.",
+  "level": 1
+ },
+ {
+  "word": "cook",
+  "pos": "Verb",
+  "ipa": "/kʊk/",
+  "easy": "KOOK",
+  "meaning": "To make food ready by heating it.",
+  "telugu": "వంట చేయు",
+  "teluguSay": "కుక్",
+  "synonyms": [
+   "prepare",
+   "bake"
+  ],
+  "antonyms": [
+   "starve",
+   "eat"
+  ],
+  "sentences": [
+   "My mother cooks lunch for us.",
+   "Let us cook rice in a pot."
+  ],
+  "emoji": "🍳",
+  "tip": "Cook - cook in a pot.",
+  "level": 1
+ },
+ {
+  "word": "help",
+  "pos": "Verb",
+  "ipa": "/help/",
+  "easy": "HELP",
+  "meaning": "To do something to make it easier for someone.",
+  "telugu": "సహాయం చేయు",
+  "teluguSay": "హెల్ప్",
+  "synonyms": [
+   "assist",
+   "aid"
+  ],
+  "antonyms": [
+   "hinder"
+  ],
+  "sentences": [
+   "Please help me carry this box.",
+   "Friends help each other."
+  ],
+  "emoji": "🤲",
+  "tip": "Help - help a friend.",
+  "level": 1
+ },
+ {
+  "word": "give",
+  "pos": "Verb",
+  "ipa": "/ɡɪv/",
+  "easy": "GIV",
+  "meaning": "To hand something to someone.",
+  "telugu": "ఇవ్వు",
+  "teluguSay": "గివ్",
+  "synonyms": [
+   "hand",
+   "offer"
+  ],
+  "antonyms": [
+   "take"
+  ],
+  "sentences": [
+   "Please give me the red pencil.",
+   "She gave her friend a gift."
+  ],
+  "emoji": "🎁",
+  "tip": "Give - give with a gift.",
+  "level": 1
+ },
+ {
+  "word": "take",
+  "pos": "Verb",
+  "ipa": "/teɪk/",
+  "easy": "TAYK",
+  "meaning": "To get hold of something.",
+  "telugu": "తీసుకో",
+  "teluguSay": "టేక్",
+  "synonyms": [
+   "grab",
+   "seize"
+  ],
+  "antonyms": [
+   "give"
+  ],
+  "sentences": [
+   "Take your bag and go home.",
+   "Please take a seat."
+  ],
+  "emoji": "🤏",
+  "tip": "Take - take it in your hand.",
+  "level": 1
+ },
+ {
+  "word": "make",
+  "pos": "Verb",
+  "ipa": "/meɪk/",
+  "easy": "MAYK",
+  "meaning": "To create or build something.",
+  "telugu": "చేయు",
+  "teluguSay": "మేక్",
+  "synonyms": [
+   "build",
+   "create"
+  ],
+  "antonyms": [
+   "break"
+  ],
+  "sentences": [
+   "Let us make a paper boat.",
+   "I make a card for my friend."
+  ],
+  "emoji": "🛠️",
+  "tip": "Make - make a thing.",
+  "level": 1
+ },
+ {
+  "word": "find",
+  "pos": "Verb",
+  "ipa": "/faɪnd/",
+  "easy": "FYND",
+  "meaning": "To discover something that was lost.",
+  "telugu": "కనుగొను",
+  "teluguSay": "ఫైండ్",
+  "synonyms": [
+   "discover",
+   "locate"
+  ],
+  "antonyms": [
+   "lose"
+  ],
+  "sentences": [
+   "I found my pencil under the bed.",
+   "Did you find your shoe?"
+  ],
+  "emoji": "🔍",
+  "tip": "Find - find it, mind it.",
+  "level": 1
+ },
+ {
+  "word": "catch",
+  "pos": "Verb",
+  "ipa": "/kætʃ/",
+  "easy": "KACH",
+  "meaning": "To take hold of something that is moving.",
+  "telugu": "పట్టుకో",
+  "teluguSay": "క్యాచ్",
+  "synonyms": [
+   "grab",
+   "snatch"
+  ],
+  "antonyms": [
+   "throw",
+   "miss"
+  ],
+  "sentences": [
+   "Catch the ball with both hands.",
+   "The cat tried to catch the mouse."
+  ],
+  "emoji": "🥎",
+  "tip": "Catch - catch a ball.",
+  "level": 1
+ },
+ {
+  "word": "throw",
+  "pos": "Verb",
+  "ipa": "/θrəʊ/",
+  "easy": "THROH",
+  "meaning": "To send something through the air with your hand.",
+  "telugu": "విసురు",
+  "teluguSay": "త్రో",
+  "synonyms": [
+   "toss",
+   "hurl"
+  ],
+  "antonyms": [
+   "catch"
+  ],
+  "sentences": [
+   "Throw the ball to me.",
+   "He threw the paper into the bin."
+  ],
+  "emoji": "🎯",
+  "tip": "Throw - throw a ball.",
+  "level": 1
+ },
+ {
+  "word": "kick",
+  "pos": "Verb",
+  "ipa": "/kɪk/",
+  "easy": "KIK",
+  "meaning": "To hit something with your foot.",
+  "telugu": "తన్ను",
+  "teluguSay": "కిక్",
+  "synonyms": [
+   "boot",
+   "punt"
+  ],
+  "antonyms": [
+   "catch",
+   "pull"
+  ],
+  "sentences": [
+   "I kick the ball across the field.",
+   "Do not kick the box."
+  ],
+  "emoji": "⚽",
+  "tip": "Kick - kick the ball.",
+  "level": 1
+ },
+ {
+  "word": "pull",
+  "pos": "Verb",
+  "ipa": "/pʊl/",
+  "easy": "PUL",
+  "meaning": "To move something towards you.",
+  "telugu": "లాగు",
+  "teluguSay": "పుల్",
+  "synonyms": [
+   "drag",
+   "tug"
+  ],
+  "antonyms": [
+   "push"
+  ],
+  "sentences": [
+   "Pull the door to open it.",
+   "Pull the rope tight."
+  ],
+  "emoji": "🪢",
+  "tip": "Pull - pull the rope.",
+  "level": 1
+ },
+ {
+  "word": "push",
+  "pos": "Verb",
+  "ipa": "/pʊʃ/",
+  "easy": "POOSH",
+  "meaning": "To move something away from you.",
+  "telugu": "తోయు",
+  "teluguSay": "పుష్",
+  "synonyms": [
+   "shove",
+   "thrust"
+  ],
+  "antonyms": [
+   "pull"
+  ],
+  "sentences": [
+   "Push the door to close it.",
+   "Push the cart up the hill."
+  ],
+  "emoji": "🫸",
+  "tip": "Push - push away.",
+  "level": 1
+ },
+ {
+  "word": "carry",
+  "pos": "Verb",
+  "ipa": "/ˈkær.i/",
+  "easy": "KAIR-ee",
+  "meaning": "To hold something and move it from one place to another.",
+  "telugu": "మోయు",
+  "teluguSay": "క్యారీ",
+  "synonyms": [
+   "bear",
+   "tote"
+  ],
+  "antonyms": [
+   "drop",
+   "leave"
+  ],
+  "sentences": [
+   "I carry my school bag every day.",
+   "Carry the water carefully."
+  ],
+  "emoji": "🎒",
+  "tip": "Carry - carry a bag.",
+  "level": 1
+ },
+ {
+  "word": "hold",
+  "pos": "Verb",
+  "ipa": "/həʊld/",
+  "easy": "HOHLD",
+  "meaning": "To keep something in your hand.",
+  "telugu": "పట్టుకో",
+  "teluguSay": "హోల్డ్",
+  "synonyms": [
+   "grip",
+   "clasp"
+  ],
+  "antonyms": [
+   "release"
+  ],
+  "sentences": [
+   "Hold my hand when we cross the road.",
+   "Hold the cup with both hands."
+  ],
+  "emoji": "🤝",
+  "tip": "Hold - hold a hand.",
+  "level": 1
+ },
+ {
+  "word": "drop",
+  "pos": "Verb",
+  "ipa": "/drɒp/",
+  "easy": "DROP",
+  "meaning": "To let something fall.",
+  "telugu": "జారవిడుచు",
+  "teluguSay": "డ్రాప్",
+  "synonyms": [
+   "fall",
+   "let go"
+  ],
+  "antonyms": [
+   "pick up"
+  ],
+  "sentences": [
+   "Do not drop the glass.",
+   "The leaf dropped from the tree."
+  ],
+  "emoji": "💧",
+  "tip": "Drop - a drop of water falls.",
+  "level": 1
+ },
+ {
+  "word": "pick",
+  "pos": "Verb",
+  "ipa": "/pɪk/",
+  "easy": "PIK",
+  "meaning": "To choose or lift something up.",
+  "telugu": "ఏరు",
+  "teluguSay": "పిక్",
+  "synonyms": [
+   "choose",
+   "select"
+  ],
+  "antonyms": [
+   "drop"
+  ],
+  "sentences": [
+   "Pick a flower for your teacher.",
+   "Pick up your toys."
+  ],
+  "emoji": "🌼",
+  "tip": "Pick - pick it up.",
+  "level": 1
+ },
+ {
+  "word": "wait",
+  "pos": "Verb",
+  "ipa": "/weɪt/",
+  "easy": "WAYT",
+  "meaning": "To stay somewhere until something happens.",
+  "telugu": "వేచి ఉండు",
+  "teluguSay": "వెయిట్",
+  "synonyms": [
+   "pause",
+   "stay"
+  ],
+  "antonyms": [
+   "hurry"
+  ],
+  "sentences": [
+   "Please wait for me at the gate.",
+   "We wait for the bus every morning."
+  ],
+  "emoji": "⏳",
+  "tip": "Wait - wait a while.",
+  "level": 1
+ },
+ {
+  "word": "think",
+  "pos": "Verb",
+  "ipa": "/θɪŋk/",
+  "easy": "THINK",
+  "meaning": "To use your mind to plan or understand.",
+  "telugu": "ఆలోచించు",
+  "teluguSay": "థింక్",
+  "synonyms": [
+   "ponder",
+   "reflect"
+  ],
+  "antonyms": [
+   "forget",
+   "feel"
+  ],
+  "sentences": [
+   "Think before you speak.",
+   "I think the answer is seven."
+  ],
+  "emoji": "🤔",
+  "tip": "Think - think with your mind.",
+  "level": 1
+ },
+ {
+  "word": "know",
+  "pos": "Verb",
+  "ipa": "/nəʊ/",
+  "easy": "NOH",
+  "meaning": "To have a fact in your mind.",
+  "telugu": "తెలుసు",
+  "teluguSay": "నో",
+  "synonyms": [
+   "understand",
+   "recognize"
+  ],
+  "antonyms": [
+   "forget",
+   "doubt"
+  ],
+  "sentences": [
+   "I know the answer to the question.",
+   "Do you know my name?"
+  ],
+  "emoji": "🧠",
+  "tip": "Know - know with a silent K.",
+  "level": 1
+ },
+ {
+  "word": "learn",
+  "pos": "Verb",
+  "ipa": "/lɜːn/",
+  "easy": "LURN",
+  "meaning": "To gain knowledge or skill.",
+  "telugu": "నేర్చుకో",
+  "teluguSay": "లర్న్",
+  "synonyms": [
+   "study",
+   "master"
+  ],
+  "antonyms": [
+   "forget"
+  ],
+  "sentences": [
+   "We learn new words every day.",
+   "I learn to swim at the pool."
+  ],
+  "emoji": "📘",
+  "tip": "Learn - learn and earn.",
+  "level": 1
+ },
+ {
+  "word": "teach",
+  "pos": "Verb",
+  "ipa": "/tiːtʃ/",
+  "easy": "TEECH",
+  "meaning": "To help someone learn something.",
+  "telugu": "నేర్పు",
+  "teluguSay": "టీచ్",
+  "synonyms": [
+   "train",
+   "instruct"
+  ],
+  "antonyms": [
+   "learn"
+  ],
+  "sentences": [
+   "My teacher will teach us maths.",
+   "Can you teach me to draw?"
+  ],
+  "emoji": "🧑‍🏫",
+  "tip": "Teach - teach a child.",
+  "level": 1
+ },
+ {
+  "word": "wake",
+  "pos": "Verb",
+  "ipa": "/weɪk/",
+  "easy": "WAYK",
+  "meaning": "To stop sleeping.",
+  "telugu": "మేలుకో",
+  "teluguSay": "వేక్",
+  "synonyms": [
+   "rise",
+   "awaken"
+  ],
+  "antonyms": [
+   "sleep"
+  ],
+  "sentences": [
+   "I wake up at six every morning.",
+   "Wake up, it is time for school!"
+  ],
+  "emoji": "⏰",
+  "tip": "Wake - wake up.",
+  "level": 1
+ },
+ {
+  "word": "dream",
+  "pos": "Noun",
+  "ipa": "/driːm/",
+  "easy": "DREEM",
+  "meaning": "The pictures and stories we see in our mind while sleeping.",
+  "telugu": "కల",
+  "teluguSay": "డ్రీమ్",
+  "synonyms": [
+   "vision",
+   "fantasy"
+  ],
+  "antonyms": [
+   "reality",
+   "truth"
+  ],
+  "sentences": [
+   "I had a happy dream last night.",
+   "My dream is to be a doctor."
+  ],
+  "emoji": "💭",
+  "tip": "Dream - a dream is a dream.",
+  "level": 1
+ },
+ {
+  "word": "hope",
+  "pos": "Noun",
+  "ipa": "/həʊp/",
+  "easy": "HOHP",
+  "meaning": "A wish that something good will happen.",
+  "telugu": "ఆశ",
+  "teluguSay": "హోప్",
+  "synonyms": [
+   "wish",
+   "longing"
+  ],
+  "antonyms": [
+   "despair"
+  ],
+  "sentences": [
+   "I have hope that it will rain.",
+   "Keep hope in your heart."
+  ],
+  "emoji": "🌟",
+  "tip": "Hope - hope is a bright star.",
+  "level": 1
+ },
+ {
+  "word": "love",
+  "pos": "Noun",
+  "ipa": "/lʌv/",
+  "easy": "LUV",
+  "meaning": "A warm feeling of care for someone.",
+  "telugu": "ప్రేమ",
+  "teluguSay": "లవ్",
+  "synonyms": [
+   "affection",
+   "care"
+  ],
+  "antonyms": [
+   "hate"
+  ],
+  "sentences": [
+   "Mother's love is very special.",
+   "We share our love with our pets."
+  ],
+  "emoji": "❤️",
+  "tip": "Love - love is a heart.",
+  "level": 1
+ },
+ {
+  "word": "like",
+  "pos": "Verb",
+  "ipa": "/laɪk/",
+  "easy": "LYK",
+  "meaning": "To enjoy something or find it nice.",
+  "telugu": "ఇష్టపడు",
+  "teluguSay": "లైక్",
+  "synonyms": [
+   "enjoy",
+   "prefer"
+  ],
+  "antonyms": [
+   "dislike"
+  ],
+  "sentences": [
+   "I like mangoes very much.",
+   "Do you like to draw?"
+  ],
+  "emoji": "👍",
+  "tip": "Like - like is to enjoy.",
+  "level": 1
+ },
+ {
+  "word": "want",
+  "pos": "Verb",
+  "ipa": "/wɒnt/",
+  "easy": "WONT",
+  "meaning": "To wish to have or do something.",
+  "telugu": "కావాలి",
+  "teluguSay": "వాంట్",
+  "synonyms": [
+   "desire",
+   "wish"
+  ],
+  "antonyms": [
+   "refuse",
+   "reject"
+  ],
+  "sentences": [
+   "I want a red balloon.",
+   "Do you want some water?"
+  ],
+  "emoji": "🙏",
+  "tip": "Want - want means wish.",
+  "level": 1
+ },
+ {
+  "word": "need",
+  "pos": "Verb",
+  "ipa": "/niːd/",
+  "easy": "NEED",
+  "meaning": "To have to have something, because it is important.",
+  "telugu": "అవసరం",
+  "teluguSay": "నీడ్",
+  "synonyms": [
+   "require",
+   "lack"
+  ],
+  "antonyms": [
+   "wish",
+   "extra"
+  ],
+  "sentences": [
+   "Every plant needs water.",
+   "We need to eat food to grow."
+  ],
+  "emoji": "🔧",
+  "tip": "Need - need food and water.",
+  "level": 1
+ },
+ {
+  "word": "spring",
+  "pos": "Noun",
+  "ipa": "/sprɪŋ/",
+  "easy": "SPRING",
+  "meaning": "The season after winter, when plants start to grow.",
+  "telugu": "వసంతం",
+  "teluguSay": "స్ప్రింగ్",
+  "synonyms": [
+   "season",
+   "bloom time"
+  ],
+  "antonyms": [
+   "autumn"
+  ],
+  "sentences": [
+   "Flowers bloom in spring.",
+   "Birds sing happily in spring."
+  ],
+  "emoji": "🌱",
+  "tip": "Spring - spring means new growth.",
+  "level": 1
+ },
+ {
+  "word": "summer",
+  "pos": "Noun",
+  "ipa": "/ˈsʌm.ər/",
+  "easy": "SUM-er",
+  "meaning": "The hot season between spring and autumn.",
+  "telugu": "వేసవి",
+  "teluguSay": "సమ్మర్",
+  "synonyms": [
+   "heat season"
+  ],
+  "antonyms": [
+   "winter"
+  ],
+  "sentences": [
+   "We go swimming in summer.",
+   "Summer holidays are long and fun."
+  ],
+  "emoji": "☀️",
+  "tip": "Summer - summer is hot like the sun.",
+  "level": 1
+ },
+ {
+  "word": "winter",
+  "pos": "Noun",
+  "ipa": "/ˈwɪn.tər/",
+  "easy": "WIN-ter",
+  "meaning": "The cold season of the year.",
+  "telugu": "చలికాలం",
+  "teluguSay": "వింటర్",
+  "synonyms": [
+   "cold season"
+  ],
+  "antonyms": [
+   "summer"
+  ],
+  "sentences": [
+   "We wear warm clothes in winter.",
+   "Winter brings cold nights."
+  ],
+  "emoji": "❄️",
+  "tip": "Winter - winter is WINdy and cold.",
+  "level": 1
+ },
+ {
+  "word": "season",
+  "pos": "Noun",
+  "ipa": "/ˈsiː.zən/",
+  "easy": "SEE-zun",
+  "meaning": "One of the four parts of the year.",
+  "telugu": "ఋతువు",
+  "teluguSay": "సీజన్",
+  "synonyms": [
+   "time of year"
+  ],
+  "antonyms": [
+   "moment",
+   "day"
+  ],
+  "sentences": [
+   "Each season has its own weather.",
+   "Rain is a rainy season."
+  ],
+  "emoji": "🍂",
+  "tip": "Season - each season is special.",
+  "level": 1
+ },
+ {
+  "word": "week",
+  "pos": "Noun",
+  "ipa": "/wiːk/",
+  "easy": "WEEK",
+  "meaning": "A set of seven days.",
+  "telugu": "వారం",
+  "teluguSay": "వీక్",
+  "synonyms": [
+   "seven days"
+  ],
+  "antonyms": [
+   "day",
+   "hour"
+  ],
+  "sentences": [
+   "We have five school days in a week.",
+   "Next week we go to the zoo."
+  ],
+  "emoji": "📅",
+  "tip": "Week - seven days make a week.",
+  "level": 1
+ },
+ {
+  "word": "month",
+  "pos": "Noun",
+  "ipa": "/mʌnθ/",
+  "easy": "MUNTH",
+  "meaning": "A period of about thirty days.",
+  "telugu": "నెల",
+  "teluguSay": "మంత్",
+  "synonyms": [
+   "moon period"
+  ],
+  "antonyms": [
+   "week",
+   "day"
+  ],
+  "sentences": [
+   "December is the last month of the year.",
+   "There are twelve months in a year."
+  ],
+  "emoji": "🗓️",
+  "tip": "Month - a month has the moon in it.",
+  "level": 1
+ },
+ {
+  "word": "year",
+  "pos": "Noun",
+  "ipa": "/jɪər/",
+  "easy": "YEER",
+  "meaning": "A period of twelve months, or 365 days.",
+  "telugu": "సంవత్సరం",
+  "teluguSay": "ఇయర్",
+  "synonyms": [
+   "twelve months"
+  ],
+  "antonyms": [
+   "month",
+   "week"
+  ],
+  "sentences": [
+   "My birthday is once a year.",
+   "Next year I will go to a new class."
+  ],
+  "emoji": "🎂",
+  "tip": "Year - a year has twelve months.",
+  "level": 1
+ },
+ {
+  "word": "today",
+  "pos": "Adverb",
+  "ipa": "/təˈdeɪ/",
+  "easy": "tuh-DAY",
+  "meaning": "This day, now.",
+  "telugu": "ఈరోజు",
+  "teluguSay": "టుడే",
+  "synonyms": [
+   "this day"
+  ],
+  "antonyms": [
+   "yesterday"
+  ],
+  "sentences": [
+   "Today is a sunny day.",
+   "I will write my homework today."
+  ],
+  "emoji": "📆",
+  "tip": "Today - to-day, this very day.",
+  "level": 1
+ },
+ {
+  "word": "tomorrow",
+  "pos": "Adverb",
+  "ipa": "/təˈmɒr.əʊ/",
+  "easy": "tuh-MOR-oh",
+  "meaning": "The day after today.",
+  "telugu": "రేపు",
+  "teluguSay": "టుమారో",
+  "synonyms": [
+   "next day"
+  ],
+  "antonyms": [
+   "yesterday"
+  ],
+  "sentences": [
+   "Tomorrow we will have a test.",
+   "See you tomorrow!"
+  ],
+  "emoji": "🌅",
+  "tip": "Tomorrow - to-morrow means after today.",
+  "level": 1
+ },
+ {
+  "word": "yesterday",
+  "pos": "Adverb",
+  "ipa": "/ˈjes.tə.deɪ/",
+  "easy": "YES-ter-day",
+  "meaning": "The day before today.",
+  "telugu": "నిన్న",
+  "teluguSay": "yesterday",
+  "synonyms": [
+   "past day"
+  ],
+  "antonyms": [
+   "tomorrow"
+  ],
+  "sentences": [
+   "Yesterday it rained all day.",
+   "I played cricket yesterday."
+  ],
+  "emoji": "📜",
+  "tip": "Yesterday - yes, the day before today.",
+  "level": 1
+ },
+ {
+  "word": "sky",
+  "pos": "Noun",
+  "ipa": "/skaɪ/",
+  "easy": "SKY",
+  "meaning": "The large space above us, where the sun and clouds are.",
+  "telugu": "ఆకాశం",
+  "teluguSay": "స్కై",
+  "synonyms": [
+   "heaven",
+   "air"
+  ],
+  "antonyms": [
+   "ground"
+  ],
+  "sentences": [
+   "The sky is blue today.",
+   "Birds fly high in the sky."
+  ],
+  "emoji": "🌤️",
+  "tip": "Sky - sky is high.",
+  "level": 1
+ },
+ {
+  "word": "star",
+  "pos": "Noun",
+  "ipa": "/stɑːr/",
+  "easy": "STAR",
+  "meaning": "A bright point of light in the night sky.",
+  "telugu": "నక్షత్రం",
+  "teluguSay": "స్టార్",
+  "synonyms": [
+   "sun",
+   "twinkler"
+  ],
+  "antonyms": [
+   "planet",
+   "moon"
+  ],
+  "sentences": [
+   "The stars shine brightly tonight.",
+   "I made a star with paper."
+  ],
+  "emoji": "⭐",
+  "tip": "Star - a star twinkles.",
+  "level": 1
+ },
+ {
+  "word": "sea",
+  "pos": "Noun",
+  "ipa": "/siː/",
+  "easy": "SEE",
+  "meaning": "A large body of salty water.",
+  "telugu": "సముద్రం",
+  "teluguSay": "సీ",
+  "synonyms": [
+   "ocean",
+   "main"
+  ],
+  "antonyms": [
+   "land"
+  ],
+  "sentences": [
+   "We swam in the sea.",
+   "The sea is blue and wide."
+  ],
+  "emoji": "🌊",
+  "tip": "Sea - sea is see-able, the big blue.",
+  "level": 1
+ },
+ {
+  "word": "ocean",
+  "pos": "Noun",
+  "ipa": "/ˈəʊ.ʃən/",
+  "easy": "OH-shun",
+  "meaning": "A very large sea.",
+  "telugu": "మహాసముద్రం",
+  "teluguSay": "ఓషన్",
+  "synonyms": [
+   "sea",
+   "deep"
+  ],
+  "antonyms": [
+   "land"
+  ],
+  "sentences": [
+   "The ocean is very deep.",
+   "Whales swim in the ocean."
+  ],
+  "emoji": "🐳",
+  "tip": "Ocean - an ocean is very large.",
+  "level": 1
+ },
+ {
+  "word": "sand",
+  "pos": "Noun",
+  "ipa": "/sænd/",
+  "easy": "SAND",
+  "meaning": "Tiny grains of rock found on beaches.",
+  "telugu": "ఇసుక",
+  "teluguSay": "శాండ్",
+  "synonyms": [
+   "grit",
+   "dust"
+  ],
+  "antonyms": [
+   "rock",
+   "soil"
+  ],
+  "sentences": [
+   "We built a castle in the sand.",
+   "Sand is warm in the sun."
+  ],
+  "emoji": "🏖️",
+  "tip": "Sand - sand is soft under feet.",
+  "level": 1
+ },
+ {
+  "word": "stone",
+  "pos": "Noun",
+  "ipa": "/stəʊn/",
+  "easy": "STOHN",
+  "meaning": "A small piece of hard rock.",
+  "telugu": "రాయి",
+  "teluguSay": "స్టోన్",
+  "synonyms": [
+   "pebble",
+   "rock"
+  ],
+  "antonyms": [
+   "water",
+   "cloud"
+  ],
+  "sentences": [
+   "I found a smooth stone on the beach.",
+   "Throw the stone into the lake."
+  ],
+  "emoji": "🪨",
+  "tip": "Stone - stone is solid.",
+  "level": 1
+ },
+ {
+  "word": "grass",
+  "pos": "Noun",
+  "ipa": "/ɡrɑːs/",
+  "easy": "GRAS",
+  "meaning": "Short green plants that cover the ground.",
+  "telugu": "గడ్డి",
+  "teluguSay": "గ్రాస్",
+  "synonyms": [
+   "lawn",
+   "turf"
+  ],
+  "antonyms": [
+   "tree",
+   "rock"
+  ],
+  "sentences": [
+   "Children sat on the green grass.",
+   "Cows eat grass in the field."
+  ],
+  "emoji": "🌿",
+  "tip": "Grass - grass grows green.",
+  "level": 1
+ },
+ {
+  "word": "field",
+  "pos": "Noun",
+  "ipa": "/fiːld/",
+  "easy": "FEELD",
+  "meaning": "A large open area of land.",
+  "telugu": "పొలం",
+  "teluguSay": "ఫీల్డ్",
+  "synonyms": [
+   "meadow",
+   "ground"
+  ],
+  "antonyms": [
+   "city",
+   "town"
+  ],
+  "sentences": [
+   "Farmers work in the field.",
+   "We play football in the field."
+  ],
+  "emoji": "🌾",
+  "tip": "Field - a field is a wide space.",
+  "level": 1
+ },
+ {
+  "word": "farm",
+  "pos": "Noun",
+  "ipa": "/fɑːm/",
+  "easy": "FARM",
+  "meaning": "Land where crops and animals are grown.",
+  "telugu": "పొలం (వ్యవసాయ క్షేత్రం)",
+  "teluguSay": "ఫార్మ్",
+  "synonyms": [
+   "ranch",
+   "estate"
+  ],
+  "antonyms": [
+   "city",
+   "factory"
+  ],
+  "sentences": [
+   "My uncle works on a farm.",
+   "Cows and goats live on the farm."
+  ],
+  "emoji": "🚜",
+  "tip": "Farm - farms grow food.",
+  "level": 1
+ },
+ {
+  "word": "village",
+  "pos": "Noun",
+  "ipa": "/ˈvɪl.ɪdʒ/",
+  "easy": "VIL-ij",
+  "meaning": "A small place where people live in the countryside.",
+  "telugu": "గ్రామం",
+  "teluguSay": "విలేజ్",
+  "synonyms": [
+   "hamlet",
+   "town"
+  ],
+  "antonyms": [
+   "city"
+  ],
+  "sentences": [
+   "Our village has a small temple.",
+   "People in the village grow rice."
+  ],
+  "emoji": "🏘️",
+  "tip": "Village - a village is small.",
+  "level": 1
+ },
+ {
+  "word": "city",
+  "pos": "Noun",
+  "ipa": "/ˈsɪt.i/",
+  "easy": "SIT-ee",
+  "meaning": "A large, busy town.",
+  "telugu": "నగరం",
+  "teluguSay": "సిటీ",
+  "synonyms": [
+   "metropolis",
+   "town"
+  ],
+  "antonyms": [
+   "village"
+  ],
+  "sentences": [
+   "The city has tall buildings.",
+   "We went to the city by bus."
+  ],
+  "emoji": "🏙️",
+  "tip": "City - city is big and busy.",
+  "level": 1
+ },
+ {
+  "word": "market",
+  "pos": "Noun",
+  "ipa": "/ˈmɑː.kɪt/",
+  "easy": "MAR-kit",
+  "meaning": "A place where people buy and sell things.",
+  "telugu": "మార్కెట్",
+  "teluguSay": "మార్కెట్",
+  "synonyms": [
+   "bazaar",
+   "mart"
+  ],
+  "antonyms": [
+   "home",
+   "house"
+  ],
+  "sentences": [
+   "We buy vegetables at the market.",
+   "The market is full of people on Sunday."
+  ],
+  "emoji": "🛒",
+  "tip": "Market - market has many shops.",
+  "level": 1
+ },
+ {
+  "word": "shop",
+  "pos": "Noun",
+  "ipa": "/ʃɒp/",
+  "easy": "SHOP",
+  "meaning": "A place where things are sold.",
+  "telugu": "దుకాణం",
+  "teluguSay": "షాప్",
+  "synonyms": [
+   "store",
+   "outlet"
+  ],
+  "antonyms": [
+   "home",
+   "factory"
+  ],
+  "sentences": [
+   "I bought a pencil at the shop.",
+   "The shop sells toys and sweets."
+  ],
+  "emoji": "🏪",
+  "tip": "Shop - shop until you stop!",
+  "level": 1
+ },
+ {
+  "word": "park",
+  "pos": "Noun",
+  "ipa": "/pɑːk/",
+  "easy": "PARK",
+  "meaning": "A green place where people walk and play.",
+  "telugu": "ఉద్యానవనం",
+  "teluguSay": "పార్క్",
+  "synonyms": [
+   "garden",
+   "grounds"
+  ],
+  "antonyms": [
+   "building",
+   "street"
+  ],
+  "sentences": [
+   "We play on the swings in the park.",
+   "The park has many trees."
+  ],
+  "emoji": "🌳",
+  "tip": "Park - park your car in the park.",
+  "level": 1
+ },
+ {
+  "word": "bridge",
+  "pos": "Noun",
+  "ipa": "/brɪdʒ/",
+  "easy": "BRIJ",
+  "meaning": "A structure that carries people across water or a road.",
+  "telugu": "వంతెన",
+  "teluguSay": "బ్రిడ్జ్",
+  "synonyms": [
+   "crossing",
+   "span"
+  ],
+  "antonyms": [
+   "gap",
+   "ditch"
+  ],
+  "sentences": [
+   "We walked over the bridge.",
+   "The bridge is very old."
+  ],
+  "emoji": "🌉",
+  "tip": "Bridge - a bridge joins two sides.",
+  "level": 1
+ },
+ {
+  "word": "lake",
+  "pos": "Noun",
+  "ipa": "/leɪk/",
+  "easy": "LAYK",
+  "meaning": "A large body of water surrounded by land.",
+  "telugu": "సరస్సు",
+  "teluguSay": "లేక్",
+  "synonyms": [
+   "pond",
+   "reservoir"
+  ],
+  "antonyms": [
+   "sea",
+   "desert"
+  ],
+  "sentences": [
+   "We rowed a boat on the lake.",
+   "Ducks swim in the lake."
+  ],
+  "emoji": "🏞️",
+  "tip": "Lake - lake has water on land.",
+  "level": 1
+ },
+ {
+  "word": "pond",
+  "pos": "Noun",
+  "ipa": "/pɒnd/",
+  "easy": "POND",
+  "meaning": "A small body of still water.",
+  "telugu": "చెరువు",
+  "teluguSay": "పాండ్",
+  "synonyms": [
+   "pool",
+   "tank"
+  ],
+  "antonyms": [
+   "ocean",
+   "sea"
+  ],
+  "sentences": [
+   "Frogs live in the pond.",
+   "A duck swam in the pond."
+  ],
+  "emoji": "🦆",
+  "tip": "Pond - a pond is small and still.",
+  "level": 1
+ },
+ {
+  "word": "forest",
+  "pos": "Noun",
+  "ipa": "/ˈfɒr.ɪst/",
+  "easy": "FOR-ist",
+  "meaning": "A large area covered with trees.",
+  "telugu": "అడవి",
+  "teluguSay": "ఫారెస్ట్",
+  "synonyms": [
+   "woods",
+   "jungle"
+  ],
+  "antonyms": [
+   "desert",
+   "city"
+  ],
+  "sentences": [
+   "Many animals live in the forest.",
+   "We walked through the green forest."
+  ],
+  "emoji": "🌲",
+  "tip": "Forest - forest has many trees.",
+  "level": 1
+ },
+ {
+  "word": "island",
+  "pos": "Noun",
+  "ipa": "/ˈaɪ.lənd/",
+  "easy": "EYE-lund",
+  "meaning": "A piece of land surrounded by water.",
+  "telugu": "ద్వీపం",
+  "teluguSay": "ఐలాండ్",
+  "synonyms": [
+   "isle",
+   "atoll"
+  ],
+  "antonyms": [
+   "continent",
+   "mainland"
+  ],
+  "sentences": [
+   "The island is in the middle of the sea.",
+   "We went to a small island by boat."
+  ],
+  "emoji": "🏝️",
+  "tip": "Island - an island is land in the sea.",
+  "level": 1
+ },
+ {
+  "word": "valley",
+  "pos": "Noun",
+  "ipa": "/ˈvæl.i/",
+  "easy": "VAL-ee",
+  "meaning": "A low land between hills.",
+  "telugu": "లోయ",
+  "teluguSay": "వ్యాలీ",
+  "synonyms": [
+   "dale",
+   "glen"
+  ],
+  "antonyms": [
+   "hill"
+  ],
+  "sentences": [
+   "The river flows through the valley.",
+   "Farms lie in the green valley."
+  ],
+  "emoji": "🏞️",
+  "tip": "Valley - a valley is low land.",
+  "level": 1
+ },
+ {
+  "word": "kitchen",
+  "pos": "Noun",
+  "ipa": "/ˈkɪtʃ.ɪn/",
+  "easy": "KICH-in",
+  "meaning": "The room where food is cooked.",
+  "telugu": "వంటగది",
+  "teluguSay": "కిచెన్",
+  "synonyms": [
+   "cookroom",
+   "galley"
+  ],
+  "antonyms": [
+   "bathroom",
+   "bedroom"
+  ],
+  "sentences": [
+   "Mother cooks in the kitchen.",
+   "The kitchen smells of hot bread."
+  ],
+  "emoji": "🍳",
+  "tip": "Kitchen - kitchen has a cooker.",
+  "level": 1
+ },
+ {
+  "word": "roof",
+  "pos": "Noun",
+  "ipa": "/ruːf/",
+  "easy": "ROOF",
+  "meaning": "The top covering of a house.",
+  "telugu": "పైకప్పు",
+  "teluguSay": "రూఫ్",
+  "synonyms": [
+   "top",
+   "ceiling"
+  ],
+  "antonyms": [
+   "floor"
+  ],
+  "sentences": [
+   "Birds sat on the roof.",
+   "Rain came through the roof."
+  ],
+  "emoji": "🏠",
+  "tip": "Roof - a roof is on top.",
+  "level": 1
+ },
+ {
+  "word": "wall",
+  "pos": "Noun",
+  "ipa": "/wɔːl/",
+  "easy": "WAWL",
+  "meaning": "A vertical side of a building or room.",
+  "telugu": "గోడ",
+  "teluguSay": "వాల్",
+  "synonyms": [
+   "barrier",
+   "partition"
+  ],
+  "antonyms": [
+   "door",
+   "window"
+  ],
+  "sentences": [
+   "Hang the picture on the wall.",
+   "A lizard sat on the wall."
+  ],
+  "emoji": "🧱",
+  "tip": "Wall - a wall is tall and wide.",
+  "level": 1
+ },
+ {
+  "word": "floor",
+  "pos": "Noun",
+  "ipa": "/flɔːr/",
+  "easy": "FLOR",
+  "meaning": "The flat bottom surface of a room.",
+  "telugu": "నేల",
+  "teluguSay": "ఫ్లోర్",
+  "synonyms": [
+   "ground",
+   "deck"
+  ],
+  "antonyms": [
+   "roof"
+  ],
+  "sentences": [
+   "Please sweep the floor.",
+   "Children sat on the floor."
+  ],
+  "emoji": "🧹",
+  "tip": "Floor - we walk on the floor.",
+  "level": 1
+ },
+ {
+  "word": "lamp",
+  "pos": "Noun",
+  "ipa": "/læmp/",
+  "easy": "LAMP",
+  "meaning": "A device that gives light.",
+  "telugu": "దీపం",
+  "teluguSay": "ల్యాంప్",
+  "synonyms": [
+   "light",
+   "lantern"
+  ],
+  "antonyms": [
+   "darkness",
+   "shadow"
+  ],
+  "sentences": [
+   "Switch on the lamp, it is dark.",
+   "The lamp gives a warm light."
+  ],
+  "emoji": "💡",
+  "tip": "Lamp - a lamp lights up.",
+  "level": 1
+ },
+ {
+  "word": "candle",
+  "pos": "Noun",
+  "ipa": "/ˈkæn.dəl/",
+  "easy": "KAN-dul",
+  "meaning": "A stick of wax with a wick that gives light.",
+  "telugu": "కొవ్వొత్తి",
+  "teluguSay": "కాండిల్",
+  "synonyms": [
+   "taper",
+   "wick"
+  ],
+  "antonyms": [
+   "darkness",
+   "shadow"
+  ],
+  "sentences": [
+   "We lit a candle for the festival.",
+   "The candle burned slowly."
+  ],
+  "emoji": "🕯️",
+  "tip": "Candle - a candle has a flame.",
+  "level": 1
+ },
+ {
+  "word": "key",
+  "pos": "Noun",
+  "ipa": "/kiː/",
+  "easy": "KEE",
+  "meaning": "A metal tool that opens a lock.",
+  "telugu": "తాళం చెవి",
+  "teluguSay": "కీ",
+  "synonyms": [
+   "lock opener"
+  ],
+  "antonyms": [
+   "lock",
+   "lid"
+  ],
+  "sentences": [
+   "I lost the key to my box.",
+   "Use the key to open the door."
+  ],
+  "emoji": "🔑",
+  "tip": "Key - a key opens a lock.",
+  "level": 1
+ },
+ {
+  "word": "box",
+  "pos": "Noun",
+  "ipa": "/bɒks/",
+  "easy": "BOKS",
+  "meaning": "A container with sides and a top.",
+  "telugu": "పెట్టె",
+  "teluguSay": "బాక్స్",
+  "synonyms": [
+   "case",
+   "crate"
+  ],
+  "antonyms": [
+   "bag",
+   "bottle"
+  ],
+  "sentences": [
+   "Put your toys in the box.",
+   "The box is full of books."
+  ],
+  "emoji": "📦",
+  "tip": "Box - a box holds things.",
+  "level": 1
+ },
+ {
+  "word": "basket",
+  "pos": "Noun",
+  "ipa": "/ˈbɑː.skɪt/",
+  "easy": "BAS-kit",
+  "meaning": "A container woven from straw or cane.",
+  "telugu": "బుట్ట",
+  "teluguSay": "బాస్కెట్",
+  "synonyms": [
+   "hamper",
+   "pannier"
+  ],
+  "antonyms": [
+   "box",
+   "bag"
+  ],
+  "sentences": [
+   "She carried fruits in a basket.",
+   "The basket is full of flowers."
+  ],
+  "emoji": "🧺",
+  "tip": "Basket - a basket is woven.",
+  "level": 1
+ },
+ {
+  "word": "bottle",
+  "pos": "Noun",
+  "ipa": "/ˈbɒt.əl/",
+  "easy": "BOT-ul",
+  "meaning": "A container with a narrow neck for liquids.",
+  "telugu": "సీసా",
+  "teluguSay": "బాటిల్",
+  "synonyms": [
+   "flask",
+   "jar"
+  ],
+  "antonyms": [
+   "can",
+   "tin"
+  ],
+  "sentences": [
+   "Fill the bottle with water.",
+   "Put the empty bottle in the bin."
+  ],
+  "emoji": "🍼",
+  "tip": "Bottle - a bottle holds water.",
+  "level": 1
+ },
+ {
+  "word": "glass",
+  "pos": "Noun",
+  "ipa": "/ɡlɑːs/",
+  "easy": "GLAS",
+  "meaning": "A clear container for drinks.",
+  "telugu": "గ్లాసు",
+  "teluguSay": "గ్లాస్",
+  "synonyms": [
+   "tumbler",
+   "beaker"
+  ],
+  "antonyms": [
+   "steel",
+   "metal"
+  ],
+  "sentences": [
+   "Pour the juice into a glass.",
+   "The window is made of glass."
+  ],
+  "emoji": "🥛",
+  "tip": "Glass - glass is clear.",
+  "level": 1
+ },
+ {
+  "word": "soap",
+  "pos": "Noun",
+  "ipa": "/səʊp/",
+  "easy": "SOHP",
+  "meaning": "A bar used with water to wash.",
+  "telugu": "సబ్బు",
+  "teluguSay": "సోప్",
+  "synonyms": [
+   "lather",
+   "bar"
+  ],
+  "antonyms": [
+   "dirt",
+   "mud"
+  ],
+  "sentences": [
+   "Wash your hands with soap.",
+   "Use soap to clean your face."
+  ],
+  "emoji": "🧼",
+  "tip": "Soap - soap makes bubbles.",
+  "level": 1
+ },
+ {
+  "word": "comb",
+  "pos": "Noun",
+  "ipa": "/kəʊm/",
+  "easy": "KOHM",
+  "meaning": "A flat tool with teeth, used to arrange hair.",
+  "telugu": "దువ్వెన",
+  "teluguSay": "దువ్వెన",
+  "synonyms": [
+   "hairbrush",
+   "rake"
+  ],
+  "antonyms": [
+   "brush",
+   "ruler"
+  ],
+  "sentences": [
+   "Use a comb to make your hair neat.",
+   "My comb has a blue handle."
+  ],
+  "emoji": "🪮",
+  "tip": "Comb - comb is for hair.",
+  "level": 1
+ },
+ {
+  "word": "mirror",
+  "pos": "Noun",
+  "ipa": "/ˈmɪr.ər/",
+  "easy": "MIR-er",
+  "meaning": "A glass that shows your reflection.",
+  "telugu": "అద్దం",
+  "teluguSay": "మిర్రర్",
+  "synonyms": [
+   "glass",
+   "looking glass"
+  ],
+  "antonyms": [
+   "wall",
+   "window"
+  ],
+  "sentences": [
+   "Look in the mirror and smile.",
+   "The mirror is on the wall."
+  ],
+  "emoji": "🪞",
+  "tip": "Mirror - mirror shows you.",
+  "level": 1
+ },
+ {
+  "word": "broom",
+  "pos": "Noun",
+  "ipa": "/bruːm/",
+  "easy": "BROOM",
+  "meaning": "A brush with a long handle for sweeping.",
+  "telugu": "చీపురు",
+  "teluguSay": "బ్రూమ్",
+  "synonyms": [
+   "besom",
+   "sweeper"
+  ],
+  "antonyms": [
+   "mop",
+   "duster"
+  ],
+  "sentences": [
+   "Use the broom to clean the floor.",
+   "The broom is by the door."
+  ],
+  "emoji": "🧹",
+  "tip": "Broom - a broom sweeps.",
+  "level": 1
+ },
+ {
+  "word": "bucket",
+  "pos": "Noun",
+  "ipa": "/ˈbʌk.ɪt/",
+  "easy": "BUK-it",
+  "meaning": "A container with a handle, for carrying water.",
+  "telugu": "బకెట్",
+  "teluguSay": "బకెట్",
+  "synonyms": [
+   "pail",
+   "tub"
+  ],
+  "antonyms": [
+   "jug",
+   "mug"
+  ],
+  "sentences": [
+   "Fill the bucket with water for the plants.",
+   "The bucket is heavy when full."
+  ],
+  "emoji": "🪣",
+  "tip": "Bucket - bucket holds water.",
+  "level": 1
+ },
+ {
+  "word": "bell",
+  "pos": "Noun",
+  "ipa": "/bel/",
+  "easy": "BEL",
+  "meaning": "A metal object that rings when it is hit.",
+  "telugu": "గంట",
+  "teluguSay": "బెల్",
+  "synonyms": [
+   "chime",
+   "gong"
+  ],
+  "antonyms": [
+   "silence",
+   "mute"
+  ],
+  "sentences": [
+   "The school bell rang at ten.",
+   "Ring the bell at the temple."
+  ],
+  "emoji": "🔔",
+  "tip": "Bell - bell goes ding-dong.",
+  "level": 1
+ },
+ {
+  "word": "drum",
+  "pos": "Noun",
+  "ipa": "/drʌm/",
+  "easy": "DRUM",
+  "meaning": "A musical instrument you hit to make a sound.",
+  "telugu": "డోలు",
+  "teluguSay": "డ్రమ్",
+  "synonyms": [
+   "tabla",
+   "beat"
+  ],
+  "antonyms": [
+   "flute",
+   "silence"
+  ],
+  "sentences": [
+   "He beat the drum loudly.",
+   "We marched to the sound of the drum."
+  ],
+  "emoji": "🥁",
+  "tip": "Drum - drum goes boom.",
+  "level": 1
+ },
+ {
+  "word": "flute",
+  "pos": "Noun",
+  "ipa": "/fluːt/",
+  "easy": "FLOOT",
+  "meaning": "A thin musical instrument that you blow into.",
+  "telugu": "పిల్లనగ్రోవి",
+  "teluguSay": "ఫ్లూట్",
+  "synonyms": [
+   "pipe",
+   "recorder"
+  ],
+  "antonyms": [
+   "drum",
+   "trumpet"
+  ],
+  "sentences": [
+   "Krishna is shown playing the flute.",
+   "She learns to play the flute."
+  ],
+  "emoji": "🪈",
+  "tip": "Flute - flute is a long pipe.",
+  "level": 1
+ },
+ {
+  "word": "music",
+  "pos": "Noun",
+  "ipa": "/ˈmjuː.zɪk/",
+  "easy": "MYOO-zik",
+  "meaning": "Sounds that are arranged to be pleasant.",
+  "telugu": "సంగీతం",
+  "teluguSay": "మ్యూజిక్",
+  "synonyms": [
+   "tune",
+   "melody"
+  ],
+  "antonyms": [
+   "noise"
+  ],
+  "sentences": [
+   "We listen to music in the car.",
+   "Music makes me happy."
+  ],
+  "emoji": "🎵",
+  "tip": "Music - music makes us dance.",
+  "level": 1
+ },
+ {
+  "word": "game",
+  "pos": "Noun",
+  "ipa": "/ɡeɪm/",
+  "easy": "GAYM",
+  "meaning": "Something we play to have fun, with rules.",
+  "telugu": "ఆట",
+  "teluguSay": "గేమ్",
+  "synonyms": [
+   "play",
+   "sport"
+  ],
+  "antonyms": [
+   "work",
+   "study"
+  ],
+  "sentences": [
+   "We play a game of kabaddi.",
+   "Chess is a game of thinking."
+  ],
+  "emoji": "🎲",
+  "tip": "Game - game is fun to play.",
+  "level": 1
+ },
+ {
+  "word": "team",
+  "pos": "Noun",
+  "ipa": "/tiːm/",
+  "easy": "TEEM",
+  "meaning": "A group of people who work together.",
+  "telugu": "జట్టు",
+  "teluguSay": "టీమ్",
+  "synonyms": [
+   "squad",
+   "crew"
+  ],
+  "antonyms": [
+   "individual",
+   "solo"
+  ],
+  "sentences": [
+   "Our team won the match.",
+   "Everyone helped as a team."
+  ],
+  "emoji": "👥",
+  "tip": "Team - team means together.",
+  "level": 1
+ },
+ {
+  "word": "prize",
+  "pos": "Noun",
+  "ipa": "/praɪz/",
+  "easy": "PRYZ",
+  "meaning": "A reward given for doing well.",
+  "telugu": "బహుమతి",
+  "teluguSay": "ప్రైజ్",
+  "synonyms": [
+   "award",
+   "reward"
+  ],
+  "antonyms": [
+   "punishment",
+   "loss"
+  ],
+  "sentences": [
+   "She won a prize for drawing.",
+   "The prize was a book."
+  ],
+  "emoji": "🏆",
+  "tip": "Prize - a prize for your best work.",
+  "level": 1
+ },
+ {
+  "word": "gift",
+  "pos": "Noun",
+  "ipa": "/ɡɪft/",
+  "easy": "GIFT",
+  "meaning": "Something given to someone to show love.",
+  "telugu": "బహుమతి",
+  "teluguSay": "గిఫ్ట్",
+  "synonyms": [
+   "present",
+   "offering"
+  ],
+  "antonyms": [
+   "debt",
+   "payment"
+  ],
+  "sentences": [
+   "I gave my friend a gift.",
+   "Thank you for the lovely gift!"
+  ],
+  "emoji": "🎁",
+  "tip": "Gift - a gift is a present.",
+  "level": 1
+ },
+ {
+  "word": "festival",
+  "pos": "Noun",
+  "ipa": "/ˈfes.tɪ.vəl/",
+  "easy": "FES-ti-vul",
+  "meaning": "A day or days of celebration.",
+  "telugu": "పండుగ",
+  "teluguSay": "ఫెస్టివల్",
+  "synonyms": [
+   "celebration",
+   "fair"
+  ],
+  "antonyms": [
+   "normal day",
+   "weekday"
+  ],
+  "sentences": [
+   "Diwali is a festival of lights.",
+   "Everyone wore new clothes for the festival."
+  ],
+  "emoji": "🪔",
+  "tip": "Festival - festivals are fun days.",
+  "level": 1
+ },
+ {
+  "word": "temple",
+  "pos": "Noun",
+  "ipa": "/ˈtem.pəl/",
+  "easy": "TEM-pul",
+  "meaning": "A building where people pray.",
+  "telugu": "దేవాలయం",
+  "teluguSay": "టెంపుల్",
+  "synonyms": [
+   "shrine",
+   "church"
+  ],
+  "antonyms": [
+   "market",
+   "house"
+  ],
+  "sentences": [
+   "We go to the temple on Sunday.",
+   "The temple bell rang."
+  ],
+  "emoji": "🛕",
+  "tip": "Temple - temple is a holy place.",
+  "level": 1
+ },
+ {
+  "word": "chalk",
+  "pos": "Noun",
+  "ipa": "/tʃɔːk/",
+  "easy": "CHAWK",
+  "meaning": "A soft stick used to write on a blackboard.",
+  "telugu": "సుద్ద",
+  "teluguSay": "చాక్",
+  "synonyms": [
+   "crayon",
+   "marker"
+  ],
+  "antonyms": [
+   "pen",
+   "marker"
+  ],
+  "sentences": [
+   "The teacher writes with chalk.",
+   "Chalk dust was on my hands."
+  ],
+  "emoji": "🖍️",
+  "tip": "Chalk - chalk writes on the board.",
+  "level": 1
+ },
+ {
+  "word": "eraser",
+  "pos": "Noun",
+  "ipa": "/ɪˈreɪ.sər/",
+  "easy": "ih-RAY-ser",
+  "meaning": "A rubber used to remove pencil marks.",
+  "telugu": "రబ్బరు",
+  "teluguSay": "ఎరేజర్",
+  "synonyms": [
+   "rubber",
+   "rubber eraser"
+  ],
+  "antonyms": [
+   "pencil",
+   "pen"
+  ],
+  "sentences": [
+   "Use an eraser to fix your mistake.",
+   "My eraser is pink."
+  ],
+  "emoji": "🧽",
+  "tip": "Eraser - erase the mistake.",
+  "level": 1
+ },
+ {
+  "word": "ruler",
+  "pos": "Noun",
+  "ipa": "/ˈruː.lər/",
+  "easy": "ROO-ler",
+  "meaning": "A straight tool used to measure and draw lines.",
+  "telugu": "స్కేలు",
+  "teluguSay": "రూలర్",
+  "synonyms": [
+   "scale",
+   "measure"
+  ],
+  "antonyms": [
+   "compass",
+   "protractor"
+  ],
+  "sentences": [
+   "Use a ruler to draw a straight line.",
+   "The ruler is 15 centimetres long."
+  ],
+  "emoji": "📏",
+  "tip": "Ruler - a ruler measures.",
+  "level": 1
+ },
+ {
+  "word": "notebook",
+  "pos": "Noun",
+  "ipa": "/ˈnəʊt.bʊk/",
+  "easy": "NOHT-buk",
+  "meaning": "A book with blank or lined pages for writing notes.",
+  "telugu": "నోటుబుక్",
+  "teluguSay": "నోట్‌బుక్",
+  "synonyms": [
+   "jotter",
+   "pad"
+  ],
+  "antonyms": [
+   "textbook",
+   "poster"
+  ],
+  "sentences": [
+   "Write your homework in your notebook.",
+   "My notebook has a blue cover."
+  ],
+  "emoji": "📓",
+  "tip": "Notebook - note the book.",
+  "level": 1
+ },
+ {
+  "word": "crayon",
+  "pos": "Noun",
+  "ipa": "/ˈkreɪ.ɒn/",
+  "easy": "KRAY-on",
+  "meaning": "A wax stick for colouring.",
+  "telugu": "క్రేయాన్",
+  "teluguSay": "క్రేయాన్",
+  "synonyms": [
+   "pastel",
+   "colour stick"
+  ],
+  "antonyms": [
+   "pen",
+   "marker"
+  ],
+  "sentences": [
+   "I coloured the sun with a yellow crayon.",
+   "Put the crayons back in the box."
+  ],
+  "emoji": "🖍️",
+  "tip": "Crayon - crayon is for colouring.",
+  "level": 1
+ },
+ {
+  "word": "globe",
+  "pos": "Noun",
+  "ipa": "/ɡləʊb/",
+  "easy": "GLOHB",
+  "meaning": "A round model of the Earth.",
+  "telugu": "భూగోళం",
+  "teluguSay": "గ్లోబ్",
+  "synonyms": [
+   "earth model",
+   "sphere"
+  ],
+  "antonyms": [
+   "map",
+   "flat map"
+  ],
+  "sentences": [
+   "We find India on the globe.",
+   "The globe shows the oceans and land."
+  ],
+  "emoji": "🌍",
+  "tip": "Globe - the globe is round like the earth.",
+  "level": 1
+ },
+ {
+  "word": "map",
+  "pos": "Noun",
+  "ipa": "/mæp/",
+  "easy": "MAP",
+  "meaning": "A drawing that shows places and roads.",
+  "telugu": "పటం",
+  "teluguSay": "మ్యాప్",
+  "synonyms": [
+   "chart",
+   "plan"
+  ],
+  "antonyms": [
+   "globe",
+   "picture"
+  ],
+  "sentences": [
+   "Find our town on the map.",
+   "The map shows the river and roads."
+  ],
+  "emoji": "🗺️",
+  "tip": "Map - map shows the way.",
+  "level": 1
+ },
+ {
+  "word": "letter",
+  "pos": "Noun",
+  "ipa": "/ˈlet.ər/",
+  "easy": "LET-er",
+  "meaning": "A written message sent to someone, or one sign of the alphabet.",
+  "telugu": "లేఖ",
+  "teluguSay": "లెటర్",
+  "synonyms": [
+   "note",
+   "message"
+  ],
+  "antonyms": [
+   "number",
+   "picture"
+  ],
+  "sentences": [
+   "I wrote a letter to my grandmother.",
+   "The word cat starts with the letter C."
+  ],
+  "emoji": "✉️",
+  "tip": "Letter - letters make words.",
+  "level": 1
+ },
+ {
+  "word": "picture",
+  "pos": "Noun",
+  "ipa": "/ˈpɪk.tʃər/",
+  "easy": "PIK-cher",
+  "meaning": "An image made by drawing, painting or a photo.",
+  "telugu": "చిత్రం",
+  "teluguSay": "పిక్చర్",
+  "synonyms": [
+   "image",
+   "drawing"
+  ],
+  "antonyms": [
+   "word",
+   "text"
+  ],
+  "sentences": [
+   "She drew a picture of her house.",
+   "This picture shows our class trip."
+  ],
+  "emoji": "🖼️",
+  "tip": "Picture - a picture shows a scene.",
+  "level": 1
+ },
+ {
+  "word": "story",
+  "pos": "Noun",
+  "ipa": "/ˈstɔː.ri/",
+  "easy": "STOR-ee",
+  "meaning": "A tale that tells about people or animals.",
+  "telugu": "కథ",
+  "teluguSay": "స్టోరీ",
+  "synonyms": [
+   "tale",
+   "narrative"
+  ],
+  "antonyms": [
+   "fact",
+   "truth"
+  ],
+  "sentences": [
+   "Grandma tells a story every night.",
+   "The story had a happy ending."
+  ],
+  "emoji": "📖",
+  "tip": "Story - a story has a beginning, middle and end.",
+  "level": 1
+ },
+ {
+  "word": "poem",
+  "pos": "Noun",
+  "ipa": "/ˈpəʊ.ɪm/",
+  "easy": "POH-em",
+  "meaning": "A piece of writing with rhythm, often in lines.",
+  "telugu": "కవిత",
+  "teluguSay": "పోయెమ్",
+  "synonyms": [
+   "verse",
+   "rhyme"
+  ],
+  "antonyms": [
+   "prose",
+   "essay"
+  ],
+  "sentences": [
+   "We learned a poem about the rain.",
+   "Her poem made everyone smile."
+  ],
+  "emoji": "📜",
+  "tip": "Poem - a poem rhymes.",
+  "level": 1
+ },
+ {
+  "word": "joke",
+  "pos": "Noun",
+  "ipa": "/dʒəʊk/",
+  "easy": "JOHK",
+  "meaning": "Something said to make people laugh.",
+  "telugu": "జోక్",
+  "teluguSay": "జోక్",
+  "synonyms": [
+   "jest",
+   "pun"
+  ],
+  "antonyms": [
+   "truth",
+   "seriousness"
+  ],
+  "sentences": [
+   "Tell us a joke about a cat.",
+   "The teacher told a funny joke."
+  ],
+  "emoji": "🤡",
+  "tip": "Joke - a joke makes you laugh.",
+  "level": 1
+ },
+ {
+  "word": "riddle",
+  "pos": "Noun",
+  "ipa": "/ˈrɪd.əl/",
+  "easy": "RID-ul",
+  "meaning": "A question with a clever hidden answer.",
+  "telugu": "చిక్కు ప్రశ్న",
+  "teluguSay": "రిడిల్",
+  "synonyms": [
+   "puzzle",
+   "brain teaser"
+  ],
+  "antonyms": [
+   "answer",
+   "solution"
+  ],
+  "sentences": [
+   "The teacher asked us a fun riddle.",
+   "Can you solve this riddle?"
+  ],
+  "emoji": "🧠",
+  "tip": "Riddle - a riddle makes you think.",
+  "level": 1
+ },
+ {
+  "word": "ask",
+  "pos": "Verb",
+  "ipa": "/ɑːsk/",
+  "easy": "ASK",
+  "meaning": "To put a question to someone.",
+  "telugu": "అడుగు",
+  "teluguSay": "ఆస్క్",
+  "synonyms": [
+   "question",
+   "enquire"
+  ],
+  "antonyms": [
+   "answer"
+  ],
+  "sentences": [
+   "Ask your teacher if you are not sure.",
+   "I ask my mother for help."
+  ],
+  "emoji": "🙋",
+  "tip": "Ask - ask, and you will learn.",
+  "level": 1
+ },
+ {
+  "word": "answer",
+  "pos": "Noun",
+  "ipa": "/ˈɑːn.sər/",
+  "easy": "AN-ser",
+  "meaning": "A reply to a question.",
+  "telugu": "సమాధానం",
+  "teluguSay": "ఆన్సర్",
+  "synonyms": [
+   "reply",
+   "response"
+  ],
+  "antonyms": [
+   "question"
+  ],
+  "sentences": [
+   "What is the answer to the sum?",
+   "Please give a clear answer."
+  ],
+  "emoji": "✅",
+  "tip": "Answer - an answer replies to a question.",
+  "level": 1
+ },
+ {
+  "word": "number",
+  "pos": "Noun",
+  "ipa": "/ˈnʌm.bər/",
+  "easy": "NUM-ber",
+  "meaning": "A word or sign used for counting.",
+  "telugu": "సంఖ్య",
+  "teluguSay": "నంబర్",
+  "synonyms": [
+   "digit",
+   "figure"
+  ],
+  "antonyms": [
+   "letter",
+   "word"
+  ],
+  "sentences": [
+   "Write the number seven on the board.",
+   "My phone number is on the card."
+  ],
+  "emoji": "🔢",
+  "tip": "Number - a number counts.",
+  "level": 1
+ },
+ {
+  "word": "first",
+  "pos": "Adjective",
+  "ipa": "/fɜːst/",
+  "easy": "FURST",
+  "meaning": "Coming before all others.",
+  "telugu": "మొదటి",
+  "teluguSay": "ఫస్ట్",
+  "synonyms": [
+   "initial",
+   "opening"
+  ],
+  "antonyms": [
+   "last"
+  ],
+  "sentences": [
+   "I was first in the race.",
+   "Who was the first to arrive?"
+  ],
+  "emoji": "🥇",
+  "tip": "First - first is number one.",
+  "level": 1
+ },
+ {
+  "word": "last",
+  "pos": "Adjective",
+  "ipa": "/lɑːst/",
+  "easy": "LAST",
+  "meaning": "Coming after all others.",
+  "telugu": "చివరి",
+  "teluguSay": "లాస్ట్",
+  "synonyms": [
+   "final",
+   "closing"
+  ],
+  "antonyms": [
+   "first"
+  ],
+  "sentences": [
+   "I was last in the line.",
+   "This is the last page of the book."
+  ],
+  "emoji": "🔚",
+  "tip": "Last - last comes at the end.",
+  "level": 1
+ },
+ {
+  "word": "next",
+  "pos": "Adjective",
+  "ipa": "/nekst/",
+  "easy": "NEKST",
+  "meaning": "Coming directly after this one.",
+  "telugu": "తదుపరి",
+  "teluguSay": "నెక్స్ట్",
+  "synonyms": [
+   "following",
+   "later"
+  ],
+  "antonyms": [
+   "previous"
+  ],
+  "sentences": [
+   "Next, we will sing a song.",
+   "Let us meet next week."
+  ],
+  "emoji": "⏭️",
+  "tip": "Next - next comes after now.",
+  "level": 1
+ },
+ {
+  "word": "same",
+  "pos": "Adjective",
+  "ipa": "/seɪm/",
+  "easy": "SAYM",
+  "meaning": "Exactly alike.",
+  "telugu": "ఒకే",
+  "teluguSay": "సేమ్",
+  "synonyms": [
+   "equal",
+   "identical"
+  ],
+  "antonyms": [
+   "different"
+  ],
+  "sentences": [
+   "We wear the same school uniform.",
+   "Our answers are the same."
+  ],
+  "emoji": "🟰",
+  "tip": "Same - same means alike.",
+  "level": 1
+ },
+ {
+  "word": "other",
+  "pos": "Adjective",
+  "ipa": "/ˈʌð.ər/",
+  "easy": "UTH-er",
+  "meaning": "Different from the one already mentioned.",
+  "telugu": "ఇతర",
+  "teluguSay": "అదర్",
+  "synonyms": [
+   "different",
+   "second"
+  ],
+  "antonyms": [
+   "same"
+  ],
+  "sentences": [
+   "Give the other pencil to me.",
+   "Some are in the box, the other are on the table."
+  ],
+  "emoji": "🔄",
+  "tip": "Other - other means another.",
+  "level": 1
+ },
+ {
+  "word": "many",
+  "pos": "Adjective",
+  "ipa": "/ˈmen.i/",
+  "easy": "MEN-ee",
+  "meaning": "A large number of things.",
+  "telugu": "చాలా",
+  "teluguSay": "మెనీ",
+  "synonyms": [
+   "numerous",
+   "several"
+  ],
+  "antonyms": [
+   "few"
+  ],
+  "sentences": [
+   "Many birds sing in the morning.",
+   "We have many friends."
+  ],
+  "emoji": "🐦",
+  "tip": "Many - many means a lot.",
+  "level": 1
+ },
+ {
+  "word": "few",
+  "pos": "Adjective",
+  "ipa": "/fjuː/",
+  "easy": "FYOO",
+  "meaning": "A small number of things.",
+  "telugu": "కొన్ని",
+  "teluguSay": "ఫ్యూ",
+  "synonyms": [
+   "some",
+   "several"
+  ],
+  "antonyms": [
+   "many"
+  ],
+  "sentences": [
+   "There are a few apples left.",
+   "Only a few children came today."
+  ],
+  "emoji": "🍎",
+  "tip": "Few - few means not many.",
+  "level": 1
+ },
+ {
+  "word": "all",
+  "pos": "Determiner",
+  "ipa": "/ɔːl/",
+  "easy": "AWL",
+  "meaning": "The whole number or amount.",
+  "telugu": "అన్ని",
+  "teluguSay": "ఆల్",
+  "synonyms": [
+   "every",
+   "entire"
+  ],
+  "antonyms": [
+   "none"
+  ],
+  "sentences": [
+   "All children love to play.",
+   "Eat all your food."
+  ],
+  "emoji": "💯",
+  "tip": "All - all means every one.",
+  "level": 1
+ },
+ {
+  "word": "some",
+  "pos": "Determiner",
+  "ipa": "/sʌm/",
+  "easy": "SUM",
+  "meaning": "An amount or number that is not exact.",
+  "telugu": "కొన్ని",
+  "teluguSay": "సమ్",
+  "synonyms": [
+   "several",
+   "a few"
+  ],
+  "antonyms": [
+   "none"
+  ],
+  "sentences": [
+   "Some children like mangoes.",
+   "Please give me some water."
+  ],
+  "emoji": "🤏",
+  "tip": "Some - some means a few.",
+  "level": 1
+ },
+ {
+  "word": "every",
+  "pos": "Determiner",
+  "ipa": "/ˈev.ri/",
+  "easy": "EV-ree",
+  "meaning": "Each one of a group, all of them.",
+  "telugu": "ప్రతి",
+  "teluguSay": "ఎవ్రీ",
+  "synonyms": [
+   "each",
+   "all"
+  ],
+  "antonyms": [
+   "none"
+  ],
+  "sentences": [
+   "Every child must wear a hat.",
+   "I brush my teeth every day."
+  ],
+  "emoji": "📅",
+  "tip": "Every - every day, every one.",
+  "level": 1
+ },
+ {
+  "word": "round",
+  "pos": "Adjective",
+  "ipa": "/raʊnd/",
+  "easy": "ROWND",
+  "meaning": "Shaped like a circle or ball.",
+  "telugu": "గుండ్రని",
+  "teluguSay": "రౌండ్",
+  "synonyms": [
+   "circular",
+   "spherical"
+  ],
+  "antonyms": [
+   "square"
+  ],
+  "sentences": [
+   "The moon is round.",
+   "Draw a round face."
+  ],
+  "emoji": "⭕",
+  "tip": "Round - round like a ring.",
+  "level": 1
+ },
+ {
+  "word": "square",
+  "pos": "Adjective",
+  "ipa": "/skweər/",
+  "easy": "SKWAIR",
+  "meaning": "Having four equal sides and four corners.",
+  "telugu": "చతురస్రం",
+  "teluguSay": "స్క్వేర్",
+  "synonyms": [
+   "boxy",
+   "four-sided"
+  ],
+  "antonyms": [
+   "round"
+  ],
+  "sentences": [
+   "A window can be a square.",
+   "Cut the paper into a square."
+  ],
+  "emoji": "🟥",
+  "tip": "Square - a square has four sides.",
+  "level": 1
+ },
+ {
+  "word": "circle",
+  "pos": "Noun",
+  "ipa": "/ˈsɜː.kəl/",
+  "easy": "SUR-kul",
+  "meaning": "A round shape with no corners.",
+  "telugu": "వృత్తం",
+  "teluguSay": "సర్కిల్",
+  "synonyms": [
+   "ring",
+   "loop"
+  ],
+  "antonyms": [
+   "square",
+   "triangle"
+  ],
+  "sentences": [
+   "Draw a circle around the star.",
+   "We sat in a circle."
+  ],
+  "emoji": "⭕",
+  "tip": "Circle - a circle has no corners.",
+  "level": 1
+ },
+ {
+  "word": "triangle",
+  "pos": "Noun",
+  "ipa": "/ˈtraɪ.æŋ.ɡəl/",
+  "easy": "TRY-ang-ul",
+  "meaning": "A shape with three sides and three corners.",
+  "telugu": "త్రిభుజం",
+  "teluguSay": "ట్రయాంగిల్",
+  "synonyms": [
+   "three-sided shape"
+  ],
+  "antonyms": [
+   "square",
+   "circle"
+  ],
+  "sentences": [
+   "A roof can look like a triangle.",
+   "Draw a triangle with three lines."
+  ],
+  "emoji": "🔺",
+  "tip": "Triangle - tri means three.",
+  "level": 1
+ },
+ {
+  "word": "point",
+  "pos": "Noun",
+  "ipa": "/pɔɪnt/",
+  "easy": "POINT",
+  "meaning": "A sharp end, or a place or mark.",
+  "telugu": "బిందువు",
+  "teluguSay": "పాయింట్",
+  "synonyms": [
+   "tip",
+   "dot"
+  ],
+  "antonyms": [
+   "line",
+   "plane"
+  ],
+  "sentences": [
+   "Point the pencil to the paper.",
+   "Write a dot as a point."
+  ],
+  "emoji": "📍",
+  "tip": "Point - a point is a tiny dot.",
+  "level": 1
+ },
+ {
+  "word": "line",
+  "pos": "Noun",
+  "ipa": "/laɪn/",
+  "easy": "LYN",
+  "meaning": "A long thin mark, or a row of people.",
+  "telugu": "గీత",
+  "teluguSay": "లైన్",
+  "synonyms": [
+   "stroke",
+   "row"
+  ],
+  "antonyms": [
+   "point",
+   "curve"
+  ],
+  "sentences": [
+   "Draw a straight line.",
+   "Stand in line at the gate."
+  ],
+  "emoji": "📏",
+  "tip": "Line - a line joins two points.",
+  "level": 1
+ },
+ {
+  "word": "shape",
+  "pos": "Noun",
+  "ipa": "/ʃeɪp/",
+  "easy": "SHAYP",
+  "meaning": "The outline or form of something.",
+  "telugu": "ఆకారం",
+  "teluguSay": "షేప్",
+  "synonyms": [
+   "form",
+   "figure"
+  ],
+  "antonyms": [
+   "colour",
+   "size"
+  ],
+  "sentences": [
+   "A triangle is a shape.",
+   "What shape is a ball?"
+  ],
+  "emoji": "🔷",
+  "tip": "Shape - shape is form.",
+  "level": 1
+ },
+ {
+  "word": "size",
+  "pos": "Noun",
+  "ipa": "/saɪz/",
+  "easy": "SYZ",
+  "meaning": "How big or small something is.",
+  "telugu": "పరిమాణం",
+  "teluguSay": "సైజ్",
+  "synonyms": [
+   "measure",
+   "dimension"
+  ],
+  "antonyms": [
+   "shape",
+   "colour"
+  ],
+  "sentences": [
+   "What size shoe do you wear?",
+   "This box is the right size."
+  ],
+  "emoji": "📐",
+  "tip": "Size - size is how big.",
+  "level": 1
+ },
+ {
+  "word": "sound",
+  "pos": "Noun",
+  "ipa": "/saʊnd/",
+  "easy": "SOWND",
+  "meaning": "Something we hear.",
+  "telugu": "శబ్దం",
+  "teluguSay": "సౌండ్",
+  "synonyms": [
+   "noise",
+   "tone"
+  ],
+  "antonyms": [
+   "silence"
+  ],
+  "sentences": [
+   "I heard a sound at the door.",
+   "The bird made a happy sound."
+  ],
+  "emoji": "🔈",
+  "tip": "Sound - sound is heard.",
+  "level": 1
+ },
+ {
+  "word": "voice",
+  "pos": "Noun",
+  "ipa": "/vɔɪs/",
+  "easy": "VOYS",
+  "meaning": "The sound made when we speak or sing.",
+  "telugu": "స్వరం",
+  "teluguSay": "వాయిస్",
+  "synonyms": [
+   "tone",
+   "speech"
+  ],
+  "antonyms": [
+   "silence",
+   "whisper"
+  ],
+  "sentences": [
+   "Her voice is sweet.",
+   "Speak in a clear voice."
+  ],
+  "emoji": "🎙️",
+  "tip": "Voice - your voice speaks.",
+  "level": 1
+ },
+ {
+  "word": "word",
+  "pos": "Noun",
+  "ipa": "/wɜːd/",
+  "easy": "WURD",
+  "meaning": "A unit of language that has a meaning.",
+  "telugu": "పదం",
+  "teluguSay": "వర్డ్",
+  "synonyms": [
+   "term",
+   "expression"
+  ],
+  "antonyms": [
+   "picture",
+   "number"
+  ],
+  "sentences": [
+   "Learn a new word every day.",
+   "What is the word for dog in Telugu?"
+  ],
+  "emoji": "🔤",
+  "tip": "Word - a word has meaning.",
+  "level": 1
+ },
+ {
+  "word": "sentence",
+  "pos": "Noun",
+  "ipa": "/ˈsen.təns/",
+  "easy": "SEN-tens",
+  "meaning": "A group of words that makes a full statement.",
+  "telugu": "వాక్యం",
+  "teluguSay": "సెంటెన్స్",
+  "synonyms": [
+   "statement",
+   "phrase"
+  ],
+  "antonyms": [
+   "word",
+   "letter"
+  ],
+  "sentences": [
+   "Write one sentence about your dog.",
+   "This sentence has seven words."
+  ],
+  "emoji": "📝",
+  "tip": "Sentence - a sentence makes sense.",
+  "level": 1
+ },
+ {
+  "word": "name",
+  "pos": "Noun",
+  "ipa": "/neɪm/",
+  "easy": "NAME",
+  "meaning": "The word we are called by.",
+  "telugu": "పేరు",
+  "teluguSay": "నేమ్",
+  "synonyms": [
+   "title",
+   "label"
+  ],
+  "antonyms": [
+   "number",
+   "nickname"
+  ],
+  "sentences": [
+   "What is your name?",
+   "Please write your name on the paper."
+  ],
+  "emoji": "🏷️",
+  "tip": "Name - name is what you are called.",
+  "level": 1
+ },
+ {
+  "word": "town",
+  "pos": "Noun",
+  "ipa": "/taʊn/",
+  "easy": "TOWN",
+  "meaning": "A place bigger than a village and smaller than a city.",
+  "telugu": "పట్టణం",
+  "teluguSay": "టౌన్",
+  "synonyms": [
+   "borough",
+   "settlement"
+  ],
+  "antonyms": [
+   "village",
+   "countryside"
+  ],
+  "sentences": [
+   "Our town has a market.",
+   "We visited a town near the river."
+  ],
+  "emoji": "🏘️",
+  "tip": "Town - a town is between village and city.",
+  "level": 1
+ },
+ {
+  "word": "country",
+  "pos": "Noun",
+  "ipa": "/ˈkʌn.tri/",
+  "easy": "KUN-tree",
+  "meaning": "A land with its own government and people.",
+  "telugu": "దేశం",
+  "teluguSay": "కంట్రీ",
+  "synonyms": [
+   "nation",
+   "land"
+  ],
+  "antonyms": [
+   "city",
+   "world"
+  ],
+  "sentences": [
+   "India is a big country.",
+   "Each country has its own flag."
+  ],
+  "emoji": "🌏",
+  "tip": "Country - country is our land.",
+  "level": 1
+ },
+ {
+  "word": "flag",
+  "pos": "Noun",
+  "ipa": "/flæɡ/",
+  "easy": "FLAG",
+  "meaning": "A piece of cloth with a design that shows a country.",
+  "telugu": "జెండా",
+  "teluguSay": "ఫ్లాగ్",
+  "synonyms": [
+   "banner",
+   "standard"
+  ],
+  "antonyms": [
+   "pole",
+   "stick"
+  ],
+  "sentences": [
+   "We salute the flag on Republic Day.",
+   "The flag flies high on the pole."
+  ],
+  "emoji": "🇮🇳",
+  "tip": "Flag - flags wave in the wind.",
+  "level": 1
+ },
+ {
+  "word": "king",
+  "pos": "Noun",
+  "ipa": "/kɪŋ/",
+  "easy": "KING",
+  "meaning": "A man who rules a country.",
+  "telugu": "రాజు",
+  "teluguSay": "కింగ్",
+  "synonyms": [
+   "ruler",
+   "monarch"
+  ],
+  "antonyms": [
+   "queen"
+  ],
+  "sentences": [
+   "The king lived in a big palace.",
+   "The king was kind to his people."
+  ],
+  "emoji": "👑",
+  "tip": "King - king wears a crown.",
+  "level": 1
+ },
+ {
+  "word": "queen",
+  "pos": "Noun",
+  "ipa": "/kwiːn/",
+  "easy": "KWEEN",
+  "meaning": "A woman who rules a country.",
+  "telugu": "రాణి",
+  "teluguSay": "క్వీన్",
+  "synonyms": [
+   "ruler",
+   "monarch"
+  ],
+  "antonyms": [
+   "king"
+  ],
+  "sentences": [
+   "The queen waved to the people.",
+   "The queen wore a golden crown."
+  ],
+  "emoji": "👸",
+  "tip": "Queen - queen is a woman ruler.",
+  "level": 1
+ },
+ {
+  "word": "doctor",
+  "pos": "Noun",
+  "ipa": "/ˈdɒk.tər/",
+  "easy": "DOK-ter",
+  "meaning": "A person who helps sick people get better.",
+  "telugu": "వైద్యుడు",
+  "teluguSay": "డాక్టర్",
+  "synonyms": [
+   "physician",
+   "medic"
+  ],
+  "antonyms": [
+   "patient"
+  ],
+  "sentences": [
+   "The doctor gave me medicine.",
+   "Visit the doctor when you are ill."
+  ],
+  "emoji": "🩺",
+  "tip": "Doctor - a doctor helps you heal.",
+  "level": 1
+ },
+ {
+  "word": "nurse",
+  "pos": "Noun",
+  "ipa": "/nɜːs/",
+  "easy": "NURS",
+  "meaning": "A person who cares for sick people.",
+  "telugu": "నర్సు",
+  "teluguSay": "నర్స్",
+  "synonyms": [
+   "carer",
+   "attendant"
+  ],
+  "antonyms": [
+   "patient",
+   "doctor"
+  ],
+  "sentences": [
+   "The nurse gave the baby a bath.",
+   "Our nurse checked my temperature."
+  ],
+  "emoji": "👩‍⚕️",
+  "tip": "Nurse - a nurse cares.",
+  "level": 1
+ },
+ {
+  "word": "farmer",
+  "pos": "Noun",
+  "ipa": "/ˈfɑː.mər/",
+  "easy": "FAR-mer",
+  "meaning": "A person who grows crops and raises animals.",
+  "telugu": "రైతు",
+  "teluguSay": "ఫార్మర్",
+  "synonyms": [
+   "grower",
+   "rancher"
+  ],
+  "antonyms": [
+   "townsman",
+   "buyer"
+  ],
+  "sentences": [
+   "The farmer ploughs the field.",
+   "Farmers grow our food."
+  ],
+  "emoji": "🧑‍🌾",
+  "tip": "Farmer - a farmer works on the farm.",
+  "level": 1
+ },
+ {
+  "word": "driver",
+  "pos": "Noun",
+  "ipa": "/ˈdraɪ.vər/",
+  "easy": "DRY-ver",
+  "meaning": "A person who drives a vehicle.",
+  "telugu": "డ్రైవర్",
+  "teluguSay": "డ్రైవర్",
+  "synonyms": [
+   "chauffeur",
+   "pilot"
+  ],
+  "antonyms": [
+   "passenger",
+   "walker"
+  ],
+  "sentences": [
+   "The bus driver says good morning.",
+   "A good driver is careful."
+  ],
+  "emoji": "🚕",
+  "tip": "Driver - a driver drives.",
+  "level": 1
+ },
+ {
+  "word": "baker",
+  "pos": "Noun",
+  "ipa": "/ˈbeɪ.kər/",
+  "easy": "BAY-ker",
+  "meaning": "A person who makes bread and cakes.",
+  "telugu": "రొట్టెలు చేసేవాడు",
+  "teluguSay": "బేకర్",
+  "synonyms": [
+   "bread maker",
+   "confectioner"
+  ],
+  "antonyms": [
+   "customer",
+   "buyer"
+  ],
+  "sentences": [
+   "The baker bakes fresh bread in the morning.",
+   "Our baker sells tasty cakes."
+  ],
+  "emoji": "🥖",
+  "tip": "Baker - a baker bakes.",
+  "level": 1
+ },
+ {
+  "word": "police",
+  "pos": "Noun",
+  "ipa": "/pəˈliːs/",
+  "easy": "puh-LEES",
+  "meaning": "People who keep the town safe and help us.",
+  "telugu": "పోలీసు",
+  "teluguSay": "పోలీస్",
+  "synonyms": [
+   "officers",
+   "constables"
+  ],
+  "antonyms": [
+   "robber",
+   "criminal"
+  ],
+  "sentences": [
+   "The police help us cross the road.",
+   "Call the police if you are lost."
+  ],
+  "emoji": "👮",
+  "tip": "Police - the police keep us safe.",
+  "level": 1
+ },
+ {
+  "word": "guard",
+  "pos": "Noun",
+  "ipa": "/ɡɑːd/",
+  "easy": "GARD",
+  "meaning": "A person who keeps a place safe.",
+  "telugu": "కాపలాదారు",
+  "teluguSay": "గార్డ్",
+  "synonyms": [
+   "sentry",
+   "warder"
+  ],
+  "antonyms": [
+   "intruder",
+   "thief"
+  ],
+  "sentences": [
+   "The guard stood at the gate.",
+   "A guard watches the school at night."
+  ],
+  "emoji": "💂",
+  "tip": "Guard - a guard watches over.",
+  "level": 1
+ },
+ {
+  "word": "singer",
+  "pos": "Noun",
+  "ipa": "/ˈsɪŋ.ər/",
+  "easy": "SING-er",
+  "meaning": "A person who sings.",
+  "telugu": "గాయకుడు",
+  "teluguSay": "సింగర్",
+  "synonyms": [
+   "vocalist",
+   "crooner"
+  ],
+  "antonyms": [
+   "listener",
+   "audience"
+  ],
+  "sentences": [
+   "The singer sang a happy song.",
+   "I want to be a singer."
+  ],
+  "emoji": "🎤",
+  "tip": "Singer - a singer sings.",
+  "level": 1
+ },
+ {
+  "word": "dancer",
+  "pos": "Noun",
+  "ipa": "/ˈdɑːn.sər/",
+  "easy": "DAN-ser",
+  "meaning": "A person who dances.",
+  "telugu": "నర్తకి",
+  "teluguSay": "డాన్సర్",
+  "synonyms": [
+   "performer",
+   "ballerina"
+  ],
+  "antonyms": [
+   "watcher",
+   "spectator"
+  ],
+  "sentences": [
+   "The dancer moved gracefully.",
+   "Our dancer wore a red dress."
+  ],
+  "emoji": "💃",
+  "tip": "Dancer - a dancer dances.",
+  "level": 1
+ },
+ {
+  "word": "painter",
+  "pos": "Noun",
+  "ipa": "/ˈpeɪn.tər/",
+  "easy": "PAYN-ter",
+  "meaning": "A person who paints pictures.",
+  "telugu": "చిత్రకారుడు",
+  "teluguSay": "పెయింటర్",
+  "synonyms": [
+   "artist",
+   "decorator"
+  ],
+  "antonyms": [
+   "viewer",
+   "sculptor"
+  ],
+  "sentences": [
+   "The painter painted our wall blue.",
+   "A painter makes beautiful pictures."
+  ],
+  "emoji": "🖌️",
+  "tip": "Painter - a painter paints.",
+  "level": 1
+ },
+ {
+  "word": "tailor",
+  "pos": "Noun",
+  "ipa": "/ˈteɪ.lər/",
+  "easy": "TAY-ler",
+  "meaning": "A person who sews clothes.",
+  "telugu": "దర్జీ",
+  "teluguSay": "టైలర్",
+  "synonyms": [
+   "seamstress",
+   "dressmaker"
+  ],
+  "antonyms": [
+   "customer",
+   "buyer"
+  ],
+  "sentences": [
+   "The tailor stitched my new shirt.",
+   "Take the cloth to the tailor."
+  ],
+  "emoji": "🧵",
+  "tip": "Tailor - a tailor tails clothes.",
+  "level": 1
+ },
+ {
+  "word": "carpenter",
+  "pos": "Noun",
+  "ipa": "/ˈkɑː.pən.tər/",
+  "easy": "KAR-pun-ter",
+  "meaning": "A person who makes things from wood.",
+  "telugu": "వడ్రంగి",
+  "teluguSay": "కార్పెంటర్",
+  "synonyms": [
+   "woodworker",
+   "joiner"
+  ],
+  "antonyms": [
+   "mason",
+   "potter"
+  ],
+  "sentences": [
+   "The carpenter made a wooden chair.",
+   "Our carpenter fixed the door."
+  ],
+  "emoji": "🪚",
+  "tip": "Carpenter - a carpenter builds with wood.",
+  "level": 1
+ },
+ {
+  "word": "umbrella",
+  "pos": "Noun",
+  "ipa": "/ʌmˈbrel.ə/",
+  "easy": "um-BREL-uh",
+  "meaning": "A folding cover used to keep off rain or sun.",
+  "telugu": "గొడుగు",
+  "teluguSay": "అంబ్రెల్లా",
+  "synonyms": [
+   "parasol",
+   "brolly"
+  ],
+  "antonyms": [
+   "sunshine",
+   "sun"
+  ],
+  "sentences": [
+   "Carry an umbrella when it rains.",
+   "My umbrella is bright red."
+  ],
+  "emoji": "☂️",
+  "tip": "Umbrella - um-BREL-la keeps you dry.",
+  "level": 1
+ },
+ {
+  "word": "pillow",
+  "pos": "Noun",
+  "ipa": "/ˈpɪl.əʊ/",
+  "easy": "PIL-oh",
+  "meaning": "A soft cushion for resting your head.",
+  "telugu": "దిండు",
+  "teluguSay": "పిల్లో",
+  "synonyms": [
+   "cushion",
+   "bolster"
+  ],
+  "antonyms": [
+   "mattress",
+   "floor"
+  ],
+  "sentences": [
+   "I rest my head on the soft pillow.",
+   "Fluff up the pillow before bed."
+  ],
+  "emoji": "🛌",
+  "tip": "Pillow - a pillow is soft to lay on.",
+  "level": 1
+ },
+ {
+  "word": "blanket",
+  "pos": "Noun",
+  "ipa": "/ˈblæŋ.kɪt/",
+  "easy": "BLANG-kit",
+  "meaning": "A thick cover for keeping warm in bed.",
+  "telugu": "దుప్పటి",
+  "teluguSay": "బ్లాంకెట్",
+  "synonyms": [
+   "quilt",
+   "covering"
+  ],
+  "antonyms": [
+   "sheet",
+   "cloth"
+  ],
+  "sentences": [
+   "I pull the blanket up when it is cold.",
+   "The baby sleeps under a soft blanket."
+  ],
+  "emoji": "🛏️",
+  "tip": "Blanket - a blanket keeps you warm.",
+  "level": 1
+ },
+ {
+  "word": "sweater",
+  "pos": "Noun",
+  "ipa": "/ˈswet.ər/",
+  "easy": "SWET-er",
+  "meaning": "A warm knitted top worn in cold weather.",
+  "telugu": "స్వెట్టర్",
+  "teluguSay": "స్వెటర్",
+  "synonyms": [
+   "jumper",
+   "pullover"
+  ],
+  "antonyms": [
+   "shorts",
+   "vest"
+  ],
+  "sentences": [
+   "Wear a sweater in winter.",
+   "My sweater is green and soft."
+  ],
+  "emoji": "🧶",
+  "tip": "Sweater - a sweater is warm.",
+  "level": 1
+ },
+ {
+  "word": "pencil",
+  "pos": "Noun",
+  "ipa": "/ˈpen.səl/",
+  "easy": "PEN-sul",
+  "meaning": "A thin stick of wood with graphite for writing.",
+  "telugu": "పెన్సిల్",
+  "teluguSay": "పెన్సిల్",
+  "synonyms": [
+   "lead",
+   "graphite"
+  ],
+  "antonyms": [
+   "pen",
+   "eraser"
+  ],
+  "sentences": [
+   "Sharpen your pencil before the test.",
+   "I drew a tree with a pencil."
+  ],
+  "emoji": "✏️",
+  "tip": "Pencil - a pencil writes and draws.",
+  "level": 1
+ },
+ {
+  "word": "fruit",
+  "pos": "Noun",
+  "ipa": "/fruːt/",
+  "easy": "FROOT",
+  "meaning": "The sweet part of a plant that has seeds.",
+  "telugu": "పండు",
+  "teluguSay": "ఫ్రూట్",
+  "synonyms": [
+   "produce",
+   "berry"
+  ],
+  "antonyms": [
+   "vegetable"
+  ],
+  "sentences": [
+   "Eat a fruit every day.",
+   "Mango is my favourite fruit."
+  ],
+  "emoji": "🍇",
+  "tip": "Fruit - fruits are sweet.",
+  "level": 1
+ },
+ {
+  "word": "vegetable",
+  "pos": "Noun",
+  "ipa": "/ˈvedʒ.tə.bəl/",
+  "easy": "VEJ-tuh-bul",
+  "meaning": "A plant or part of a plant we cook and eat.",
+  "telugu": "కూరగాయ",
+  "teluguSay": "వెజిటబుల్",
+  "synonyms": [
+   "greens",
+   "veggie"
+  ],
+  "antonyms": [
+   "fruit"
+  ],
+  "sentences": [
+   "Carrots are a healthy vegetable.",
+   "Cook the vegetables with rice."
+  ],
+  "emoji": "🥕",
+  "tip": "Vegetable - vegetables are good for health.",
+  "level": 1
+ },
+ {
+  "word": "onion",
+  "pos": "Noun",
+  "ipa": "/ˈʌn.jən/",
+  "easy": "UN-yun",
+  "meaning": "A round vegetable with layers that makes you cry when cut.",
+  "telugu": "ఉల్లిపాయ",
+  "teluguSay": "ఆనియన్",
+  "synonyms": [
+   "bulb",
+   "shallot"
+  ],
+  "antonyms": [
+   "garlic",
+   "fruit"
+  ],
+  "sentences": [
+   "Chop the onion for the curry.",
+   "An onion has many layers."
+  ],
+  "emoji": "🧅",
+  "tip": "Onion - onion makes eyes water.",
+  "level": 1
+ },
+ {
+  "word": "potato",
+  "pos": "Noun",
+  "ipa": "/pəˈteɪ.təʊ/",
+  "easy": "puh-TAY-toh",
+  "meaning": "A round brown vegetable that grows under the ground.",
+  "telugu": "బంగాళాదుంప",
+  "teluguSay": "పొటాటో",
+  "synonyms": [
+   "spud",
+   "tuber"
+  ],
+  "antonyms": [
+   "tomato",
+   "onion"
+  ],
+  "sentences": [
+   "Mother made potato curry.",
+   "Potatoes grow under the soil."
+  ],
+  "emoji": "🥔",
+  "tip": "Potato - potato grows under soil.",
+  "level": 1
+ }
+]

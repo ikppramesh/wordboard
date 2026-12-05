@@ -4,6 +4,7 @@ import { HELP_FAQ } from "./helpFaq";
 import { BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "./aiKnowledge";
 import { LEVELS } from "./levels";
 import { getActivities, getNews, getWords, START_DATE } from "./store";
+import type { Level } from "./levels";
 import type { Word } from "./types";
 
 /* The website helper. Answers only from the site's own content.
@@ -46,8 +47,12 @@ function chunk(text: string): Chunk {
 }
 
 /** All site content the helper can quote. Rebuilt on each question so it stays current. */
-async function corpus(): Promise<{ chunks: Chunk[]; words: Word[] }> {
-  const [words, activities, news] = await Promise.all([getWords(), getActivities(), getNews().then((n) => n.filter((x) => !x.hidden))]);
+type Found = { w: Word; index: number }; // a word and its day (index = day - 1), at any level
+
+async function corpus(): Promise<{ chunks: Chunk[]; words: Found[] }> {
+  const [l1, l2, l3, activities, news] = await Promise.all([getWords(1), getWords(2), getWords(3), getActivities(), getNews().then((n) => n.filter((x) => !x.hidden))]);
+  const words: Found[] = [...l3, ...l2, ...l1].map((w) => ({ w, index: 0 }));
+  [l3, l2, l1].forEach((list) => list.forEach((w, i) => { const f = words.find((x) => x.w === w); if (f) f.index = i; }));
   const chunks: Chunk[] = [];
   for (const f of HELP_FAQ) chunks.push(chunk(f.text.replace("{START}", prettyDate(START_DATE))));
   for (const s of BUILD_STEPS) chunks.push(chunk(`About how the website was built: ${s[1]}. ${s[2]}`));
@@ -58,7 +63,7 @@ async function corpus(): Promise<{ chunks: Chunk[]; words: Word[] }> {
   for (const a of activities) chunks.push(chunk(`Children Activities: ${a.title} (${prettyDate(a.date)}). ${a.summary} Link: ${a.link}`));
   for (const n of news) chunks.push(chunk(`Newsletter: ${n.title}. ${n.summary}${n.link ? ` Link: ${n.link}` : ""}`));
   for (const lv of [1, 2, 3] as const) {
-    const list = words.filter((w) => w.level === lv);
+    const list = words.filter((x) => x.w.level === lv).map((x) => x.w);
     chunks.push(chunk(`Level ${lv} ${LEVELS[lv].en} (${LEVELS[lv].te}) words: ${list.length} words in all. For example: ${list.slice(0, 15).map((w) => w.word).join(", ")}.`));
   }
   return { chunks, words };
@@ -103,15 +108,15 @@ function wordCard(w: Word, index: number, q: string): string {
   ].join("\n");
 }
 
-function findWord(q: string, words: Word[]): { w: Word; index: number } | null {
+function findWord(q: string, words: Found[]): Found | null {
   const tokens = new Set(tokenize(q));
   for (let i = 0; i < words.length; i++) {
-    const w = words[i];
+    const w = words[i].w;
     if (tokens.has(w.word) || tokens.has(singular(w.word))) return { w, index: i };
   }
   for (let i = 0; i < words.length; i++) {
-    const te = words[i].telugu;
-    if (te && te.length >= 3 && q.includes(te)) return { w: words[i], index: i };
+    const te = words[i].w.telugu;
+    if (te && te.length >= 3 && q.includes(te)) return words[i];
   }
   return null;
 }
@@ -191,6 +196,12 @@ export async function answer(raw: string): Promise<Answer> {
 
   const { chunks, words } = await corpus();
 
+  // "today's word" first: "today" is also a word in the list
+  if (TODAY.test(q) && /word|పదం/i.test(q)) {
+    const today = todayIST();
+    const todays = words.filter((x) => addDays(START_DATE, x.index) === today);
+    if (todays.length) return { text: todays.map((x) => wordCard(x.w, x.index, q)).join("\n\n"), kind: "answered", source: "rules" };
+  }
   const hit = SECTION.test(q) ? null : findWord(q, words);
   if (hit) return { text: wordCard(hit.w, hit.index, q), kind: "answered", source: "rules" };
 
@@ -201,11 +212,6 @@ export async function answer(raw: string): Promise<Answer> {
     return { text: `“${w}” is not in our course words. Ask about a word from the Word of the Day list, or ask for today’s word.\n“${w}” మన పదాల జాబితాలో లేదు. రోజుకో పదం జాబితా నుండి అడగండి.`, kind: "refused", source: "rules" };
   }
 
-  if (TODAY.test(q) && /word|పదం/i.test(q)) {
-    const today = todayIST();
-    const i = words.findIndex((_, idx) => addDays(START_DATE, idx) === today);
-    if (i >= 0) return { text: wordCard(words[i], i, q), kind: "answered", source: "rules" };
-  }
 
   // Fixed answers from the site data (exact and cheap; no AI needed).
   if (ACTIVITY.test(q)) {
@@ -219,10 +225,10 @@ export async function answer(raw: string): Promise<Answer> {
   }
   if (LEVEL.test(q)) {
     const lines = ([1, 2, 3] as const).map((lv) => {
-      const list = words.filter((w) => w.level === lv);
+      const list = words.filter((x) => x.w.level === lv).map((x) => x.w);
       return `• Level ${lv} ${LEVELS[lv].en} (${LEVELS[lv].te}): ${list.length} words, e.g. ${list.slice(0, 8).map((w) => w.word).join(", ")}`;
     });
-    return { text: `Every word has a level:\n${lines.join("\n")}\nThe menu filter shows one level at a time.`, kind: "answered", source: "rules" };
+    return { text: `Every word has a level:\n${lines.join("\n")}\nThe level switcher on the Word of the Day page shows one level at a time.`, kind: "answered", source: "rules" };
   }
 
   const hits = retrieve(q, chunks);

@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
 import { prettyDate } from "@/lib/dates";
 import type { Word } from "@/lib/types";
-import { LEVELS, LEVEL_LIST } from "@/lib/levels";
+import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
+import LevelTabs from "@/components/LevelTabs";
 
 type Row = Word & { index: number; date: string; locked: boolean };
 const EMPTY = { word: "", level: 2, ipa: "", easy: "", pos: "Adjective", meaning: "", telugu: "", teluguSay: "", synonyms: "", antonyms: "", sentences: "", emoji: "📘", tip: "" };
@@ -17,11 +18,12 @@ export default function Admin() {
   const [editing, setEditing] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
   const [showPast, setShowPast] = useState(false);
+  const [level, setLevel] = useState<Level>(1); // which level's list is being managed
 
   useEffect(() => { const p = sessionStorage.getItem("wb-pin"); if (p) { setPin(p); load(p); } }, []);
 
-  async function load(p = pin) {
-    const r = await fetch("/api/admin/words", { headers: { "x-pin": p } });
+  async function load(p = pin, lv: Level = level) {
+    const r = await fetch(`/api/admin/words?level=${lv}`, { headers: { "x-pin": p } });
     const j = await r.json();
     if (!r.ok) return setMsg(j.error);
     sessionStorage.setItem("wb-pin", p);
@@ -29,7 +31,7 @@ export default function Admin() {
     setMsg("");
   }
   async function call(method: string, body: object) {
-    const r = await fetch("/api/admin/words", { method, headers: { "x-pin": pin, "content-type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(`/api/admin/words?level=${level}`, { method, headers: { "x-pin": pin, "content-type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json();
     setMsg(r.ok ? "✅ Saved" : "⚠️ " + j.error);
     if (r.ok) load();
@@ -69,15 +71,12 @@ export default function Admin() {
 
   return (
     <PageFrame title="⚙️ Manage words" back>
+      <p className="muted small">Each day has three words: L1 (Easy), L2 (Medium) and L3 (Higher). Pick a level to manage its list. Day N uses position N in each list.</p>
+      <LevelTabs level={level} onChange={(l) => { setLevel(l); setEditing(null); setForm(EMPTY); load(pin, l); }} />
       <form className="panel" onSubmit={submit}>
         <h2>{editing === null ? `➕ Add a new word (${rows.length}/366 days filled)` : `✏️ Edit Day ${editing + 1}`}</h2>
         <div className="form-grid">
           {f("word", "Word *")}
-          <label>Level
-            <select value={form.level} onChange={(e) => setForm({ ...form, level: Number(e.target.value) })}>
-              {LEVEL_LIST.map((l) => <option key={l} value={l}>Level {l} · {LEVELS[l].en} · {LEVELS[l].te}</option>)}
-            </select>
-          </label>
           {f("pos", "Part of speech")}{f("ipa", "IPA", false, "/ˈɒp.jʊ.lənt/")}{f("easy", "Easy spelling (stress in CAPS)", false, "OP-yoo-lunt")}
           {f("meaning", "Meaning *")}{f("telugu", "Telugu meaning")}{f("teluguSay", "Pronunciation in Telugu script")}{f("emoji", "Emoji")}
           {f("synonyms", "Synonyms (comma separated)")}{f("antonyms", "Antonyms (comma separated)")}{f("sentences", "Sentences (one per line)", true)}{f("tip", "Memory trick", true)}
