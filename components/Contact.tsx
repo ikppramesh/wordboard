@@ -1,7 +1,13 @@
+"use client";
+import { useEffect, useState } from "react";
 import { CONTACT } from "@/lib/dates";
 
-/** Email + social buttons (from the Neti Bala Siksha poster). Empty links are hidden. */
+export const APK_URL = "/download/neti-bala-siksha.apk";
+
+/** Email + social buttons + Android app download. Empty links are hidden; the download is hidden inside the app. */
 export default function Contact({ compact = false }: { compact?: boolean }) {
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(/NetiBalaSikshaApp/.test(navigator.userAgent)), []);
   const links = [
     CONTACT.whatsapp && { href: `https://wa.me/${CONTACT.whatsapp}`, label: "WhatsApp", icon: "💬", cls: "wa" },
     CONTACT.facebook && { href: CONTACT.facebook, label: "Facebook", icon: "f", cls: "fb" },
@@ -18,6 +24,12 @@ export default function Contact({ compact = false }: { compact?: boolean }) {
           {l.icon}
         </a>
       ))}
+      {!inApp && (
+        <a className="apk" href={APK_URL} download="neti-bala-siksha.apk" title="Download the Android app (APK)">
+          <span className="ai">🤖</span>
+          <span><b>Android app</b><small>Download APK</small></span>
+        </a>
+      )}
     </div>
   );
 }

@@ -1,6 +1,13 @@
 "use client";
 // Browser text-to-speech and speech recognition (free, no API key).
 
+/* Inside the Android app, the page gets window.NBSAndroid (Android TTS + speech recogniser). */
+type NBSBridge = { speak(t: string, r: number, l: string): boolean; canSpeak(): boolean; listen(): void };
+function androidBridge(): NBSBridge | null {
+  return typeof window !== "undefined" ? ((window as unknown as { NBSAndroid?: NBSBridge }).NBSAndroid ?? null) : null;
+}
+export const inAndroidApp = () => Boolean(androidBridge());
+
 // Preferred Indian English voices (Edge, Chrome/Android, Apple devices), best first.
 const INDIAN_VOICE_NAMES = ["Neerja", "Prabhat", "Google English (India)", "English India", "Isha", "Rishi", "Veena", "Sangeeta", "Heera", "Ravi"];
 
@@ -34,11 +41,14 @@ export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
 
 /** Name of the Indian English voice in use, or null if this device has none installed. */
 export function indianVoiceName(): string | null {
+  if (androidBridge()) return "Android (India)";
   const v = pickVoice("en-IN");
   return v && norm(v.lang) === "en-in" ? v.name : null;
 }
 
 export function speak(text: string, rate = 0.9, lang = "en-IN") {
+  const app = androidBridge();
+  if (app && app.speak(text, rate * 1.05, lang)) return;
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -51,6 +61,7 @@ export function speak(text: string, rate = 0.9, lang = "en-IN") {
 
 export function speechRecognitionSupported() {
   if (typeof window === "undefined") return false;
+  if (androidBridge()) return true;
   const w = window as unknown as Record<string, unknown>;
   return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
 }
@@ -60,6 +71,12 @@ export function speechRecognitionSupported() {
  * (all alternatives, lower-case). Stops early as soon as `isMatch` succeeds.
  */
 export function listenOnce(isMatch?: (heard: string) => boolean, timeoutMs = 7000): Promise<string[]> {
+  const app = androidBridge();
+  if (app)
+    return new Promise((resolve) => {
+      (window as unknown as { __nbsSpeechResult?: (r: string[]) => void }).__nbsSpeechResult = (r) => resolve(r.map((x) => String(x).toLowerCase().trim()));
+      app.listen();
+    });
   return new Promise((resolve, reject) => {
     const w = window as unknown as Record<string, new () => any>;
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;

@@ -454,3 +454,11 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .sh-name .te { font-size: 1.3rem; }
   .sh-name .en { font-size: .95rem; }
 }
+
+/* Android APK download button */
+.contact .apk { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #3ddc84; color: #073b1f; border-radius: 12px; padding: 4px 12px 4px 6px; box-shadow: 0 6px 14px -8px rgba(7,59,31,.6); }
+.contact .apk .ai { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.55); }
+.contact .apk b { display: block; font-family: "Fredoka", sans-serif; font-size: .85rem; line-height: 1.1; }
+.contact .apk small { display: block; font-size: .7rem; font-weight: 700; opacity: .8; }
+.contact.compact .apk { padding: 3px 10px 3px 4px; }
+@media (max-width: 860px) { .sh-contact { display: block; } .sh-contact .mail .ct { display: none; } .sh-contact .mail { padding: 4px; } }

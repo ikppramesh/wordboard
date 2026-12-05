@@ -1,0 +1,174 @@
+package com.netibalasiksha.app;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
+import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
+import android.view.View;
+import android.view.Window;
+import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+
+import java.util.ArrayList;
+import java.util.Locale;
+
+/**
+ * Neti Bala Siksha (నేటి బాల శిక్ష) — Android app.
+ * Shows the live website full-screen and gives it Android's own
+ * Indian-English text-to-speech and speech recognition.
+ */
+public class MainActivity extends Activity {
+
+    static final String HOME = "https://netibalasiksha.vercel.app/";
+    static final String HOST = "netibalasiksha.vercel.app";
+    static final int REQ_SPEECH = 42;
+
+    private WebView web;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        web = new WebView(this);
+        setContentView(web);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setUserAgentString(s.getUserAgentString() + " NetiBalaSikshaApp/1.0");
+        CookieManager.getInstance().setAcceptCookie(true);
+
+        web.addJavascriptInterface(new Bridge(), "NBSAndroid");
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                if ("https".equals(u.getScheme()) && HOST.equals(u.getHost())) return false; // stay in app
+                openOutside(u); // Instagram, WhatsApp, YouTube, email, APK… open in their own apps
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame()) {
+                    view.loadDataWithBaseURL(null, OFFLINE_HTML, "text/html", "utf-8", null);
+                }
+            }
+        });
+
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                ttsReady = true;
+                tts.setLanguage(new Locale("en", "IN"));
+            }
+        });
+
+        Uri link = getIntent() != null ? getIntent().getData() : null;
+        web.loadUrl(link != null ? link.toString() : HOME);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getData() != null) web.loadUrl(intent.getData().toString());
+    }
+
+    private void openOutside(Uri u) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, u));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "No app found to open this link", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onActivityResult(int req, int result, Intent data) {
+        super.onActivityResult(req, result, data);
+        if (req != REQ_SPEECH) return;
+        JSONArray arr = new JSONArray();
+        if (result == RESULT_OK && data != null) {
+            ArrayList<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if (heard != null) for (String h : heard) arr.put(h);
+        }
+        final String js = "window.__nbsSpeechResult && window.__nbsSpeechResult(" + arr.toString() + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) { tts.stop(); tts.shutdown(); }
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
+
+    /** Functions the website can call: window.NBSAndroid.speak(...) / listen() */
+    class Bridge {
+        @JavascriptInterface
+        public boolean speak(String text, float rate, String lang) {
+            if (!ttsReady || text == null) return false;
+            Locale loc = Locale.forLanguageTag(lang == null || lang.isEmpty() ? "en-IN" : lang);
+            if (tts.isLanguageAvailable(loc) < 0) loc = new Locale("en", "IN");
+            tts.setLanguage(loc);
+            tts.setSpeechRate(Math.max(0.3f, Math.min(1.5f, rate)));
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nbs");
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean canSpeak() { return ttsReady; }
+
+        @JavascriptInterface
+        public void listen() {
+            runOnUiThread(() -> {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
+                i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 10);
+                i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Say the word");
+                try {
+                    startActivityForResult(i, REQ_SPEECH);
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "Speech recognition is not available on this phone", Toast.LENGTH_LONG).show();
+                    web.evaluateJavascript("window.__nbsSpeechResult && window.__nbsSpeechResult([])", null);
+                }
+            });
+        }
+    }
+
+    static final String OFFLINE_HTML =
+        "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+        + "<body style='font-family:sans-serif;background:#faf7f0;color:#20242c;text-align:center;padding:60px 24px'>"
+        + "<h2 style='color:#d81f26'>నేటి బాల శిక్ష</h2><p>No internet connection.</p>"
+        + "<p>Please connect to the internet and try again.</p>"
+        + "<button onclick=\"location.href='" + HOME + "'\" style='padding:12px 24px;border-radius:12px;border:0;background:#13235b;color:#fff;font-size:16px'>Try again</button>"
+        + "</body></html>";
+}
