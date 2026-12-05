@@ -69,7 +69,7 @@ export default function Admin() {
 
   return (
     <PageFrame title="⚙️ Manage words">
-      <p className="small"><Link href="/admin/activities">🎨 Manage language activities →</Link> · <Link href="/admin/news">🗞️ Manage newsletter →</Link></p>
+      <p className="small"><Link href="/admin/activities">🎨 Manage language activities →</Link> · <Link href="/admin/news">🗞️ Manage newsletter →</Link> · <Link href="/admin/analytics">📊 Analytics →</Link></p>
       <form className="panel" onSubmit={submit}>
         <h2>{editing === null ? `➕ Add a new word (${rows.length}/366 days filled)` : `✏️ Edit Day ${editing + 1}`}</h2>
         <div className="form-grid">

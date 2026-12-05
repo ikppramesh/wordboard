@@ -108,6 +108,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
           <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
           <Link href="/admin/news">🗞️<span className="lbl"> Manage newsletter</span></Link>
+          <Link href="/admin/analytics">📊<span className="lbl"> Analytics</span></Link>
           <Link href="/admin/activities">🎨<span className="lbl"> Manage language activities</span></Link>
           <div className="lbl"><Contact compact /></div>
           <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>

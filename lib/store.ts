@@ -8,6 +8,7 @@ import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
+import { summarize, type DayCount, type PageRow, type Stats } from "./analytics";
 
 /*
  * Storage:
@@ -18,6 +19,7 @@ import { addDays, diffDays, todayIST } from "./dates";
 
 export const START_DATE = process.env.START_DATE || "2026-10-31";
 export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
+export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || "1234";
 export const COURSE_DAYS = 366;
 
 const DATA = path.join(process.cwd(), "data");
@@ -40,6 +42,8 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS progress (student_id TEXT NOT NULL REFERENCES students(id), day DATE NOT NULL, learned BOOLEAN NOT NULL DEFAULT false, quiz INT, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, day))`;
     await sql`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS published (day DATE PRIMARY KEY, word TEXT NOT NULL)`;
+    await sql`CREATE TABLE IF NOT EXISTS pageviews (day DATE NOT NULL, page TEXT NOT NULL, device TEXT NOT NULL, ref TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, page, device, ref))`;
+    await sql`CREATE TABLE IF NOT EXISTS visitors (day DATE NOT NULL, vhash TEXT NOT NULL, PRIMARY KEY (day, vhash))`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
   })().catch((e) => {
@@ -291,3 +295,88 @@ export async function saveActivities(items: Activity[]) {
   await sql`INSERT INTO settings (key, value) VALUES ('activities', ${JSON.stringify(items)}::jsonb)
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
+
+/* ---------------- analytics (page views and unique visitors per day) ---------------- */
+
+const ANALYTICS_FILE = path.join(DATA, "analytics.json");
+type AnalyticsFile = { views: Record<string, number>; visitors: Record<string, string[]> };
+const readAnalytics = (): AnalyticsFile => (fs.existsSync(ANALYTICS_FILE) ? JSON.parse(fs.readFileSync(ANALYTICS_FILE, "utf8")) : { views: {}, visitors: {} });
+
+/** Counts one page view, and the visitor for that day (vhash = hashed random id, never the raw id). */
+export async function recordView(day: string, page: string, device: string, ref: string, vhash: string) {
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO pageviews (day, page, device, ref, n) VALUES (${day}::date, ${page}, ${device}, ${ref}, 1)
+      ON CONFLICT (day, page, device, ref) DO UPDATE SET n = pageviews.n + 1`;
+    await sql`INSERT INTO visitors (day, vhash) VALUES (${day}::date, ${vhash}) ON CONFLICT DO NOTHING`;
+    return;
+  }
+  const a = readAnalytics();
+  const key = [day, page, device, ref].join("|");
+  a.views[key] = (a.views[key] ?? 0) + 1;
+  const seen = (a.visitors[day] ??= []);
+  if (!seen.includes(vhash)) seen.push(vhash);
+  fs.writeFileSync(ANALYTICS_FILE, JSON.stringify(a));
+}
+
+async function analyticsRows(): Promise<PageRow[]> {
+  if (sql) {
+    await setup();
+    return (await sql`SELECT to_char(day, 'YYYY-MM-DD') AS day, page, device, ref, n FROM pageviews`) as PageRow[];
+  }
+  return Object.entries(readAnalytics().views).map(([k, n]) => {
+    const [day, page, device, ref] = k.split("|");
+    return { day, page, device, ref, n };
+  });
+}
+
+/** Distinct visitors since a day (or ever, if no day is given). */
+export async function uniqueVisitors(since?: string): Promise<number> {
+  if (sql) {
+    await setup();
+    const rows = since
+      ? ((await sql`SELECT count(DISTINCT vhash)::int AS n FROM visitors WHERE day >= ${since}::date`) as { n: number }[])
+      : ((await sql`SELECT count(DISTINCT vhash)::int AS n FROM visitors`) as { n: number }[]);
+    return rows[0].n;
+  }
+  const all = new Set<string>();
+  for (const [day, hashes] of Object.entries(readAnalytics().visitors)) if (!since || day >= since) hashes.forEach((h) => all.add(h));
+  return all.size;
+}
+
+async function dailyVisitors(since: string): Promise<DayCount[]> {
+  if (sql) {
+    await setup();
+    return (await sql`SELECT to_char(day, 'YYYY-MM-DD') AS day, count(*)::int AS n FROM visitors WHERE day >= ${since}::date GROUP BY day`) as DayCount[];
+  }
+  return Object.entries(readAnalytics().visitors).filter(([day]) => day >= since).map(([day, h]) => ({ day, n: h.length }));
+}
+
+/** Quiz attempts: one per student per day (the best score is kept). */
+async function quizAttempts(): Promise<number> {
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT count(*)::int AS n FROM progress WHERE quiz IS NOT NULL`) as { n: number }[];
+    return rows[0].n;
+  }
+  const db = readFileDB();
+  return Object.values(db.progress).reduce((s, days) => s + Object.values(days).filter((e) => e.quiz !== undefined).length, 0);
+}
+
+/** Everything the admin analytics dashboard shows. */
+export async function getAnalyticsStats(): Promise<Stats> {
+  const today = todayIST();
+  const since7 = addDays(today, -6);
+  const since30 = addDays(today, -29);
+  const [rows, daily, visitors, todayN, week, month, quizzes] = await Promise.all([
+    analyticsRows(),
+    dailyVisitors(since30),
+    uniqueVisitors(),
+    uniqueVisitors(today),
+    uniqueVisitors(since7),
+    uniqueVisitors(since30),
+    quizAttempts(),
+  ]);
+  return summarize(rows, daily, { visitors, today: todayN, week, month }, quizzes, today);
+}
+

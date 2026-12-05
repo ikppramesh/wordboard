@@ -646,3 +646,36 @@ img, iframe, video { max-width: 100%; }
   .sh-name .te { font-size: 1.15rem; }
 }
 
+
+/* ---------- visitor counter & analytics dashboard ---------- */
+.sh-visitors { font-size: .82rem; color: #13235b; margin-top: 3px; }
+.visitor-count b { font-family: "Fredoka", sans-serif; color: #a0412a; }
+.bad-msg { color: var(--bad); margin: 8px 0 0; }
+.an-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.an-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.an-card { background: var(--board); color: var(--chalk); border: 6px solid var(--frame); border-radius: 16px; padding: 12px; font-family: var(--chalkfont); display: grid; gap: 2px; min-width: 0; }
+.an-card b { font-family: "Fredoka", sans-serif; font-size: 1.8rem; color: var(--yellow); line-height: 1.1; }
+.an-card small { font-size: .9rem; color: #d9dbe6; overflow-wrap: anywhere; }
+.an-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.an-two .panel { min-width: 0; }
+.sub-h { margin-top: 18px; }
+.chart-wrap svg { width: 100%; height: auto; display: block; }
+.chart-wrap .grid { stroke: var(--line); stroke-width: 1; }
+.chart-wrap .axis { font-size: 11px; fill: var(--muted); }
+.chart-wrap .bar-views { fill: #35d0e6; }
+.chart-wrap .bar-visitors { fill: #ff5fc8; }
+.legend { display: flex; gap: 14px; font-size: .85rem; margin-top: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.lg-views::before { background: #35d0e6; } .lg-visitors::before { background: #ff5fc8; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bar-head { display: flex; justify-content: space-between; gap: 10px; font-size: .92rem; overflow-wrap: anywhere; }
+.bar-track { height: 10px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #13235b, #35d0e6); border-radius: 99px; min-width: 0; }
+@media (max-width: 860px) { .an-two { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .an-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .an-card { border-width: 4px; padding: 10px; }
+  .an-card b { font-size: 1.4rem; }
+  .an-card small { font-size: .78rem; }
+  .chart-wrap .axis { font-size: 16px; }
+}
