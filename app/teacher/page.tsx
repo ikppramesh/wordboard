@@ -20,7 +20,7 @@ export default function Teacher() {
 
   async function load(p = pin) {
     setErr("");
-    const r = await fetch(`/api/classes?pin=${encodeURIComponent(p)}`);
+    const r = await fetch("/api/classes", { headers: { "x-pin": p } });
     const j = await r.json();
     if (!r.ok) return setErr(j.error);
     sessionStorage.setItem("wb-pin", p);
@@ -34,7 +34,7 @@ export default function Teacher() {
     load();
   }
   async function open(code: string) {
-    const r = await fetch(`/api/teacher?pin=${encodeURIComponent(pin)}&code=${code}&days=14`);
+    const r = await fetch(`/api/teacher?code=${code}&days=14`, { headers: { "x-pin": pin } });
     setDash(await r.json());
   }
 

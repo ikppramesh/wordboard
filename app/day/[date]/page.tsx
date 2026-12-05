@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
   const { date } = await params;
-  const w = isValidDate(date) && date <= todayIST() ? wordForDate(date) : null;
+  const w = isValidDate(date) && date <= todayIST() ? await wordForDate(date) : null;
   return { title: w ? `${w.word} · Word of the Day · ${prettyDate(date)}` : "Word of the Day" };
 }
 
@@ -17,7 +17,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   const { display } = await searchParams;
   if (!isValidDate(date)) notFound();
   const today = todayIST();
-  publishToday();
+  await publishToday();
 
   if (date > today)
     return (
@@ -26,10 +26,10 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   if (date < START_DATE)
     return <Message title="📅 Before the course started" text={`Day 1 was ${prettyDate(START_DATE)}.`} />;
 
-  const w = wordForDate(date);
+  const w = await wordForDate(date);
   if (!w) return <Message title="✍️ Word not added yet" text={`The teacher has not added the word for ${prettyDate(date)} yet. Add it in “Manage words”.`} />;
 
-  return <DayView w={w} days={publishedDays()} display={display === "1"} />;
+  return <DayView w={w} days={await publishedDays()} display={display === "1"} />;
 }
 
 function Message({ title, text }: { title: string; text: string }) {

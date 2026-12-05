@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DayWord } from "@/lib/types";
-import { heardWord, listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
+import { heardWord, indianVoiceName, listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
 function Easy({ text }: { text: string }) {
@@ -34,7 +34,15 @@ export default function Board({
   const [mic, setMic] = useState<{ ok: boolean; msg: string } | null>(null);
   const [listening, setListening] = useState(false);
   const [canMic, setCanMic] = useState(false);
-  useEffect(() => setCanMic(speechRecognitionSupported()), []);
+  const [inVoice, setInVoice] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    setCanMic(speechRecognitionSupported());
+    const check = () => setInVoice(indianVoiceName());
+    check();
+    const t = setTimeout(check, 1200); // voices load late on some browsers
+    window.speechSynthesis?.addEventListener?.("voiceschanged", check);
+    return () => { clearTimeout(t); window.speechSynthesis?.removeEventListener?.("voiceschanged", check); };
+  }, []);
   useEffect(() => setMic(null), [w.date]);
 
   async function sayIt() {
@@ -84,7 +92,7 @@ export default function Board({
           <div>
             <div className="big-word">{w.word.charAt(0).toUpperCase() + w.word.slice(1)}</div>
             <div className="speak-row">
-              <button className="icon-btn" onClick={() => speak(w.word, 0.85)}>🔊 Listen</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85)}>🔊 Listen 🇮🇳</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.45)}>🐢 Slow</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-US")}>🇺🇸 US</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-GB")}>🇬🇧 UK</button>
@@ -92,6 +100,11 @@ export default function Board({
                 <button className="icon-btn" onClick={sayIt} disabled={listening}>{listening ? "🎙️ Listening… say the word" : "🎤 Say it"}</button>
               )}
             </div>
+            {inVoice === null && (
+              <div className="mic-result bad small">
+                🇮🇳 No Indian English voice on this device, so another accent is used. To add one — Android: Settings → Text-to-speech → Google → install “English (India)”. iPhone/iPad: Settings → Accessibility → Spoken Content → Voices → English → India. Windows: use Microsoft Edge.
+              </div>
+            )}
             {mic && <div className={`mic-result ${mic.ok ? "ok" : "bad"}`}>{mic.msg}</div>}
           </div>
         </div>

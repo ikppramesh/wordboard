@@ -1,6 +1,6 @@
 # WordBoard — Word of the Day
 
-**Room 6 · Artificial Intelligence (AI) for Better Life**
+**Artificial Intelligence (AI) for Better Life**
 *Smarter Solutions… A Brighter Future… · Innovate… Integrate… Thrive…*
 
 **Author: Madhavi Varigonda**
@@ -34,10 +34,11 @@ Settings (environment variables, optional):
 |---|---|---|
 | `START_DATE` | `2026-10-31` | Day 1 of the course. The first word in `data/words.json` belongs to this date. |
 | `ADMIN_PIN` | `1234` | PIN for the teacher dashboard and Manage words. **Change it before sharing the site.** |
+| `DATABASE_URL` | (none) | Neon Postgres connection. When set, words, classes and progress are stored in the database. Tables are created and the 366 words are loaded automatically on first visit. Without it, local files in `data/` are used. |
 
 ## Content
 
-Words live in `data/words.json` (one entry per day, in order). There are 40 words now; add the rest from `/admin` or by editing the file (366 in total).
+All 366 words (with Telugu meanings) are in `data/words.json`, one per day in order. The source lists are in `data/more/*.txt`; `python3 data/more/build.py --write` rebuilds the JSON.
 
 Classes, students and progress are saved in `data/db.json`, which is created automatically.
 
@@ -45,6 +46,9 @@ Classes, students and progress are saved in `data/db.json`, which is created aut
 
 Each page works out "today" in India time, so the new word appears at midnight by itself, and open pages move to the new day automatically. `GET /api/cron/daily` records the day's word as published. In production, call it from a scheduler at 00:00 IST.
 
-## Going online (later)
+## Deploy on Vercel (free)
 
-`data/db.json` is a local file, so hosting needs a real database (for example Postgres) for classes and progress. Words can stay in JSON or move to the same database.
+1. Import the GitHub repo on vercel.com → **Add New → Project** → pick `wordboard` → Deploy.
+2. In the project: **Storage → Create Database → Neon (Postgres) → Free plan → Connect**. This adds `DATABASE_URL` automatically.
+3. **Settings → Environment Variables**: add `ADMIN_PIN` (your own secret PIN) and, if needed, `START_DATE`.
+4. **Deployments → Redeploy**. Open the site once; the database tables and 366 words are created automatically.

@@ -1,6 +1,6 @@
 "use client";
 import type { DayWord } from "@/lib/types";
-import { AUTHOR, ROOM, prettyDate } from "@/lib/dates";
+import { AUTHOR, prettyDate } from "@/lib/dates";
 
 /** Draws the chalkboard card on a canvas and downloads it as a PNG (for WhatsApp / Instagram). */
 export async function downloadCard(w: DayWord) {
@@ -40,7 +40,7 @@ export async function downloadCard(w: DayWord) {
   row("Sentence:", "#ffe94d", w.sentences[0]);
 
   g.font = `30px ${chalk}`; g.fillStyle = "#9aa0b5"; g.textAlign = "center";
-  g.fillText(`${ROOM} · AI for Better Life · by ${AUTHOR} · Day ${w.day} · ${prettyDate(w.date)}`, W / 2, H - 70);
+  g.fillText(`AI for Better Life · by ${AUTHOR} · Day ${w.day} · ${prettyDate(w.date)}`, W / 2, H - 70);
 
   const a = document.createElement("a");
   a.download = `word-of-the-day-${w.date}-${w.word}.png`;

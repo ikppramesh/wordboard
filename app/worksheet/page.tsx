@@ -1,20 +1,20 @@
 import PageFrame from "@/components/PageFrame";
 import PrintButton from "./PrintButton";
-import { AUTHOR, ROOM, prettyDate } from "@/lib/dates";
+import { AUTHOR, prettyDate } from "@/lib/dates";
 import { publishedDays, wordForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Weekly worksheet · WordBoard" };
 
-export default function Worksheet() {
-  const week = publishedDays().slice(0, 7).reverse().map((d) => wordForDate(d.date)!).filter(Boolean);
+export default async function Worksheet() {
+  const week = (await Promise.all((await publishedDays()).slice(0, 7).reverse().map((d) => wordForDate(d.date)))).filter((w) => w !== null);
   const shuffled = [...week].sort((a, b) => a.meaning.localeCompare(b.meaning));
   return (
     <PageFrame title="🖨️ Weekly worksheet">
       <div className="no-print actions"><PrintButton /></div>
       <div className="sheet">
         <h1>Word of the Day — Weekly Worksheet</h1>
-        <p>{ROOM} · AI for Better Life · Prepared by <b>{AUTHOR}</b></p>
+        <p>AI for Better Life · Prepared by <b>{AUTHOR}</b></p>
         <p>Name: ________________________ &nbsp; Class: ________ &nbsp; Date: ____________</p>
         <p className="muted">Words from {week[0] && prettyDate(week[0].date)} to {week.at(-1) && prettyDate(week.at(-1)!.date)}</p>
 

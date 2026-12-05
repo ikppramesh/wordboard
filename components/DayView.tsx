@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
-import { AUTHOR, MOTTO, PILLARS, ROOM, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, MOTTO, PILLARS, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
 import { useProgress } from "@/lib/progress";
 import Sidebar from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
@@ -74,7 +74,6 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
             <div className="robot" aria-hidden>🤖</div>
             <div className="hero-top">
               <button className="btn menu-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰ Days</button>
-              <span className="room">{ROOM}</span>
             </div>
             <h1 className="ai-title">
               Artificial <span className="red">Intelligence (AI)</span>
@@ -143,7 +142,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           {newer && <Link className="btn" href={`/day/${newer.date}`}>Next day · {newer.word} ▶</Link>}
         </div>
         <p className="muted small" style={{ maxWidth: 980 }}>
-          A new word appears automatically every day at 12:00 AM (India time). · {ROOM} · AI for Better Life · Author: <b>{AUTHOR}</b>
+          A new word appears automatically every day at 12:00 AM (India time). · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
       </main>
     </div>

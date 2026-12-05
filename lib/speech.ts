@@ -1,17 +1,50 @@
 "use client";
 // Browser text-to-speech and speech recognition (free, no API key).
 
+// Preferred Indian English voices (Edge, Chrome/Android, Apple devices), best first.
+const INDIAN_VOICE_NAMES = ["Neerja", "Prabhat", "Google English (India)", "English India", "Isha", "Rishi", "Veena", "Sangeeta", "Heera", "Ravi"];
+
+let voiceCache: SpeechSynthesisVoice[] = [];
+function voices(): SpeechSynthesisVoice[] {
+  if (typeof window === "undefined" || !window.speechSynthesis) return [];
+  const v = window.speechSynthesis.getVoices();
+  if (v.length) voiceCache = v;
+  return voiceCache;
+}
+if (typeof window !== "undefined" && window.speechSynthesis) {
+  voices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", voices);
+}
+
+const norm = (lang: string) => lang.replace("_", "-").toLowerCase();
+
+/** Picks the best voice for a language; for "en-IN" prefers natural Indian English voices. */
+export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
+  const all = voices();
+  const want = norm(lang);
+  const sameLang = all.filter((v) => norm(v.lang) === want);
+  if (want === "en-in") {
+    for (const name of INDIAN_VOICE_NAMES) {
+      const v = sameLang.find((x) => x.name.includes(name)) || all.find((x) => x.name.includes(name) && norm(x.lang).startsWith("en"));
+      if (v) return v;
+    }
+  }
+  return sameLang.find((v) => /natural|online|enhanced|premium/i.test(v.name)) || sameLang[0];
+}
+
+/** Name of the Indian English voice in use, or null if this device has none installed. */
+export function indianVoiceName(): string | null {
+  const v = pickVoice("en-IN");
+  return v && norm(v.lang) === "en-in" ? v.name : null;
+}
+
 export function speak(text: string, rate = 0.9, lang = "en-IN") {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices();
-  const voice =
-    voices.find((v) => v.lang === lang) ||
-    voices.find((v) => v.lang.startsWith("en-GB")) ||
-    voices.find((v) => v.lang.startsWith("en"));
+  const voice = pickVoice(lang) || pickVoice("en-GB") || voices().find((v) => norm(v.lang).startsWith("en"));
   if (voice) u.voice = voice;
-  u.lang = voice?.lang || lang;
+  u.lang = lang; // even without an installed voice, ask the engine for Indian English
   u.rate = rate;
   window.speechSynthesis.speak(u);
 }

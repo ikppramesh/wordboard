@@ -2,7 +2,6 @@
 
 export const SITE_NAME = "WordBoard";
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
-export const ROOM = "Room - 6";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
 export const MOTTO = ["Innovate…", "Integrate…", "Thrive…"];
 export const PILLARS = [

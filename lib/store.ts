@@ -1,70 +1,217 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import type { DB, DayWord, DaySummary, Word } from "./types";
+import { randomInt } from "node:crypto";
+import { neon } from "@neondatabase/serverless";
+import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
 
-const DATA = path.join(process.cwd(), "data");
-const WORDS_FILE = path.join(DATA, "words.json");
-const DB_FILE = path.join(DATA, "db.json");
+/*
+ * Storage:
+ *  - With DATABASE_URL (Neon Postgres, e.g. on Vercel): everything is stored in the database.
+ *    Tables are created and the 366 words are loaded from data/words.json automatically on first use.
+ *  - Without it (local computer): data/words.json + data/db.json files.
+ */
 
 export const START_DATE = process.env.START_DATE || "2026-10-31";
 export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
 export const COURSE_DAYS = 366;
 
-export function readWords(): Word[] {
-  return JSON.parse(fs.readFileSync(WORDS_FILE, "utf8"));
-}
-export function writeWords(words: Word[]) {
-  fs.writeFileSync(WORDS_FILE, JSON.stringify(words, null, 1));
+const DATA = path.join(process.cwd(), "data");
+const WORDS_FILE = path.join(DATA, "words.json");
+const DB_FILE = path.join(DATA, "db.json");
+const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const sql = DB_URL ? neon(DB_URL) : null;
+
+export const usingDatabase = Boolean(sql);
+
+/* ---------------- database setup ---------------- */
+
+let ready: Promise<void> | null = null;
+function setup() {
+  if (!sql) return Promise.resolve();
+  ready ||= (async () => {
+    await sql`CREATE TABLE IF NOT EXISTS words (idx INT PRIMARY KEY, data JSONB NOT NULL)`;
+    await sql`CREATE TABLE IF NOT EXISTS classes (code TEXT PRIMARY KEY, name TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`CREATE TABLE IF NOT EXISTS students (id TEXT PRIMARY KEY, name TEXT NOT NULL, class_code TEXT NOT NULL REFERENCES classes(code), joined TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`CREATE TABLE IF NOT EXISTS progress (student_id TEXT NOT NULL REFERENCES students(id), day DATE NOT NULL, learned BOOLEAN NOT NULL DEFAULT false, quiz INT, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, day))`;
+    await sql`CREATE TABLE IF NOT EXISTS published (day DATE PRIMARY KEY, word TEXT NOT NULL)`;
+    const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
+    if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
+  })().catch((e) => {
+    ready = null;
+    throw e;
+  });
+  return ready;
 }
 
-export function readDB(): DB {
+async function replaceWordsInDb(words: Word[]) {
+  await sql!.transaction([
+    sql!`DELETE FROM words`,
+    sql!`INSERT INTO words (idx, data) SELECT (x->>'i')::int, x->'w' FROM jsonb_array_elements(${JSON.stringify(words.map((w, i) => ({ i, w })))}::jsonb) x`,
+  ]);
+}
+
+/* ---------------- local file helpers ---------------- */
+
+function readFileDB(): DB {
   if (!fs.existsSync(DB_FILE)) return { classes: [], students: [], progress: {}, published: {} };
   return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
 }
-export function writeDB(db: DB) {
+function writeFileDB(db: DB) {
   fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 1));
+}
+
+/* ---------------- words ---------------- */
+
+let wordsCache: { at: number; words: Word[] } | null = null;
+
+export async function getWords(): Promise<Word[]> {
+  if (!sql) return JSON.parse(fs.readFileSync(WORDS_FILE, "utf8"));
+  if (wordsCache && Date.now() - wordsCache.at < 30_000) return wordsCache.words;
+  await setup();
+  const rows = (await sql`SELECT data FROM words ORDER BY idx`) as { data: Word }[];
+  wordsCache = { at: Date.now(), words: rows.map((r) => r.data) };
+  return wordsCache.words;
+}
+
+export async function saveWords(words: Word[]) {
+  wordsCache = null;
+  if (!sql) return fs.writeFileSync(WORDS_FILE, JSON.stringify(words, null, 1));
+  await setup();
+  await replaceWordsInDb(words);
 }
 
 export function dateForIndex(i: number) {
   return addDays(START_DATE, i);
 }
 
-/** The word for a calendar date, or null if before the course / not yet written. */
-export function wordForDate(date: string): DayWord | null {
+/** The word for a calendar date, or null if outside the course / not yet written. */
+export async function wordForDate(date: string): Promise<DayWord | null> {
   const i = diffDays(date, START_DATE);
   if (i < 0 || i >= COURSE_DAYS) return null;
-  const w = readWords()[i];
+  const w = (await getWords())[i];
   return w ? { ...w, date, day: i + 1 } : null;
 }
 
 /** All days from the start up to today (never future), newest first. */
-export function publishedDays(): DaySummary[] {
-  const today = todayIST();
-  const words = readWords();
+export async function publishedDays(): Promise<DaySummary[]> {
+  const words = await getWords();
+  const last = Math.min(diffDays(todayIST(), START_DATE), words.length - 1, COURSE_DAYS - 1);
   const out: DaySummary[] = [];
-  const last = Math.min(diffDays(today, START_DATE), words.length - 1, COURSE_DAYS - 1);
   for (let i = last; i >= 0; i--) out.push({ date: dateForIndex(i), day: i + 1, word: words[i].word, meaning: words[i].meaning });
   return out;
 }
 
-/** Records today's word as published (called by the daily scheduled job and on page view). */
-export function publishToday() {
+/** Records today's word as published (called by the daily schedule and on page view). */
+export async function publishToday() {
   const today = todayIST();
-  const w = wordForDate(today);
+  const w = await wordForDate(today);
   if (!w) return null;
-  const db = readDB();
-  if (!db.published[today]) {
-    db.published[today] = w.word;
-    writeDB(db);
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO published (day, word) VALUES (${today}, ${w.word}) ON CONFLICT (day) DO NOTHING`;
+  } else {
+    const db = readFileDB();
+    if (!db.published[today]) {
+      db.published[today] = w.word;
+      writeFileDB(db);
+    }
   }
   return w;
 }
 
+/* ---------------- classes & students ---------------- */
+
 export function newId(len = 6) {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let s = "";
-  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < len; i++) s += chars[randomInt(chars.length)];
   return s;
+}
+
+export async function listClasses(): Promise<(ClassRoom & { students: number })[]> {
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT c.code, c.name, c.created, count(s.id)::int AS students FROM classes c LEFT JOIN students s ON s.class_code = c.code GROUP BY c.code ORDER BY c.created`) as (ClassRoom & { students: number })[];
+    return rows;
+  }
+  const db = readFileDB();
+  return db.classes.map((c) => ({ ...c, students: db.students.filter((s) => s.classCode === c.code).length }));
+}
+
+export async function createClass(name: string): Promise<ClassRoom> {
+  const c = { code: newId(5), name: name.slice(0, 40) || "My class", created: new Date().toISOString() };
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO classes (code, name) VALUES (${c.code}, ${c.name})`;
+  } else {
+    const db = readFileDB();
+    db.classes.push(c);
+    writeFileDB(db);
+  }
+  return c;
+}
+
+/** Joins a class by name; the same name in the same class gets the same record back (e.g. a new phone). */
+export async function joinClass(name: string, code: string): Promise<Student | null> {
+  if (sql) {
+    await setup();
+    const cls = await sql`SELECT 1 FROM classes WHERE code = ${code}`;
+    if (!cls.length) return null;
+    const found = (await sql`SELECT id, name, class_code AS "classCode", joined FROM students WHERE class_code = ${code} AND lower(name) = lower(${name})`) as Student[];
+    if (found.length) return found[0];
+    const s = { id: newId(22), name, classCode: code, joined: new Date().toISOString() };
+    await sql`INSERT INTO students (id, name, class_code) VALUES (${s.id}, ${s.name}, ${s.classCode})`;
+    return s;
+  }
+  const db = readFileDB();
+  if (!db.classes.some((c) => c.code === code)) return null;
+  let s = db.students.find((x) => x.classCode === code && x.name.toLowerCase() === name.toLowerCase());
+  if (!s) {
+    s = { id: newId(22), name, classCode: code, joined: new Date().toISOString() };
+    db.students.push(s);
+    writeFileDB(db);
+  }
+  return s;
+}
+
+export async function saveProgress(studentId: string, date: string, learned: boolean, quiz?: number): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const ok = await sql`SELECT 1 FROM students WHERE id = ${studentId}`;
+    if (!ok.length) return false;
+    await sql`INSERT INTO progress (student_id, day, learned, quiz) VALUES (${studentId}, ${date}, ${learned}, ${quiz ?? null})
+      ON CONFLICT (student_id, day) DO UPDATE SET learned = progress.learned OR EXCLUDED.learned,
+        quiz = GREATEST(progress.quiz, EXCLUDED.quiz), at = now()`;
+    return true;
+  }
+  const db = readFileDB();
+  if (!db.students.some((s) => s.id === studentId)) return false;
+  const mine = (db.progress[studentId] ||= {});
+  const prev = mine[date] || { at: "" };
+  mine[date] = { learned: prev.learned || learned, quiz: quiz !== undefined ? Math.max(quiz, prev.quiz ?? 0) : prev.quiz, at: new Date().toISOString() };
+  writeFileDB(db);
+  return true;
+}
+
+export async function classDashboard(code: string, dayCount: number) {
+  const days = (await publishedDays()).slice(0, dayCount);
+  if (sql) {
+    await setup();
+    const cls = (await sql`SELECT code, name, created FROM classes WHERE code = ${code}`) as ClassRoom[];
+    if (!cls.length) return null;
+    const studs = (await sql`SELECT id, name FROM students WHERE class_code = ${code} ORDER BY lower(name)`) as { id: string; name: string }[];
+    const rows = (await sql`SELECT p.student_id, to_char(p.day, 'YYYY-MM-DD') AS day, p.learned, p.quiz, p.at FROM progress p JOIN students s ON s.id = p.student_id WHERE s.class_code = ${code} AND p.day >= ${days.at(-1)?.date ?? todayIST()}`) as { student_id: string; day: string; learned: boolean; quiz: number | null; at: string }[];
+    const students = studs.map((s) => ({
+      ...s,
+      progress: Object.fromEntries(rows.filter((r) => r.student_id === s.id).map((r) => [r.day, { learned: r.learned, quiz: r.quiz ?? undefined, at: String(r.at) } as ProgressEntry])),
+    }));
+    return { class: cls[0], days, students };
+  }
+  const db = readFileDB();
+  const cls = db.classes.find((c) => c.code === code);
+  if (!cls) return null;
+  const students = db.students.filter((s) => s.classCode === code).map((s) => ({ id: s.id, name: s.name, progress: db.progress[s.id] || {} }));
+  return { class: cls, days, students };
 }

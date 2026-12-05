@@ -5,6 +5,6 @@ import { publishToday } from "@/lib/store";
 // The site already shows the right word by date; this locks today's word in the published log.
 export const dynamic = "force-dynamic";
 export async function GET() {
-  const w = publishToday();
+  const w = await publishToday();
   return NextResponse.json(w ? { published: w.date, word: w.word, day: w.day } : { published: null, note: "No word for today yet" });
 }

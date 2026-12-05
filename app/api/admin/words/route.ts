@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { diffDays, todayIST } from "@/lib/dates";
 import type { Word } from "@/lib/types";
-import { ADMIN_PIN, COURSE_DAYS, START_DATE, dateForIndex, readWords, writeWords } from "@/lib/store";
+import { ADMIN_PIN, COURSE_DAYS, START_DATE, dateForIndex, getWords, saveWords } from "@/lib/store";
 
 const authed = (req: Request) => req.headers.get("x-pin") === ADMIN_PIN;
 const lockedUpTo = () => diffDays(todayIST(), START_DATE); // indexes <= this are published and read-only
 
 export async function GET(req: Request) {
   if (!authed(req)) return NextResponse.json({ error: "Wrong PIN" }, { status: 401 });
-  const words = readWords().map((w, i) => ({ ...w, index: i, date: dateForIndex(i), locked: i <= lockedUpTo() }));
+  const words = (await getWords()).map((w, i) => ({ ...w, index: i, date: dateForIndex(i), locked: i <= lockedUpTo() }));
   return NextResponse.json({ words, startDate: START_DATE, courseDays: COURSE_DAYS });
 }
 
@@ -38,11 +38,11 @@ export async function POST(req: Request) {
   if (!authed(req)) return NextResponse.json({ error: "Wrong PIN" }, { status: 401 });
   const w = clean(await req.json());
   if (typeof w === "string") return NextResponse.json({ error: w }, { status: 400 });
-  const words = readWords();
+  const words = [...(await getWords())];
   if (words.length >= COURSE_DAYS) return NextResponse.json({ error: "All 366 days are full" }, { status: 400 });
   if (words.some((x) => x.word === w.word)) return NextResponse.json({ error: "This word is already in the course" }, { status: 400 });
   words.push(w);
-  writeWords(words);
+  await saveWords(words);
   return NextResponse.json({ ok: true, date: dateForIndex(words.length - 1) });
 }
 
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
 export async function PUT(req: Request) {
   if (!authed(req)) return NextResponse.json({ error: "Wrong PIN" }, { status: 401 });
   const body = await req.json();
-  const words = readWords();
+  const words = [...(await getWords())];
   const i = Number(body.index);
   if (!(i in words)) return NextResponse.json({ error: "Not found" }, { status: 404 });
   if (i <= lockedUpTo()) return NextResponse.json({ error: "Published days cannot be changed" }, { status: 400 });
@@ -65,6 +65,6 @@ export async function PUT(req: Request) {
     if (typeof w === "string") return NextResponse.json({ error: w }, { status: 400 });
     words[i] = w;
   }
-  writeWords(words);
+  await saveWords(words);
   return NextResponse.json({ ok: true });
 }
