@@ -10,7 +10,7 @@ import { getActivities, wordForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-/** Home page: three tiles — today's word, language activities, and the educational magazine (coming soon). */
+/** Home page: three tiles — today's word, children activities, and the educational magazine (coming soon). */
 export default async function Home() {
   const today = todayIST();
   const [w, activities] = await Promise.all([wordForDate(today), getActivities()]);
@@ -52,8 +52,8 @@ export default async function Home() {
           <div className="ht-head">
             <span className="ht-ico" aria-hidden>🎨</span>
             <div>
-              <h2>Language Activities</h2>
-              <div className="ht-te">భాషా కార్యకలాపాలు</div>
+              <h2>Children Activities</h2>
+              <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
             </div>
           </div>
           <p className="ht-desc">Activities from our Instagram and YouTube for learning English in class and at home. Each card links to the original post.</p>

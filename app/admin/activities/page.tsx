@@ -34,7 +34,7 @@ export default function ActivitiesAdmin() {
   }
 
   return (
-    <PageFrame title="🎨 Manage language activities">
+    <PageFrame title="🎨 Manage children activities">
       {!ok ? (
         <form className="panel" onSubmit={(e) => { e.preventDefault(); setOk(true); }}>
           <h2>Enter PIN</h2>

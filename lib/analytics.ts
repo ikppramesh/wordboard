@@ -9,7 +9,7 @@ export type DayCount = { day: string; n: number };
 export const PAGE_LABELS: Record<string, string> = {
   "/": "Home",
   "/day": "Word of the Day board",
-  "/activities": "Language Activities",
+  "/activities": "Children Activities",
   "/newsletter": "Educational Magazine / పత్రిక",
   "/ai-knowledge": "AI Knowledge Center",
   "/worksheet": "Weekly worksheet",

@@ -473,7 +473,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .contact.compact .apk { padding: 3px 10px 3px 4px; }
 @media (max-width: 860px) { .sh-contact { display: block; } .sh-contact .mail .ct { display: none; } .sh-contact .mail { padding: 4px; } }
 
-/* ---------- classroom activities (chalkboard cards) ---------- */
+/* ---------- children activities (chalkboard cards) ---------- */
 .act-main { max-width: 1040px; margin: 0 auto; padding-top: 20px; }
 .act-title { font-family: "Fredoka", sans-serif; text-align: center; font-size: clamp(1.4rem, 3.5vw, 2rem); margin: 8px 0 4px; line-height: 1.2; }
 .act-title .a { color: #d63aa5; } .act-title .b { color: #15473c; }
@@ -596,7 +596,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .tool-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- responsive: newsletter, language activities, admin ---------- */
+/* ---------- responsive: newsletter, children activities, admin ---------- */
 img, iframe, video { max-width: 100%; }
 .news-main, .act-main, .ai-main, .home-main, .home-tile, .flyer, .act-card, .story, .panel, .tool-card { min-width: 0; }
 .story p, .story h2, .story h3, .story-link, .act-card h2, .act-card p, .act-link, .masthead, .mast-sub, .ai-intro, .ht-desc, .tool-card p { overflow-wrap: anywhere; }

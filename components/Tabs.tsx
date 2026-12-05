@@ -10,7 +10,7 @@ export default function Tabs({ active }: { active: "words" | "news" | "activitie
       </Link>
       <Link href="/activities" className={`tab-activities ${active === "activities" ? "on" : ""}`} aria-current={active === "activities" ? "page" : undefined}>
         <span className="ti">🎨</span>
-        <span><b>Language Activities</b><span className="te">భాషా కార్యకలాపాలు</span></span>
+        <span><b>Children Activities</b><span className="te">పిల్లల కార్యకలాపాలు</span></span>
       </Link>
       <Link href="/newsletter" className={`tab-news ${active === "news" ? "on" : ""}`} aria-current={active === "news" ? "page" : undefined}>
         <span className="ti">📰</span>

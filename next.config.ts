@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The activities page is /activities; the new name also works, and so does the old one.
+  async redirects() {
+    return [
+      { source: "/children-activities", destination: "/activities", permanent: true },
+      { source: "/language-activities", destination: "/activities", permanent: true },
+      { source: "/classroom-activities", destination: "/activities", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

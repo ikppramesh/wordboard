@@ -275,7 +275,7 @@ export async function saveNews(items: NewsItem[]) {
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
 
-/* ---------------- classroom activities ---------------- */
+/* ---------------- children activities ---------------- */
 
 const ACTIVITIES_FILE = path.join(DATA, "activities.json");
 const seedActivities = (): Activity[] => JSON.parse(fs.readFileSync(ACTIVITIES_FILE, "utf8"));

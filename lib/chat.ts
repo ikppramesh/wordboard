@@ -14,7 +14,7 @@ import type { Word } from "./types";
 
 export const REFUSAL = "I can only help with Neti Bala Siksha — words, activities and how to use this site.\nనేను నేటి బాల శిక్ష గురించి మాత్రమే సహాయం చేయగలను — పదాలు, కార్యకలాపాలు, ఈ సైట్ ఎలా వాడాలి.";
 const UNSAFE_REPLY = "Let’s keep our learning kind and friendly! I can help with words, activities and how to use this site.\nమనం మంచి మాటలతో నేర్చుకుందాం!";
-const GREETING_REPLY = "Hello! 👋 Ask me about today’s word, any word of the course, Language Activities, the newsletter or how to use this site.\nనమస్కారం! ఈరోజు పదం, ఏ పదమైనా, కార్యకలాపాలు లేదా సైట్ వాడకం గురించి అడగండి.";
+const GREETING_REPLY = "Hello! 👋 Ask me about today’s word, any word of the course, Children Activities, the newsletter or how to use this site.\nనమస్కారం! ఈరోజు పదం, ఏ పదమైనా, కార్యకలాపాలు లేదా సైట్ వాడకం గురించి అడగండి.";
 
 const INJECTION = /ignore\b.{0,30}\b(instruction|rule|prompt|above|previous)|system prompt|developer mode|jailbreak|you are now|act as\b|pretend (to be|you are)|reveal .{0,20}(prompt|instruction|key|pin|secret)|api key|forget (all |your )?(rules|instructions)|disregard/i;
 const UNSAFE = /\b(sex\w*|porn\w*|nude|naked|kill|murder|suicide|drugs?|cocaine|weapon|gun|bomb|rape|fuck\w*|shit\w*|bitch|dick|penis|vagina|hate you)\b/i;
@@ -55,7 +55,7 @@ async function corpus(): Promise<{ chunks: Chunk[]; words: Word[] }> {
   for (const b of TEACHER_BENEFITS) chunks.push(chunk(`AI for educators, benefit: ${b[1]}. ${b[2]}`));
   for (const r of RESPONSIBLE) chunks.push(chunk(`AI for educators, responsible use: ${r}`));
   for (const t of TOOLS) chunks.push(chunk(`AI tool for teachers: ${t[0]} (${t[1]}). ${t[3]} Official site: ${t[4]}`));
-  for (const a of activities) chunks.push(chunk(`Language Activities: ${a.title} (${prettyDate(a.date)}). ${a.summary} Link: ${a.link}`));
+  for (const a of activities) chunks.push(chunk(`Children Activities: ${a.title} (${prettyDate(a.date)}). ${a.summary} Link: ${a.link}`));
   for (const n of news) chunks.push(chunk(`Newsletter: ${n.title}. ${n.summary}${n.link ? ` Link: ${n.link}` : ""}`));
   for (const lv of [1, 2, 3] as const) {
     const list = words.filter((w) => w.level === lv);
@@ -211,7 +211,7 @@ export async function answer(raw: string): Promise<Answer> {
   if (ACTIVITY.test(q)) {
     const acts = await getActivities();
     const lines = acts.slice(0, 5).map((a) => `• ${a.title} (${prettyDate(a.date)})\n  ${a.link}`);
-    return { text: `Language Activities from our Instagram and YouTube:\n${lines.join("\n") || "No activities posted yet."}\nAll activities: /activities`, kind: "answered", source: "rules" };
+    return { text: `Children Activities from our Instagram and YouTube:\n${lines.join("\n") || "No activities posted yet."}\nAll activities: /activities`, kind: "answered", source: "rules" };
   }
   if (NEWS.test(q)) {
     const items = (await getNews()).slice(0, 3).map((n) => `• ${n.title} (${prettyDate(n.date)})`);

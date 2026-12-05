@@ -6,7 +6,7 @@ import { platformOf, youtubeId, type Activity } from "@/lib/activities";
 import { getActivities } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Language Activities · భాషా కార్యకలాపాలు" };
+export const metadata = { title: "Children Activities · పిల్లల కార్యకలాపాలు" };
 
 export default async function Activities() {
   const items = await getActivities();
@@ -15,7 +15,7 @@ export default async function Activities() {
     <main className="main act-main">
       <SiteHeader />
       <Tabs active="activities" />
-      <h1 className="act-title"><span className="a">Language</span> <span className="b">Activities</span> <span className="te">భాషా కార్యకలాపాలు</span></h1>
+      <h1 className="act-title"><span className="a">Children</span> <span className="b">Activities</span> <span className="te">పిల్లల కార్యకలాపాలు</span></h1>
       <p className="muted small act-intro">Activities from our Instagram and YouTube, for learning English at home and in class. Tap a card to open it.</p>
 
       {items.length ? (

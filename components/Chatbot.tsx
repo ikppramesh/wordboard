@@ -5,9 +5,9 @@ type Msg = { role: "bot" | "user"; text: string; refused?: boolean };
 
 const HELLO: Msg = {
   role: "bot",
-  text: "Hi! I’m the Neti Bala Siksha helper. I can tell you about today’s word, any word of the course, Language Activities, the newsletter and how to use this site.\n\nనమస్కారం! ఈ సైట్ గురించి మాత్రమే సహాయం చేస్తాను.",
+  text: "Hi! I’m the Neti Bala Siksha helper. I can tell you about today’s word, any word of the course, Children Activities, the newsletter and how to use this site.\n\nనమస్కారం! ఈ సైట్ గురించి మాత్రమే సహాయం చేస్తాను.",
 };
-const SUGGESTIONS = ["Today’s word", "What are Level 1 words?", "Show Language Activities", "How do I use the quiz?", "What is the AI Knowledge Center?"];
+const SUGGESTIONS = ["Today’s word", "What are Level 1 words?", "Show Children Activities", "How do I use the quiz?", "What is the AI Knowledge Center?"];
 
 /** Floating helper on the home page only. Talks to /api/chat; no keys or personal details are sent. */
 export default function Chatbot() {
