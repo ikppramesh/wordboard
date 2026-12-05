@@ -407,3 +407,50 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .columns { column-count: 2; column-gap: 32px; column-rule: 1px solid #e4dccb; }
 @media (max-width: 700px) { .columns { column-count: 1; } .mast-top { justify-content: center; } }
 .paper-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 16px; font-family: "Nunito", sans-serif; font-size: .9rem; }
+
+/* ---------- compact shared header ---------- */
+.site-header { display: flex; align-items: center; gap: 16px; max-width: 980px; margin-bottom: 12px; padding: 8px 16px 8px 8px; border-radius: 18px;
+  background: radial-gradient(ellipse 40% 90% at 20% 50%, rgba(255,120,170,.22), transparent 70%), radial-gradient(ellipse 40% 90% at 70% 50%, rgba(255,160,80,.2), transparent 70%), #fffaf4;
+  border: 1px solid #f3d6c6; box-shadow: 0 10px 24px -20px rgba(150,60,40,.5); }
+.news-main .site-header, .news-main .tabs { max-width: none; }
+.sh-logo img { display: block; width: 118px; height: auto; }
+.sh-text { flex: 1; min-width: 0; }
+.sh-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; line-height: 1.15; }
+.sh-name .te { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; color: #d81f26; }
+.sh-name .sep { color: #c9b2a6; font-size: 1.4rem; }
+.sh-name .en { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.55rem); color: #13235b; }
+.sh-sub { font-size: .88rem; color: #6b4a3e; margin-top: 2px; }
+.sh-sub .te { color: #a0412a; font-weight: 600; }
+.sh-sub b { color: #13235b; }
+.page-title { font-family: "Fredoka", sans-serif; font-size: 1.5rem; margin: 4px 0 12px; }
+
+/* ---------- highlighted section tabs ---------- */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: transparent; border: 0; padding: 0; margin-bottom: 14px; }
+.tabs a { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none; background: #fff; border: 2px solid var(--line); color: var(--ink); transition: transform .12s, box-shadow .12s; text-align: left; }
+.tabs a:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -12px rgba(0,0,0,.35); }
+.tabs a .ti { font-size: 1.7rem; line-height: 1; }
+.tabs a b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.15rem; line-height: 1.1; }
+.tabs a .te { display: block; font-size: .85rem; color: var(--muted); margin: 0; }
+.tabs a.tab-words.on { background: linear-gradient(135deg, #13235b, #2f4bb8); border-color: #13235b; color: #fff; box-shadow: 0 12px 24px -14px rgba(19,35,91,.8); }
+.tabs a.tab-news.on { background: linear-gradient(135deg, #a0412a, #e2762b); border-color: #a0412a; color: #fff; box-shadow: 0 12px 24px -14px rgba(160,65,42,.8); }
+.tabs a.on .te { color: #ffe27a; }
+.tabs a.on::after { content: "●"; font-size: .6rem; color: #ffe94d; margin-left: 2px; }
+
+@media (max-width: 860px) {
+  .desk-header { display: none; }
+  .site-header { padding: 6px 10px 6px 6px; gap: 10px; }
+  .sh-logo img { width: 72px; }
+  .sh-sub i, .sh-contact { display: none; }
+  .sh-sub { font-size: .75rem; }
+  .tabs { gap: 8px; }
+  .tabs a { padding: 9px 8px; gap: 8px; border-radius: 14px; }
+  .tabs a .ti { font-size: 1.3rem; }
+  .tabs a b { font-size: .95rem; }
+  .tabs a .te { font-size: .72rem; }
+}
+.tabs a.on::after { content: none; }
+@media (max-width: 860px) {
+  .sh-name .sep { display: none; }
+  .sh-name .te { font-size: 1.3rem; }
+  .sh-name .en { font-size: .95rem; }
+}

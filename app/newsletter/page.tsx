@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
+import SiteHeader from "@/components/SiteHeader";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { getNews } from "@/lib/store";
@@ -23,6 +24,7 @@ export default async function Newsletter({ searchParams }: { searchParams: Promi
 
   return (
     <main className="main news-main">
+      <SiteHeader />
       <Tabs active="news" />
       <article className="paper">
         <header className="masthead">

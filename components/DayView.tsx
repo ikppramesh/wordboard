@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE, MOTTO, PILLARS, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import Sidebar from "./Sidebar";
@@ -11,6 +11,7 @@ import Board, { SECTION_COUNT } from "./Board";
 import Quiz from "./Quiz";
 import Contact from "./Contact";
 import Tabs from "./Tabs";
+import SiteHeader from "./SiteHeader";
 import { downloadCard } from "./shareCard";
 
 type Mode = "student" | "teacher";
@@ -93,32 +94,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
             <div className="mb-tag"><span className="te">{SITE_SUBTITLE}</span> · by <b>{AUTHOR}</b></div>
           </div>
         )}
-        {!display && (
-          <header className="hero banner-hero">
-            <div className="hero-blob a" />
-            <img className="hero-logo" src="/logo.webp" alt="నేటి బాల శిక్ష — teacher and students with a computer" width="900" height="705" />
-            <div className="hero-top">
-              <button className="btn menu-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰ Days</button>
-            </div>
-            <h1 className="site-title">
-              <span className="te">{SITE_NAME_TE}</span>
-              <span className="sep">|</span>
-              <span className="en">{SITE_NAME_EN}</span>
-            </h1>
-            <div className="subtitle te">{SITE_SUBTITLE}</div>
-            <div className="ai-title sub">
-              Artificial <span className="red">Intelligence (AI)</span> for Better Life
-            </div>
-            <div className="slogan">{SLOGAN}</div>
-            <div className="author">
-              <span className="av">MV</span>
-              <span><small>Author</small><b>{AUTHOR}</b></span>
-            </div>{" "}
-            <span className="motto">{MOTTO.join(" ")}</span>
-            <Contact />
-            <div className="pillars scroll-x">{PILLARS.map(([e, t]) => <span key={t}>{e} {t}</span>)}</div>
-          </header>
-        )}
+        {!display && <SiteHeader className="desk-header" />}
 
         {!display && <Tabs active="words" />}
         <div className="daystrip">
