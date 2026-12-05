@@ -40,9 +40,10 @@ function ActivityCard({ item }: { item: Activity }) {
   return (
     <article className={`act-card ${p.key}`}>
       {yt && (
-        <a href={item.link} target="_blank" rel="noreferrer" className="act-thumb" aria-label={`Open ${item.title}`}>
-          <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
-        </a>
+        <div className="embed">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={item.title} loading="lazy" allowFullScreen
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
+        </div>
       )}
       <div className="act-meta">
         <span className={`act-badge ${p.key}`}>{p.icon} {p.name}</span>
