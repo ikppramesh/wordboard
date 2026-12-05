@@ -43,6 +43,8 @@ export default function AnalyticsAdmin() {
     ["📄", t.views, "Page views"],
     ["📘", t.wordViews, "Word-of-the-day views"],
     ["📝", t.quizzes, "Quiz attempts"],
+    ["💬", stats.chats.answered + stats.chats.refused, "Helper questions"],
+    ["🚫", stats.chats.refused, "Helper: off-topic / refused"],
   ];
 
   return (

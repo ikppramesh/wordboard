@@ -44,6 +44,7 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS published (day DATE PRIMARY KEY, word TEXT NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS pageviews (day DATE NOT NULL, page TEXT NOT NULL, device TEXT NOT NULL, ref TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, page, device, ref))`;
     await sql`CREATE TABLE IF NOT EXISTS visitors (day DATE NOT NULL, vhash TEXT NOT NULL, PRIMARY KEY (day, vhash))`;
+    await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
   })().catch((e) => {
@@ -299,7 +300,7 @@ export async function saveActivities(items: Activity[]) {
 /* ---------------- analytics (page views and unique visitors per day) ---------------- */
 
 const ANALYTICS_FILE = path.join(DATA, "analytics.json");
-type AnalyticsFile = { views: Record<string, number>; visitors: Record<string, string[]> };
+type AnalyticsFile = { views: Record<string, number>; visitors: Record<string, string[]>; chats?: Record<string, number> };
 const readAnalytics = (): AnalyticsFile => (fs.existsSync(ANALYTICS_FILE) ? JSON.parse(fs.readFileSync(ANALYTICS_FILE, "utf8")) : { views: {}, visitors: {} });
 
 /** Counts one page view, and the visitor for that day (vhash = hashed random id, never the raw id). */
@@ -377,6 +378,30 @@ export async function getAnalyticsStats(): Promise<Stats> {
     uniqueVisitors(since30),
     quizAttempts(),
   ]);
-  return summarize(rows, daily, { visitors, today: todayN, week, month }, quizzes, today);
+  return summarize(rows, daily, { visitors, today: todayN, week, month }, quizzes, today, await chatTotals());
+}
+
+/** Counts one helper question: "answered" or "refused". Only the count is kept. */
+export async function recordChat(day: string, kind: "answered" | "refused") {
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO chats (day, kind, n) VALUES (${day}::date, ${kind}, 1) ON CONFLICT (day, kind) DO UPDATE SET n = chats.n + 1`;
+    return;
+  }
+  const a = readAnalytics();
+  const key = `${day}|${kind}`;
+  a.chats = { ...(a.chats ?? {}), [key]: (a.chats?.[key] ?? 0) + 1 };
+  fs.writeFileSync(ANALYTICS_FILE, JSON.stringify(a));
+}
+
+async function chatTotals(): Promise<{ answered: number; refused: number }> {
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT kind, sum(n)::int AS n FROM chats GROUP BY kind`) as { kind: string; n: number }[];
+    return { answered: rows.find((r) => r.kind === "answered")?.n ?? 0, refused: rows.find((r) => r.kind === "refused")?.n ?? 0 };
+  }
+  const totals = { answered: 0, refused: 0 };
+  for (const [k, n] of Object.entries(readAnalytics().chats ?? {})) totals[k.endsWith("|answered") ? "answered" : "refused"] += n;
+  return totals;
 }
 

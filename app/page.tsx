@@ -2,6 +2,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
+import Chatbot from "@/components/Chatbot";
 import { platformOf } from "@/lib/activities";
 import { todayIST } from "@/lib/dates";
 import { LEVELS } from "@/lib/levels";
@@ -93,6 +94,7 @@ export default async function Home() {
         <span>Questions or ideas? Write to us:</span>
         <Contact compact />
       </footer>
+      <Chatbot />
     </main>
   );
 }

@@ -53,6 +53,7 @@ export type Stats = {
   pages: { page: string; label: string; views: number }[];
   devices: { device: string; label: string; views: number }[];
   referrers: { ref: string; views: number }[];
+  chats: { answered: number; refused: number };
 };
 
 /** Turns raw rows into the dashboard numbers. `today` is the India date (YYYY-MM-DD). */
@@ -62,6 +63,7 @@ export function summarize(
   uniques: { visitors: number; today: number; week: number; month: number },
   quizzes: number,
   today: string,
+  chats: { answered: number; refused: number },
 ): Stats {
   const views = rows.reduce((s, r) => s + r.n, 0);
   const byDay = new Map<string, number>();
@@ -94,5 +96,6 @@ export function summarize(
     pages,
     devices,
     referrers,
+    chats,
   };
 }

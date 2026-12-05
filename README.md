@@ -55,3 +55,15 @@ Each page works out "today" in India time, so the new word appears at midnight b
 2. In the project: **Storage → Create Database → Neon (Postgres) → Free plan → Connect**. This adds `DATABASE_URL` automatically.
 3. **Settings → Environment Variables**: add `ADMIN_PIN` (your own secret PIN) and, if needed, `START_DATE`.
 4. **Deployments → Redeploy**. Open the site once; the database tables and 366 words are created automatically.
+
+## Website helper (chat on the home page)
+
+A small chat button on the home page answers questions about this website only: words, activities, the newsletter, the AI Knowledge Center and how to use the site. Everything else gets a polite refusal.
+
+- Works without any key, from the site's own data.
+- To let an AI model phrase the answers (it still only uses the site's data), set one of these on Vercel:
+  - `ANTHROPIC_API_KEY` (preferred, uses `claude-haiku-5-5`)
+  - or `OPENAI_API_KEY` (uses `gpt-4o-mini`)
+  - or `GEMINI_API_KEY` (uses `gemini-2.0-flash`)
+- Optional: `CHAT_MODEL` to choose another model for the chosen provider.
+- Questions and answers are not stored. Only daily counts (answered / refused) appear on the analytics dashboard.
