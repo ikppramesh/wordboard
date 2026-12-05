@@ -6,6 +6,7 @@ export default function PageFrame({ title, children }: { title: string; children
   return (
     <main className="main" style={{ maxWidth: 1100, margin: "0 auto" }}>
       <header className="hero banner-hero no-print" style={{ maxWidth: "none" }}>
+        <img className="hero-logo" src="/logo.webp" alt="" width="900" height="705" />
         <div className="hero-top">
           <Link href="/" className="btn">◀ Today’s word</Link>
         </div>

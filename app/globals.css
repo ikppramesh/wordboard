@@ -360,3 +360,20 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .mobile-contact { display: flex; justify-content: center; margin: 14px 0 4px; }
   .mb-tag .te { color: #a0412a; }
 }
+
+/* ---------- brand artwork ---------- */
+.hero-logo { position: absolute !important; right: clamp(8px, 2vw, 24px); top: 50%; transform: translateY(-50%); width: clamp(220px, 30vw, 360px); height: auto; filter: drop-shadow(0 10px 18px rgba(120,60,40,.18)); pointer-events: none; }
+.banner-hero { padding-right: clamp(18px, 32vw, 400px); min-height: 280px; }
+.side-logo { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 8px; }
+@media (max-width: 1100px) { .hero-logo { width: 220px; opacity: .95; } .banner-hero { padding-right: 240px; } }
+@media (max-width: 860px) { .hero-logo { display: none; } .banner-hero { padding-right: 16px; min-height: 0; } }
+@media (min-width: 861px) { .side .side-logo { max-width: 180px; } }
+
+.banner-hero .site-title .te { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.banner-hero .site-title .sep, .banner-hero .site-title .en { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
+@media (max-width: 1250px) { .banner-hero .site-title .sep { display: none; } .banner-hero .site-title .en { flex-basis: 100%; } }
+.side { overflow-y: auto; }
+.day-list { min-height: 260px; flex: 1 0 auto; overflow: visible; }
+.side-foot { gap: 2px; font-size: .82rem; }
+.side-foot a { padding: 4px 8px; }
+@media (min-height: 820px) { .side { overflow-y: hidden; } .day-list { flex: 1 1 auto; overflow-y: auto; min-height: 0; } }

@@ -95,7 +95,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
         {!display && (
           <header className="hero banner-hero">
             <div className="hero-blob a" />
-            <div className="robot" aria-hidden>🤖</div>
+            <img className="hero-logo" src="/logo.webp" alt="నేటి బాల శిక్ష — teacher and students with a computer" width="900" height="705" />
             <div className="hero-top">
               <button className="btn menu-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰ Days</button>
             </div>
