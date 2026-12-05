@@ -149,6 +149,9 @@ export default function MagazineManager() {
           <label className="check">
             <input type="checkbox" checked={!!form.hidden} onChange={(e) => setForm({ ...form, hidden: e.target.checked })} /> Hidden (not shown in the magazine)
           </label>
+          <label className="check">
+            <input type="checkbox" checked={!!form.pinned} onChange={(e) => setForm({ ...form, pinned: e.target.checked })} /> Lead story of this issue (★ one per month)
+          </label>
           <label style={{ gridColumn: "1 / -1" }}>Description
             <textarea rows={3} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} maxLength={2000} />
           </label>
@@ -171,7 +174,7 @@ export default function MagazineManager() {
             {list.map((it, i) => (
               <div className={`mg-row ${it.hidden ? "is-hidden" : ""}`} key={it.id}>
                 <div className="mg-main">
-                  <b>{it.emoji} {it.title}</b>
+                  <b>{it.pinned ? "★ " : ""}{it.emoji} {it.title}</b>
                   <div className="muted small">{kindOf(it.kind)?.en ?? it.kind} · {it.section || kindOf(it.kind)?.section} · {it.date}{it.hidden ? " · hidden" : ""}</div>
                 </div>
                 <div className="mg-btns">

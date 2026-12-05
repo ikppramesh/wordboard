@@ -11,4 +11,5 @@ export type NewsItem = {
   linkLabel?: string;
   image?: string; // optional picture URL (https://)
   hidden?: boolean; // hidden items are kept in the manager but not shown
+  pinned?: boolean; // the lead story of its issue (only one per issue)
 };

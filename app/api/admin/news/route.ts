@@ -24,6 +24,7 @@ function clean(b: Partial<NewsItem>): NewsItem | string {
     linkLabel: String(b.linkLabel || "").trim().slice(0, 40) || undefined,
     image: String(b.image || "").trim() || undefined,
     hidden: Boolean(b.hidden),
+    pinned: Boolean(b.pinned),
   };
   if (!isValidDate(item.date)) return "Please choose a date";
   if (!item.title) return "Title is required";
@@ -43,6 +44,8 @@ export async function POST(req: Request) {
   const item = clean(await req.json());
   if (typeof item === "string") return NextResponse.json({ error: item }, { status: 400 });
   const items = await getNews();
+  // only one lead story per issue: pinning one un-pins the others in that month
+  if (item.pinned) for (const x of items) if (x.id !== item.id && monthOf(x.date) === monthOf(item.date)) x.pinned = false;
   const i = items.findIndex((x) => x.id === item.id);
   if (i >= 0) items[i] = item; else items.push(item);
   await saveNews(items);

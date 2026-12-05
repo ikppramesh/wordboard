@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mandali } from "next/font/google";
+import { Mandali, Merriweather, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AUTHOR, SITE_NAME, SITE_NAME_EN, TAGLINE } from "@/lib/dates";
 import Tracker from "@/components/Tracker";
@@ -12,12 +12,15 @@ export const metadata: Metadata = {
 };
 // Telugu script font (chalkboard-friendly). Self-hosted, so it also loads in the Android app.
 const telugu = Mandali({ subsets: ["telugu"], weight: "400", variable: "--font-telugu", display: "swap" });
+// Newspaper faces for the magazine: Playfair for headlines, Merriweather for body text.
+const headline = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-serif", display: "swap" });
+const body = Merriweather({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body", display: "swap" });
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13235b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={telugu.variable}>
+    <html lang="en" className={`${telugu.variable} ${headline.variable} ${body.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" />
