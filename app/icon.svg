@@ -2,7 +2,7 @@
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2f78"/><stop offset="1" stop-color="#13235b"/></linearGradient></defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
   <rect x="34" y="34" width="444" height="444" rx="88" fill="none" stroke="#35d0e6" stroke-width="18"/>
-  <path d="M112 150 L170 372 L256 214 L342 372 L400 150" fill="none" stroke="#ffe94d" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="252" y="360" text-anchor="middle" font-family="Noto Sans Telugu, Kohinoor Telugu, Telugu Sangam MN, sans-serif" font-size="300" font-weight="700" fill="#ffe94d">నే</text>
   <path d="M398 62 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z" fill="#63e6ff"/>
   <circle cx="116" cy="420" r="16" fill="#ff5fc8"/>
 </svg>

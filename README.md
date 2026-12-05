@@ -1,4 +1,6 @@
-# WordBoard — Word of the Day
+# నేటి బాల శిక్ష | Neti Bala Siksha
+
+*Word of the Day* — the first feature of Neti Bala Siksha.
 
 **Artificial Intelligence (AI) for Better Life**
 *Smarter Solutions… A Brighter Future… · Innovate… Integrate… Thrive…*

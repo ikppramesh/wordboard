@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
+import Contact from "./Contact";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
-import { AUTHOR, SITE_NAME, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 
 export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
@@ -36,10 +37,11 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
       <aside className={`side ${open ? "open" : ""} ${mini ? "mini" : ""}`} aria-label="Day history">
         <div className="side-head">
           <div className="side-top">
-            <Link href="/" className="brand">{mini ? <>W<span>B</span></> : <>Word<span>Board</span></>}</Link>
+            <Link href="/" className="brand">{mini ? <span className="te">నే</span> : <><span className="te">{SITE_NAME_TE}</span><small className="brand-en">{SITE_NAME_EN}</small></>}</Link>
             <button className="side-toggle desk-only" onClick={onToggleMini} title={mini ? "Expand menu" : "Collapse menu"} aria-label={mini ? "Expand menu" : "Collapse menu"}>{mini ? "»" : "«"}</button>
             <button className="side-toggle mob-only" onClick={onClose} aria-label="Close menu">✕</button>
           </div>
+          <div className="brand-tag te">విద్యా వికాస మాస పత్రిక</div>
           <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
@@ -90,7 +92,8 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           <Link href="/worksheet">🖨️<span className="lbl"> Weekly worksheet</span></Link>
           <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
           <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
-          <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME} · © {AUTHOR}</div>
+          <div className="lbl"><Contact compact /></div>
+          <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>
         </div>
       </aside>
     </>

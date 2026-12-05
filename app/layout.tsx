@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { AUTHOR, SITE_NAME, TAGLINE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME, SITE_NAME_EN, TAGLINE } from "@/lib/dates";
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} · Word of the Day`,
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME_EN}` },
   authors: [{ name: AUTHOR }],
-  appleWebApp: { capable: true, title: "WordBoard", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Bala Siksha", statusBarStyle: "default" },
   description: `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`,
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13235b" };

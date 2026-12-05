@@ -4,7 +4,7 @@ import { AUTHOR, prettyDate } from "@/lib/dates";
 import { publishedDays, wordForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Weekly worksheet · WordBoard" };
+export const metadata = { title: "Weekly worksheet" };
 
 export default async function Worksheet() {
   const week = (await Promise.all((await publishedDays()).slice(0, 7).reverse().map((d) => wordForDate(d.date)))).filter((w) => w !== null);

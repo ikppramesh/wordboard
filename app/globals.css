@@ -321,3 +321,42 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .desk-only { display: none; }
   .mob-only { display: inline-grid; place-items: center; }
 }
+
+/* ---------- site name: నేటి బాల శిక్ష | Neti Bala Siksha ---------- */
+.te { font-family: "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", sans-serif; }
+.site-title { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; line-height: 1.15; }
+.site-title .te { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #d81f26; text-shadow: 0 2px 0 #fff; }
+.site-title .sep { font-size: clamp(1.6rem, 4vw, 2.6rem); color: #9fb6d8; font-weight: 300; }
+.site-title .en { font-family: "Fredoka", sans-serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; color: #13235b; text-shadow: 0 2px 0 #fff; }
+.site-title.small-title .te { font-size: clamp(1.4rem, 3vw, 2rem); }
+.site-title.small-title .sep, .site-title.small-title .en { font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+.ai-title.sub { font-size: clamp(1.05rem, 2.2vw, 1.4rem); margin: 0 0 4px; }
+.brand { display: flex; flex-direction: column; line-height: 1.15; }
+.brand .te { font-size: 1.35rem; color: #d81f26; font-weight: 700; }
+.brand-en { font-family: "Fredoka", sans-serif; font-size: .9rem; color: #13235b; font-weight: 600; }
+.side.mini .brand { align-items: center; }
+.mb-brand { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.mb-brand .te { color: #d81f26; font-size: 1.2rem; }
+.mb-brand small { font-size: .78rem; color: #13235b; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- poster look: watercolour wash + subtitle + contact ---------- */
+.banner-hero { background:
+  radial-gradient(ellipse 45% 60% at 38% 35%, rgba(255,120,170,.28), transparent 70%),
+  radial-gradient(ellipse 40% 55% at 62% 70%, rgba(255,160,80,.28), transparent 70%),
+  linear-gradient(160deg, #fff9f3 0%, #fdeff0 45%, #fff5ea 100%);
+  box-shadow: 0 0 0 2px #f6c9b4, 0 16px 34px -20px rgba(150,60,40,.45); }
+.subtitle { font-size: clamp(1rem, 2.2vw, 1.25rem); color: #a0412a; font-weight: 600; margin: 0 0 6px; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.contact a { text-decoration: none; }
+.contact .mail { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #f0d2c4; border-radius: 99px; padding: 5px 14px 5px 6px; color: #13235b; font-weight: 700; font-size: .92rem; }
+.contact .mail .ci { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#5ac8fa, #1a8cff); font-size: .9rem; }
+.contact .soc { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1rem; }
+.contact .wa { background: #25d366; } .contact .fb { background: #1877f2; } .contact .ig { background: radial-gradient(circle at 30% 110%, #fdf497, #fd5949 45%, #d6249f 60%, #285aeb); }
+.contact.compact { margin-top: 0; }
+.contact.compact .mail { font-size: .78rem; padding: 3px 10px 3px 4px; }
+.contact.compact .mail .ci { width: 22px; height: 22px; font-size: .72rem; }
+.mobile-contact { display: none; }
+@media (max-width: 860px) {
+  .mobile-contact { display: flex; justify-content: center; margin: 14px 0 4px; }
+  .mb-tag .te { color: #a0412a; }
+}

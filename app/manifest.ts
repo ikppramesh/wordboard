@@ -4,8 +4,8 @@ import { AUTHOR } from "@/lib/dates";
 // Lets students install the website on phones & tablets ("Add to Home screen").
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "WordBoard · Word of the Day — AI for Better Life",
-    short_name: "WordBoard",
+    name: "నేటి బాల శిక్ష | Neti Bala Siksha",
+    short_name: "Bala Siksha",
     description: `Learn one new English word every day with Telugu meaning and pronunciation. By ${AUTHOR}.`,
     start_url: "/",
     display: "standalone",

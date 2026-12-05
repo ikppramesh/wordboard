@@ -1,6 +1,17 @@
 // Date helpers shared by server and browser. All "days" are YYYY-MM-DD in India time.
 
-export const SITE_NAME = "WordBoard";
+export const SITE_NAME_TE = "నేటి బాల శిక్ష";
+export const SITE_NAME_EN = "Neti Bala Siksha";
+export const SITE_NAME = `${SITE_NAME_TE} | ${SITE_NAME_EN}`;
+export const SITE_SUBTITLE = "విద్యా వికాస మాస పత్రిక";
+
+/** Contact & social links. Leave a value empty to hide its button. */
+export const CONTACT = {
+  email: "netibalasiksha@gmail.com",
+  whatsapp: "", // phone with country code, digits only, e.g. "919876543210"
+  facebook: "", // full page URL
+  instagram: "", // full profile URL
+};
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
 export const MOTTO = ["Innovate…", "Integrate…", "Thrive…"];

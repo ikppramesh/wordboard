@@ -3,12 +3,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
-import { AUTHOR, MOTTO, PILLARS, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE, MOTTO, PILLARS, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import Sidebar from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
 import Quiz from "./Quiz";
+import Contact from "./Contact";
 import { downloadCard } from "./shareCard";
 
 type Mode = "student" | "teacher";
@@ -86,9 +87,9 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
         {!display && (
           <div className="mobile-bar">
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
-            <span className="mb-brand">Word<span>Board</span></span>
+            <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
             <span className="mb-streak">{ready ? streak(progress) : 0}🔥</span>
-            <div className="mb-tag">🤖 AI for Better Life · by <b>{AUTHOR}</b></div>
+            <div className="mb-tag"><span className="te">{SITE_SUBTITLE}</span> · by <b>{AUTHOR}</b></div>
           </div>
         )}
         {!display && (
@@ -98,16 +99,22 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
             <div className="hero-top">
               <button className="btn menu-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰ Days</button>
             </div>
-            <h1 className="ai-title">
-              Artificial <span className="red">Intelligence (AI)</span>
-              <br />for Better Life
+            <h1 className="site-title">
+              <span className="te">{SITE_NAME_TE}</span>
+              <span className="sep">|</span>
+              <span className="en">{SITE_NAME_EN}</span>
             </h1>
+            <div className="subtitle te">{SITE_SUBTITLE}</div>
+            <div className="ai-title sub">
+              Artificial <span className="red">Intelligence (AI)</span> for Better Life
+            </div>
             <div className="slogan">{SLOGAN}</div>
             <div className="author">
               <span className="av">MV</span>
               <span><small>Author</small><b>{AUTHOR}</b></span>
             </div>{" "}
             <span className="motto">{MOTTO.join(" ")}</span>
+            <Contact />
             <div className="pillars scroll-x">{PILLARS.map(([e, t]) => <span key={t}>{e} {t}</span>)}</div>
           </header>
         )}
@@ -176,6 +183,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
             {newer ? <Link href={`/day/${newer.date}`} aria-label="Next day">▶<small>Next</small></Link> : <span className="off">▶<small>Next</small></span>}
           </nav>
         )}
+        <div className="mobile-contact"><Contact compact /></div>
         <p className="muted small foot-note" style={{ maxWidth: 980 }}>
           A new word appears automatically every day at 12:00 AM (India time). · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
