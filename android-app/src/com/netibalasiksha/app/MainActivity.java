@@ -50,9 +50,12 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#FAF7F0"));
-        setContentView(web);
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#13235B")); // shows behind the status bar
+        root.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
         // Keep the page clear of the status bar and navigation bar (Android 15+ draws edge-to-edge)
-        web.setOnApplyWindowInsetsListener((v, insets) -> {
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
             int top, bottom, left, right;
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
@@ -83,9 +86,14 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if ("https".equals(u.getScheme()) && HOST.equals(u.getHost())) return false; // stay in app
+                if (isTrusted(u)) return false; // stay in app
                 openOutside(u); // Instagram, WhatsApp, YouTube, email, APK… open in their own apps
                 return true;
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                currentUrl = url;
             }
 
             @Override
@@ -104,13 +112,24 @@ public class MainActivity extends Activity {
         });
 
         Uri link = getIntent() != null ? getIntent().getData() : null;
-        web.loadUrl(link != null ? link.toString() : HOME);
+        web.loadUrl(isTrusted(link) ? link.toString() : HOME);
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.getData() != null) web.loadUrl(intent.getData().toString());
+        if (isTrusted(intent.getData())) web.loadUrl(intent.getData().toString());
+    }
+
+    /** Only our own site may load inside the app (and use the speech bridge). */
+    static boolean isTrusted(Uri u) {
+        return u != null && "https".equals(u.getScheme()) && HOST.equalsIgnoreCase(u.getHost());
+    }
+
+    private volatile String currentUrl = HOME;
+
+    private boolean onOurSite() {
+        return isTrusted(Uri.parse(currentUrl == null ? "" : currentUrl));
     }
 
     private void openOutside(Uri u) {
@@ -151,7 +170,7 @@ public class MainActivity extends Activity {
     class Bridge {
         @JavascriptInterface
         public boolean speak(String text, float rate, String lang) {
-            if (!ttsReady || text == null) return false;
+            if (!onOurSite() || !ttsReady || text == null) return false;
             Locale loc = Locale.forLanguageTag(lang == null || lang.isEmpty() ? "en-IN" : lang);
             if (tts.isLanguageAvailable(loc) < 0) loc = new Locale("en", "IN");
             tts.setLanguage(loc);
@@ -161,10 +180,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public boolean canSpeak() { return ttsReady; }
+        public boolean canSpeak() { return onOurSite() && ttsReady; }
 
         @JavascriptInterface
         public void listen() {
+            if (!onOurSite()) return;
             runOnUiThread(() -> {
                 Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
                 i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
