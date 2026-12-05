@@ -6,7 +6,7 @@ import type { DaySummary, DayWord } from "@/lib/types";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, addDays, dayColour, prettyDate } from "@/lib/dates";
 import { useCourse } from "./CourseContext";
 import NextWord from "./NextWord";
-import { streak, useProgress } from "@/lib/progress";
+import { learnedOn, lvKey, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import { JoinClass } from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
@@ -41,10 +41,10 @@ export default function DayView({ words, days, display }: { words: Record<Level,
         </div>
       </div>
     );
-  return <DayBody w={w} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
+  return <DayBody w={w} level={level} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
 }
 
-function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
+function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord; level: Level; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
   const router = useRouter();
   const { progress, ready, markLearned, saveQuiz, setStudent } = useProgress();
   const [joinOpen, setJoinOpen] = useState(false);
@@ -100,8 +100,8 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
   const pos = days.findIndex((d) => d.date === w.date);
   const newer = pos > 0 ? days[pos - 1] : null;
   const older = pos >= 0 && pos < days.length - 1 ? days[pos + 1] : null;
-  const nextMissed = ready ? [...days].reverse().find((d) => d.date !== w.date && d.date !== today && !progress.learned[d.date]) : undefined;
-  const learned = progress.learned[w.date];
+  const nextMissed = ready ? [...days].reverse().find((d) => d.date !== w.date && d.date !== today && !learnedOn(progress, d.date, level)) : undefined;
+  const learned = learnedOn(progress, w.date, level);
   const colour = dayColour(w.day);
 
   return (
@@ -122,7 +122,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
-          {ready && learned && <span className="pill">✓ Learned{progress.quiz[w.date] !== undefined ? ` · quiz ${progress.quiz[w.date]}/5` : ""}</span>}
+          {ready && learned && <span className="pill">✓ Learned{progress.quiz[lvKey(w.date, level)] !== undefined ? ` · quiz ${progress.quiz[lvKey(w.date, level)]}/5` : ""}</span>}
           <span className="spacer" />
           <div className="mode" role="tablist" aria-label="Learning mode">
             <button className={mode === "teacher" ? "on" : ""} onClick={() => setMode("teacher")}>👩‍🏫 Teacher<span className="long">-led</span></button>
@@ -150,7 +150,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
 
         {levelTabs}
         <div onTouchStart={(e) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })} onTouchEnd={onTouchEnd}>
-        <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date)} />
+        <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date, level)} />
         </div>
         <p className="swipe-hint">👆 Swipe the board left / right to change day</p>
 
@@ -158,7 +158,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
           <>
             <div className="actions student-actions">
               <button className="btn primary" onClick={() => setQuiz((q) => !q)}>{quiz ? "Hide quiz" : "📝 Take the quiz"}</button>
-              <button className={`btn ${learned ? "good" : ""}`} onClick={() => markLearned(w.date)}>{learned ? "✓ Learned" : "☑️ I learned this word"}</button>
+              <button className={`btn ${learned ? "good" : ""}`} onClick={() => markLearned(w.date, level)}>{learned ? "✓ Learned" : "☑️ I learned this word"}</button>
               <button className="btn" onClick={() => downloadCard(w)}>🖼️ Download card</button>
               <button className="btn" onClick={() => downloadCard(w, "pdf")}>📄 Download PDF</button>
               <a className="btn" target="_blank" rel="noreferrer"
@@ -167,7 +167,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
               </a>
               {nextMissed && <Link className="btn" href={`/day/${nextMissed.date}`}>🧭 Next missed day: {nextMissed.word}</Link>}
             </div>
-            {quiz && <Quiz w={w} pool={days} onDone={(s) => saveQuiz(w.date, s)} />}
+            {quiz && <Quiz w={w} pool={days} onDone={(s) => saveQuiz(w.date, s, level)} />}
           </>
         )}
 
@@ -181,7 +181,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
             {older ? <Link href={`/day/${older.date}`} aria-label="Previous day">◀<small>Prev</small></Link> : <span className="off">◀<small>Prev</small></span>}
             <button onClick={() => speak(w.word, 0.85)}>🔊<small>Listen</small></button>
             <button onClick={() => { setMode("student"); setQuiz(true); setTimeout(() => document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" }), 50); }}>📝<small>Quiz</small></button>
-            <button className={learned ? "on" : ""} onClick={() => markLearned(w.date)}>{learned ? "✅" : "☑️"}<small>{learned ? "Done" : "Learned"}</small></button>
+            <button className={learned ? "on" : ""} onClick={() => markLearned(w.date, level)}>{learned ? "✅" : "☑️"}<small>{learned ? "Done" : "Learned"}</small></button>
             {newer ? <Link href={`/day/${newer.date}`} aria-label="Next day">▶<small>Next</small></Link> : <span className="off">▶<small>Next</small></span>}
           </nav>
         )}

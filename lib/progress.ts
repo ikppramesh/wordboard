@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { addDays } from "./dates";
+import type { Level } from "./levels";
 
 export type Progress = {
   learned: Record<string, boolean>;
@@ -10,6 +11,15 @@ export type Progress = {
 
 const KEY = "wordboard-progress";
 const EVENT = "wordboard-progress-change";
+
+/** The key of one word's progress. Level 3 keeps the plain date (its progress from before there were three levels). */
+export const lvKey = (date: string, lv: Level = 3) => (lv === 3 ? date : `${date}|${lv}`);
+
+/** Learned at this level; with no level, learned at any level (the day counts). */
+export function learnedOn(p: Progress, date: string, lv?: Level): boolean {
+  if (lv) return !!p.learned[lvKey(date, lv)];
+  return !!(p.learned[lvKey(date, 1)] || p.learned[lvKey(date, 2)] || p.learned[lvKey(date, 3)]);
+}
 
 function load(): Progress {
   try {
@@ -23,6 +33,7 @@ function save(p: Progress) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/** Sends the day to the teacher dashboard (per day: learned if any level was learned). */
 async function sync(p: Progress, date: string, entry: object) {
   if (!p.student) return;
   fetch("/api/progress", {
@@ -48,17 +59,18 @@ export function useProgress() {
     };
   }, []);
 
-  const markLearned = useCallback((date: string) => {
+  const markLearned = useCallback((date: string, lv: Level = 3) => {
     const cur = load();
-    cur.learned[date] = true;
+    cur.learned[lvKey(date, lv)] = true;
     save(cur);
     sync(cur, date, { learned: true });
   }, []);
 
-  const saveQuiz = useCallback((date: string, score: number) => {
+  const saveQuiz = useCallback((date: string, score: number, lv: Level = 3) => {
     const cur = load();
-    cur.quiz[date] = Math.max(score, cur.quiz[date] ?? 0);
-    cur.learned[date] = true;
+    const k = lvKey(date, lv);
+    cur.quiz[k] = Math.max(score, cur.quiz[k] ?? 0);
+    cur.learned[k] = true;
     save(cur);
     sync(cur, date, { learned: true, quiz: score });
   }, []);
@@ -72,12 +84,12 @@ export function useProgress() {
   return { progress: p, ready, markLearned, saveQuiz, setStudent };
 }
 
-/** Consecutive learned days ending today (or yesterday, if today isn't done yet). Never goes before `firstDay`. */
+/** Consecutive days with a word learned, ending today (or yesterday, if today isn't done yet). Never goes before `firstDay`. */
 export function streak(p: Progress, today: string, firstDay = ""): number {
   let d = today;
-  if (!p.learned[d]) d = addDays(d, -1);
+  if (!learnedOn(p, d)) d = addDays(d, -1);
   let n = 0;
-  while (p.learned[d] && (!firstDay || d >= firstDay)) {
+  while (learnedOn(p, d) && (!firstDay || d >= firstDay)) {
     n++;
     d = addDays(d, -1);
   }

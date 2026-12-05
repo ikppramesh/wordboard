@@ -6,34 +6,53 @@ import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate } from "@/lib/dates";
 import { useCourse } from "./CourseContext";
-import { streak, useProgress } from "@/lib/progress";
-import { LEVELS } from "@/lib/levels";
+import { learnedOn, streak, useProgress } from "@/lib/progress";
+import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
 import { useLevelChoice } from "@/lib/levelChoice";
 
+type Filter = "all" | Level;
+
+/** The day history: every day with its three words (one line per level). Search and level chips narrow it down. */
 export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
   const { progress, ready } = useProgress();
   const [q, setQ] = useState("");
-  const [level] = useLevelChoice(); // the days already show this level's words (see AppShell)
+  const [filter, setFilter] = useState<Filter>("all");
+  const [, setLevel] = useLevelChoice(); // tapping a level line opens that day at that level
   const router = useRouter();
   const { today } = useCourse();
+  const s = q.trim().toLowerCase();
+  const levels: Level[] = filter === "all" ? LEVEL_LIST : [filter];
 
-  const filtered = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return days.filter((d) => !s || d.word.toLowerCase().includes(s) || d.meaning.toLowerCase().includes(s));
-  }, [days, q]);
+  // each day with the lines that match the chips and the search (a word at any level can match)
+  const rows = useMemo(
+    () =>
+      days
+        .map((d) => ({
+          d,
+          lines: levels.flatMap((lv) => {
+            const x = d.words[lv];
+            if (!x) return [];
+            if (s && !x.word.toLowerCase().includes(s) && !x.meaning.toLowerCase().includes(s)) return [];
+            return [{ lv, word: x.word }];
+          }),
+        }))
+        .filter((r) => r.lines.length > 0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [days, filter, s],
+  );
 
   const groups = useMemo(() => {
-    const m = new Map<string, DaySummary[]>();
-    for (const d of filtered) {
-      const k = prettyDate(d.date, { month: "long", year: "numeric" });
+    const m = new Map<string, typeof rows>();
+    for (const r of rows) {
+      const k = prettyDate(r.d.date, { month: "long", year: "numeric" });
       if (!m.has(k)) m.set(k, []);
-      m.get(k)!.push(d);
+      m.get(k)!.push(r);
     }
     return [...m.entries()];
-  }, [filtered]);
+  }, [rows]);
 
-  const learnedCount = days.filter((d) => progress.learned[d.date]).length;
-  const missed = days.filter((d) => d.date !== today && !progress.learned[d.date]).length;
+  const learnedCount = days.filter((d) => learnedOn(progress, d.date)).length;
+  const missed = days.filter((d) => d.date !== today && !learnedOn(progress, d.date)).length;
 
   return (
     <>
@@ -52,7 +71,15 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
             <div><b>{ready ? learnedCount : "–"}</b>learned</div>
             <div><b>{ready ? missed : "–"}</b>missed</div>
           </div>
-          <input type="search" placeholder="Search a word…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search words" />
+          <input type="search" placeholder="Search a word (any level)…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search words" />
+          <div className="lvl-filter" role="group" aria-label="Show level">
+            <button className={filter === "all" ? "on" : ""} onClick={() => setFilter("all")} aria-pressed={filter === "all"}>All</button>
+            {LEVEL_LIST.map((l) => (
+              <button key={l} className={`${LEVELS[l].cls} ${filter === l ? "on" : ""}`} onClick={() => setFilter(l)} aria-pressed={filter === l} title={`Level ${l} · ${LEVELS[l].en}`}>
+                L{l}
+              </button>
+            ))}
+          </div>
           <input
             type="date"
             aria-label="Go to date"
@@ -67,26 +94,38 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           {groups.map(([month, list]) => (
             <div key={month}>
               <div className="month">{month}</div>
-              {list.map((d) => {
-                const done = progress.learned[d.date];
+              {list.map(({ d, lines }) => {
                 const isToday = d.date === today;
-                const cls = done ? "done" : isToday ? "now" : "miss";
                 return (
-                  <Link key={d.date} href={`/day/${d.date}`} onClick={onClose} title={`#${d.day} ${d.word} · ${prettyDate(d.date)}`} className={`day ${d.date === current ? "active" : ""}`}>
-                    <span className={`mark ${ready ? cls : ""}`} title={done ? "Learned" : isToday ? "Today" : "Missed"}>
-                      {ready ? (done ? "✓" : isToday ? "●" : "✗") : ""}
-                    </span>
-                    <span className="day-text">
-                      <div className="w">{d.word}</div>
-                      <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })} · <span className={`lvl-dot ${LEVELS[level].cls}`} title={`Level ${level} · ${LEVELS[level].en}`}>L{level}</span></div>
-                    </span>
-                    <span className="d day-num">#{d.day}</span>
-                  </Link>
+                  <div key={d.date} className={`day-block ${d.date === current ? "active" : ""}`}>
+                    <div className="day-head">
+                      <span className="day-num">Day {d.day} · {prettyDate(d.date, { day: "numeric", month: "short" })}</span>
+                      {isToday && <span className="d">🟢 Today</span>}
+                    </div>
+                    {lines.map((ln) => {
+                      const done = ready && learnedOn(progress, d.date, ln.lv);
+                      const cls = done ? "done" : isToday ? "now" : "miss";
+                      const status = done ? "Learned" : isToday ? "Today" : "Missed";
+                      return (
+                        <Link
+                          key={ln.lv}
+                          href={`/day/${d.date}`}
+                          onClick={() => { setLevel(ln.lv); onClose(); }}
+                          title={`Day ${d.day} · Level ${ln.lv} · ${ln.word} · ${status}`}
+                          className={`lv-line ${LEVELS[ln.lv].cls}`}
+                        >
+                          <span className={`mark ${ready ? cls : ""}`} title={status}>{ready ? (done ? "✓" : isToday ? "●" : "✗") : ""}</span>
+                          <span className="lv-chip">L{ln.lv}</span>
+                          <span className="w">{ln.word}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 );
               })}
             </div>
           ))}
-          {!filtered.length && <p className="muted small" style={{ padding: 10 }}>No words found.</p>}
+          {!rows.length && <p className="muted small" style={{ padding: 10 }}>No words found.</p>}
         </nav>
 
         <div className="side-foot">

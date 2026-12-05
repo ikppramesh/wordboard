@@ -933,3 +933,18 @@ img, iframe, video { max-width: 100%; }
 .call-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85rem; color: #a0412a; font-weight: 600; }
 .call-link:hover { background: #f4f1ea; }
 .call-link:focus-visible { outline: 3px solid #ffe94d; outline-offset: 3px; }
+
+/* ---------- day history: one block per day, a line per level ---------- */
+.day-block { padding: 6px 6px 8px; border-radius: 10px; margin-bottom: 4px; }
+.day-block.active { background: #1d2030; color: #fff; }
+.day-block.active .d, .day-block.active .day-num { color: #c9cbe0; }
+.day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 4px 4px; font-size: .75rem; color: var(--muted); }
+.day-head .day-num { font-weight: 700; color: inherit; }
+.lv-line { display: grid; grid-template-columns: 20px auto 1fr; gap: 6px; align-items: center; padding: 5px 4px; border-radius: 8px; text-decoration: none; font-size: .9rem; color: inherit; }
+.lv-line:hover { background: var(--bg); }
+.day-block.active .lv-line:hover { background: #2a2f45; }
+.lv-line .w { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lv-chip { font-size: .68rem; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: var(--lv, #13235b); color: #fff; }
+.lv-line.lv1 .lv-chip { --lv: #2e9e55; } .lv-line.lv2 .lv-chip { --lv: #b07f00; } .lv-line.lv3 .lv-chip { --lv: #d63aa5; }
+.side.mini .lv-line .w, .side.mini .day-head .d { display: none; }
+.side .lvl-filter { margin-top: 8px; }
