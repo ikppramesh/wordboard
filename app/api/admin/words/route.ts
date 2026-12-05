@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { pinOk } from "@/lib/pin";
+import { teacherAuthed } from "@/lib/session";
 import { diffDays } from "@/lib/dates";
 import { toLevel, type Level } from "@/lib/levels";
 import type { Word } from "@/lib/types";
 import { ADMIN_PIN, COURSE_DAYS, START_DATE, courseToday, dateForIndex, getWords, saveWords } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-const authed = (req: Request) => pinOk(req.headers.get("x-pin"), ADMIN_PIN);
+const authed = teacherAuthed;
 const lockedUpTo = () => diffDays(courseToday(), START_DATE); // indexes <= this are published and read-only (for every level)
 const levelOf = (url: string): Level => toLevel(new URL(url).searchParams.get("level"), 3);
 

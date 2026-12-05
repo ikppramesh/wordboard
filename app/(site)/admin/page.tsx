@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
+import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { Word } from "@/lib/types";
 import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
@@ -11,8 +12,7 @@ type Row = Word & { index: number; date: string; locked: boolean };
 const EMPTY = { word: "", level: 2, ipa: "", easy: "", pos: "Adjective", meaning: "", telugu: "", teluguSay: "", synonyms: "", antonyms: "", sentences: "", emoji: "📘", tip: "" };
 type Form = typeof EMPTY;
 
-export default function Admin() {
-  const [pin, setPin] = useState("");
+function Admin() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [form, setForm] = useState<Form>(EMPTY);
   const [editing, setEditing] = useState<number | null>(null);
@@ -20,18 +20,17 @@ export default function Admin() {
   const [showPast, setShowPast] = useState(false);
   const [level, setLevel] = useState<Level>(1); // which level's list is being managed
 
-  useEffect(() => { const p = sessionStorage.getItem("wb-pin"); if (p) { setPin(p); load(p); } }, []);
+  useEffect(() => { load(); }, []);
 
-  async function load(p = pin, lv: Level = level) {
-    const r = await fetch(`/api/admin/words?level=${lv}`, { headers: { "x-pin": p } });
+  async function load(lv: Level = level) {
+    const r = await fetch(`/api/admin/words?level=${lv}`);
     const j = await r.json();
     if (!r.ok) return setMsg(j.error);
-    sessionStorage.setItem("wb-pin", p);
     setRows(j.words);
     setMsg("");
   }
   async function call(method: string, body: object) {
-    const r = await fetch(`/api/admin/words?level=${level}`, { method, headers: { "x-pin": pin, "content-type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(`/api/admin/words?level=${level}`, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json();
     setMsg(r.ok ? "✅ Saved" : "⚠️ " + j.error);
     if (r.ok) load();
@@ -48,16 +47,7 @@ export default function Admin() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  if (!rows)
-    return (
-      <PageFrame title="⚙️ Manage words" back>
-        <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
-          <h2>Enter PIN</h2>
-          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />{" "}
-          <button className="btn primary">Open</button> {msg && <span style={{ color: "var(--bad)" }}>{msg}</span>}
-        </form>
-      </PageFrame>
-    );
+  if (!rows) return <PageFrame title="⚙️ Manage words" back><p className="muted">Loading…</p></PageFrame>;
 
   const f = (k: keyof Form, label: string, area = false, ph = "") => (
     <label>
@@ -72,7 +62,7 @@ export default function Admin() {
   return (
     <PageFrame title="⚙️ Manage words" back>
       <p className="muted small">Each day has three words: L1 (Easy), L2 (Medium) and L3 (Higher). Pick a level to manage its list. Day N uses position N in each list.</p>
-      <LevelTabs level={level} onChange={(l) => { setLevel(l); setEditing(null); setForm(EMPTY); load(pin, l); }} />
+      <LevelTabs level={level} onChange={(l) => { setLevel(l); setEditing(null); setForm(EMPTY); load(l); }} />
       <form className="panel" onSubmit={submit}>
         <h2>{editing === null ? `➕ Add a new word (${rows.length}/366 days filled)` : `✏️ Edit Day ${editing + 1}`}</h2>
         <div className="form-grid">
@@ -118,5 +108,13 @@ export default function Admin() {
         )}
       </div>
     </PageFrame>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <AdminGate title="⚙️ Manage words">
+      <Admin />
+    </AdminGate>
   );
 }

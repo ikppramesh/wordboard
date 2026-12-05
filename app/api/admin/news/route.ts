@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { pinOk } from "@/lib/pin";
+import { teacherAuthed } from "@/lib/session";
 import { isValidDate } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { monthOf, type IssueIntro } from "@/lib/magazine";
 import { ADMIN_PIN, getIssueIntros, getNews, saveIssueIntros, saveNews } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-const authed = (req: Request) => pinOk(req.headers.get("x-pin"), ADMIN_PIN);
+const authed = teacherAuthed;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 function clean(b: Partial<NewsItem>): NewsItem | string {

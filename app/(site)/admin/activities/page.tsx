@@ -1,14 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
+import AdminGate from "@/components/AdminGate";
 import { todayIST } from "@/lib/dates";
 import { platformOf, type Activity } from "@/lib/activities";
 
 const blank = (): Activity => ({ id: "", date: todayIST(), title: "", summary: "", link: "" });
 
-export default function ActivitiesAdmin() {
-  const [pin, setPin] = useState("");
-  const [ok, setOk] = useState(false);
+function ActivitiesAdmin() {
   const [items, setItems] = useState<Activity[]>([]);
   const [form, setForm] = useState<Activity>(blank());
   const [msg, setMsg] = useState("");
@@ -17,30 +16,23 @@ export default function ActivitiesAdmin() {
     const r = await fetch("/api/admin/activities");
     setItems((await r.json()).items);
   }
-  useEffect(() => { const p = sessionStorage.getItem("wb-pin"); if (p) { setPin(p); setOk(true); } load(); }, []);
+  useEffect(() => { load(); }, []);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    const r = await fetch("/api/admin/activities", { method: "POST", headers: { "x-pin": pin, "content-type": "application/json" }, body: JSON.stringify(form) });
+    const r = await fetch("/api/admin/activities", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(form) });
     const j = await r.json();
     if (!r.ok) return setMsg("⚠️ " + j.error);
-    sessionStorage.setItem("wb-pin", pin);
     setMsg("✅ Saved"); setForm(blank()); load();
   }
   async function remove(it: Activity) {
     if (!confirm(`Delete “${it.title}”?`)) return;
-    const r = await fetch(`/api/admin/activities?id=${encodeURIComponent(it.id)}`, { method: "DELETE", headers: { "x-pin": pin } });
+    const r = await fetch(`/api/admin/activities?id=${encodeURIComponent(it.id)}`, { method: "DELETE" });
     setMsg(r.ok ? "🗑️ Deleted" : "⚠️ " + (await r.json()).error); load();
   }
 
   return (
     <PageFrame title="🎨 Manage children activities" back>
-      {!ok ? (
-        <form className="panel" onSubmit={(e) => { e.preventDefault(); setOk(true); }}>
-          <h2>Enter PIN</h2>
-          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus /> <button className="btn primary">Open</button>
-        </form>
-      ) : (
         <>
           <form className="panel" onSubmit={save}>
             <h2>{form.id ? "✏️ Edit activity" : "➕ Add an activity"}</h2>
@@ -81,7 +73,14 @@ export default function ActivitiesAdmin() {
             </tbody></table>
           </div>
         </>
-      )}
     </PageFrame>
+  );
+}
+
+export default function ActivitiesAdminPage() {
+  return (
+    <AdminGate title="🎨 Manage children activities">
+      <ActivitiesAdmin />
+    </AdminGate>
   );
 }

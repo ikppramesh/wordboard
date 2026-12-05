@@ -1,11 +1,11 @@
-import { pinOk } from "@/lib/pin";
+import { teacherAuthed } from "@/lib/session";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { isValidDate } from "@/lib/dates";
 import type { Activity } from "@/lib/activities";
 import { ADMIN_PIN, getActivities, saveActivities } from "@/lib/store";
 
-const authed = (req: Request) => pinOk(req.headers.get("x-pin"), ADMIN_PIN);
+const authed = teacherAuthed;
 
 function clean(b: Partial<Activity>): Activity | string {
   const item: Activity = {

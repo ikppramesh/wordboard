@@ -1,18 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import PageFrame from "@/components/PageFrame";
+import AdminGate from "@/components/AdminGate";
 import { todayIST } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { ITEM_KINDS, monthOf, monthTitle, type IssueIntro } from "@/lib/magazine";
 
-const KEY = "wb-pin";
 const blank = (): NewsItem => ({ id: "", date: todayIST(), emoji: "✍️", kind: "article", section: "", title: "", titleTe: "", summary: "", link: "", linkLabel: "", image: "", hidden: false });
 const kindOf = (k: string) => ITEM_KINDS.find((x) => x.key === k);
 
 /** Magazine manager: add, edit, hide, reorder and remove items, and write each month's cover and intro. */
-export default function MagazineManager() {
-  const [pin, setPin] = useState("");
-  const [ok, setOk] = useState(false);
+function MagazineManager() {
   const [items, setItems] = useState<NewsItem[]>([]);
   const [intros, setIntros] = useState<Record<string, IssueIntro>>({});
   const [form, setForm] = useState<NewsItem>(blank());
@@ -28,12 +26,9 @@ export default function MagazineManager() {
     setItems(j.items);
     setIntros(j.intros);
   }
-  useEffect(() => {
-    const p = sessionStorage.getItem(KEY);
-    if (p) { setPin(p); setOk(true); load(); }
-  }, []);
+  useEffect(() => { load(); }, []);
 
-  const headers = (json = true) => ({ "x-pin": pin, ...(json ? { "content-type": "application/json" } : {}) });
+  const headers = (json = true): Record<string, string> => (json ? { "content-type": "application/json" } : {});
   async function send(method: string, url: string, body?: object) {
     setErr("");
     const r = await fetch(url, { method, headers: headers(!!body), body: body ? JSON.stringify(body) : undefined });
@@ -42,16 +37,9 @@ export default function MagazineManager() {
     return true;
   }
 
-  async function open(e: React.FormEvent) {
-    e.preventDefault();
-    sessionStorage.setItem(KEY, pin);
-    setOk(true);
-    load();
-  }
   async function saveItem(e: React.FormEvent) {
     e.preventDefault();
     if (await send("POST", "/api/admin/news", form)) {
-      sessionStorage.setItem(KEY, pin);
       setMsg("✅ Saved"); setForm(blank()); load();
     }
   }
@@ -83,16 +71,6 @@ export default function MagazineManager() {
     }
     return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0]));
   }, [items]);
-
-  if (!ok)
-    return (
-      <PageFrame title="📰 Magazine manager" back>
-        <form className="panel" onSubmit={open}>
-          <h2>Enter PIN</h2>
-          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus /> <button className="btn primary">Open</button>
-        </form>
-      </PageFrame>
-    );
 
   const sel = kindOf(form.kind);
   return (
@@ -191,5 +169,13 @@ export default function MagazineManager() {
       ))}
       {!groups.length && <p className="muted">No items yet.</p>}
     </PageFrame>
+  );
+}
+
+export default function MagazineManagerPage() {
+  return (
+    <AdminGate title="📰 Magazine manager">
+      <MagazineManager />
+    </AdminGate>
   );
 }

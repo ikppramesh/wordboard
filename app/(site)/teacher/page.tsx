@@ -2,62 +2,50 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
+import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { DaySummary, ProgressEntry } from "@/lib/types";
 
 type Cls = { code: string; name: string; students: number };
 type Dash = { class: { code: string; name: string }; days: DaySummary[]; students: { id: string; name: string; progress: Record<string, ProgressEntry> }[] };
 
-export default function Teacher() {
-  const [pin, setPin] = useState("");
+function Teacher() {
   const [ok, setOk] = useState(false);
   const [classes, setClasses] = useState<Cls[]>([]);
   const [newName, setNewName] = useState("");
   const [dash, setDash] = useState<Dash | null>(null);
   const [err, setErr] = useState("");
 
-  useEffect(() => { const p = sessionStorage.getItem("wb-pin"); if (p) { setPin(p); load(p); } }, []);
+  useEffect(() => { load(); }, []);
 
-  async function load(p = pin) {
+  async function load() {
     setErr("");
-    const r = await fetch("/api/classes", { headers: { "x-pin": p } });
+    const r = await fetch("/api/classes");
     const j = await r.json();
     if (!r.ok) return setErr(j.error);
-    sessionStorage.setItem("wb-pin", p);
     setOk(true);
     setClasses(j.classes);
   }
   async function create(e: React.FormEvent) {
     e.preventDefault();
-    await fetch("/api/classes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin, name: newName }) });
+    await fetch("/api/classes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: newName }) });
     setNewName("");
     load();
   }
   async function remove(c: Cls) {
     const warn = c.students ? ` Its ${c.students} student${c.students > 1 ? "s" : ""} and all their progress will also be deleted.` : "";
     if (!confirm(`Delete class “${c.name}” (${c.code})?${warn} This cannot be undone.`)) return;
-    const r = await fetch(`/api/classes?code=${c.code}`, { method: "DELETE", headers: { "x-pin": pin } });
+    const r = await fetch(`/api/classes?code=${c.code}`, { method: "DELETE" });
     if (!r.ok) return setErr((await r.json()).error);
     if (dash?.class.code === c.code) setDash(null);
     load();
   }
   async function open(code: string) {
-    const r = await fetch(`/api/teacher?code=${code}&days=14`, { headers: { "x-pin": pin } });
+    const r = await fetch(`/api/teacher?code=${code}&days=14`);
     setDash(await r.json());
   }
 
-  if (!ok)
-    return (
-      <PageFrame title="👩‍🏫 Teacher dashboard" back>
-        <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
-          <h2>Enter PIN</h2>
-          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Enter PIN" autoFocus />{" "}
-          <button className="btn primary">Open</button>
-          {err && <p style={{ color: "var(--bad)" }}>{err}</p>}
-          <p className="muted small">Ask the site owner for the PIN.</p>
-        </form>
-      </PageFrame>
-    );
+  if (!ok) return <PageFrame title="👩‍🏫 Teacher dashboard" back><p className="muted">Loading…</p></PageFrame>;
 
   const origin = typeof window !== "undefined" ? location.origin : "";
   return (
@@ -128,5 +116,13 @@ export default function Teacher() {
         </div>
       )}
     </PageFrame>
+  );
+}
+
+export default function TeacherPage() {
+  return (
+    <AdminGate title="👩‍🏫 Teacher dashboard">
+      <Teacher />
+    </AdminGate>
   );
 }

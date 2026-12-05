@@ -1,38 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
+import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { Stats } from "@/lib/analytics";
 
-const SESSION_KEY = "nbs-analytics-pin";
-
-export default function AnalyticsAdmin() {
-  const [pin, setPin] = useState("");
+function AnalyticsAdmin() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [msg, setMsg] = useState("");
 
-  async function load(p: string) {
-    const r = await fetch("/api/admin/analytics", { headers: { "x-pin": p }, cache: "no-store" });
+  async function load() {
+    const r = await fetch("/api/admin/analytics", { cache: "no-store" });
     const j = await r.json();
     if (!r.ok) return setMsg(j.error || "Could not load");
-    sessionStorage.setItem(SESSION_KEY, p);
-    setPin(p);
     setStats(j);
     setMsg("");
   }
-  useEffect(() => { const p = sessionStorage.getItem(SESSION_KEY); if (p) load(p); }, []);
+  useEffect(() => { load(); }, []);
 
-  if (!stats)
-    return (
-      <PageFrame title="📊 Analytics" back>
-        <form className="panel" onSubmit={(e) => { e.preventDefault(); load(pin); }}>
-          <h2>Enter PIN</h2>
-          <p className="muted small">Only the teacher can see these numbers. No personal details are stored.</p>
-          <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus /> <button className="btn primary">Open</button>
-          {msg && <p className="bad-msg">⚠️ {msg}</p>}
-        </form>
-      </PageFrame>
-    );
+  if (!stats) return <PageFrame title="📊 Analytics" back><p className="muted">Loading…</p></PageFrame>;
 
   const t = stats.totals;
   const cards: [string, number, string][] = [
@@ -50,7 +36,7 @@ export default function AnalyticsAdmin() {
   return (
     <PageFrame title="📊 Analytics" back>
       <div className="an-top">
-        <button className="btn" onClick={() => load(pin)}>🔄 Refresh</button>
+        <button className="btn" onClick={() => load()}>🔄 Refresh</button>
         <span className="muted small">Counts are kept per day in India time. Visitors are unique browsers, not people.</span>
       </div>
 
@@ -132,5 +118,13 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
         })}
       </svg>
     </div>
+  );
+}
+
+export default function AnalyticsAdminPage() {
+  return (
+    <AdminGate title="📊 Analytics">
+      <AnalyticsAdmin />
+    </AdminGate>
   );
 }
