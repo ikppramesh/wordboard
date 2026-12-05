@@ -10,7 +10,7 @@ export const CONTACT = {
   email: "netibalasiksha@gmail.com",
   whatsapp: "", // phone with country code, digits only, e.g. "919876543210"
   facebook: "", // full page URL
-  instagram: "", // full profile URL
+  instagram: "https://www.instagram.com/netibalasiksha/", // full profile URL
 };
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
