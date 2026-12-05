@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
+import ChalkLoader from "@/components/ChalkLoader";
 import { todayIST } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { ITEM_KINDS, monthOf, monthTitle, type IssueIntro } from "@/lib/magazine";
@@ -19,12 +20,14 @@ function MagazineManager() {
   const [intro, setIntro] = useState("");
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   async function load() {
     const r = await fetch("/api/admin/news", { cache: "no-store" });
     const j = await r.json();
     setItems(j.items);
     setIntros(j.intros);
+    setLoaded(true);
   }
   useEffect(() => { load(); }, []);
 
@@ -73,6 +76,8 @@ function MagazineManager() {
   }, [items]);
 
   const sel = kindOf(form.kind);
+  if (!loaded) return <PageFrame title="📰 Magazine manager · పత్రిక నిర్వహణ" back><ChalkLoader full /></PageFrame>;
+
   return (
     <PageFrame title="📰 Magazine manager · పత్రిక నిర్వహణ" back>
       <p className="muted small">Children Activities and the words of the month appear in each issue automatically, from the Control Center’s activity and word lists. Use this page for everything else.</p>

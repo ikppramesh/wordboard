@@ -51,7 +51,7 @@ export default function Chatbot() {
             {msgs.map((m, i) => (
               <div key={i} className={`cb-msg ${m.role}${m.refused ? " refused" : ""}`}>{m.text}</div>
             ))}
-            {busy && <div className="cb-msg bot typing" aria-label="Thinking">…</div>}
+            {busy && <div className="cb-msg bot typing" role="status" aria-label="Thinking"><span className="cl-dots" aria-hidden="true"><i /><i /><i /></span></div>}
           </div>
           {msgs.length <= 1 && (
             <div className="cb-chips">

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import PageFrame from "./PageFrame";
+import ChalkLoader from "./ChalkLoader";
 
 /** Shows the PIN screen only when this browser has no signed-in session. The server checks the same session on every request. */
 export default function AdminGate({ title, children }: { title: string; children: React.ReactNode }) {
@@ -29,7 +30,7 @@ export default function AdminGate({ title, children }: { title: string; children
   }
 
   if (state === "in") return <>{children}</>;
-  if (state === "checking") return <PageFrame title={title} back><p className="muted">Checking…</p></PageFrame>;
+  if (state === "checking") return <PageFrame title={title} back><ChalkLoader full label="Checking…" /></PageFrame>;
   return (
     <PageFrame title={title} back>
       <form className="panel" onSubmit={open}>

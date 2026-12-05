@@ -3,6 +3,7 @@ import { Mandali, Merriweather, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AUTHOR, SITE_NAME, SITE_NAME_EN, TAGLINE } from "@/lib/dates";
 import Tracker from "@/components/Tracker";
+import TopProgress from "@/components/TopProgress";
 
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME_EN}` },
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Tracker />
+        <TopProgress />
         {children}
       </body>
     </html>

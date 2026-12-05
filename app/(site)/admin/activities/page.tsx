@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
+import ChalkLoader from "@/components/ChalkLoader";
 import { todayIST } from "@/lib/dates";
 import { platformOf, type Activity } from "@/lib/activities";
 
@@ -11,10 +12,12 @@ function ActivitiesAdmin() {
   const [items, setItems] = useState<Activity[]>([]);
   const [form, setForm] = useState<Activity>(blank());
   const [msg, setMsg] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   async function load() {
     const r = await fetch("/api/admin/activities");
     setItems((await r.json()).items);
+    setLoaded(true);
   }
   useEffect(() => { load(); }, []);
 
@@ -30,6 +33,8 @@ function ActivitiesAdmin() {
     const r = await fetch(`/api/admin/activities?id=${encodeURIComponent(it.id)}`, { method: "DELETE" });
     setMsg(r.ok ? "🗑️ Deleted" : "⚠️ " + (await r.json()).error); load();
   }
+
+  if (!loaded) return <PageFrame title="🎨 Manage children activities" back><ChalkLoader full /></PageFrame>;
 
   return (
     <PageFrame title="🎨 Manage children activities" back>

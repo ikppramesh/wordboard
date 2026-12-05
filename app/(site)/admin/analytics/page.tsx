@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
+import ChalkLoader from "@/components/ChalkLoader";
 import { prettyDate } from "@/lib/dates";
 import type { Stats } from "@/lib/analytics";
 
@@ -18,7 +19,7 @@ function AnalyticsAdmin() {
   }
   useEffect(() => { load(); }, []);
 
-  if (!stats) return <PageFrame title="📊 Analytics" back><p className="muted">Loading…</p></PageFrame>;
+  if (!stats) return <PageFrame title="📊 Analytics" back><ChalkLoader full /></PageFrame>;
 
   const t = stats.totals;
   const cards: [string, number, string][] = [
