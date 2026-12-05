@@ -923,3 +923,13 @@ img, iframe, video { max-width: 100%; }
 /* magazine: no picture (or a picture that failed to load) means no media column, so the text runs full width */
 .np-lead-media:empty { display: none; }
 .np-lead-grid:has(> .np-lead-media:empty) { grid-template-columns: 1fr; }
+
+/* tap-to-call contact on the home page (large touch target) */
+.call-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 12px; border-radius: 99px; background: #fff; border: 2px solid #13235b; color: #13235b; text-decoration: none; font-family: "Fredoka", sans-serif; box-shadow: 0 8px 18px -14px rgba(19,35,91,.7); }
+.call-link svg { flex: 0 0 auto; color: #fff; background: #2e9e55; border-radius: 50%; padding: 6px; box-sizing: content-box; width: 20px; height: 20px; }
+.call-text { display: flex; flex-direction: column; line-height: 1.2; }
+.call-label { font-size: 1rem; }
+.call-label b { font-size: 1.1rem; letter-spacing: .02em; }
+.call-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85rem; color: #a0412a; font-weight: 600; }
+.call-link:hover { background: #f4f1ea; }
+.call-link:focus-visible { outline: 3px solid #ffe94d; outline-offset: 3px; }

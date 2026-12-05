@@ -7,6 +7,8 @@ export const SITE_NAME = `${SITE_NAME_TE} | ${SITE_NAME_EN}`;
 /** Contact & social links. Leave a value empty to hide its button. */
 export const CONTACT = {
   email: "netibalasiksha@gmail.com",
+  phone: "+919849744456", // for tel: links (tap to call)
+  phoneDisplay: "9849744456",
   whatsapp: "", // phone with country code, digits only, e.g. "919876543210"
   facebook: "https://www.facebook.com/share/18uzgMYZtb/?mibextid=wwXIfr", // full page URL
   instagram: "https://www.instagram.com/netibalasiksha/", // full profile URL

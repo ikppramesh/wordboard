@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
 import Chatbot from "@/components/Chatbot";
 import NextWord from "@/components/NextWord";
+import CallLink from "@/components/CallLink";
 import { platformOf } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
 import { courseToday, getActivities, wordsForDate } from "@/lib/store";
@@ -97,6 +98,7 @@ export default async function Home() {
       </Link>
 
       <footer className="paper-foot">
+        <CallLink />
         <span>Questions or ideas? Write to us:</span>
         <Contact compact />
       </footer>
