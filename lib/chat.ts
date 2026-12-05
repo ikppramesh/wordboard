@@ -23,7 +23,7 @@ const TODAY = /today|this day|\bnow\b|ఈరోజు|ఈ రోజు|నేట
 /** Questions about a site section; a word in them is not a word lookup ("AI Knowledge Center"). */
 const SECTION = /\b(ai|activit\w*|reels?|youtube|instagram|newsletter|magazine|quiz|worksheet|android|apk|flyer|streak|knowledge|cent(er|re))\b|కార్యకలాప|ఏఐ/i;
 const ACTIVITY = /activit|reel|youtube|instagram|కార్యకలాప/i;
-const NEWS = /newsletter|magazine|మాస పత్రిక/i;
+const NEWS = /newsletter|magazine|పత్రిక/i;
 const LEVEL = /\blevels?\b|\beasy\b|\bmedium\b|\bhigher\b|సులభ|మధ్యమ|ఉన్నత/i;
 
 /** Strong site words: one of these alone is enough to treat a question as about this site. Other words need two matches. */
@@ -215,7 +215,7 @@ export async function answer(raw: string): Promise<Answer> {
   }
   if (NEWS.test(q)) {
     const items = (await getNews()).slice(0, 3).map((n) => `• ${n.title} (${prettyDate(n.date)})`);
-    return { text: `The Educational Magazine (మాస పత్రిక) is coming soon as a full issue. Latest news:\n${items.join("\n") || "Nothing yet."}`, kind: "answered", source: "rules" };
+    return { text: `The Educational Magazine (పత్రిక) is coming soon as a full issue. Latest news:\n${items.join("\n") || "Nothing yet."}`, kind: "answered", source: "rules" };
   }
   if (LEVEL.test(q)) {
     const lines = ([1, 2, 3] as const).map((lv) => {

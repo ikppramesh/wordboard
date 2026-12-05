@@ -14,7 +14,7 @@ export default function Tabs({ active }: { active: "words" | "news" | "activitie
       </Link>
       <Link href="/newsletter" className={`tab-news ${active === "news" ? "on" : ""}`} aria-current={active === "news" ? "page" : undefined}>
         <span className="ti">📰</span>
-        <span><b>Educational Magazine</b><span className="te">మాస పత్రిక · <span className="soon-tag">త్వరలో</span></span></span>
+        <span><b>Educational Magazine</b><span className="te">పత్రిక · <span className="soon-tag">త్వరలో</span></span></span>
       </Link>
     </nav>
   );

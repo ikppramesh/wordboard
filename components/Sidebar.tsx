@@ -99,7 +99,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
 
         <div className="side-foot">
           {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
-          <Link href="/newsletter">📰<span className="lbl"> Educational Magazine / మాస పత్రిక</span></Link>
+          <Link href="/newsletter">📰<span className="lbl"> Educational Magazine / పత్రిక</span></Link>
           <Link href="/activities">🎨<span className="lbl"> Language activities</span></Link>
           <Link href="/ai-knowledge">🧠<span className="lbl"> AI Knowledge Center</span></Link>
           <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>

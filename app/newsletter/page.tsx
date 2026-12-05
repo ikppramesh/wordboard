@@ -7,7 +7,7 @@ import type { NewsItem } from "@/lib/news";
 import { getNews } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Educational Magazine · మాస పత్రిక" };
+export const metadata = { title: "Educational Magazine · పత్రిక" };
 
 const TE_MONTHS = ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"];
 const monthName = (ym: string) => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });

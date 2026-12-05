@@ -73,7 +73,7 @@ export default async function Home() {
           <div className="ht-head">
             <span className="ht-ico" aria-hidden>📰</span>
             <div>
-              <h2>నేటి బాల శిక్ష – విద్యా వికాస మాస పత్రిక</h2>
+              <h2>నేటి బాల శిక్ష – విద్యా వికాస పత్రిక</h2>
               <div className="ht-te">Educational Magazine</div>
             </div>
           </div>

@@ -253,7 +253,7 @@ export async function classDashboard(code: string, dayCount: number) {
   return { class: cls, days, students };
 }
 
-/* ---------------- newsletter / మాస పత్రిక ---------------- */
+/* ---------------- newsletter / పత్రిక ---------------- */
 
 const NEWS_FILE = path.join(DATA, "newsletter.json");
 const seedNews = (): NewsItem[] => JSON.parse(fs.readFileSync(NEWS_FILE, "utf8"));

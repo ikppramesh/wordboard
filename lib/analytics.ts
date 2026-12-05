@@ -10,7 +10,7 @@ export const PAGE_LABELS: Record<string, string> = {
   "/": "Home",
   "/day": "Word of the Day board",
   "/activities": "Language Activities",
-  "/newsletter": "Educational Magazine / మాస పత్రిక",
+  "/newsletter": "Educational Magazine / పత్రిక",
   "/ai-knowledge": "AI Knowledge Center",
   "/worksheet": "Weekly worksheet",
   "/catch-up": "Catch up on missed days",
