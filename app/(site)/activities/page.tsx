@@ -11,7 +11,7 @@ export default async function Activities() {
   const items = await getActivities();
 
   return (
-    <main className="main act-main">
+    <div className="main act-main">
       <SiteHeader />
       <Tabs active="activities" />
       <h1 className="act-title"><span className="a">Children</span> <span className="b">Activities</span> <span className="te">పిల్లల కార్యకలాపాలు</span></h1>
@@ -29,6 +29,6 @@ export default async function Activities() {
         <span>Have an activity to share? Write to us:</span>
         <Contact compact />
       </footer>
-    </main>
+    </div>
   );
 }

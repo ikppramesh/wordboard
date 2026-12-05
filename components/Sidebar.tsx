@@ -9,7 +9,7 @@ import { streak, useProgress } from "@/lib/progress";
 import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
 
 export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
-  const { progress, ready, setStudent } = useProgress();
+  const { progress, ready } = useProgress();
   const [q, setQ] = useState("");
   const [level, setLevel] = useState<Level | 0>(0); // 0 = all levels
   const router = useRouter();
@@ -98,11 +98,6 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
         </nav>
 
         <div className="side-foot">
-          {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
-          <Link href="/newsletter">📰<span className="lbl"> Educational Magazine / పత్రిక</span></Link>
-          <Link href="/activities">🎨<span className="lbl"> Children activities</span></Link>
-          <Link href="/ai-knowledge">🧠<span className="lbl"> AI Knowledge Center</span></Link>
-          <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>
           <div className="lbl"><Contact compact /></div>
           <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>
         </div>
@@ -111,8 +106,8 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
   );
 }
 
-function JoinClass({ student, onJoin }: { student?: { name: string; classCode: string; id: string }; onJoin: (s: { name: string; classCode: string; id: string } | undefined) => void }) {
-  const [open, setOpen] = useState(false);
+export function JoinClass({ student, onJoin, startOpen = false }: { student?: { name: string; classCode: string; id: string }; onJoin: (s: { name: string; classCode: string; id: string } | undefined) => void; startOpen?: boolean }) {
+  const [open, setOpen] = useState(startOpen);
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [err, setErr] = useState("");

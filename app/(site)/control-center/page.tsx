@@ -45,7 +45,7 @@ export default function ControlCenter() {
   }
 
   return (
-    <main className="main cc-main">
+    <div className="main cc-main">
       <SiteHeader />
       <h1 className="cc-title"><span className="a">Control</span> <span className="b">Center</span></h1>
       <p className="cc-te">నియంత్రణ కేంద్రం</p>
@@ -85,6 +85,6 @@ export default function ControlCenter() {
           </section>
         </>
       )}
-    </main>
+    </div>
   );
 }

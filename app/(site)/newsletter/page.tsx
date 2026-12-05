@@ -42,7 +42,7 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
   }
 
   return (
-    <main className="main news-main">
+    <div className="main news-main">
       <SiteHeader />
       <Tabs active="news" />
       <article className="paper">
@@ -120,7 +120,7 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
           <Contact compact />
         </footer>
       </article>
-    </main>
+    </div>
   );
 }
 

@@ -8,7 +8,7 @@ export const metadata = { title: "AI Knowledge Center · AI నాలెడ్�
 
 export default function AiKnowledge() {
   return (
-    <main className="main ai-main">
+    <div className="main ai-main">
       <SiteHeader />
       <Link className="ai-back" href="/">← Home · హోమ్</Link>
       <h1 className="ai-title">
@@ -78,6 +78,6 @@ export default function AiKnowledge() {
         <span>Want another tool added? Write to us:</span>
         <Contact compact />
       </footer>
-    </main>
+    </div>
   );
 }

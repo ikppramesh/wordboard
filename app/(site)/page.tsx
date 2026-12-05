@@ -18,7 +18,7 @@ export default async function Home() {
   const latestPlatform = latest && platformOf(latest.link);
 
   return (
-    <main className="main home-main">
+    <div className="main home-main">
       <SiteHeader />
       <h1 className="sr-only">Neti Bala Siksha · నేటి బాల శిక్ష</h1>
 
@@ -96,6 +96,6 @@ export default async function Home() {
         <Contact compact />
       </footer>
       <Chatbot />
-    </main>
+    </div>
   );
 }

@@ -718,7 +718,7 @@ img, iframe, video { max-width: 100%; }
 }
 
 /* keep the school name on one line on tablets and desktops (phones stack it, see above) */
-@media (min-width: 561px) { .sh-name { flex-wrap: nowrap; white-space: nowrap; } .sh-name .te, .sh-name .en { overflow: hidden; text-overflow: ellipsis; min-width: 0; } }
+@media (min-width: 561px) { .sh-name { flex-wrap: wrap; } .sh-name .te, .sh-name .en { min-width: 0; } }
 
 /* ---------- Control Center (teacher hub) ---------- */
 .sh-cc { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 99px; background: #fff; border: 1px solid #f0d2c4; text-decoration: none; font-size: 1.05rem; margin-right: 8px; box-shadow: 0 4px 10px -8px rgba(19,35,91,.6); }
@@ -798,3 +798,22 @@ img, iframe, video { max-width: 100%; }
   .mobile-bar .nav-btns.in-bar { flex-basis: 100%; order: 5; }
 }
 @media (max-width: 420px) { .nb-btn { padding: 4px 10px; font-size: .85rem; gap: 4px; } }
+
+/* ---------- shared page layout: menu + content on every page ---------- */
+.content { min-width: 0; }
+.content > .main, .content > .home-main, .content > .act-main, .content > .news-main, .content > .ai-main, .content > .cc-main { max-width: 1040px; }
+.content > .main, .content > .act-main, .content > .news-main, .content > .ai-main, .content > .cc-main, .content > .home-main { margin: 0 auto; }
+/* the Word of the Day page: quick links right under its title */
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; max-width: 980px; }
+.ql { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 2px solid #13235b; background: #fff; color: #13235b; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .92rem; text-decoration: none; cursor: pointer; }
+.ql:hover { background: #f4f1ea; }
+.ql:focus-visible { outline: 3px solid #ffe94d; outline-offset: 2px; }
+.ql .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85em; font-weight: 600; color: #a0412a; }
+.ql[aria-expanded="true"] { background: #13235b; color: #fff; }
+.ql[aria-expanded="true"] .te { color: #ffe27a; }
+.join-panel { max-width: 980px; margin: 0 0 12px; }
+.join-panel .join { background: #fff; border: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .quick-links { gap: 6px; }
+  .ql { justify-content: center; text-align: center; font-size: .82rem; padding: 6px 10px; min-width: 0; }
+}

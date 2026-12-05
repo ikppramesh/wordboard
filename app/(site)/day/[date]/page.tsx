@@ -34,12 +34,12 @@ export default async function DayPage({ params, searchParams }: { params: Promis
 
 function Message({ title, text }: { title: string; text: string }) {
   return (
-    <main className="main" style={{ maxWidth: 640, margin: "10vh auto" }}>
+    <div className="main" style={{ maxWidth: 640, margin: "10vh auto" }}>
       <div className="panel">
         <h2>{title}</h2>
         <p>{text}</p>
         <Link className="btn primary" href="/">Go to today’s word</Link>
       </div>
-    </main>
+    </div>
   );
 }

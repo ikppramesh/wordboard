@@ -6,7 +6,7 @@ import type { DaySummary, DayWord } from "@/lib/types";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
-import Sidebar from "./Sidebar";
+import { JoinClass } from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
 import Quiz from "./Quiz";
 import Contact from "./Contact";
@@ -19,11 +19,8 @@ type Mode = "student" | "teacher";
 
 export default function DayView({ w, days, display }: { w: DayWord; days: DaySummary[]; display: boolean }) {
   const router = useRouter();
-  const { progress, ready, markLearned, saveQuiz } = useProgress();
-  const [menu, setMenu] = useState(false);
-  const [mini, setMini] = useState(false);
-  useEffect(() => setMini(localStorage.getItem("wordboard-mini") === "1"), []);
-  const toggleMini = () => setMini((m) => { localStorage.setItem("wordboard-mini", m ? "0" : "1"); return !m; });
+  const { progress, ready, markLearned, saveQuiz, setStudent } = useProgress();
+  const [joinOpen, setJoinOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("student");
   const [revealed, setRevealed] = useState(SECTION_COUNT);
   const [quiz, setQuiz] = useState(false);
@@ -84,21 +81,20 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
   const colour = dayColour(w.day);
 
   return (
-    <div className={`shell ${display ? "display" : ""} ${mini ? "mini" : ""}`} style={{ ["--hero-bg" as string]: colour }}>
-      {!display && <Sidebar days={days} current={w.date} open={menu} onClose={() => setMenu(false)} mini={mini} onToggleMini={toggleMini} />}
-      <main className="main" style={display ? { gridColumn: "1 / -1" } : undefined}>
-        {!display && (
-          <div className="mobile-bar">
-            <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
-            <NavButtons inBar />
-            <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
-            <span className="mb-streak">{ready ? streak(progress, days.at(-1)?.date) : 0}🔥</span>
-            <div className="mb-tag">by <b>{AUTHOR}</b></div>
-          </div>
-        )}
+    <div className="main day-page" style={{ ["--hero-bg" as string]: colour }}>
         {!display && <SiteHeader className="desk-header" />}
 
         {!display && <Tabs active="words" />}
+        {!display && (
+          <nav className="quick-links" aria-label="Quick links">
+            <button type="button" className="ql" aria-expanded={joinOpen} onClick={() => setJoinOpen((o) => !o)}>🏫 Join your class <span className="te">తరగతిలో చేరండి</span></button>
+            <Link className="ql" href="/newsletter">📰 Educational Magazine <span className="te">విద్యా వికాస పత్రిక</span></Link>
+            <Link className="ql" href="/activities">🎨 Children Activities <span className="te">పిల్లల కార్యకలాపాలు</span></Link>
+            <Link className="ql" href="/ai-knowledge">🧠 AI Knowledge Center <span className="te">AI జ్ఞాన కేంద్రం</span></Link>
+            <Link className="ql" href="/catch-up">🧭 Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></Link>
+          </nav>
+        )}
+        {!display && joinOpen && <div className="join-panel"><JoinClass student={progress.student} onJoin={setStudent} startOpen /></div>}
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
@@ -168,7 +164,6 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
         <p className="muted small foot-note" style={{ maxWidth: 980 }}>
           A new word appears automatically every day at 12:00 AM (India time). · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
-      </main>
     </div>
   );
 }
