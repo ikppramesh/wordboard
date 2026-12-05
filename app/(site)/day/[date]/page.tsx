@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 import { notFound } from "next/navigation";
 import DayView from "@/components/DayView";
 import { isValidDate, prettyDate, todayIST } from "@/lib/dates";
@@ -34,12 +35,15 @@ export default async function DayPage({ params, searchParams }: { params: Promis
 
 function Message({ title, text }: { title: string; text: string }) {
   return (
-    <div className="main" style={{ maxWidth: 640, margin: "10vh auto" }}>
+    <div className="main">
+      <SiteHeader />
+    <div style={{ maxWidth: 640, margin: "6vh auto" }}>
       <div className="panel">
         <h2>{title}</h2>
         <p>{text}</p>
-        <Link className="btn primary" href="/">Go to today’s word</Link>
+        <Link className="btn primary" href={`/day/${todayIST()}`}>Go to today’s word</Link>
       </div>
+    </div>
     </div>
   );
 }

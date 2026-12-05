@@ -10,7 +10,6 @@ export default function AiKnowledge() {
   return (
     <div className="main ai-main">
       <SiteHeader />
-      <Link className="ai-back" href="/">← Home · హోమ్</Link>
       <h1 className="ai-title">
         <span className="a">AI</span> <span className="b">Knowledge</span> <span className="c">Center</span>
         <span className="te">AI నాలెడ్జ్ సెంటర్</span>
