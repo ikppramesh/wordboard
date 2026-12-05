@@ -1,0 +1,963 @@
+[
+ {
+  "word": "benevolent",
+  "ipa": "/bəˈnev.əl.ənt/",
+  "easy": "buh-NEV-uh-lunt",
+  "pos": "Adjective",
+  "meaning": "Kind, helpful and generous to others.",
+  "telugu": "దయగల, మేలు చేసే",
+  "teluguSay": "బెనెవొలెంట్",
+  "synonyms": [
+   "kind",
+   "generous",
+   "caring"
+  ],
+  "antonyms": [
+   "cruel",
+   "selfish"
+  ],
+  "sentences": [
+   "The benevolent teacher bought books for poor students.",
+   "Our village has a benevolent doctor who treats people for free."
+  ],
+  "emoji": "🤝",
+  "tip": "bene = good (like 'benefit') + volent = wishing → wishing good to others."
+ },
+ {
+  "word": "diligent",
+  "ipa": "/ˈdɪl.ɪ.dʒənt/",
+  "easy": "DIL-i-junt",
+  "pos": "Adjective",
+  "meaning": "Working hard and carefully.",
+  "telugu": "శ్రద్ధగల, కష్టపడి పనిచేసే",
+  "teluguSay": "డిలిజెంట్",
+  "synonyms": [
+   "hardworking",
+   "careful",
+   "sincere"
+  ],
+  "antonyms": [
+   "lazy",
+   "careless"
+  ],
+  "sentences": [
+   "Ravi is a diligent student who finishes his homework every day.",
+   "Diligent farmers get a good harvest."
+  ],
+  "emoji": "📚",
+  "tip": "A diligent student never says 'I'll do it later'."
+ },
+ {
+  "word": "resilient",
+  "ipa": "/rɪˈzɪl.i.ənt/",
+  "easy": "ri-ZIL-ee-unt",
+  "pos": "Adjective",
+  "meaning": "Able to recover quickly after a difficulty.",
+  "telugu": "కష్టాల నుండి త్వరగా కోలుకునే",
+  "teluguSay": "రెసిలియెంట్",
+  "synonyms": [
+   "strong",
+   "tough",
+   "flexible"
+  ],
+  "antonyms": [
+   "weak",
+   "fragile"
+  ],
+  "sentences": [
+   "She failed once but was resilient and passed the next exam.",
+   "Bamboo is resilient; it bends in the storm but does not break."
+  ],
+  "emoji": "🎋",
+  "tip": "Think of a rubber ball: it bounces back. That is resilient."
+ },
+ {
+  "word": "candid",
+  "ipa": "/ˈkæn.dɪd/",
+  "easy": "KAN-did",
+  "pos": "Adjective",
+  "meaning": "Honest and direct, saying what you really think.",
+  "telugu": "నిష్కపటమైన, మనసులోది సూటిగా చెప్పే",
+  "teluguSay": "క్యాండిడ్",
+  "synonyms": [
+   "honest",
+   "frank",
+   "open"
+  ],
+  "antonyms": [
+   "secretive",
+   "dishonest"
+  ],
+  "sentences": [
+   "My friend gave a candid opinion about my drawing.",
+   "Please be candid and tell me the truth."
+  ],
+  "emoji": "🗣️",
+  "tip": "A 'candid photo' is natural, not posed — just like candid words."
+ },
+ {
+  "word": "eloquent",
+  "ipa": "/ˈel.ə.kwənt/",
+  "easy": "EL-uh-kwunt",
+  "pos": "Adjective",
+  "meaning": "Speaking or writing well and powerfully.",
+  "telugu": "వాక్చాతుర్యం గల",
+  "teluguSay": "ఎలోక్వెంట్",
+  "synonyms": [
+   "fluent",
+   "expressive",
+   "articulate"
+  ],
+  "antonyms": [
+   "inarticulate",
+   "tongue-tied"
+  ],
+  "sentences": [
+   "The eloquent speaker inspired the whole school.",
+   "Her eloquent essay won first prize."
+  ],
+  "emoji": "🎤",
+  "tip": "'loqu' means speak (like 'dialogue')."
+ },
+ {
+  "word": "frugal",
+  "ipa": "/ˈfruː.ɡəl/",
+  "easy": "FROO-gul",
+  "pos": "Adjective",
+  "meaning": "Careful not to waste money or food.",
+  "telugu": "పొదుపైన, వృథా చేయని",
+  "teluguSay": "ఫ్రూగల్",
+  "synonyms": [
+   "thrifty",
+   "economical",
+   "careful"
+  ],
+  "antonyms": [
+   "wasteful",
+   "extravagant"
+  ],
+  "sentences": [
+   "My grandmother is frugal and saves every rupee.",
+   "A frugal family turns off lights they are not using."
+  ],
+  "emoji": "🪙",
+  "tip": "Frugal people save their fruit for later."
+ },
+ {
+  "word": "gratitude",
+  "ipa": "/ˈɡræt.ɪ.tjuːd/",
+  "easy": "GRAT-i-tyood",
+  "pos": "Noun",
+  "meaning": "The feeling of being thankful.",
+  "telugu": "కృతజ్ఞత",
+  "teluguSay": "గ్రాటిట్యూడ్",
+  "synonyms": [
+   "thankfulness",
+   "appreciation",
+   "thanks"
+  ],
+  "antonyms": [
+   "ingratitude",
+   "ungratefulness"
+  ],
+  "sentences": [
+   "We showed our gratitude to the teachers on Teachers' Day.",
+   "Write one line of gratitude every night."
+  ],
+  "emoji": "🙏",
+  "tip": "'grati' is like 'grateful'."
+ },
+ {
+  "word": "humble",
+  "ipa": "/ˈhʌm.bəl/",
+  "easy": "HUM-bul",
+  "pos": "Adjective",
+  "meaning": "Not proud; not thinking you are better than others.",
+  "telugu": "వినయమైన, అణకువగల",
+  "teluguSay": "హంబుల్",
+  "synonyms": [
+   "modest",
+   "simple",
+   "meek"
+  ],
+  "antonyms": [
+   "proud",
+   "arrogant"
+  ],
+  "sentences": [
+   "Even after winning, the champion stayed humble.",
+   "A humble person listens to everyone."
+  ],
+  "emoji": "🌾",
+  "tip": "A tree full of fruit bends low — it is humble."
+ },
+ {
+  "word": "curious",
+  "ipa": "/ˈkjʊə.ri.əs/",
+  "easy": "KYOOR-ee-us",
+  "pos": "Adjective",
+  "meaning": "Wanting to know or learn something.",
+  "telugu": "కుతూహలం గల, తెలుసుకోవాలనే ఆసక్తిగల",
+  "teluguSay": "క్యూరియస్",
+  "synonyms": [
+   "inquisitive",
+   "interested",
+   "eager"
+  ],
+  "antonyms": [
+   "indifferent",
+   "uninterested"
+  ],
+  "sentences": [
+   "The curious child asked why the sky is blue.",
+   "Scientists are always curious."
+  ],
+  "emoji": "🔍",
+  "tip": "Curious people ask 'Why?' and 'How?'."
+ },
+ {
+  "word": "vivid",
+  "ipa": "/ˈvɪv.ɪd/",
+  "easy": "VIV-id",
+  "pos": "Adjective",
+  "meaning": "Very bright and clear.",
+  "telugu": "స్పష్టమైన, ప్రకాశవంతమైన",
+  "teluguSay": "వివిడ్",
+  "synonyms": [
+   "bright",
+   "clear",
+   "colourful"
+  ],
+  "antonyms": [
+   "dull",
+   "faded"
+  ],
+  "sentences": [
+   "The rangoli had vivid colours.",
+   "I have a vivid memory of my first day at school."
+  ],
+  "emoji": "🌈",
+  "tip": "'viv' means life (like 'vital') — vivid things look full of life."
+ },
+ {
+  "word": "meticulous",
+  "ipa": "/məˈtɪk.jə.ləs/",
+  "easy": "muh-TIK-yuh-lus",
+  "pos": "Adjective",
+  "meaning": "Paying great attention to every small detail.",
+  "telugu": "ప్రతి చిన్న విషయంలో అతి జాగ్రత్తగల",
+  "teluguSay": "మెటిక్యులస్",
+  "synonyms": [
+   "careful",
+   "precise",
+   "thorough"
+  ],
+  "antonyms": [
+   "careless",
+   "sloppy"
+  ],
+  "sentences": [
+   "She keeps meticulous notes in every subject.",
+   "The tailor is meticulous about measurements."
+  ],
+  "emoji": "🧵",
+  "tip": "Meticulous = 'me tick' every box carefully."
+ },
+ {
+  "word": "ambitious",
+  "ipa": "/æmˈbɪʃ.əs/",
+  "easy": "am-BISH-us",
+  "pos": "Adjective",
+  "meaning": "Having a strong wish to succeed.",
+  "telugu": "ఆశయం గల, గొప్ప లక్ష్యం గల",
+  "teluguSay": "ఆంబిషస్",
+  "synonyms": [
+   "determined",
+   "driven",
+   "aspiring"
+  ],
+  "antonyms": [
+   "unambitious",
+   "lazy"
+  ],
+  "sentences": [
+   "Priya is ambitious and wants to become a pilot.",
+   "An ambitious plan needs hard work."
+  ],
+  "emoji": "🚀",
+  "tip": "Ambition = a big aim."
+ },
+ {
+  "word": "abundant",
+  "ipa": "/əˈbʌn.dənt/",
+  "easy": "uh-BUN-dunt",
+  "pos": "Adjective",
+  "meaning": "Available in large amounts; more than enough.",
+  "telugu": "సమృద్ధిగా ఉన్న",
+  "teluguSay": "అబండెంట్",
+  "synonyms": [
+   "plentiful",
+   "ample",
+   "rich"
+  ],
+  "antonyms": [
+   "scarce",
+   "rare"
+  ],
+  "sentences": [
+   "Mangoes are abundant in summer.",
+   "Andhra Pradesh has abundant rice fields."
+  ],
+  "emoji": "🥭",
+  "tip": "A bun-dance: so many buns!"
+ },
+ {
+  "word": "courage",
+  "ipa": "/ˈkʌr.ɪdʒ/",
+  "easy": "KUR-ij",
+  "pos": "Noun",
+  "meaning": "The ability to do something even when you are afraid.",
+  "telugu": "ధైర్యం",
+  "teluguSay": "కరేజ్",
+  "synonyms": [
+   "bravery",
+   "boldness",
+   "valour"
+  ],
+  "antonyms": [
+   "fear",
+   "cowardice"
+  ],
+  "sentences": [
+   "It takes courage to speak on stage.",
+   "The soldier showed great courage."
+  ],
+  "emoji": "🦁",
+  "tip": "'cor' means heart — courage comes from the heart."
+ },
+ {
+  "word": "serene",
+  "ipa": "/səˈriːn/",
+  "easy": "suh-REEN",
+  "pos": "Adjective",
+  "meaning": "Calm and peaceful.",
+  "telugu": "ప్రశాంతమైన",
+  "teluguSay": "సిరీన్",
+  "synonyms": [
+   "calm",
+   "peaceful",
+   "quiet"
+  ],
+  "antonyms": [
+   "noisy",
+   "chaotic"
+  ],
+  "sentences": [
+   "The lake looked serene in the morning.",
+   "Grandfather has a serene smile."
+  ],
+  "emoji": "🏞️",
+  "tip": "Serene rhymes with 'clean' — a clean, calm scene."
+ },
+ {
+  "word": "generous",
+  "ipa": "/ˈdʒen.ər.əs/",
+  "easy": "JEN-er-us",
+  "pos": "Adjective",
+  "meaning": "Happy to give money, time or help to others.",
+  "telugu": "ఉదారమైన, దాతృత్వం గల",
+  "teluguSay": "జెనరస్",
+  "synonyms": [
+   "giving",
+   "kind",
+   "charitable"
+  ],
+  "antonyms": [
+   "selfish",
+   "mean"
+  ],
+  "sentences": [
+   "He was generous and shared his lunch.",
+   "Thank you for your generous gift."
+  ],
+  "emoji": "🎁",
+  "tip": "Generous people give generously."
+ },
+ {
+  "word": "punctual",
+  "ipa": "/ˈpʌŋk.tʃu.əl/",
+  "easy": "PUNK-choo-ul",
+  "pos": "Adjective",
+  "meaning": "Arriving or doing things exactly on time.",
+  "telugu": "సమయపాలన పాటించే",
+  "teluguSay": "పంక్చువల్",
+  "synonyms": [
+   "on time",
+   "prompt",
+   "timely"
+  ],
+  "antonyms": [
+   "late",
+   "unpunctual"
+  ],
+  "sentences": [
+   "Be punctual for the exam.",
+   "Our bus driver is always punctual."
+  ],
+  "emoji": "⏰",
+  "tip": "Punctual comes from 'point' — exactly at the point of time."
+ },
+ {
+  "word": "enormous",
+  "ipa": "/ɪˈnɔː.məs/",
+  "easy": "i-NOR-mus",
+  "pos": "Adjective",
+  "meaning": "Extremely large.",
+  "telugu": "చాలా పెద్ద, భారీ",
+  "teluguSay": "ఇనార్మస్",
+  "synonyms": [
+   "huge",
+   "giant",
+   "massive"
+  ],
+  "antonyms": [
+   "tiny",
+   "small"
+  ],
+  "sentences": [
+   "An elephant is an enormous animal.",
+   "We ate an enormous plate of biryani."
+  ],
+  "emoji": "🐘",
+  "tip": "Enormous = beyond the normal size."
+ },
+ {
+  "word": "fragile",
+  "ipa": "/ˈfrædʒ.aɪl/",
+  "easy": "FRAJ-ile",
+  "pos": "Adjective",
+  "meaning": "Easily broken or damaged.",
+  "telugu": "సులభంగా పగిలిపోయే",
+  "teluguSay": "ఫ్రాజైల్",
+  "synonyms": [
+   "delicate",
+   "breakable",
+   "weak"
+  ],
+  "antonyms": [
+   "strong",
+   "sturdy"
+  ],
+  "sentences": [
+   "Glass bangles are fragile.",
+   "Handle the eggs carefully; they are fragile."
+  ],
+  "emoji": "🥚",
+  "tip": "'frag' like 'fragment' — a broken piece."
+ },
+ {
+  "word": "persevere",
+  "ipa": "/ˌpɜː.sɪˈvɪər/",
+  "easy": "pur-si-VEER",
+  "pos": "Verb",
+  "meaning": "To keep trying even when it is difficult.",
+  "telugu": "పట్టుదలతో ప్రయత్నిస్తూ ఉండు",
+  "teluguSay": "పర్సివియర్",
+  "synonyms": [
+   "persist",
+   "continue",
+   "endure"
+  ],
+  "antonyms": [
+   "give up",
+   "quit"
+  ],
+  "sentences": [
+   "If you persevere, you will learn English well.",
+   "She persevered and finished the marathon."
+  ],
+  "emoji": "🧗",
+  "tip": "Persevere = 'never ever' stop."
+ },
+ {
+  "word": "hesitate",
+  "ipa": "/ˈhez.ɪ.teɪt/",
+  "easy": "HEZ-i-tate",
+  "pos": "Verb",
+  "meaning": "To pause before doing or saying something because you are unsure.",
+  "telugu": "సంకోచించు, వెనకాడు",
+  "teluguSay": "హెజిటేట్",
+  "synonyms": [
+   "pause",
+   "waver",
+   "delay"
+  ],
+  "antonyms": [
+   "decide",
+   "act"
+  ],
+  "sentences": [
+   "Don't hesitate to ask questions in class.",
+   "He hesitated before jumping into the pool."
+  ],
+  "emoji": "🤔",
+  "tip": "Hesitate = 'he sits and waits'."
+ },
+ {
+  "word": "brilliant",
+  "ipa": "/ˈbrɪl.jənt/",
+  "easy": "BRIL-yunt",
+  "pos": "Adjective",
+  "meaning": "Very clever, or very bright.",
+  "telugu": "అద్భుతమైన, చాలా తెలివైన",
+  "teluguSay": "బ్రిలియంట్",
+  "synonyms": [
+   "clever",
+   "bright",
+   "excellent"
+  ],
+  "antonyms": [
+   "dull",
+   "stupid"
+  ],
+  "sentences": [
+   "That was a brilliant answer!",
+   "The stars look brilliant tonight."
+  ],
+  "emoji": "💡",
+  "tip": "A brilliant diamond shines; a brilliant mind shines too."
+ },
+ {
+  "word": "ancient",
+  "ipa": "/ˈeɪn.ʃənt/",
+  "easy": "AYN-shunt",
+  "pos": "Adjective",
+  "meaning": "Very old; from a long time ago.",
+  "telugu": "ప్రాచీన, చాలా పురాతనమైన",
+  "teluguSay": "ఏన్షియంట్",
+  "synonyms": [
+   "old",
+   "historic",
+   "antique"
+  ],
+  "antonyms": [
+   "modern",
+   "new"
+  ],
+  "sentences": [
+   "Hampi has ancient temples.",
+   "We read about ancient India in history class."
+  ],
+  "emoji": "🏛️",
+  "tip": "Say 'AYN-shunt', not 'an-see-ent'."
+ },
+ {
+  "word": "cautious",
+  "ipa": "/ˈkɔː.ʃəs/",
+  "easy": "KAW-shus",
+  "pos": "Adjective",
+  "meaning": "Careful to avoid danger or mistakes.",
+  "telugu": "జాగ్రత్తగల",
+  "teluguSay": "కాషస్",
+  "synonyms": [
+   "careful",
+   "alert",
+   "watchful"
+  ],
+  "antonyms": [
+   "careless",
+   "reckless"
+  ],
+  "sentences": [
+   "Be cautious while crossing the road.",
+   "The cautious driver slowed down in the rain."
+  ],
+  "emoji": "🚸",
+  "tip": "Caution signs make us cautious."
+ },
+ {
+  "word": "delighted",
+  "ipa": "/dɪˈlaɪ.tɪd/",
+  "easy": "di-LIE-tid",
+  "pos": "Adjective",
+  "meaning": "Very pleased and happy.",
+  "telugu": "చాలా సంతోషించిన",
+  "teluguSay": "డిలైటెడ్",
+  "synonyms": [
+   "happy",
+   "thrilled",
+   "glad"
+  ],
+  "antonyms": [
+   "sad",
+   "disappointed"
+  ],
+  "sentences": [
+   "Mother was delighted with my report card.",
+   "I am delighted to meet you."
+  ],
+  "emoji": "😄",
+  "tip": "Delighted = full of light inside."
+ },
+ {
+  "word": "obedient",
+  "ipa": "/əˈbiː.di.ənt/",
+  "easy": "oh-BEE-dee-unt",
+  "pos": "Adjective",
+  "meaning": "Doing what you are told to do.",
+  "telugu": "విధేయత గల, మాట వినే",
+  "teluguSay": "ఒబీడియంట్",
+  "synonyms": [
+   "dutiful",
+   "respectful",
+   "well-behaved"
+  ],
+  "antonyms": [
+   "disobedient",
+   "naughty"
+  ],
+  "sentences": [
+   "The obedient dog sat when told.",
+   "Obedient students follow the school rules."
+  ],
+  "emoji": "🐕",
+  "tip": "Obey → obedient."
+ },
+ {
+  "word": "scarce",
+  "ipa": "/skeəs/",
+  "easy": "SKAIRS",
+  "pos": "Adjective",
+  "meaning": "Not enough; hard to find.",
+  "telugu": "కొరతగా ఉన్న, అరుదైన",
+  "teluguSay": "స్కేర్స్",
+  "synonyms": [
+   "rare",
+   "limited",
+   "insufficient"
+  ],
+  "antonyms": [
+   "abundant",
+   "plentiful"
+  ],
+  "sentences": [
+   "Water is scarce in summer.",
+   "Good parking is scarce in the city."
+  ],
+  "emoji": "🏜️",
+  "tip": "When things are scarce, people get scared."
+ },
+ {
+  "word": "tranquil",
+  "ipa": "/ˈtræŋ.kwɪl/",
+  "easy": "TRANG-kwil",
+  "pos": "Adjective",
+  "meaning": "Quiet, calm and free from worry.",
+  "telugu": "ప్రశాంతమైన, నిశ్శబ్దమైన",
+  "teluguSay": "ట్రాంక్విల్",
+  "synonyms": [
+   "calm",
+   "peaceful",
+   "serene"
+  ],
+  "antonyms": [
+   "noisy",
+   "stormy"
+  ],
+  "sentences": [
+   "The temple garden is tranquil.",
+   "Yoga makes my mind tranquil."
+  ],
+  "emoji": "🧘",
+  "tip": "Tranquil sounds soft and slow, like the feeling."
+ },
+ {
+  "word": "vast",
+  "ipa": "/vɑːst/",
+  "easy": "VAAST",
+  "pos": "Adjective",
+  "meaning": "Extremely big in area or amount.",
+  "telugu": "విశాలమైన, అపారమైన",
+  "teluguSay": "వాస్ట్",
+  "synonyms": [
+   "huge",
+   "wide",
+   "immense"
+  ],
+  "antonyms": [
+   "small",
+   "narrow"
+  ],
+  "sentences": [
+   "The ocean is vast.",
+   "He has vast knowledge of cricket."
+  ],
+  "emoji": "🌊",
+  "tip": "Vast space — no end in sight."
+ },
+ {
+  "word": "wisdom",
+  "ipa": "/ˈwɪz.dəm/",
+  "easy": "WIZ-dum",
+  "pos": "Noun",
+  "meaning": "Good judgement that comes from knowledge and experience.",
+  "telugu": "జ్ఞానం, వివేకం",
+  "teluguSay": "విజ్డమ్",
+  "synonyms": [
+   "knowledge",
+   "sense",
+   "insight"
+  ],
+  "antonyms": [
+   "foolishness",
+   "ignorance"
+  ],
+  "sentences": [
+   "Grandparents share their wisdom with us.",
+   "Wisdom grows with reading."
+  ],
+  "emoji": "🦉",
+  "tip": "Wise → wisdom."
+ },
+ {
+  "word": "zeal",
+  "ipa": "/ziːl/",
+  "easy": "ZEEL",
+  "pos": "Noun",
+  "meaning": "Great energy and enthusiasm.",
+  "telugu": "ఉత్సాహం, ఆసక్తి",
+  "teluguSay": "జీల్",
+  "synonyms": [
+   "enthusiasm",
+   "passion",
+   "energy"
+  ],
+  "antonyms": [
+   "apathy",
+   "laziness"
+  ],
+  "sentences": [
+   "She cleaned the classroom with zeal.",
+   "His zeal for science is inspiring."
+  ],
+  "emoji": "⚡",
+  "tip": "Zeal → 'zealous', full of energy."
+ },
+ {
+  "word": "honest",
+  "ipa": "/ˈɒn.ɪst/",
+  "easy": "ON-ist",
+  "pos": "Adjective",
+  "meaning": "Telling the truth; not cheating.",
+  "telugu": "నిజాయితీగల",
+  "teluguSay": "ఆనెస్ట్",
+  "synonyms": [
+   "truthful",
+   "sincere",
+   "fair"
+  ],
+  "antonyms": [
+   "dishonest",
+   "lying"
+  ],
+  "sentences": [
+   "The honest boy returned the lost wallet.",
+   "Always give an honest answer."
+  ],
+  "emoji": "✅",
+  "tip": "The 'h' is silent: ON-ist."
+ },
+ {
+  "word": "imitate",
+  "ipa": "/ˈɪm.ɪ.teɪt/",
+  "easy": "IM-i-tate",
+  "pos": "Verb",
+  "meaning": "To copy someone's actions or way of speaking.",
+  "telugu": "అనుకరించు",
+  "teluguSay": "ఇమిటేట్",
+  "synonyms": [
+   "copy",
+   "mimic",
+   "follow"
+  ],
+  "antonyms": [
+   "create",
+   "originate"
+  ],
+  "sentences": [
+   "Parrots can imitate human voices.",
+   "Children imitate their parents."
+  ],
+  "emoji": "🦜",
+  "tip": "Imitation = a copy."
+ },
+ {
+  "word": "jovial",
+  "ipa": "/ˈdʒəʊ.vi.əl/",
+  "easy": "JOH-vee-ul",
+  "pos": "Adjective",
+  "meaning": "Cheerful and friendly.",
+  "telugu": "ఉల్లాసమైన, సరదాగా ఉండే",
+  "teluguSay": "జోవియల్",
+  "synonyms": [
+   "cheerful",
+   "jolly",
+   "merry"
+  ],
+  "antonyms": [
+   "gloomy",
+   "grumpy"
+  ],
+  "sentences": [
+   "Our jovial uncle makes everyone laugh.",
+   "The party had a jovial mood."
+  ],
+  "emoji": "😂",
+  "tip": "Jovial sounds like 'jolly'."
+ },
+ {
+  "word": "keen",
+  "ipa": "/kiːn/",
+  "easy": "KEEN",
+  "pos": "Adjective",
+  "meaning": "Very interested and eager; or sharp.",
+  "telugu": "ఆసక్తిగల; తీక్షణమైన",
+  "teluguSay": "కీన్",
+  "synonyms": [
+   "eager",
+   "enthusiastic",
+   "sharp"
+  ],
+  "antonyms": [
+   "unwilling",
+   "dull"
+  ],
+  "sentences": [
+   "Anil is keen to learn coding.",
+   "Eagles have keen eyesight."
+  ],
+  "emoji": "🦅",
+  "tip": "A keen eagle has keen eyes."
+ },
+ {
+  "word": "opulent",
+  "ipa": "/ˈɒp.jʊ.lənt/",
+  "easy": "OP-yoo-lunt",
+  "pos": "Adjective",
+  "meaning": "Rich, luxurious and extravagant.",
+  "telugu": "ఐశ్వర్యవంతమైన, విలాసవంతమైన",
+  "teluguSay": "ఆప్యులెంట్",
+  "synonyms": [
+   "wealthy",
+   "lavish",
+   "splendid"
+  ],
+  "antonyms": [
+   "meagre",
+   "modest",
+   "simple"
+  ],
+  "sentences": [
+   "The royal palace is opulent.",
+   "The wedding hall had opulent decorations."
+  ],
+  "emoji": "👑",
+  "tip": "Opulent = 'oh, plenty!' of gold."
+ },
+ {
+  "word": "loyal",
+  "ipa": "/ˈlɔɪ.əl/",
+  "easy": "LOY-ul",
+  "pos": "Adjective",
+  "meaning": "Always supporting a person, group or country.",
+  "telugu": "విశ్వాసపాత్రమైన",
+  "teluguSay": "లాయల్",
+  "synonyms": [
+   "faithful",
+   "devoted",
+   "true"
+  ],
+  "antonyms": [
+   "disloyal",
+   "unfaithful"
+  ],
+  "sentences": [
+   "A dog is a loyal friend.",
+   "He stayed loyal to his team."
+  ],
+  "emoji": "🐶",
+  "tip": "Loyal rhymes with royal — loyal to the king."
+ },
+ {
+  "word": "modest",
+  "ipa": "/ˈmɒd.ɪst/",
+  "easy": "MOD-ist",
+  "pos": "Adjective",
+  "meaning": "Not talking proudly about your abilities; not large.",
+  "telugu": "నిరాడంబరమైన",
+  "teluguSay": "మాడెస్ట్",
+  "synonyms": [
+   "humble",
+   "simple",
+   "moderate"
+  ],
+  "antonyms": [
+   "boastful",
+   "opulent"
+  ],
+  "sentences": [
+   "Though she topped the class, she was modest.",
+   "They live in a modest house."
+  ],
+  "emoji": "🏡",
+  "tip": "Modest people keep their medals in a drawer."
+ },
+ {
+  "word": "nimble",
+  "ipa": "/ˈnɪm.bəl/",
+  "easy": "NIM-bul",
+  "pos": "Adjective",
+  "meaning": "Quick and light in movement.",
+  "telugu": "చురుకైన, వేగంగా కదిలే",
+  "teluguSay": "నింబుల్",
+  "synonyms": [
+   "quick",
+   "agile",
+   "swift"
+  ],
+  "antonyms": [
+   "clumsy",
+   "slow"
+  ],
+  "sentences": [
+   "The nimble monkey jumped from tree to tree.",
+   "Her nimble fingers played the veena."
+  ],
+  "emoji": "🐒",
+  "tip": "Nimble fingers nibble fast."
+ },
+ {
+  "word": "optimistic",
+  "ipa": "/ˌɒp.tɪˈmɪs.tɪk/",
+  "easy": "op-ti-MIS-tik",
+  "pos": "Adjective",
+  "meaning": "Hopeful that good things will happen.",
+  "telugu": "ఆశావాదమైన, మంచి జరుగుతుందని నమ్మే",
+  "teluguSay": "ఆప్టిమిస్టిక్",
+  "synonyms": [
+   "hopeful",
+   "positive",
+   "confident"
+  ],
+  "antonyms": [
+   "pessimistic",
+   "hopeless"
+  ],
+  "sentences": [
+   "Stay optimistic before your exams.",
+   "The coach was optimistic about the match."
+  ],
+  "emoji": "🌞",
+  "tip": "Optimistic people see the 'optimum' (best)."
+ }
+]

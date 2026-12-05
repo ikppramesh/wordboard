@@ -1,0 +1,23 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { AUTHOR, SITE_NAME, TAGLINE } from "@/lib/dates";
+
+export const metadata: Metadata = {
+  title: `${SITE_NAME} · Word of the Day`,
+  authors: [{ name: AUTHOR }],
+  appleWebApp: { capable: true, title: "WordBoard", statusBarStyle: "default" },
+  description: `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`,
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13235b" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600&display=swap" />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

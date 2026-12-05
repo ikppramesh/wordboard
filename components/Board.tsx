@@ -1,0 +1,147 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { DayWord } from "@/lib/types";
+import { listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
+
+/** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
+function Easy({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("-").map((part, i) => (
+        <span key={i}>
+          {i > 0 && "-"}
+          {part === part.toUpperCase() && /[A-Z]/.test(part) ? <span className="stress">{part}</span> : part}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export const SECTION_COUNT = 8;
+
+export default function Board({
+  w,
+  wordIndex,
+  revealed = SECTION_COUNT,
+  onSpoke,
+}: {
+  w: DayWord;
+  wordIndex: Record<string, string>; // word -> date, for linking synonyms/antonyms
+  revealed?: number;
+  onSpoke?: () => void;
+}) {
+  const [mic, setMic] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [listening, setListening] = useState(false);
+  const [canMic, setCanMic] = useState(false);
+  useEffect(() => setCanMic(speechRecognitionSupported()), []);
+  useEffect(() => setMic(null), [w.date]);
+
+  async function sayIt() {
+    setMic(null);
+    setListening(true);
+    try {
+      const heard = await listenOnce();
+      const target = w.word.toLowerCase();
+      const ok = heard.some((h) => h.split(/\s+/).includes(target) || h.replace(/[^a-z]/g, "") === target.replace(/[^a-z]/g, ""));
+      setMic(ok ? { ok, msg: `✅ Excellent! You said “${w.word}” correctly.` } : { ok, msg: `🔁 I heard “${heard[0] || "nothing"}”. Listen once more and try again.` });
+      if (ok) onSpoke?.();
+    } catch (e) {
+      setMic({ ok: false, msg: (e as Error).message });
+    } finally {
+      setListening(false);
+    }
+  }
+
+  const show = (n: number) => revealed > n;
+  const chip = (word: string, kind: "syn" | "ant") => {
+    const date = wordIndex[word.toLowerCase()];
+    return date ? (
+      <Link key={word} href={`/day/${date}`} className={`chip ${kind}`} title="Open this word's day">
+        {word} <span className="ext">↗</span>
+      </Link>
+    ) : (
+      <button key={word} className={`chip ${kind}`} onClick={() => speak(word)} title="Listen">
+        {word} <span className="ext">🔊</span>
+      </button>
+    );
+  };
+
+  return (
+    <article className="board" aria-label={`Word of the day: ${w.word}`}>
+      <div className="emoji" aria-hidden>{w.emoji}</div>
+      <div className="day-no">Day {w.day} / 366</div>
+      <div className="board-title">
+        <span className="a">Word </span><span className="b">of the </span><span className="c">day</span>
+      </div>
+
+      {show(0) && (
+        <div className="row">
+          <div className="label l-pink">Word:</div>
+          <div>
+            <div className="big-word">{w.word.charAt(0).toUpperCase() + w.word.slice(1)}</div>
+            <div className="speak-row">
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85)}>🔊 Listen</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.45)}>🐢 Slow</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-US")}>🇺🇸 US</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-GB")}>🇬🇧 UK</button>
+              {canMic && (
+                <button className="icon-btn" onClick={sayIt} disabled={listening}>{listening ? "🎙️ Listening…" : "🎤 Say it"}</button>
+              )}
+            </div>
+            {mic && <div className={`mic-result ${mic.ok ? "ok" : "bad"}`}>{mic.msg}</div>}
+          </div>
+        </div>
+      )}
+      {show(1) && (
+        <div className="row">
+          <div className="label l-cyan">Pronunciation:</div>
+          <div className="val">
+            <span className="ipa">{w.ipa}</span> &nbsp;·&nbsp; <Easy text={w.easy} /> &nbsp;·&nbsp; <span className="tel">{w.teluguSay}</span>
+          </div>
+        </div>
+      )}
+      {show(2) && (
+        <div className="row">
+          <div className="label l-orange">Part of Speech:</div>
+          <div className="val" style={{ color: "var(--pink)" }}>{w.pos}</div>
+        </div>
+      )}
+      {show(3) && (
+        <div className="row">
+          <div className="label l-green">Meaning:</div>
+          <div className="val">
+            {w.meaning}
+            <div className="tel" style={{ marginTop: 4 }}>తెలుగు: {w.telugu}</div>
+          </div>
+        </div>
+      )}
+      {show(4) && (
+        <div className="row">
+          <div className="label l-pink">Synonyms:</div>
+          <div className="chips">{w.synonyms.map((s) => chip(s, "syn"))}</div>
+        </div>
+      )}
+      {show(5) && (
+        <div className="row">
+          <div className="label l-cyan">Antonyms:</div>
+          <div className="chips">{w.antonyms.map((s) => chip(s, "ant"))}</div>
+        </div>
+      )}
+      {show(6) && (
+        <div className="row">
+          <div className="label l-yellow">Sentences:</div>
+          <div className="val">
+            {w.sentences.map((s) => (
+              <div className="sent" key={s}>
+                <button className="icon-btn mini" onClick={() => speak(s, 0.85)} aria-label="Listen to sentence">🔊</button>
+                <span>{s}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {show(7) && <div className="tip">💡 Memory trick: {w.tip}</div>}
+    </article>
+  );
+}
