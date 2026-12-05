@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import type { Activity } from "./activities";
 import type { NewsItem } from "./news";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
@@ -259,5 +260,27 @@ export async function saveNews(items: NewsItem[]) {
   if (!sql) return fs.writeFileSync(NEWS_FILE, JSON.stringify(items, null, 1));
   await setup();
   await sql`INSERT INTO settings (key, value) VALUES ('newsletter', ${JSON.stringify(items)}::jsonb)
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
+
+/* ---------------- classroom activities ---------------- */
+
+const ACTIVITIES_FILE = path.join(DATA, "activities.json");
+const seedActivities = (): Activity[] => JSON.parse(fs.readFileSync(ACTIVITIES_FILE, "utf8"));
+
+export async function getActivities(): Promise<Activity[]> {
+  let items: Activity[];
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT value FROM settings WHERE key = 'activities'`) as { value: Activity[] }[];
+    items = rows.length ? rows[0].value : seedActivities();
+  } else items = seedActivities();
+  return [...items].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export async function saveActivities(items: Activity[]) {
+  if (!sql) return fs.writeFileSync(ACTIVITIES_FILE, JSON.stringify(items, null, 1));
+  await setup();
+  await sql`INSERT INTO settings (key, value) VALUES ('activities', ${JSON.stringify(items)}::jsonb)
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }

@@ -19,6 +19,7 @@ A website that teaches students one new English word every day: pronunciation, T
 - **Catch-up**: works through missed days, oldest first.
 - **Teacher dashboard** (`/teacher`): create classes, share the class code, see who learned or missed each day and their quiz scores, and send missed days to a student on WhatsApp.
 - **Manage words** (`/admin`): add, edit, reorder and remove upcoming words. Published days are locked.
+- **Classroom activities** (`/activities`): link cards for Instagram, YouTube or any other posted activity, with a short description and date. Manage them at `/admin/activities`.
 - **Weekly worksheet** (`/worksheet`): a printable page, or save it as PDF.
 - **Installable**: phones and tablets can add it to the home screen ("Add to Home screen" / "Install app").
 - Works on phones, tablets and desktops.
