@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DayWord } from "@/lib/types";
-import { listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
+import { heardWord, listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
 function Easy({ text }: { text: string }) {
@@ -41,11 +41,14 @@ export default function Board({
     setMic(null);
     setListening(true);
     try {
-      const heard = await listenOnce();
-      const target = w.word.toLowerCase();
-      const ok = heard.some((h) => h.split(/\s+/).includes(target) || h.replace(/[^a-z]/g, "") === target.replace(/[^a-z]/g, ""));
-      setMic(ok ? { ok, msg: `✅ Excellent! You said “${w.word}” correctly.` } : { ok, msg: `🔁 I heard “${heard[0] || "nothing"}”. Listen once more and try again.` });
-      if (ok) onSpoke?.();
+      const heard = await listenOnce((h) => heardWord(h, w.word));
+      const ok = heard.some((h) => heardWord(h, w.word));
+      if (ok) {
+        onSpoke?.();
+        setMic({ ok, msg: `✅ Excellent! You said “${w.word}” correctly — marked as done for this day.` });
+      } else {
+        setMic({ ok, msg: heard.length ? `🔁 I heard “${heard[0]}”. Tap 🔊 Listen, then try “${w.easy}” again.` : "🔁 I didn’t hear anything. Speak a little louder and close to the phone." });
+      }
     } catch (e) {
       setMic({ ok: false, msg: (e as Error).message });
     } finally {
@@ -86,7 +89,7 @@ export default function Board({
               <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-US")}>🇺🇸 US</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-GB")}>🇬🇧 UK</button>
               {canMic && (
-                <button className="icon-btn" onClick={sayIt} disabled={listening}>{listening ? "🎙️ Listening…" : "🎤 Say it"}</button>
+                <button className="icon-btn" onClick={sayIt} disabled={listening}>{listening ? "🎙️ Listening… say the word" : "🎤 Say it"}</button>
               )}
             </div>
             {mic && <div className={`mic-result ${mic.ok ? "ok" : "bad"}`}>{mic.msg}</div>}
