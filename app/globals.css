@@ -394,7 +394,8 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .paper { background: #fffdf8; border: 1px solid #e4dccb; box-shadow: 0 18px 40px -26px rgba(60,40,20,.45); padding: clamp(16px, 4vw, 42px); font-family: Georgia, "Times New Roman", serif; color: #2a2620; }
 .masthead { text-align: center; border-bottom: 4px double #2a2620; padding-bottom: 10px; margin-bottom: 14px; }
 .mast-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #2a2620; padding-bottom: 6px; }
-.mast-title { margin: 10px 0 2px; font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: 1.1; color: #a0412a; }
+.mast-title { margin: 10px 0 2px; font-size: clamp(1.9rem, 6.5vw, 3.4rem); line-height: 1.15; color: #a0412a; }
+.mast-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: clamp(1.05rem, 3.2vw, 1.4rem); color: #13235b; margin: 2px 0 6px; }
 .mast-sub { font-style: italic; font-size: .95rem; }
 .issues { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; font-family: "Nunito", sans-serif; }
 .issues a { text-decoration: none; padding: 4px 12px; border: 1px solid #d8cdb6; border-radius: 99px; font-size: .85rem; }
@@ -524,7 +525,8 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .t-news h2 { color: var(--orange); font-size: 1.2rem; }
 .ht-head { display: flex; gap: 12px; align-items: center; }
 .ht-ico { font-size: 2.4rem; line-height: 1; }
-.ht-te { font-family: "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: .95rem; margin-top: 2px; }
+.ht-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: .95rem; margin-top: 2px; }
+.ht-te-sub { font-size: 1.05rem; color: #ffe27a; letter-spacing: .01em; }
 .ht-main { margin: 4px 0 0; font-size: 1.15rem; }
 .ht-word { color: var(--yellow); font-size: 1.6rem; font-weight: 800; }
 .ht-desc { margin: 0; font-family: "Nunito", sans-serif; font-size: 1rem; line-height: 1.45; color: #e8e8e4; }
@@ -620,7 +622,7 @@ img, iframe, video { max-width: 100%; }
   .tabs a b { font-size: .8rem; }
   .tabs a .te { font-size: .66rem; }
   .paper { padding: 14px 12px; }
-  .mast-title { font-size: 2.1rem; }
+  .mast-title { font-size: 1.9rem; }
   .mast-top { font-size: .7rem; gap: 4px 10px; }
   .story.lead h2 { font-size: 1.6rem; }
   .issues a { font-size: .8rem; }

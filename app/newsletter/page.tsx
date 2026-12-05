@@ -2,7 +2,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { getNews } from "@/lib/store";
 
@@ -33,8 +33,9 @@ export default async function Newsletter({ searchParams }: { searchParams: Promi
             <span>{current ? `${TE_MONTHS[Number(current.slice(5, 7)) - 1]} ${current.slice(0, 4)}` : ""}</span>
             <span>by {AUTHOR}</span>
           </div>
-          <h1 className="mast-title"><span className="te">{SITE_NAME_TE}</span></h1>
-          <div className="mast-sub">{SITE_NAME_EN} · Educational Magazine · {current ? monthName(current) : ""}</div>
+          <h1 className="mast-title">Educational Magazine</h1>
+          <div className="mast-te">విద్యా వికాస పత్రిక</div>
+          <div className="mast-sub">{SITE_NAME_EN} · {current ? monthName(current) : ""}</div>
         </header>
 
         {months.length > 1 && (
