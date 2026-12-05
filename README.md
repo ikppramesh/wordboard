@@ -36,7 +36,8 @@ Settings (environment variables, optional):
 | Variable | Default | Meaning |
 |---|---|---|
 | `START_DATE` | `2026-12-05` | Day 1 of the course (today, 5 Dec 2026, IST). The first word in `data/words.json` (benevolent) belongs to this date. Set this on Vercel too, if it is already set there to the old date. |
-| `ADMIN_PIN` | `1234` | PIN for the teacher dashboard and Manage words. **Change it before sharing the site.** |
+| `ADMIN_PIN` | *(none)* | PIN for the teacher dashboard and Manage words. **Required:** until it is set, teacher pages refuse every PIN. Keep it secret. |
+| `ANALYTICS_PIN` | *(none)* | PIN for the analytics dashboard. **Required:** until it is set, the dashboard refuses every PIN. Keep it secret. |
 | `DATABASE_URL` | (none) | Neon Postgres connection. When set, words, classes and progress are stored in the database. Tables are created and the 366 words are loaded automatically on first visit. Without it, local files in `data/` are used. |
 
 ## Content

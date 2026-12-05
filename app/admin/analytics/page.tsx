@@ -26,7 +26,7 @@ export default function AnalyticsAdmin() {
     return (
       <PageFrame title="📊 Analytics">
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(pin); }}>
-          <h2>Enter analytics PIN</h2>
+          <h2>Enter PIN</h2>
           <p className="muted small">Only the teacher can see these numbers. No personal details are stored.</p>
           <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus /> <button className="btn primary">Open</button>
           {msg && <p className="bad-msg">⚠️ {msg}</p>}

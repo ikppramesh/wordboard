@@ -1,10 +1,11 @@
+import { pinOk } from "@/lib/pin";
 import { NextResponse } from "next/server";
 import { diffDays, todayIST } from "@/lib/dates";
 import type { Word } from "@/lib/types";
 import { toLevel } from "@/lib/levels";
 import { ADMIN_PIN, COURSE_DAYS, START_DATE, dateForIndex, getWords, saveWords } from "@/lib/store";
 
-const authed = (req: Request) => req.headers.get("x-pin") === ADMIN_PIN;
+const authed = (req: Request) => pinOk(req.headers.get("x-pin"), ADMIN_PIN);
 const lockedUpTo = () => diffDays(todayIST(), START_DATE); // indexes <= this are published and read-only
 
 export async function GET(req: Request) {

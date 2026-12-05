@@ -50,7 +50,7 @@ export default function Admin() {
     return (
       <PageFrame title="⚙️ Manage words">
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
-          <h2>Enter teacher PIN</h2>
+          <h2>Enter PIN</h2>
           <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />{" "}
           <button className="btn primary">Open</button> {msg && <span style={{ color: "var(--bad)" }}>{msg}</span>}
         </form>

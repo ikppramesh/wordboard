@@ -50,11 +50,11 @@ export default function Teacher() {
     return (
       <PageFrame title="👩‍🏫 Teacher dashboard">
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
-          <h2>Enter teacher PIN</h2>
-          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="PIN" autoFocus />{" "}
+          <h2>Enter PIN</h2>
+          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Enter PIN" autoFocus />{" "}
           <button className="btn primary">Open</button>
           {err && <p style={{ color: "var(--bad)" }}>{err}</p>}
-          <p className="muted small">The PIN is set with ADMIN_PIN (default 1234 for local testing).</p>
+          <p className="muted small">Ask the site owner for the PIN.</p>
         </form>
       </PageFrame>
     );

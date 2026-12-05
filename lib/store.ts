@@ -18,8 +18,8 @@ import { summarize, type DayCount, type PageRow, type Stats } from "./analytics"
  */
 
 export const START_DATE = process.env.START_DATE || "2026-12-05";
-export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
-export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || "1234";
+export const ADMIN_PIN = process.env.ADMIN_PIN || "";
+export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || "";
 export const COURSE_DAYS = 366;
 
 const DATA = path.join(process.cwd(), "data");

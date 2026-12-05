@@ -43,7 +43,7 @@ export default function NewsAdmin() {
     <PageFrame title="📰 Manage newsletter / పత్రిక">
       {!ok ? (
         <form className="panel" onSubmit={(e) => { e.preventDefault(); setOk(true); }}>
-          <h2>Enter teacher PIN</h2>
+          <h2>Enter PIN</h2>
           <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus /> <button className="btn primary">Open</button>
         </form>
       ) : (
