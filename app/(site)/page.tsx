@@ -2,7 +2,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
-import Chatbot from "@/components/Chatbot";
+import ChatbotLoader from "@/components/ChatbotLoader";
 import NextWord from "@/components/NextWord";
 import CallLink from "@/components/CallLink";
 import { platformOf } from "@/lib/activities";
@@ -102,7 +102,7 @@ export default async function Home() {
         <span>Questions or ideas? Write to us:</span>
         <Contact compact />
       </footer>
-      <Chatbot />
+      <ChatbotLoader />
     </div>
   );
 }

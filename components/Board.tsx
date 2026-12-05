@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DayWord } from "@/lib/types";
 import { LEVELS } from "@/lib/levels";
-import { heardWord, indianVoiceName, listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
+import { heardWord, indianVoiceName, listenOnce, speak, speechRecognitionSupported, stopListening } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
 function Easy({ text }: { text: string }) {
@@ -45,8 +45,11 @@ export default function Board({
     return () => { clearTimeout(t); window.speechSynthesis?.removeEventListener?.("voiceschanged", check); };
   }, []);
   useEffect(() => setMic(null), [w.date]);
+  useEffect(() => () => stopListening(), []); // leaving the page stops the mic
+  useEffect(() => { stopListening(); setListening(false); }, [w.date]);
 
   async function sayIt() {
+    if (listening) return; // one listening session at a time
     setMic(null);
     setListening(true);
     try {

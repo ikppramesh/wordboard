@@ -17,7 +17,7 @@ const telugu = Mandali({ subsets: ["telugu"], weight: "400", variable: "--font-t
 const headline = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-serif", display: "swap" });
 const body = Merriweather({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body", display: "swap" });
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13235b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#13235b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

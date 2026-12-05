@@ -10,7 +10,7 @@ import { learnedOn, lvKey, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import { JoinClass } from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
-import Quiz from "./Quiz";
+import dynamic from "next/dynamic";
 import Contact from "./Contact";
 import Tabs from "./Tabs";
 import SiteHeader from "./SiteHeader";
@@ -20,6 +20,9 @@ import LevelTabs from "./LevelTabs";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
 import type { Level } from "@/lib/levels";
 import { LEVELS } from "@/lib/levels";
+
+// The quiz code loads only when a student opens it.
+const Quiz = dynamic(() => import("./Quiz"), { ssr: false, loading: () => <p className="muted small">Loading quiz…</p> });
 
 type Mode = "student" | "teacher";
 
@@ -110,12 +113,22 @@ function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord
 
         {!display && <Tabs active="words" />}
         {!display && (
-          <nav className="quick-links" aria-label="Quick links">
-            <button type="button" className="ql" aria-expanded={joinOpen} onClick={() => setJoinOpen((o) => !o)}>🏫 Join your class <span className="te">తరగతిలో చేరండి</span></button>
-            <Link className="ql" href="/newsletter">📰 Educational Magazine <span className="te">విద్యా వికాస పత్రిక</span></Link>
-            <Link className="ql" href="/activities">🎨 Children Activities <span className="te">పిల్లల కార్యకలాపాలు</span></Link>
-            <Link className="ql" href="/ai-knowledge">🧠 AI Knowledge Center <span className="te">AI జ్ఞాన కేంద్రం</span></Link>
-            <Link className="ql" href="/catch-up">🧭 Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></Link>
+          <nav className="quick-links tiles" aria-label="Quick links">
+            <button type="button" className="ql" aria-expanded={joinOpen} onClick={() => setJoinOpen((o) => !o)}>
+              <span className="ql-ic" aria-hidden="true">🏫</span><span className="ql-txt">Join your class <span className="te">తరగతిలో చేరండి</span></span>
+            </button>
+            <Link className="ql" href="/newsletter">
+              <span className="ql-ic" aria-hidden="true">📰</span><span className="ql-txt">Educational Magazine <span className="te">విద్యా వికాస పత్రిక</span></span>
+            </Link>
+            <Link className="ql" href="/activities">
+              <span className="ql-ic" aria-hidden="true">🎨</span><span className="ql-txt">Children Activities <span className="te">పిల్లల కార్యకలాపాలు</span></span>
+            </Link>
+            <Link className="ql" href="/ai-knowledge">
+              <span className="ql-ic" aria-hidden="true">🧠</span><span className="ql-txt">AI Knowledge Center <span className="te">AI జ్ఞాన కేంద్రం</span></span>
+            </Link>
+            <Link className="ql" href="/catch-up">
+              <span className="ql-ic" aria-hidden="true">🧭</span><span className="ql-txt">Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></span>
+            </Link>
           </nav>
         )}
         {!display && joinOpen && <div className="join-panel"><JoinClass student={progress.student} onJoin={setStudent} startOpen /></div>}

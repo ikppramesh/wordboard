@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { courseDateAt, nextChangeAt } from "@/lib/course";
 
 type Course = { start: string; now: number; today: string; next: number };
@@ -17,7 +17,8 @@ export function CourseProvider({ start, children }: { start: string; children: R
     return () => { clearTimeout(boundary); clearInterval(minute); };
   }, [now]);
 
-  const value: Course = { start, now, today: courseDateAt(now, start), next: nextChangeAt(now) };
+  // memoized: consumers re-render only when the minute actually changes
+  const value = useMemo<Course>(() => ({ start, now, today: courseDateAt(now, start), next: nextChangeAt(now) }), [start, now]);
   return <CourseCtx.Provider value={value}>{children}</CourseCtx.Provider>;
 }
 

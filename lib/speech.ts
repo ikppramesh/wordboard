@@ -48,15 +48,23 @@ export function indianVoiceName(): string | null {
 
 export function speak(text: string, rate = 0.9, lang = "en-IN") {
   const app = androidBridge();
-  if (app && app.speak(text, rate * 1.05, lang)) return;
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const voice = pickVoice(lang) || pickVoice("en-GB") || voices().find((v) => norm(v.lang).startsWith("en"));
-  if (voice) u.voice = voice;
-  u.lang = lang; // even without an installed voice, ask the engine for Indian English
-  u.rate = rate;
-  window.speechSynthesis.speak(u);
+  if (app) {
+    try { if (app.speak(text, rate * 1.05, lang)) return; } catch { /* fall through to the browser voice */ }
+  }
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+  if (!synth) return;
+  try {
+    synth.cancel(); // one sentence at a time: a new tap replaces the old one
+    if (synth.paused) synth.resume(); // iOS and Chrome can leave the queue paused
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = pickVoice(lang) || pickVoice("en-GB") || voices().find((v) => norm(v.lang).startsWith("en"));
+    if (voice) u.voice = voice;
+    u.lang = lang; // even without an installed voice, ask the engine for Indian English
+    u.rate = rate;
+    synth.speak(u);
+  } catch {
+    /* speech is a nice-to-have: never let it break the page */
+  }
 }
 
 export function speechRecognitionSupported() {
@@ -66,36 +74,94 @@ export function speechRecognitionSupported() {
   return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
 }
 
+const LISTEN_TIMEOUT_MS = 8000; // the page never waits longer than this for the mic
+const ANDROID_LISTEN_TIMEOUT_MS = 15000; // the system listening dialog takes a little longer
+
+/** The one listening session that may be running. A new session or an unmounted page stops it. */
+let active: { stop: () => void } | null = null;
+
+/** Stops any listening in progress at once (no result is sent). */
+export function stopListening() {
+  active?.stop();
+}
+
+const MIC_ERRORS: Record<string, string> = {
+  "not-allowed": "Microphone is blocked. Allow the microphone for this site in your browser settings, then try again. 🔊 Listen still works.",
+  "service-not-allowed": "Microphone is blocked. Allow the microphone for this site in your browser settings, then try again. 🔊 Listen still works.",
+  "audio-capture": "No microphone was found on this device. 🔊 Listen still works.",
+  network: "Speech check needs an internet connection. 🔊 Listen still works offline.",
+  "language-not-supported": "Speech check is not available for Indian English on this device. 🔊 Listen still works.",
+};
+
 /**
  * Listens in Indian English (en-IN) and resolves with everything the browser heard
- * (all alternatives, lower-case). Stops early as soon as `isMatch` succeeds.
+ * (all alternatives, lower-case). Stops early as soon as `isMatch` succeeds, and always
+ * stops by `timeoutMs`, so the page never waits on the mic forever.
  */
-export function listenOnce(isMatch?: (heard: string) => boolean, timeoutMs = 7000): Promise<string[]> {
+export function listenOnce(isMatch?: (heard: string) => boolean, timeoutMs = LISTEN_TIMEOUT_MS): Promise<string[]> {
+  stopListening();
   const app = androidBridge();
   if (app)
     return new Promise((resolve) => {
-      (window as unknown as { __nbsSpeechResult?: (r: string[]) => void }).__nbsSpeechResult = (r) => resolve(r.map((x) => String(x).toLowerCase().trim()));
-      app.listen();
+      const w = window as unknown as { __nbsSpeechResult?: (r: string[]) => void };
+      const done = (r: string[]) => {
+        clearTimeout(timer);
+        w.__nbsSpeechResult = undefined;
+        if (active?.stop === stop) active = null;
+        resolve(r);
+      };
+      const stop = () => done([]);
+      const timer = setTimeout(() => done([]), ANDROID_LISTEN_TIMEOUT_MS);
+      active = { stop };
+      w.__nbsSpeechResult = (r) => done(r.map((x) => String(x).toLowerCase().trim()));
+      try {
+        app.listen();
+      } catch {
+        done([]);
+      }
     });
   return new Promise((resolve, reject) => {
     const w = window as unknown as Record<string, new () => any>;
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!SR) return reject(new Error("Speech check works in Chrome or Edge. Please open the site there."));
-    const rec = new SR();
+    if (!SR) return reject(new Error("Speech check is not available in this browser. 🔊 Listen still works."));
+    let rec: any;
+    try {
+      rec = new SR();
+    } catch {
+      return reject(new Error("Speech check is not available in this browser. 🔊 Listen still works."));
+    }
     rec.lang = "en-IN"; // Indian English
     rec.maxAlternatives = 10;
     rec.interimResults = true;
     rec.continuous = false;
     const heard = new Set<string>();
     let done = false;
-    const finish = () => {
-      if (done) return;
+    const cleanup = () => {
       done = true;
       clearTimeout(timer);
-      try { rec.stop(); } catch {}
+      rec.onresult = rec.onerror = rec.onend = null; // a stopped recognizer must not call back
+      if (active?.stop === stop) active = null;
+    };
+    const finish = () => {
+      if (done) return;
+      cleanup();
+      try { rec.stop(); } catch { /* already ended */ }
       resolve([...heard]);
     };
+    const stop = () => {
+      if (done) return;
+      cleanup();
+      try { rec.abort(); } catch { /* already ended */ }
+      resolve([...heard]);
+    };
+    const fail = (msg: string) => {
+      if (done) return;
+      cleanup();
+      try { rec.abort(); } catch { /* already ended */ }
+      reject(new Error(msg));
+    };
     const timer = setTimeout(finish, timeoutMs);
+    active = { stop };
     rec.onresult = (e: any) => {
       for (let i = e.resultIndex; i < e.results.length; i++)
         for (const alt of e.results[i]) {
@@ -105,14 +171,15 @@ export function listenOnce(isMatch?: (heard: string) => boolean, timeoutMs = 700
         }
     };
     rec.onerror = (e: any) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      if (e.error === "no-speech") return resolve([]);
-      reject(new Error(e.error === "not-allowed" ? "Please allow microphone access, then try again." : "Could not hear you clearly. Try again."));
+      if (e.error === "no-speech" || e.error === "aborted") return finish();
+      fail(MIC_ERRORS[e.error] || "Could not hear you clearly. Try again.");
     };
     rec.onend = finish;
-    rec.start();
+    try {
+      rec.start();
+    } catch {
+      fail("Could not start the microphone. Tap “Say it” again.");
+    }
   });
 }
 

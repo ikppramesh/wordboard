@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Sidebar from "./Sidebar";
 import NavButtons from "./NavButtons";
@@ -28,11 +28,34 @@ function Frame({ days, children }: { days: DaySummary[]; children: React.ReactNo
   useEffect(() => setMini(localStorage.getItem("wordboard-mini") === "1"), []);
   const toggleMini = () => setMini((m) => { localStorage.setItem("wordboard-mini", m ? "0" : "1"); return !m; });
   useEffect(() => setMenu(false), [path]);
+  // While the menu is open the page behind it does not scroll (iPhone included), and Escape closes it.
+  useEffect(() => {
+    if (!menu) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [menu]);
+  // Swipe left on the open menu to close it (a short sideways drag, not a scroll).
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onMenuTouchStart = (e: React.TouchEvent) => { swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
+  const onMenuTouchEnd = (e: React.TouchEvent) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s || !menu) return;
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
+    if (dx < -50 && Math.abs(dy) < 40) setMenu(false);
+  };
   const current = path.startsWith("/day/") ? path.slice(5) : "";
 
   return (
     <div className={`shell ${display ? "display" : ""} ${mini ? "mini" : ""}`}>
-      {!display && <Sidebar days={days} current={current} open={menu} onClose={() => setMenu(false)} mini={mini} onToggleMini={toggleMini} />}
+      {!display && (
+        <div style={{ display: "contents" }} onTouchStart={onMenuTouchStart} onTouchEnd={onMenuTouchEnd}>
+          <Sidebar days={days} current={current} open={menu} onClose={() => setMenu(false)} mini={mini} onToggleMini={toggleMini} />
+        </div>
+      )}
       <div className="content" style={display ? { gridColumn: "1 / -1" } : undefined}>
         {!display && (
           <div className="mobile-bar">
