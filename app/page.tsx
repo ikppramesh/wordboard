@@ -10,7 +10,7 @@ import { getActivities, wordForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-/** Home page: three tiles — today's word, children activities, and the educational magazine (coming soon). */
+/** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {
   const today = todayIST();
   const [w, activities] = await Promise.all([wordForDate(today), getActivities()]);
@@ -28,7 +28,7 @@ export default async function Home() {
             <span className="ht-ico" aria-hidden>📘</span>
             <div>
               <h2>English Word of the Day</h2>
-              <div className="ht-te">రోజుకో పదం</div>
+              <div className="ht-te">నేటి ఆంగ్ల పదం</div>
             </div>
           </div>
           {w ? (
@@ -68,25 +68,26 @@ export default async function Home() {
           </div>
         </article>
 
-        <article className="home-tile t-news">
-          <span className="soon-ribbon">త్వరలో · Coming soon</span>
+        <Link href="/newsletter" className="home-tile t-news home-tile-link" aria-label="Educational Magazine: open the magazine">
           <div className="ht-head">
             <span className="ht-ico" aria-hidden>📰</span>
             <div>
               <h2>Educational Magazine</h2>
-              <div className="ht-te ht-te-sub">విద్యా వికాస పత్రిక</div>
+              <div className="ht-te">విద్యా వికాస పత్రిక</div>
             </div>
           </div>
           <p className="ht-desc">Our educational magazine with stories, reels and events from the Neti Bala Siksha family.</p>
-          <div className="ht-actions">
-            <Link className="btn" href="/newsletter">Preview the magazine ▶</Link>
-          </div>
-        </article>
+          <span className="ht-actions"><span className="btn primary">Open the magazine ▶</span></span>
+        </Link>
       </section>
 
       <Link className="ai-banner" href="/ai-knowledge">
         <span aria-hidden>🧠</span>
-        <span><b>AI Knowledge Center</b> <span className="te">AI నాలెడ్జ్ సెంటర్</span> — how this site was built, AI for teachers and AI tools</span>
+        <span>
+          <b>AI Knowledge Center</b>
+          <span className="ht-te ai-te">AI జ్ఞాన కేంద్రం</span>
+          <small>How this site was built, AI for teachers and AI tools</small>
+        </span>
         <span aria-hidden>→</span>
       </Link>
 

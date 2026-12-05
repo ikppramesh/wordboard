@@ -525,8 +525,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .t-news h2 { color: var(--orange); font-size: 1.2rem; }
 .ht-head { display: flex; gap: 12px; align-items: center; }
 .ht-ico { font-size: 2.4rem; line-height: 1; }
-.ht-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: .95rem; margin-top: 2px; }
-.ht-te-sub { font-size: 1.05rem; color: #ffe27a; letter-spacing: .01em; }
+.ht-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: 1.05rem; margin-top: 2px; }
 .ht-main { margin: 4px 0 0; font-size: 1.15rem; }
 .ht-word { color: var(--yellow); font-size: 1.6rem; font-weight: 800; }
 .ht-desc { margin: 0; font-family: "Nunito", sans-serif; font-size: 1rem; line-height: 1.45; color: #e8e8e4; }
@@ -536,12 +535,15 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .ht-latest { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.3); color: var(--chalk); text-decoration: none; font-family: "Nunito", sans-serif; }
 .ht-latest b { font-family: var(--chalkfont); font-size: 1.05rem; color: var(--cyan); }
 .ht-latest:hover b { color: var(--yellow); }
-.soon-ribbon { position: absolute; top: -12px; right: 14px; background: var(--orange); color: #3a1c08; padding: 3px 14px; border-radius: 99px; font-weight: 800; font-size: .9rem; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5); }
-.t-news .ht-te { color: #ffd9a8; }
 .ai-banner { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; padding: 14px 18px; border-radius: 16px; background: linear-gradient(135deg, #1d2a6b, #5b2a6b); color: #fff; text-decoration: none; font-family: "Nunito", sans-serif; box-shadow: 0 12px 24px -18px rgba(20,30,60,.7); }
 .ai-banner > span:first-child { font-size: 1.8rem; }
 .ai-banner > span:nth-child(2) { flex: 1; min-width: 0; }
-.ai-banner .te { font-family: "Noto Sans Telugu", system-ui, sans-serif; color: #ffe27a; margin-right: 6px; }
+.ai-banner .ai-te { display: block; font-size: .98rem; color: #ffe27a; margin-top: 2px; }
+.ai-banner small { display: block; font-size: .8rem; opacity: .85; }
+/* the magazine tile is one link; same look as the other tiles */
+.home-tile-link { text-decoration: none; cursor: pointer; }
+.home-tile-link:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -20px rgba(20,30,60,.7); }
+.home-tile-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
 .ai-banner:hover { filter: brightness(1.08); }
 @media (max-width: 860px) {
   .home-tiles { grid-template-columns: 1fr; gap: 20px; }
@@ -709,7 +711,9 @@ img, iframe, video { max-width: 100%; }
 .cb-note { margin: 0; padding: 0 12px 10px; font-size: .72rem; color: #b8bccb; font-family: "Nunito", sans-serif; }
 @media (max-width: 560px) {
   .chatbot { right: 8px; left: 8px; width: auto; bottom: 84px; max-height: 70vh; }
-  .cb-fab { width: 58px; height: 58px; right: 10px; bottom: 12px; }
+  .cb-fab { width: auto; height: auto; min-width: 58px; padding: 6px 12px; border-radius: 99px; right: 10px; bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .cb-fab span { font-size: 1.4rem; }
+  .cb-fab small { margin-top: 0; font-size: .7rem; }
 }
 
 /* keep the school name on one line on tablets and desktops (phones stack it, see above) */
