@@ -47,7 +47,7 @@ function chunk(text: string): Chunk {
 
 /** All site content the helper can quote. Rebuilt on each question so it stays current. */
 async function corpus(): Promise<{ chunks: Chunk[]; words: Word[] }> {
-  const [words, activities, news] = await Promise.all([getWords(), getActivities(), getNews()]);
+  const [words, activities, news] = await Promise.all([getWords(), getActivities(), getNews().then((n) => n.filter((x) => !x.hidden))]);
   const chunks: Chunk[] = [];
   for (const f of HELP_FAQ) chunks.push(chunk(f.text.replace("{START}", prettyDate(START_DATE))));
   for (const s of BUILD_STEPS) chunks.push(chunk(`About how the website was built: ${s[1]}. ${s[2]}`));
@@ -214,7 +214,7 @@ export async function answer(raw: string): Promise<Answer> {
     return { text: `Children Activities from our Instagram and YouTube:\n${lines.join("\n") || "No activities posted yet."}\nAll activities: /activities`, kind: "answered", source: "rules" };
   }
   if (NEWS.test(q)) {
-    const items = (await getNews()).slice(0, 3).map((n) => `• ${n.title} (${prettyDate(n.date)})`);
+    const items = (await getNews()).filter((n) => !n.hidden).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((n) => `• ${n.title} (${prettyDate(n.date)})`);
     return { text: `The Educational Magazine (విద్యా వికాస పత్రిక) is on the Educational Magazine page. Latest news:\n${items.join("\n") || "Nothing yet."}`, kind: "answered", source: "rules" };
   }
   if (LEVEL.test(q)) {

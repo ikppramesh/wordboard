@@ -6,6 +6,7 @@ import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
 import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
+import type { IssueIntro } from "./magazine";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
 import { summarize, type DayCount, type PageRow, type Stats } from "./analytics";
@@ -259,14 +260,45 @@ export async function classDashboard(code: string, dayCount: number) {
 const NEWS_FILE = path.join(DATA, "newsletter.json");
 const seedNews = (): NewsItem[] => JSON.parse(fs.readFileSync(NEWS_FILE, "utf8"));
 
+/** Magazine items in their stored order (the manager reorders them within each issue). */
 export async function getNews(): Promise<NewsItem[]> {
-  let items: NewsItem[];
   if (sql) {
     await setup();
     const rows = (await sql`SELECT value FROM settings WHERE key = 'newsletter'`) as { value: NewsItem[] }[];
-    items = rows.length ? rows[0].value : seedNews();
-  } else items = seedNews();
-  return [...items].sort((a, b) => b.date.localeCompare(a.date));
+    return rows.length ? rows[0].value : seedNews();
+  }
+  return seedNews();
+}
+
+/* Cover headline and intro text for each month's issue, keyed by "YYYY-MM". */
+const INTROS_FILE = path.join(DATA, "magazine-intros.json");
+
+export async function getIssueIntros(): Promise<Record<string, IssueIntro>> {
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT value FROM settings WHERE key = 'magazine_intros'`) as { value: Record<string, IssueIntro> }[];
+    return rows.length ? rows[0].value : {};
+  }
+  return fs.existsSync(INTROS_FILE) ? JSON.parse(fs.readFileSync(INTROS_FILE, "utf8")) : {};
+}
+
+export async function saveIssueIntros(v: Record<string, IssueIntro>) {
+  if (!sql) return fs.writeFileSync(INTROS_FILE, JSON.stringify(v, null, 1));
+  await setup();
+  await sql`INSERT INTO settings (key, value) VALUES ('magazine_intros', ${JSON.stringify(v)}::jsonb)
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
+
+/** The words of the day that fall in a month (up to today), in course order. */
+export async function wordsInMonth(ym: string): Promise<{ w: Word; date: string; day: number }[]> {
+  const today = todayIST();
+  const words = await getWords();
+  const out: { w: Word; date: string; day: number }[] = [];
+  words.forEach((w, i) => {
+    const date = addDays(START_DATE, i);
+    if (date.startsWith(ym) && date <= today) out.push({ w, date, day: i + 1 });
+  });
+  return out;
 }
 
 export async function saveNews(items: NewsItem[]) {

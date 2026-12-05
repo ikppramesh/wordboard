@@ -6,13 +6,14 @@ export type Activity = {
   link: string; // https:// link to an Instagram post/reel, YouTube video or any other page
 };
 
-export type Platform = { key: "instagram" | "youtube" | "web"; name: string; icon: string };
+export type Platform = { key: "instagram" | "youtube" | "facebook" | "web"; name: string; icon: string };
 
 /** Works out the platform from the link, for the badge and the button text. */
 export function platformOf(link: string): Platform {
   let host = "";
   try { host = new URL(link).hostname.replace(/^www\./, ""); } catch { /* not a URL */ }
   if (host === "instagram.com" || host.endsWith(".instagram.com")) return { key: "instagram", name: "Instagram", icon: "📸" };
+  if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.com" || host === "fb.watch") return { key: "facebook", name: "Facebook", icon: "📘" };
   if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be") return { key: "youtube", name: "YouTube", icon: "▶️" };
   return { key: "web", name: host || "Website", icon: "🔗" };
 }

@@ -749,3 +749,31 @@ img, iframe, video { max-width: 100%; }
   .cc-card { border-width: 6px; padding: 12px; }
   .cc-login { border-width: 6px; }
 }
+
+/* ---------- magazine: issues, sections, manager ---------- */
+.mag-cover { font-family: Georgia, serif; font-size: clamp(1.4rem, 4vw, 2rem); margin: 6px 0 4px; color: #a0412a; text-align: center; }
+.mag-intro { text-align: center; font-size: 1.05rem; max-width: 720px; margin: 0 auto 14px; }
+.mag-sec { margin: 22px 0 6px; padding-top: 10px; border-top: 2px double #2a2620; min-width: 0; }
+.mag-sec-h { font-family: "Fredoka", "Nunito", sans-serif; font-size: 1.2rem; margin: 0 0 10px; color: #2a2620; }
+.mag-sec-h .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; color: #a0412a; font-size: .95em; margin-left: 6px; }
+.mag-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.mag-words a { display: grid; gap: 3px; padding: 10px 12px; border-radius: 14px; background: var(--board); color: var(--chalk); text-decoration: none; font-family: var(--chalkfont); border: 3px solid var(--frame); min-width: 0; }
+.mag-words b { font-size: 1.25rem; color: var(--yellow); overflow-wrap: anywhere; }
+.mag-words small { color: var(--cyan); }
+.mag-word-m { font-family: "Nunito", sans-serif; font-size: .9rem; line-height: 1.35; }
+.mag-word-t { color: #ffd2ef; font-size: .95rem; }
+.story-img { display: block; max-width: 100%; height: auto; border-radius: 10px; margin: 6px 0; }
+.mag-words .level-badge.inline { font-size: .72rem; margin: 0; }
+.issues a { white-space: nowrap; }
+.masthead .mast-te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; }
+/* manager */
+.mg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mg-head .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; color: #a0412a; font-size: .9em; }
+.mg-list { display: grid; gap: 8px; }
+.mg-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.mg-row.is-hidden { opacity: .55; }
+.mg-main { min-width: 0; flex: 1 1 200px; overflow-wrap: anywhere; }
+.mg-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.mg-btns .btn { padding: 6px 10px; }
+.form-grid label.check { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 560px) { .mg-btns { width: 100%; } .mg-btns .btn { flex: 1 1 auto; } }
