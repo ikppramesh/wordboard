@@ -17,6 +17,9 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
   const router = useRouter();
   const { progress, ready, markLearned, saveQuiz } = useProgress();
   const [menu, setMenu] = useState(false);
+  const [mini, setMini] = useState(false);
+  useEffect(() => setMini(localStorage.getItem("wordboard-mini") === "1"), []);
+  const toggleMini = () => setMini((m) => { localStorage.setItem("wordboard-mini", m ? "0" : "1"); return !m; });
   const [mode, setMode] = useState<Mode>("student");
   const [revealed, setRevealed] = useState(SECTION_COUNT);
   const [quiz, setQuiz] = useState(false);
@@ -77,8 +80,8 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
   const colour = dayColour(w.day);
 
   return (
-    <div className={`shell ${display ? "display" : ""}`} style={{ ["--hero-bg" as string]: colour }}>
-      {!display && <Sidebar days={days} current={w.date} open={menu} onClose={() => setMenu(false)} />}
+    <div className={`shell ${display ? "display" : ""} ${mini ? "mini" : ""}`} style={{ ["--hero-bg" as string]: colour }}>
+      {!display && <Sidebar days={days} current={w.date} open={menu} onClose={() => setMenu(false)} mini={mini} onToggleMini={toggleMini} />}
       <main className="main" style={display ? { gridColumn: "1 / -1" } : undefined}>
         {!display && (
           <div className="mobile-bar">
@@ -110,7 +113,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
         )}
 
         <div className="daystrip">
-          <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long">, {w.date.slice(0, 4)}</span></span>
+          <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
           {ready && learned && <span className="pill">✓ Learned{progress.quiz[w.date] !== undefined ? ` · quiz ${progress.quiz[w.date]}/5` : ""}</span>}
           <span className="spacer" />

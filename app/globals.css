@@ -296,3 +296,28 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .daystrip .pill { font-size: .72rem; padding: 3px 8px; white-space: nowrap; }
   .mode button { padding: 4px 7px; font-size: .74rem; }
 }
+
+/* ---------- collapsible left menu ---------- */
+.shell { transition: grid-template-columns .2s ease; }
+.side-top { display: flex; align-items: center; gap: 8px; }
+.side-top .brand { flex: 1; }
+.side-toggle { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 32px; height: 32px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+.side-toggle:hover { background: var(--bg); }
+.mob-only { display: none; }
+@media (min-width: 861px) {
+  .shell.mini { grid-template-columns: 76px minmax(0, 1fr); }
+  .side.mini .side-head { padding: 14px 8px 8px; }
+  .side.mini .side-top { flex-direction: column; }
+  .side.mini .brand { font-size: 1.2rem; text-align: center; }
+  .side.mini .brand-tag, .side.mini .author-side, .side.mini .side-stats, .side.mini input, .side.mini .month,
+  .side.mini .day-text, .side.mini .lbl { display: none; }
+  .side.mini .day-list { padding: 6px 4px; }
+  .side.mini .day { grid-template-columns: 1fr; justify-items: center; gap: 2px; padding: 6px 2px; }
+  .side.mini .day-num { font-size: .68rem; }
+  .side.mini .side-foot { padding: 8px 4px; }
+  .side.mini .side-foot a { text-align: center; font-size: 1.15rem; padding: 6px 0; }
+}
+@media (max-width: 860px) {
+  .desk-only { display: none; }
+  .mob-only { display: inline-grid; place-items: center; }
+}

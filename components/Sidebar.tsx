@@ -6,7 +6,7 @@ import type { DaySummary } from "@/lib/types";
 import { AUTHOR, SITE_NAME, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 
-export default function Sidebar({ days, current, open, onClose }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void }) {
+export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
   const { progress, ready, setStudent } = useProgress();
   const [q, setQ] = useState("");
   const router = useRouter();
@@ -33,9 +33,13 @@ export default function Sidebar({ days, current, open, onClose }: { days: DaySum
   return (
     <>
       {open && <div className="scrim" onClick={onClose} />}
-      <aside className={`side ${open ? "open" : ""}`} aria-label="Day history">
+      <aside className={`side ${open ? "open" : ""} ${mini ? "mini" : ""}`} aria-label="Day history">
         <div className="side-head">
-          <Link href="/" className="brand">Word<span>Board</span></Link>
+          <div className="side-top">
+            <Link href="/" className="brand">{mini ? <>W<span>B</span></> : <>Word<span>Board</span></>}</Link>
+            <button className="side-toggle desk-only" onClick={onToggleMini} title={mini ? "Expand menu" : "Collapse menu"} aria-label={mini ? "Expand menu" : "Collapse menu"}>{mini ? "»" : "«"}</button>
+            <button className="side-toggle mob-only" onClick={onClose} aria-label="Close menu">✕</button>
+          </div>
           <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
@@ -63,15 +67,15 @@ export default function Sidebar({ days, current, open, onClose }: { days: DaySum
                 const isToday = d.date === today;
                 const cls = done ? "done" : isToday ? "now" : "miss";
                 return (
-                  <Link key={d.date} href={`/day/${d.date}`} onClick={onClose} className={`day ${d.date === current ? "active" : ""}`}>
+                  <Link key={d.date} href={`/day/${d.date}`} onClick={onClose} title={`#${d.day} ${d.word} · ${prettyDate(d.date)}`} className={`day ${d.date === current ? "active" : ""}`}>
                     <span className={`mark ${ready ? cls : ""}`} title={done ? "Learned" : isToday ? "Today" : "Missed"}>
                       {ready ? (done ? "✓" : isToday ? "●" : "✗") : ""}
                     </span>
-                    <span>
+                    <span className="day-text">
                       <div className="w">{d.word}</div>
                       <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })}</div>
                     </span>
-                    <span className="d">#{d.day}</span>
+                    <span className="d day-num">#{d.day}</span>
                   </Link>
                 );
               })}
@@ -81,12 +85,12 @@ export default function Sidebar({ days, current, open, onClose }: { days: DaySum
         </nav>
 
         <div className="side-foot">
-          <JoinClass student={progress.student} onJoin={setStudent} />
-          <Link href="/catch-up">🧭 Catch up on missed days</Link>
-          <Link href="/worksheet">🖨️ Weekly worksheet</Link>
-          <Link href="/teacher">👩‍🏫 Teacher dashboard</Link>
-          <Link href="/admin">⚙️ Manage words</Link>
-          <div className="muted small" style={{ padding: "0 8px" }}>{SITE_NAME} · © {AUTHOR}</div>
+          {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
+          <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>
+          <Link href="/worksheet">🖨️<span className="lbl"> Weekly worksheet</span></Link>
+          <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
+          <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
+          <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME} · © {AUTHOR}</div>
         </div>
       </aside>
     </>
