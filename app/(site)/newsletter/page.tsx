@@ -3,6 +3,7 @@ import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
 import PrintIssue from "@/components/PrintIssue";
+import MagThumb from "@/components/MagThumb";
 import { AUTHOR, SITE_NAME_EN } from "@/lib/dates";
 import { platformOf, youtubeId, type Activity } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
@@ -163,25 +164,18 @@ function SectionHead({ label }: { label: string }) {
   );
 }
 
-/** Picture for an article: the image if one is set, the YouTube preview, or the platform's icon. */
-function Thumb({ image, link, kind }: { image?: string; link?: string; kind?: string }) {
-  if (image) return <div className="np-thumb"><img src={image} alt="" loading="lazy" /></div>;
+/** The picture for an item: its own image, or the YouTube preview. No picture means no box at all. */
+function Thumb({ image, link }: { image?: string; link?: string }) {
   const yt = link ? youtubeId(link) : null;
-  if (yt) return <div className="np-thumb"><img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" /></div>;
-  const p = link ? platformOf(link) : null;
-  return (
-    <div className={`np-thumb np-icon ${p?.key ?? "plain"}`} aria-hidden>
-      <span>{p?.icon ?? kind ?? "📰"}</span>
-      {p && <small>{p.name}</small>}
-    </div>
-  );
+  const src = image || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "");
+  return src ? <MagThumb src={src} /> : null;
 }
 
 function NewsArticle({ item }: { item: NewsItem }) {
   const yt = item.link ? youtubeId(item.link) : null;
   return (
     <article className="np-art">
-      <Thumb image={item.image} link={item.link} kind={item.emoji} />
+      <Thumb image={item.image} link={item.link} />
       <h3 className="np-head">{item.title}</h3>
       {item.titleTe && <div className="np-head-te te">{item.titleTe}</div>}
       <div className="np-by">{item.emoji} {item.kind} · {shortDate(item.date)}</div>
@@ -216,7 +210,7 @@ function LeadNews({ item }: { item: NewsItem }) {
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
           </div>
         ) : (
-          <Thumb image={item.image} link={item.link} kind={item.emoji} />
+          <Thumb image={item.image} link={item.link} />
         )}
       </div>
       <div className="np-lead-text">

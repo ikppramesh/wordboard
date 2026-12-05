@@ -919,3 +919,7 @@ img, iframe, video { max-width: 100%; }
 .ht-levels { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
 .ht-levels li { font-size: 1.05rem; }
 .ht-levels .level-badge.inline { font-size: .75rem; }
+
+/* magazine: no picture (or a picture that failed to load) means no media column, so the text runs full width */
+.np-lead-media:empty { display: none; }
+.np-lead-grid:has(> .np-lead-media:empty) { grid-template-columns: 1fr; }
