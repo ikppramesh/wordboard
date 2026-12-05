@@ -13,7 +13,7 @@
   --chalk: #f4f4f0;
   --ok: #2e9e55;
   --bad: #d4513f;
-  --chalkfont: "Chalkboard SE", "Comic Sans MS", "Segoe Print", "Marker Felt", cursive;
+  --chalkfont: "Chalkboard SE", "Patrick Hand", "Comic Sans MS", "Segoe Print", "Marker Felt", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { overflow-x: hidden; margin: 0; background-color: var(--bg); color: var(--ink); font: 16px/1.55 "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
