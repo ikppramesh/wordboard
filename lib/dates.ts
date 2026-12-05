@@ -3,7 +3,6 @@
 export const SITE_NAME_TE = "నేటి బాల శిక్ష";
 export const SITE_NAME_EN = "Neti Bala Siksha";
 export const SITE_NAME = `${SITE_NAME_TE} | ${SITE_NAME_EN}`;
-export const SITE_SUBTITLE = "విద్యా వికాస మాస పత్రిక";
 
 /** Contact & social links. Leave a value empty to hide its button. */
 export const CONTACT = {

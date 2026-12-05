@@ -215,7 +215,7 @@ export async function answer(raw: string): Promise<Answer> {
   }
   if (NEWS.test(q)) {
     const items = (await getNews()).slice(0, 3).map((n) => `• ${n.title} (${prettyDate(n.date)})`);
-    return { text: `The monthly magazine (మాస పత్రిక) is coming soon as a full issue. Latest news:\n${items.join("\n") || "Nothing yet."}`, kind: "answered", source: "rules" };
+    return { text: `The Educational Magazine (మాస పత్రిక) is coming soon as a full issue. Latest news:\n${items.join("\n") || "Nothing yet."}`, kind: "answered", source: "rules" };
   }
   if (LEVEL.test(q)) {
     const lines = ([1, 2, 3] as const).map((lv) => {

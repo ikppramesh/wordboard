@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Contact from "./Contact";
 import VisitorCount from "./VisitorCount";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
 
 /** Compact brand header shared by every section of Neti Bala Siksha. */
 export default function SiteHeader({ className = "" }: { className?: string }) {
@@ -17,7 +17,7 @@ export default function SiteHeader({ className = "" }: { className?: string }) {
           <span className="en">{SITE_NAME_EN}</span>
         </div>
         <div className="sh-sub">
-          <span className="te">{SITE_SUBTITLE}</span> · by <b>{AUTHOR}</b> <i>· AI for Better Life</i>
+          by <b>{AUTHOR}</b> <i>· AI for Better Life</i>
         </div>
         <div className="sh-visitors"><VisitorCount /></div>
       </div>

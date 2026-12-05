@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import Sidebar from "./Sidebar";
@@ -91,7 +91,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
             <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
             <span className="mb-streak">{ready ? streak(progress) : 0}🔥</span>
-            <div className="mb-tag"><span className="te">{SITE_SUBTITLE}</span> · by <b>{AUTHOR}</b></div>
+            <div className="mb-tag">by <b>{AUTHOR}</b></div>
           </div>
         )}
         {!display && <SiteHeader className="desk-header" />}

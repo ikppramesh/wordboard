@@ -10,7 +10,7 @@ import { getActivities, wordForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-/** Home page: three tiles — today's word, language activities, and the monthly magazine (coming soon). */
+/** Home page: three tiles — today's word, language activities, and the educational magazine (coming soon). */
 export default async function Home() {
   const today = todayIST();
   const [w, activities] = await Promise.all([wordForDate(today), getActivities()]);
@@ -74,10 +74,10 @@ export default async function Home() {
             <span className="ht-ico" aria-hidden>📰</span>
             <div>
               <h2>నేటి బాల శిక్ష – విద్యా వికాస మాస పత్రిక</h2>
-              <div className="ht-te">Monthly magazine</div>
+              <div className="ht-te">Educational Magazine</div>
             </div>
           </div>
-          <p className="ht-desc">Our monthly magazine with stories, reels and events from the Neti Bala Siksha family.</p>
+          <p className="ht-desc">Our educational magazine with stories, reels and events from the Neti Bala Siksha family.</p>
           <div className="ht-actions">
             <Link className="btn" href="/newsletter">Preview the magazine ▶</Link>
           </div>

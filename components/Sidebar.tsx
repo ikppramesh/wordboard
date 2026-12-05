@@ -43,7 +43,6 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
             <button className="side-toggle desk-only" onClick={onToggleMini} title={mini ? "Expand menu" : "Collapse menu"} aria-label={mini ? "Expand menu" : "Collapse menu"}>{mini ? "»" : "«"}</button>
             <button className="side-toggle mob-only" onClick={onClose} aria-label="Close menu">✕</button>
           </div>
-          <div className="brand-tag te">విద్యా వికాస మాస పత్రిక</div>
           <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
@@ -100,7 +99,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
 
         <div className="side-foot">
           {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
-          <Link href="/newsletter">📰<span className="lbl"> Newsletter / మాస పత్రిక</span></Link>
+          <Link href="/newsletter">📰<span className="lbl"> Educational Magazine / మాస పత్రిక</span></Link>
           <Link href="/activities">🎨<span className="lbl"> Language activities</span></Link>
           <Link href="/ai-knowledge">🧠<span className="lbl"> AI Knowledge Center</span></Link>
           <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>

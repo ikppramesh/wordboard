@@ -2,12 +2,12 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SITE_SUBTITLE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
 import type { NewsItem } from "@/lib/news";
 import { getNews } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Newsletter · మాస పత్రిక" };
+export const metadata = { title: "Educational Magazine · మాస పత్రిక" };
 
 const TE_MONTHS = ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"];
 const monthName = (ym: string) => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -34,7 +34,7 @@ export default async function Newsletter({ searchParams }: { searchParams: Promi
             <span>by {AUTHOR}</span>
           </div>
           <h1 className="mast-title"><span className="te">{SITE_NAME_TE}</span></h1>
-          <div className="mast-sub"><span className="te">{SITE_SUBTITLE}</span> · {SITE_NAME_EN} Monthly · {current ? monthName(current) : ""}</div>
+          <div className="mast-sub">{SITE_NAME_EN} · Educational Magazine · {current ? monthName(current) : ""}</div>
         </header>
 
         {months.length > 1 && (
