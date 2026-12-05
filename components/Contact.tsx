@@ -18,9 +18,9 @@ export default function Contact({ compact = false }: { compact?: boolean }) {
   useEffect(() => setInApp(/NetiBalaSikshaApp/.test(navigator.userAgent)), []);
   const links = [
     CONTACT.whatsapp && { href: `https://wa.me/${CONTACT.whatsapp}`, label: "WhatsApp", icon: ICON.wa, cls: "wa" },
-    CONTACT.facebook && { href: CONTACT.facebook, label: "Facebook", icon: ICON.fb, cls: "fb" },
     CONTACT.instagram && { href: CONTACT.instagram, label: "Instagram", icon: ICON.ig, cls: "ig" },
     CONTACT.youtube && { href: CONTACT.youtube, label: "YouTube", icon: ICON.yt, cls: "yt" },
+    CONTACT.facebook && { href: CONTACT.facebook, label: "Facebook", icon: ICON.fb, cls: "fb" },
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; cls: string }[];
   return (
     <div className={`contact ${compact ? "compact" : ""}`}>

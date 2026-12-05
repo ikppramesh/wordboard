@@ -10,7 +10,7 @@ export const CONTACT = {
   whatsapp: "", // phone with country code, digits only, e.g. "919876543210"
   facebook: "https://www.facebook.com/share/18uzgMYZtb/?mibextid=wwXIfr", // full page URL
   instagram: "https://www.instagram.com/netibalasiksha/", // full profile URL
-  youtube: "", // full channel or video URL; leave empty to hide the YouTube icon
+  youtube: "https://youtube.com/@madhavivlogs5998", // full channel or video URL; leave empty to hide the YouTube icon
 };
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
