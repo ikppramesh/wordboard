@@ -57,7 +57,7 @@ export default function Quiz({ w, pool, onDone }: { w: DayWord; pool: DaySummary
   }
 
   return (
-    <section className="panel" aria-label="Quiz">
+    <section className="panel" id="quiz" aria-label="Quiz">
       <h2>📝 Today’s quiz — {w.word}</h2>
       {qs.map((q, i) => (
         <div className="q" key={i}>

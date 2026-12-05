@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
 import { AUTHOR, MOTTO, PILLARS, SLOGAN, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
-import { useProgress } from "@/lib/progress";
+import { streak, useProgress } from "@/lib/progress";
+import { speak } from "@/lib/speech";
 import Sidebar from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
 import Quiz from "./Quiz";
@@ -56,6 +57,17 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
     return () => window.removeEventListener("keydown", onKey);
   }, [mode]);
 
+  // Swipe left/right on phones to move between days
+  const [touch, setTouch] = useState<{ x: number; y: number } | null>(null);
+  function onTouchEnd(e: React.TouchEvent) {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+    setTouch(null);
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+    if (dx < 0 && newer) router.push(`/day/${newer.date}`);
+    if (dx > 0 && older) router.push(`/day/${older.date}`);
+  }
+
   const wordIndex = useMemo(() => Object.fromEntries(days.map((d) => [d.word.toLowerCase(), d.date])), [days]);
   const pos = days.findIndex((d) => d.date === w.date);
   const newer = pos > 0 ? days[pos - 1] : null;
@@ -68,6 +80,14 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
     <div className={`shell ${display ? "display" : ""}`} style={{ ["--hero-bg" as string]: colour }}>
       {!display && <Sidebar days={days} current={w.date} open={menu} onClose={() => setMenu(false)} />}
       <main className="main" style={display ? { gridColumn: "1 / -1" } : undefined}>
+        {!display && (
+          <div className="mobile-bar">
+            <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
+            <span className="mb-brand">Word<span>Board</span></span>
+            <span className="mb-streak">{ready ? streak(progress) : 0}🔥</span>
+            <div className="mb-tag">🤖 AI for Better Life · by <b>{AUTHOR}</b></div>
+          </div>
+        )}
         {!display && (
           <header className="hero banner-hero">
             <div className="hero-blob a" />
@@ -85,24 +105,24 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
               <span><small>Author</small><b>{AUTHOR}</b></span>
             </div>{" "}
             <span className="motto">{MOTTO.join(" ")}</span>
-            <div className="pillars">{PILLARS.map(([e, t]) => <span key={t}>{e} {t}</span>)}</div>
+            <div className="pillars scroll-x">{PILLARS.map(([e, t]) => <span key={t}>{e} {t}</span>)}</div>
           </header>
         )}
 
         <div className="daystrip">
-          <span className={`pill`}>{isToday ? "🟢 Today" : "📅 Past day"} · {prettyDate(w.date)}</span>
-          <span className="pill">Day {w.day} of 366</span>
+          <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long">, {w.date.slice(0, 4)}</span></span>
+          <span className="pill long">Day {w.day} of 366</span>
           {ready && learned && <span className="pill">✓ Learned{progress.quiz[w.date] !== undefined ? ` · quiz ${progress.quiz[w.date]}/5` : ""}</span>}
           <span className="spacer" />
           <div className="mode" role="tablist" aria-label="Learning mode">
-            <button className={mode === "teacher" ? "on" : ""} onClick={() => setMode("teacher")}>👩‍🏫 Teacher-led</button>
-            <button className={mode === "student" ? "on" : ""} onClick={() => setMode("student")}>🧑‍🎓 Student-led</button>
+            <button className={mode === "teacher" ? "on" : ""} onClick={() => setMode("teacher")}>👩‍🏫 Teacher<span className="long">-led</span></button>
+            <button className={mode === "student" ? "on" : ""} onClick={() => setMode("student")}>🧑‍🎓 Student<span className="long">-led</span></button>
           </div>
         </div>
 
         {!isToday && (
           <div className="banner">
-            📅 You are viewing <b>{prettyDate(w.date)}</b>. Absent that day? Learn it now — it counts for that date.
+            <span>📅 Viewing <b>{prettyDate(w.date)}</b>. Absent that day? Learn it now — it counts for that date.</span>
             <span className="spacer" />
             <Link className="btn" href={`/day/${today}`}>Go to today ▶</Link>
           </div>
@@ -118,11 +138,14 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           </div>
         )}
 
+        <div onTouchStart={(e) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })} onTouchEnd={onTouchEnd}>
         <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date)} />
+        </div>
+        <p className="swipe-hint">👆 Swipe the board left / right to change day</p>
 
         {mode === "student" && (
           <>
-            <div className="actions">
+            <div className="actions student-actions">
               <button className="btn primary" onClick={() => setQuiz((q) => !q)}>{quiz ? "Hide quiz" : "📝 Take the quiz"}</button>
               <button className={`btn ${learned ? "good" : ""}`} onClick={() => markLearned(w.date)}>{learned ? "✓ Learned" : "☑️ I learned this word"}</button>
               <button className="btn" onClick={() => downloadCard(w)}>🖼️ Download card</button>
@@ -136,12 +159,21 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           </>
         )}
 
-        <div className="actions">
+        <div className="actions daynav">
           {older ? <Link className="btn" href={`/day/${older.date}`}>◀ Previous day · {older.word}</Link> : <span />}
           <span className="spacer" />
           {newer && <Link className="btn" href={`/day/${newer.date}`}>Next day · {newer.word} ▶</Link>}
         </div>
-        <p className="muted small" style={{ maxWidth: 980 }}>
+        {!display && (
+          <nav className="bottom-bar" aria-label="Quick actions">
+            {older ? <Link href={`/day/${older.date}`} aria-label="Previous day">◀<small>Prev</small></Link> : <span className="off">◀<small>Prev</small></span>}
+            <button onClick={() => speak(w.word, 0.85)}>🔊<small>Listen</small></button>
+            <button onClick={() => { setMode("student"); setQuiz(true); setTimeout(() => document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" }), 50); }}>📝<small>Quiz</small></button>
+            <button className={learned ? "on" : ""} onClick={() => markLearned(w.date)}>{learned ? "✅" : "☑️"}<small>{learned ? "Done" : "Learned"}</small></button>
+            {newer ? <Link href={`/day/${newer.date}`} aria-label="Next day">▶<small>Next</small></Link> : <span className="off">▶<small>Next</small></span>}
+          </nav>
+        )}
+        <p className="muted small foot-note" style={{ maxWidth: 980 }}>
           A new word appears automatically every day at 12:00 AM (India time). · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
       </main>

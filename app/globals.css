@@ -195,3 +195,104 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .mode button.on { background: #fff; color: var(--ink); }
 .teach-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; max-width: 980px; }
 @media (max-width: 640px) { .banner-hero .robot { display: none; } }
+
+/* ---------- mobile app-like layout ---------- */
+.mobile-bar, .bottom-bar, .swipe-hint { display: none; }
+.voice-note { margin-top: 8px; font-size: .8rem; color: var(--orange); font-family: "Nunito", sans-serif; }
+.voice-note summary { cursor: pointer; }
+.scroll-x { display: flex; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .main { padding: 0 12px 96px; }
+  .mobile-bar { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 30; margin: 0 -12px 12px; padding: 10px 14px; background: rgba(250,247,240,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .mb-btn { border: 1px solid var(--line); background: #fff; border-radius: 10px; width: 40px; height: 40px; font-size: 1.2rem; }
+  .mb-brand { flex: 1; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.25rem; }
+  .mb-brand span { color: #d63aa5; }
+  .mb-streak { font-weight: 800; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
+  .btn.menu-btn { display: none; }
+
+  /* compact hero */
+  .hero { border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .hero-top { display: none; }
+  .ai-title { font-size: 1.45rem; margin-top: 0; }
+  .slogan { font-size: .95rem; }
+  .author { margin-top: 10px; padding: 4px 12px 4px 4px; }
+  .author .av { width: 28px; height: 28px; font-size: .8rem; }
+  .author b { font-size: .95rem; }
+  .motto { font-size: .8rem; padding: 3px 10px; margin-top: 8px; }
+  .scroll-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 10px -16px 0; padding: 0 16px 2px; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .pillars span { flex: none; }
+
+  /* day strip: one tidy block */
+  .daystrip { flex-direction: column; align-items: stretch; gap: 8px; border-radius: 16px; padding: 10px; }
+  .daystrip .spacer { display: none; }
+  .daystrip .pill { justify-content: center; }
+  .mode { display: grid; grid-template-columns: 1fr 1fr; }
+  .mode button { padding: 8px 6px; }
+  .banner { font-size: .9rem; }
+  .banner .spacer { display: none; }
+  .teach-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .teach-bar .muted { grid-column: 1 / -1; }
+
+  /* board as stacked section cards, no overlaps */
+  .board { border-width: 6px; border-radius: 18px; padding: 14px 12px; }
+  .board-title { font-size: 1.35rem; margin-bottom: 12px; }
+  .emoji { position: static; font-size: 1.5rem; float: left; }
+  .day-no { position: static; text-align: right; margin: 4px 0 6px; font-size: .8rem; }
+  .row { display: block; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+  .label { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; margin-bottom: 4px; line-height: 1.3; }
+  .val { font-size: 1.02rem; line-height: 1.5; }
+  .big-word { font-size: clamp(2.2rem, 12vw, 3rem); word-break: break-word; }
+  .speak-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .speak-row::-webkit-scrollbar { display: none; }
+  .speak-row .icon-btn { flex: none; padding: 6px 12px; }
+  .chip { padding: 4px 12px; }
+  .sent { gap: 10px; }
+  .tip { font-size: .95rem; }
+  .swipe-hint { display: block; text-align: center; font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
+
+  /* buttons in a tidy grid */
+  .student-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .student-actions .btn { justify-content: center; text-align: center; padding: 10px 8px; font-size: .9rem; }
+  .student-actions .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .daynav { display: none; }
+  .opts { grid-template-columns: 1fr; }
+  .panel { padding: 14px; border-radius: 14px; }
+  .foot-note { text-align: center; }
+
+  /* bottom quick-action bar */
+  .bottom-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 35; background: rgba(29,32,48,.95); backdrop-filter: blur(10px); border-radius: 20px; padding: 6px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+  .bottom-bar > * { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 0; background: transparent; color: #fff; text-decoration: none; font-size: 1.15rem; padding: 6px 0; border-radius: 14px; }
+  .bottom-bar small { font-size: .68rem; opacity: .85; font-family: "Nunito", sans-serif; }
+  .bottom-bar > *:active { background: rgba(255,255,255,.12); }
+  .bottom-bar .on { background: rgba(46,158,85,.35); }
+  .bottom-bar .off { opacity: .3; }
+}
+
+/* phones: the word of the day comes first */
+@media (max-width: 860px) {
+  .banner-hero { display: none; }
+  .mobile-bar { flex-wrap: wrap; row-gap: 4px; }
+  .mb-tag { flex-basis: 100%; font-size: .78rem; color: #13235b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-tag b { color: #d81f26; }
+  .daystrip { flex-direction: row; align-items: center; padding: 6px; gap: 6px; border-radius: 14px; }
+  .daystrip .pill { padding: 4px 10px; font-size: .8rem; }
+  .daystrip .long { display: none; }
+  .mode { display: inline-flex; margin-left: auto; }
+  .mode button { padding: 5px 10px; font-size: .82rem; }
+  .board-title { display: none; }
+  .day-no { float: right; margin: 0; }
+  .emoji { margin-bottom: 4px; }
+  .row:first-of-type { clear: both; }
+}
+@media (max-width: 860px) {
+  .emoji { float: none; display: inline-block; font-size: 1.4rem; margin: 0 0 6px; line-height: 1; }
+  .day-no { float: right; margin-top: 4px; }
+  .row:first-of-type { clear: both; }
+}
+@media (max-width: 380px) {
+  .daystrip { flex-wrap: nowrap; }
+  .daystrip .pill { font-size: .72rem; padding: 3px 8px; white-space: nowrap; }
+  .mode button { padding: 4px 7px; font-size: .74rem; }
+}

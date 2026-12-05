@@ -153,6 +153,28 @@ export async function createClass(name: string): Promise<ClassRoom> {
   return c;
 }
 
+/** Deletes a class together with its students and their progress. */
+export async function deleteClass(code: string): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const found = await sql`SELECT 1 FROM classes WHERE code = ${code}`;
+    if (!found.length) return false;
+    await sql.transaction([
+      sql`DELETE FROM progress WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
+      sql`DELETE FROM students WHERE class_code = ${code}`,
+      sql`DELETE FROM classes WHERE code = ${code}`,
+    ]);
+    return true;
+  }
+  const db = readFileDB();
+  if (!db.classes.some((c) => c.code === code)) return false;
+  for (const s of db.students.filter((x) => x.classCode === code)) delete db.progress[s.id];
+  db.students = db.students.filter((x) => x.classCode !== code);
+  db.classes = db.classes.filter((c) => c.code !== code);
+  writeFileDB(db);
+  return true;
+}
+
 /** Joins a class by name; the same name in the same class gets the same record back (e.g. a new phone). */
 export async function joinClass(name: string, code: string): Promise<Student | null> {
   if (sql) {

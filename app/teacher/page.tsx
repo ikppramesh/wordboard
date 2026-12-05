@@ -33,6 +33,14 @@ export default function Teacher() {
     setNewName("");
     load();
   }
+  async function remove(c: Cls) {
+    const warn = c.students ? ` Its ${c.students} student${c.students > 1 ? "s" : ""} and all their progress will also be deleted.` : "";
+    if (!confirm(`Delete class “${c.name}” (${c.code})?${warn} This cannot be undone.`)) return;
+    const r = await fetch(`/api/classes?code=${c.code}`, { method: "DELETE", headers: { "x-pin": pin } });
+    if (!r.ok) return setErr((await r.json()).error);
+    if (dash?.class.code === c.code) setDash(null);
+    load();
+  }
   async function open(code: string) {
     const r = await fetch(`/api/teacher?code=${code}&days=14`, { headers: { "x-pin": pin } });
     setDash(await r.json());
@@ -62,7 +70,10 @@ export default function Teacher() {
             {classes.map((c) => (
               <tr key={c.code}>
                 <td>{c.name}</td><td><b style={{ fontSize: "1.2rem", letterSpacing: ".1em" }}>{c.code}</b></td><td>{c.students}</td>
-                <td><button className="btn" onClick={() => open(c.code)}>View progress</button></td>
+                <td style={{ whiteSpace: "nowrap" }}>
+                  <button className="btn" onClick={() => open(c.code)}>View progress</button>{" "}
+                  <button className="btn" style={{ color: "var(--bad)" }} onClick={() => remove(c)}>🗑️ Delete</button>
+                </td>
               </tr>
             ))}
             {!classes.length && <tr><td colSpan={4} className="muted">No classes yet — create one below.</td></tr>}
@@ -72,6 +83,7 @@ export default function Teacher() {
           <input placeholder="New class name, e.g. 7-B" value={newName} onChange={(e) => setNewName(e.target.value)} required />{" "}
           <button className="btn primary">+ Create class</button>
         </form>
+        {err && <p style={{ color: "var(--bad)" }}>{err}</p>}
       </div>
 
       {dash && (

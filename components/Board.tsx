@@ -101,9 +101,10 @@ export default function Board({
               )}
             </div>
             {inVoice === null && (
-              <div className="mic-result bad small">
-                🇮🇳 No Indian English voice on this device, so another accent is used. To add one — Android: Settings → Text-to-speech → Google → install “English (India)”. iPhone/iPad: Settings → Accessibility → Spoken Content → Voices → English → India. Windows: use Microsoft Edge.
-              </div>
+              <details className="voice-note">
+                <summary>🇮🇳 Indian voice not installed — how to add</summary>
+                Android: Settings → Text-to-speech → Google → install “English (India)”. iPhone/iPad: Settings → Accessibility → Spoken Content → Voices → English → India. Windows: use Microsoft Edge.
+              </details>
             )}
             {mic && <div className={`mic-result ${mic.ok ? "ok" : "bad"}`}>{mic.msg}</div>}
           </div>
