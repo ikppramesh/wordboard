@@ -16,7 +16,8 @@
   --chalkfont: "Chalkboard SE", "Patrick Hand", "Comic Sans MS", "Segoe Print", "Marker Felt", sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { overflow-x: hidden; margin: 0; background-color: var(--bg); color: var(--ink); font: 16px/1.55 "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
+/* clip (not hidden) so position: sticky keeps working; hidden is the fallback for old browsers */
+html, body { overflow-x: hidden; overflow-x: clip; margin: 0; background-color: var(--bg); color: var(--ink); font: 16px/1.55 "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
 body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); background-size: 120px 120px; }
 h1, h2, h3, .brand, .btn { font-family: "Fredoka", "Nunito", sans-serif; }
 a { color: inherit; }
@@ -777,3 +778,23 @@ img, iframe, video { max-width: 100%; }
 .mg-btns .btn { padding: 6px 10px; }
 .form-grid label.check { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 560px) { .mg-btns { width: 100%; } .mg-btns .btn { flex: 1 1 auto; } }
+
+/* ---------- navigation: Home and Back ---------- */
+.sh-name-link { text-decoration: none; color: inherit; display: block; min-width: 0; }
+.sh-name-link:focus-visible { outline: 3px solid #ffe94d; outline-offset: 3px; border-radius: 8px; }
+.nav-btns { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 980px; margin: 0 0 10px; }
+.nav-btns.in-bar { margin: 0; max-width: none; justify-content: flex-start; flex: 0 0 auto; }
+.nb-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 2px solid #13235b; background: #fff; color: #13235b; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.nb-btn:hover { background: #f4f1ea; }
+.nb-btn .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85em; font-weight: 600; }
+.nb-home { background: #13235b; color: #fff; }
+.nb-home:hover { background: #22386f; }
+.nb-btn:focus-visible { outline: 3px solid #ffe94d; outline-offset: 2px; }
+.nav-btns.in-bar .nb-btn { min-height: 36px; padding: 4px 11px; font-size: .88rem; }
+@media (max-width: 860px) {
+  .nav-wrap { position: sticky; top: 0; z-index: 35; margin: 0 -12px 10px; padding: 6px 12px; background: rgba(250,247,240,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav-btns { margin: 0; max-width: none; }
+  .shell .nav-wrap { display: none; } /* the word page shows the buttons in its own top bar instead */
+  .mobile-bar .nav-btns.in-bar { flex-basis: 100%; order: 5; }
+}
+@media (max-width: 420px) { .nb-btn { padding: 4px 10px; font-size: .85rem; gap: 4px; } }

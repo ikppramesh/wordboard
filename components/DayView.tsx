@@ -12,6 +12,7 @@ import Quiz from "./Quiz";
 import Contact from "./Contact";
 import Tabs from "./Tabs";
 import SiteHeader from "./SiteHeader";
+import NavButtons from "./NavButtons";
 import { downloadCard } from "./shareCard";
 
 type Mode = "student" | "teacher";
@@ -89,6 +90,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
         {!display && (
           <div className="mobile-bar">
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
+            <NavButtons inBar />
             <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
             <span className="mb-streak">{ready ? streak(progress, days.at(-1)?.date) : 0}🔥</span>
             <div className="mb-tag">by <b>{AUTHOR}</b></div>

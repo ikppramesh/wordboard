@@ -140,10 +140,18 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Android Back: previous page in the site, else the home page, and only leave the app from home. */
     @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
+        else if (!atHome()) web.loadUrl(HOME);
         else super.onBackPressed();
+    }
+
+    private boolean atHome() {
+        Uri u = Uri.parse(currentUrl == null ? HOME : currentUrl);
+        String path = u.getPath();
+        return path == null || path.isEmpty() || path.equals("/");
     }
 
     @Override
