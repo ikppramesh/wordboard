@@ -88,10 +88,12 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
 
         <div className="side-foot">
           {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
+          <Link href="/newsletter">📰<span className="lbl"> Newsletter / మాస పత్రిక</span></Link>
           <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>
           <Link href="/worksheet">🖨️<span className="lbl"> Weekly worksheet</span></Link>
           <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
           <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
+          <Link href="/admin/news">🗞️<span className="lbl"> Manage newsletter</span></Link>
           <div className="lbl"><Contact compact /></div>
           <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>
         </div>

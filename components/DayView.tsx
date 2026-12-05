@@ -10,6 +10,7 @@ import Sidebar from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
 import Quiz from "./Quiz";
 import Contact from "./Contact";
+import Tabs from "./Tabs";
 import { downloadCard } from "./shareCard";
 
 type Mode = "student" | "teacher";
@@ -119,6 +120,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           </header>
         )}
 
+        {!display && <Tabs active="words" />}
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>

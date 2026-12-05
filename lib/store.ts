@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import type { NewsItem } from "./news";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
 
@@ -35,6 +36,7 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS classes (code TEXT PRIMARY KEY, name TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`CREATE TABLE IF NOT EXISTS students (id TEXT PRIMARY KEY, name TEXT NOT NULL, class_code TEXT NOT NULL REFERENCES classes(code), joined TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`CREATE TABLE IF NOT EXISTS progress (student_id TEXT NOT NULL REFERENCES students(id), day DATE NOT NULL, learned BOOLEAN NOT NULL DEFAULT false, quiz INT, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, day))`;
+    await sql`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS published (day DATE PRIMARY KEY, word TEXT NOT NULL)`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
@@ -236,4 +238,26 @@ export async function classDashboard(code: string, dayCount: number) {
   if (!cls) return null;
   const students = db.students.filter((s) => s.classCode === code).map((s) => ({ id: s.id, name: s.name, progress: db.progress[s.id] || {} }));
   return { class: cls, days, students };
+}
+
+/* ---------------- newsletter / మాస పత్రిక ---------------- */
+
+const NEWS_FILE = path.join(DATA, "newsletter.json");
+const seedNews = (): NewsItem[] => JSON.parse(fs.readFileSync(NEWS_FILE, "utf8"));
+
+export async function getNews(): Promise<NewsItem[]> {
+  let items: NewsItem[];
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT value FROM settings WHERE key = 'newsletter'`) as { value: NewsItem[] }[];
+    items = rows.length ? rows[0].value : seedNews();
+  } else items = seedNews();
+  return [...items].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export async function saveNews(items: NewsItem[]) {
+  if (!sql) return fs.writeFileSync(NEWS_FILE, JSON.stringify(items, null, 1));
+  await setup();
+  await sql`INSERT INTO settings (key, value) VALUES ('newsletter', ${JSON.stringify(items)}::jsonb)
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
