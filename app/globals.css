@@ -800,9 +800,8 @@ img, iframe, video { max-width: 100%; }
 @media (max-width: 420px) { .nb-btn { padding: 4px 10px; font-size: .85rem; gap: 4px; } }
 
 /* ---------- shared page layout: menu + content on every page ---------- */
-.content { min-width: 0; }
-.content > .main, .content > .home-main, .content > .act-main, .content > .news-main, .content > .ai-main, .content > .cc-main { max-width: 1040px; }
-.content > .main, .content > .act-main, .content > .news-main, .content > .ai-main, .content > .cc-main, .content > .home-main { margin: 0 auto; }
+.main.home-main, .act-main, .news-main, .ai-main, .cc-main { max-width: 1040px; }
+.main.home-main, .act-main, .news-main, .ai-main, .cc-main, .np-wrap { margin: 0 auto; }
 /* the Word of the Day page: quick links right under its title */
 .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; max-width: 980px; }
 .ql { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 2px solid #13235b; background: #fff; color: #13235b; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .92rem; text-decoration: none; cursor: pointer; }
@@ -819,7 +818,7 @@ img, iframe, video { max-width: 100%; }
 }
 
 /* ---------- Educational Magazine: newspaper layout ---------- */
-.content > .np-wrap { max-width: 1140px; margin: 0 auto; padding-top: 16px; }
+.np-wrap { max-width: 1140px; margin: 0 auto; padding-top: 16px; }
 .np { background-color: #f7f3e8; background-image: radial-gradient(rgba(120,100,70,.05) 1px, transparent 1px); background-size: 6px 6px; color: #1f1b16; font-family: var(--font-body), Georgia, serif; padding: clamp(14px, 3vw, 34px); border: 1px solid #d9d0bc; box-shadow: 0 18px 40px -28px rgba(60,40,20,.5); }
 .np-mast { text-align: center; }
 .np-topline { display: flex; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; font: 700 .7rem/1.3 var(--font-body), Georgia, serif; text-transform: uppercase; letter-spacing: .08em; border-top: 3px double #1f1b16; border-bottom: 1px solid #1f1b16; padding: 6px 0; }
@@ -891,7 +890,7 @@ img, iframe, video { max-width: 100%; }
   .side, .mobile-bar, .nav-wrap, .nav-btns, .site-header, .tabs, .chatbot, .cb-fab, .no-print, .np-archive, .np-foot, .np-tools { display: none !important; }
   .shell { display: block !important; }
   .content { padding: 0 !important; }
-  .content > .np-wrap { padding: 0; max-width: none; }
+  .np-wrap { padding: 0; max-width: none; }
   .np { border: 0; box-shadow: none; background: #fff; padding: 0; }
   .np-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .np-grid > .np-art:nth-child(3n+1) { border-left: none; padding-left: 0; }

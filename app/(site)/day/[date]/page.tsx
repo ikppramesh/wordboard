@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { notFound, redirect } from "next/navigation";
 import DayView from "@/components/DayView";
+import AppShell from "@/components/AppShell";
 import { isValidDate, prettyDate } from "@/lib/dates";
 import { courseToday, publishedDays, publishToday, START_DATE, wordForDate, wordsForDate } from "@/lib/store";
 
@@ -33,7 +34,13 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   const words = await wordsForDate(date);
   if (!words[1] && !words[2] && !words[3]) return <Message title="✍️ Word not added yet" text={`The words for ${prettyDate(date)} have not been added yet. Please check back later.`} />;
 
-  return <DayView words={words} days={await publishedDays()} display={display === "1"} />;
+  const days = await publishedDays();
+  // The Word of the Day page is the only page with the day history menu (sidebar on desktop, drawer on phones).
+  return (
+    <AppShell days={days}>
+      <DayView words={words} days={days} display={display === "1"} />
+    </AppShell>
+  );
 }
 
 function Message({ title, text }: { title: string; text: string }) {
