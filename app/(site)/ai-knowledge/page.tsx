@@ -3,8 +3,9 @@ import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import { AUTHOR } from "@/lib/dates";
 import { BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "@/lib/aiKnowledge";
+import { pageAlternates } from "@/lib/seo";
 
-export const metadata = { title: "AI Knowledge Center · AI నాలెడ్జ్ సెంటర్" };
+export const metadata = { title: "AI Knowledge Center · AI నాలెడ్జ్ సెంటర్", alternates: pageAlternates("/ai-knowledge") };
 
 export default function AiKnowledge() {
   return (

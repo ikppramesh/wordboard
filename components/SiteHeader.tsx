@@ -10,7 +10,7 @@ export default function SiteHeader({ className = "", nav = true }: { className?:
     <>
     <header className={`site-header ${className}`}>
       <Link href="/" className="sh-logo" aria-label="Home">
-        <img src="/logo.webp" alt="" width="900" height="705" />
+        <img src="/logo.webp" alt={`${SITE_NAME_TE} | ${SITE_NAME_EN} logo`} width="900" height="705" />
       </Link>
       <div className="sh-text">
         <Link href="/" className="sh-name-link" aria-label="Neti Bala Siksha · Home">

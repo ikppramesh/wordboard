@@ -10,9 +10,10 @@ import { LEVELS } from "@/lib/levels";
 import { monthOf, monthTitle, monthsBetween, sectionFor, TE_MONTHS } from "@/lib/magazine";
 import type { NewsItem } from "@/lib/news";
 import { START_DATE, courseToday, getActivities, getIssueIntros, getNews, wordsInMonth } from "@/lib/store";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Educational Magazine · విద్యా వికాస పత్రిక" };
+export const metadata = { title: "Educational Magazine · విద్యా వికాస పత్రిక", alternates: pageAlternates("/newsletter") };
 
 const shortDate = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 /** "Children Activities · పిల్లల కార్యకలాపాలు" -> English and Telugu parts */

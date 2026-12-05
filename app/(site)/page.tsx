@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
@@ -8,8 +9,14 @@ import CallLink from "@/components/CallLink";
 import { platformOf } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
 import { courseToday, getActivities, wordsForDate } from "@/lib/store";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
+  alternates: pageAlternates("/"),
+};
 
 /** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {

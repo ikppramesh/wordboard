@@ -4,9 +4,10 @@ import { AUTHOR, prettyDate } from "@/lib/dates";
 import { publishedDays, wordForDate } from "@/lib/store";
 import { LEVELS, LEVEL_LIST, toLevel } from "@/lib/levels";
 import Link from "next/link";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Weekly worksheet" };
+export const metadata = { title: "Weekly worksheet", alternates: pageAlternates("/worksheet") };
 
 export default async function Worksheet({ searchParams }: { searchParams: Promise<{ level?: string }> }) {
   const { level: levelParam } = await searchParams;

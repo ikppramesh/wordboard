@@ -1,15 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { Mandali, Merriweather, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { AUTHOR, SITE_NAME, SITE_NAME_EN, TAGLINE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME, SITE_NAME_EN, SITE_NAME_TE, TAGLINE } from "@/lib/dates";
+import { SITE_URL, siteJsonLd } from "@/lib/seo";
 import Tracker from "@/components/Tracker";
 import TopProgress from "@/components/TopProgress";
 
+const DESCRIPTION = `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`;
+const LOGO = `${SITE_URL}/logo.png`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME_EN}` },
   authors: [{ name: AUTHOR }],
   appleWebApp: { capable: true, title: "Neti Bala Siksha", statusBarStyle: "default" },
-  description: `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME_EN,
+    locale: "en_IN",
+    title: SITE_NAME,
+    description: DESCRIPTION,
+    images: [{ url: LOGO, width: 900, height: 705, alt: `${SITE_NAME_TE} | ${SITE_NAME_EN} logo` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: DESCRIPTION,
+    images: [LOGO],
+  },
 };
 // Telugu script font (chalkboard-friendly). Self-hosted, so it also loads in the Android app.
 const telugu = Mandali({ subsets: ["telugu"], weight: "400", variable: "--font-telugu", display: "swap" });
@@ -25,6 +44,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" />
+        <script
+          type="application/ld+json"
+          // Escaping "<" keeps the constant config from closing the script tag early.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(DESCRIPTION, SITE_NAME_EN, SITE_NAME_TE, AUTHOR)).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>
         <Tracker />

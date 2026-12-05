@@ -3,9 +3,10 @@ import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
 import ActivityCard from "@/components/ActivityCard";
 import { getActivities } from "@/lib/store";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Children Activities · పిల్లల కార్యకలాపాలు" };
+export const metadata = { title: "Children Activities · పిల్లల కార్యకలాపాలు", alternates: pageAlternates("/activities") };
 
 export default async function Activities() {
   const items = await getActivities();
