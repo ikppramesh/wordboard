@@ -1,9 +1,8 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { answer, REFUSAL } from "@/lib/chat";
-import { todayIST } from "@/lib/dates";
 import { limited } from "@/lib/rateLimit";
-import { recordChat } from "@/lib/store";
+import { courseToday, recordChat } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +21,6 @@ export async function POST(req: Request) {
   if (message.length > 300) return NextResponse.json({ error: "Please keep your question under 300 characters.\n300 అక్షరాల లోపు అడగండి." }, { status: 400 });
 
   const res = await answer(message).catch(() => ({ text: REFUSAL, kind: "refused" as const, source: "rules" as const }));
-  await recordChat(todayIST(), res.kind).catch(() => {});
+  await recordChat(courseToday(), res.kind).catch(() => {});
   return NextResponse.json({ answer: res.text, kind: res.kind }, { headers: { "Cache-Control": "no-store" } });
 }

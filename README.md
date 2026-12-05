@@ -7,7 +7,7 @@
 
 **Author: Madhavi Varigonda**
 
-A website that teaches students one new English word every day: pronunciation, Telugu meaning, synonyms, antonyms, example sentences and a quiz. A new word appears automatically at 12:00 AM (India time). Every past day stays in the left menu, so a student who was absent can go back to that date and learn it.
+A website that teaches students one new English word every day: pronunciation, Telugu meaning, synonyms, antonyms, example sentences and a quiz. A new word appears automatically at 6:00 PM (India time), every day. Every past day stays in the left menu, so a student who was absent can go back to that date and learn it.
 
 ## Features
 
@@ -48,7 +48,9 @@ Classes, students and progress are saved in `data/db.json`, which is created aut
 
 ## Daily refresh
 
-Each page works out "today" in India time, so the new word appears at midnight by itself, and open pages move to the new day automatically. `GET /api/cron/daily` records the day's word as published. In production, call it from a scheduler at 00:00 IST.
+A course day runs from 6:00 PM IST to 6:00 PM IST the next day. Day 1 (5 December 2026) starts at 6:00 PM IST on 5 December; Day 2 starts at 6:00 PM IST on 6 December, and so on. Before 6 PM the site shows the current day's word; at or after 6 PM it shows the next day's word. Pages are rendered per request, so they always show the live word, and open pages move to the new day at 6 PM by themselves. `GET /api/cron/daily` records the day's word as published; `vercel.json` schedules it at 12:30 UTC (6:00 PM IST). The start date is set by `START_DATE` (default `2026-12-05`); if a `START_DATE` variable is set on Vercel, it overrides the default, so set it to `2026-12-05` there too.
+
+To check the boundary logic: `node --test scripts/course.test.ts`.
 
 ## Deploy on Vercel (free)
 

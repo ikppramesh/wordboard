@@ -1,9 +1,9 @@
 import "server-only";
-import { addDays, prettyDate, todayIST } from "./dates";
+import { addDays, prettyDate } from "./dates";
 import { HELP_FAQ } from "./helpFaq";
 import { BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "./aiKnowledge";
 import { LEVELS } from "./levels";
-import { getActivities, getNews, getWords, START_DATE } from "./store";
+import { courseToday, getActivities, getNews, getWords, START_DATE } from "./store";
 import type { Level } from "./levels";
 import type { Word } from "./types";
 
@@ -198,7 +198,7 @@ export async function answer(raw: string): Promise<Answer> {
 
   // "today's word" first: "today" is also a word in the list
   if (TODAY.test(q) && /word|పదం/i.test(q)) {
-    const today = todayIST();
+    const today = courseToday();
     const todays = words.filter((x) => addDays(START_DATE, x.index) === today);
     if (todays.length) return { text: todays.map((x) => wordCard(x.w, x.index, q)).join("\n\n"), kind: "answered", source: "rules" };
   }

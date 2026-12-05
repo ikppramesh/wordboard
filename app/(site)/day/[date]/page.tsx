@@ -1,29 +1,32 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import DayView from "@/components/DayView";
-import { isValidDate, prettyDate, todayIST } from "@/lib/dates";
-import { publishedDays, publishToday, START_DATE, wordForDate, wordsForDate } from "@/lib/store";
+import { isValidDate, prettyDate } from "@/lib/dates";
+import { courseToday, publishedDays, publishToday, START_DATE, wordForDate, wordsForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
+/** "/day/today" is the course day that is live now (it changes at 6:00 PM IST). */
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
-  const { date } = await params;
-  const w = isValidDate(date) && date <= todayIST() ? await wordForDate(date) : null;
+  const { date: raw } = await params;
+  const date = raw === "today" ? courseToday() : raw;
+  const w = isValidDate(date) && date <= courseToday() ? await wordForDate(date) : null;
   return { title: w ? `${w.word} · ${prettyDate(date)}` : undefined };
 }
 
 export default async function DayPage({ params, searchParams }: { params: Promise<{ date: string }>; searchParams: Promise<{ display?: string }> }) {
-  const { date } = await params;
+  const { date: raw } = await params;
   const { display } = await searchParams;
-  if (!isValidDate(date)) notFound();
-  const today = todayIST();
+  if (raw === "today") redirect(`/day/${courseToday()}${display === "1" ? "?display=1" : ""}`);
+  if (!isValidDate(raw)) notFound();
+  const date = raw;
+  const today = courseToday();
   await publishToday();
 
+  // A day's word unlocks at 6:00 PM IST on its date.
   if (date > today)
-    return (
-      <Message title="🔒 Not yet!" text={`The word for ${prettyDate(date)} unlocks at 12:00 AM that day. Come back then.`} />
-    );
+    return <Message title="🔒 Not yet!" text={`The word for ${prettyDate(date)} unlocks at 6:00 PM IST on that day. Come back then.`} />;
   if (date < START_DATE)
     return <Message title="📅 Before the course started" text={`Day 1 was ${prettyDate(START_DATE)}.`} />;
 
@@ -37,13 +40,13 @@ function Message({ title, text }: { title: string; text: string }) {
   return (
     <div className="main">
       <SiteHeader />
-    <div style={{ maxWidth: 640, margin: "6vh auto" }}>
-      <div className="panel">
-        <h2>{title}</h2>
-        <p>{text}</p>
-        <Link className="btn primary" href={`/day/${todayIST()}`}>Go to today’s word</Link>
+      <div style={{ maxWidth: 640, margin: "6vh auto" }}>
+        <div className="panel">
+          <h2>{title}</h2>
+          <p>{text}</p>
+          <Link className="btn primary" href="/day/today">Go to today’s word</Link>
+        </div>
       </div>
-    </div>
     </div>
   );
 }

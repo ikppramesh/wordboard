@@ -12,7 +12,7 @@ export const HELP_FAQ: { text: string }[] = [
   { text: "How to use: Students join with the class code from their teacher (🏫 Join your class in the left menu). The teacher dashboard shows who learned each day and their quiz scores." },
   { text: "How to use: 💬 Share on WhatsApp sends a link to today's word. 🖼️ Download card saves a PNG flyer of the word, and 📄 Download PDF saves a printable PDF. The home page has Flyer PNG and Flyer PDF buttons for today's word." },
   { text: "Words: Every day has three words: Level 1 Easy (సులభం), Level 2 Medium (మధ్యమం) and Level 3 Higher (ఉన్నత). Pick a level with the L1 / L2 / L3 tabs on the Word of the Day page. The menu, the quiz, the catch-up list and the flyers follow your choice." },
-  { text: "Words: A new word appears automatically at 12:00 AM India time. The course started on {START} and has 366 days. Past days stay in the left menu." },
+  { text: "Words: A new word appears automatically at 6:00 PM India time (Day 1 started at 6:00 PM on 5 December 2026). The course started on {START} and has 366 days. Past days stay in the left menu." },
   { text: "Words: Each word has its meaning, a Telugu meaning, the pronunciation (IPA, easy spelling and Telugu script), synonyms, antonyms, example sentences and a memory trick." },
   { text: "Home page: it has three tiles: English Word of the Day, Children Activities and the Educational Magazine (విద్యా వికాస పత్రిక). The AI Knowledge Center is linked below them." },
   { text: "Children Activities: short activities from our Instagram and YouTube for learning English in class and at home. Each card links to the original post." },

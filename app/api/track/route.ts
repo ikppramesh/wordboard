@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { deviceOf, pageKey, referrerOf } from "@/lib/analytics";
-import { todayIST } from "@/lib/dates";
-import { recordView } from "@/lib/store";
+import { courseToday, recordView } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +16,6 @@ export async function POST(req: Request) {
   const ownHost = new URL(req.url).host;
   const ref = referrerOf(typeof body.ref === "string" ? body.ref.slice(0, 300) : "", ownHost);
   const vhash = createHash("sha256").update(vid).digest("hex").slice(0, 32);
-  await recordView(todayIST(), page, deviceOf(ua), ref, vhash);
+  await recordView(courseToday(), page, deviceOf(ua), ref, vhash);
   return new NextResponse(null, { status: 204 });
 }

@@ -4,7 +4,8 @@ import Contact from "./Contact";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate } from "@/lib/dates";
+import { useCourse } from "./CourseContext";
 import { streak, useProgress } from "@/lib/progress";
 import { LEVELS } from "@/lib/levels";
 import { useLevelChoice } from "@/lib/levelChoice";
@@ -14,7 +15,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
   const [q, setQ] = useState("");
   const [level] = useLevelChoice(); // the days already show this level's words (see AppShell)
   const router = useRouter();
-  const today = todayIST();
+  const { today } = useCourse();
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -47,7 +48,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
-            <div><b>{ready ? streak(progress, days.at(-1)?.date) : "–"}🔥</b>streak</div>
+            <div><b>{ready ? streak(progress, today, days.at(-1)?.date) : "–"}🔥</b>streak</div>
             <div><b>{ready ? learnedCount : "–"}</b>learned</div>
             <div><b>{ready ? missed : "–"}</b>missed</div>
           </div>

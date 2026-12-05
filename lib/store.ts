@@ -8,7 +8,8 @@ import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
 import type { IssueIntro } from "./magazine";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
-import { addDays, diffDays, todayIST } from "./dates";
+import { addDays, diffDays } from "./dates";
+import { courseDateAt } from "./course";
 import { summarize, type DayCount, type PageRow, type Stats } from "./analytics";
 
 /*
@@ -23,6 +24,9 @@ export const START_DATE = process.env.START_DATE || "2026-12-05";
 export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
 export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || ADMIN_PIN;
 export const COURSE_DAYS = 366;
+
+/** The date key of the course day live right now (the word changes at 6:00 PM IST). */
+export const courseToday = (nowMs = Date.now()) => courseDateAt(nowMs, START_DATE);
 
 const DATA = path.join(process.cwd(), "data");
 const WORDS_FILE = path.join(DATA, "words.json");
@@ -134,7 +138,7 @@ export async function wordsForDate(date: string): Promise<Record<Level, DayWord 
 /** All days from the start up to today (never future), newest first, with each day's three words. */
 export async function publishedDays(): Promise<DaySummary[]> {
   const [l1, l2, l3] = await Promise.all([getWords(1), getWords(2), getWords(3)]);
-  const last = Math.min(diffDays(todayIST(), START_DATE), l3.length - 1, COURSE_DAYS - 1);
+  const last = Math.min(diffDays(courseToday(), START_DATE), l3.length - 1, COURSE_DAYS - 1);
   const out: DaySummary[] = [];
   for (let i = last; i >= 0; i--) {
     const pick = (w?: Word) => (w ? { word: w.word, meaning: w.meaning } : undefined);
@@ -149,7 +153,7 @@ export async function publishedDays(): Promise<DaySummary[]> {
 
 /** Records today's word as published (called by the daily schedule and on page view). */
 export async function publishToday() {
-  const today = todayIST();
+  const today = courseToday();
   const w = await wordForDate(today);
   if (!w) return null;
   if (sql) {
@@ -268,7 +272,7 @@ export async function classDashboard(code: string, dayCount: number) {
     const cls = (await sql`SELECT code, name, created FROM classes WHERE code = ${code}`) as ClassRoom[];
     if (!cls.length) return null;
     const studs = (await sql`SELECT id, name FROM students WHERE class_code = ${code} ORDER BY lower(name)`) as { id: string; name: string }[];
-    const rows = (await sql`SELECT p.student_id, to_char(p.day, 'YYYY-MM-DD') AS day, p.learned, p.quiz, p.at FROM progress p JOIN students s ON s.id = p.student_id WHERE s.class_code = ${code} AND p.day >= ${days.at(-1)?.date ?? todayIST()}`) as { student_id: string; day: string; learned: boolean; quiz: number | null; at: string }[];
+    const rows = (await sql`SELECT p.student_id, to_char(p.day, 'YYYY-MM-DD') AS day, p.learned, p.quiz, p.at FROM progress p JOIN students s ON s.id = p.student_id WHERE s.class_code = ${code} AND p.day >= ${days.at(-1)?.date ?? courseToday()}`) as { student_id: string; day: string; learned: boolean; quiz: number | null; at: string }[];
     const students = studs.map((s) => ({
       ...s,
       progress: Object.fromEntries(rows.filter((r) => r.student_id === s.id).map((r) => [r.day, { learned: r.learned, quiz: r.quiz ?? undefined, at: String(r.at) } as ProgressEntry])),
@@ -318,7 +322,7 @@ export async function saveIssueIntros(v: Record<string, IssueIntro>) {
 
 /** The days of a month (up to today), each with its three words. */
 export async function wordsInMonth(ym: string): Promise<{ date: string; day: number; words: Record<Level, DayWord | null> }[]> {
-  const today = todayIST();
+  const today = courseToday();
   const [l1, l2, l3] = await Promise.all([getWords(1), getWords(2), getWords(3)]);
   const out: { date: string; day: number; words: Record<Level, DayWord | null> }[] = [];
   l3.forEach((_, i) => {
@@ -428,7 +432,7 @@ async function quizAttempts(): Promise<number> {
 
 /** Everything the admin analytics dashboard shows. */
 export async function getAnalyticsStats(): Promise<Stats> {
-  const today = todayIST();
+  const today = courseToday();
   const since7 = addDays(today, -6);
   const since30 = addDays(today, -29);
   const [rows, daily, visitors, todayN, week, month, quizzes] = await Promise.all([

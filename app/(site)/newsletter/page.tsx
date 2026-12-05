@@ -3,12 +3,12 @@ import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
 import PrintIssue from "@/components/PrintIssue";
-import { AUTHOR, SITE_NAME_EN, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN } from "@/lib/dates";
 import { platformOf, youtubeId, type Activity } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
 import { monthOf, monthTitle, monthsBetween, sectionFor, TE_MONTHS } from "@/lib/magazine";
 import type { NewsItem } from "@/lib/news";
-import { START_DATE, getActivities, getIssueIntros, getNews, wordsInMonth } from "@/lib/store";
+import { START_DATE, courseToday, getActivities, getIssueIntros, getNews, wordsInMonth } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Educational Magazine · విద్యా వికాస పత్రిక" };
@@ -20,7 +20,7 @@ const splitSection = (s: string) => { const [en, te] = s.split(" · "); return {
 export default async function Magazine({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const [news, activities, intros] = await Promise.all([getNews(), getActivities(), getIssueIntros()]);
   const shown = news.filter((n) => !n.hidden);
-  const today = todayIST();
+  const today = courseToday();
 
   // Every month with something in it, newest first: the issues of the archive.
   const months = [...new Set([...shown.map((n) => monthOf(n.date)), ...activities.map((a) => monthOf(a.date)), ...monthsBetween(START_DATE, today)])]

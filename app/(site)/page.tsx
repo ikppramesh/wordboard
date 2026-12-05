@@ -3,16 +3,16 @@ import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
 import Chatbot from "@/components/Chatbot";
+import NextWord from "@/components/NextWord";
 import { platformOf } from "@/lib/activities";
-import { todayIST } from "@/lib/dates";
 import { LEVELS } from "@/lib/levels";
-import { getActivities, wordsForDate } from "@/lib/store";
+import { courseToday, getActivities, wordsForDate } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 /** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {
-  const today = todayIST();
+  const today = courseToday();
   const [words, activities] = await Promise.all([wordsForDate(today), getActivities()]);
   const anyWord = words[1] ?? words[2] ?? words[3];
   const latest = activities[0];
@@ -42,8 +42,9 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="ht-desc"><NextWord /></p>
               <div className="ht-actions">
-                <Link className="btn primary" href={`/day/${today}`}>Open today’s word ▶</Link>
+                <Link className="btn primary" href="/day/today">Open today’s word ▶</Link>
               </div>
               <TodayFlyer words={words} />
             </>

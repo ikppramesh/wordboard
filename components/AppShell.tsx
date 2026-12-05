@@ -6,6 +6,7 @@ import NavButtons from "./NavButtons";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
+import { useCourse } from "./CourseContext";
 import type { DaySummary } from "@/lib/types";
 
 /** The same frame for every page: left menu (desktop), slide-out menu and top bar (phones), Home and Back. */
@@ -23,6 +24,7 @@ function Frame({ days, children }: { days: DaySummary[]; children: React.ReactNo
   const display = search.get("display") === "1"; // smart-board view: no menu
   const { progress, ready } = useProgress();
   const [level] = useLevelChoice();
+  const { today } = useCourse();
   const levelDays = useMemo(() => atLevel(days, level), [days, level]); // every list follows the chosen level
   const [menu, setMenu] = useState(false);
   const [mini, setMini] = useState(false);
@@ -40,7 +42,7 @@ function Frame({ days, children }: { days: DaySummary[]; children: React.ReactNo
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
             <NavButtons inBar />
             <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
-            <span className="mb-streak">{ready ? streak(progress, days.at(-1)?.date) : 0}🔥</span>
+            <span className="mb-streak">{ready ? streak(progress, today, days.at(-1)?.date) : 0}🔥</span>
             <div className="mb-tag">by <b>{AUTHOR}</b></div>
           </div>
         )}

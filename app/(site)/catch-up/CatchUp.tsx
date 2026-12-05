@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import type { DaySummary } from "@/lib/types";
-import { prettyDate, todayIST } from "@/lib/dates";
+import { prettyDate } from "@/lib/dates";
+import { useCourse } from "@/components/CourseContext";
 import { useProgress } from "@/lib/progress";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
 import { useMemo } from "react";
@@ -11,7 +12,7 @@ export default function CatchUp({ days: allDays }: { days: DaySummary[] }) {
   const [level] = useLevelChoice();
   const days = useMemo(() => atLevel(allDays, level), [allDays, level]); // the words of the chosen level
   if (!ready) return null;
-  const today = todayIST();
+  const { today } = useCourse();
   const missed = days.filter((d) => !progress.learned[d.date] && d.date !== today).reverse(); // oldest first
   return (
     <div className="panel">

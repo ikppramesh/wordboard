@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { addDays, todayIST } from "./dates";
+import { addDays } from "./dates";
 
 export type Progress = {
   learned: Record<string, boolean>;
@@ -73,8 +73,8 @@ export function useProgress() {
 }
 
 /** Consecutive learned days ending today (or yesterday, if today isn't done yet). Never goes before `firstDay`. */
-export function streak(p: Progress, firstDay = ""): number {
-  let d = todayIST();
+export function streak(p: Progress, today: string, firstDay = ""): number {
+  let d = today;
   if (!p.learned[d]) d = addDays(d, -1);
   let n = 0;
   while (p.learned[d] && (!firstDay || d >= firstDay)) {

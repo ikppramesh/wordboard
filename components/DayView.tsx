@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, dayColour, msUntilNextISTMidnight, prettyDate, todayIST } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, addDays, dayColour, prettyDate } from "@/lib/dates";
+import { useCourse } from "./CourseContext";
+import NextWord from "./NextWord";
 import { streak, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import { JoinClass } from "./Sidebar";
@@ -49,7 +51,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
   const [mode, setMode] = useState<Mode>("student");
   const [revealed, setRevealed] = useState(SECTION_COUNT);
   const [quiz, setQuiz] = useState(false);
-  const today = todayIST();
+  const { today } = useCourse();
   const isToday = w.date === today;
 
   // Remember Teacher-led / Student-led choice
@@ -63,16 +65,14 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
     setQuiz(false);
   }, [mode, w.date]);
 
-  // Daily refresh: at midnight IST move to the new day automatically
+  // At 6:00 PM IST the course day changes. A page still on the old word moves to the new one.
+  const shownToday = useRef(today);
   useEffect(() => {
-    const t = setTimeout(() => {
-      if (isToday) router.push(`/day/${todayIST()}`);
-      router.refresh();
-    }, msUntilNextISTMidnight());
-    const onFocus = () => todayIST() !== today && router.refresh();
-    window.addEventListener("focus", onFocus);
-    return () => { clearTimeout(t); window.removeEventListener("focus", onFocus); };
-  }, [isToday, today, router]);
+    if (shownToday.current === today) return;
+    shownToday.current = today;
+    if (w.date === addDays(today, -1)) router.push("/day/today");
+    else router.refresh();
+  }, [today, w.date, router]);
 
   // Teacher-led: Space / → reveals next section, ← hides
   useEffect(() => {
@@ -134,7 +134,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
           <div className="banner">
             <span>📅 Viewing <b>{prettyDate(w.date)}</b>. Absent that day? Learn it now — it counts for that date.</span>
             <span className="spacer" />
-            <Link className="btn" href={`/day/${today}`}>Go to today ▶</Link>
+            <Link className="btn" href="/day/today">Go to today ▶</Link>
           </div>
         )}
 
@@ -187,7 +187,7 @@ function DayBody({ w, days, display, wordIndex, levelTabs }: { w: DayWord; days:
         )}
         <div className="mobile-contact"><Contact compact /></div>
         <p className="muted small foot-note" style={{ maxWidth: 980 }}>
-          A new word appears automatically every day at 12:00 AM (India time). · AI for Better Life · Author: <b>{AUTHOR}</b>
+          A new word appears automatically every day at 6:00 PM (India time). <NextWord /> · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
     </div>
   );

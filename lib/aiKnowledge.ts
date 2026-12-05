@@ -12,7 +12,7 @@ export const BUILD_STEPS = [
 ] as const;
 
 export const FEATURES = [
-  ["⏰", "A new word every day", "Appears automatically at 12:00 AM India time. Past days stay in the menu, so absent students can catch up."],
+  ["⏰", "A new word every day", "Appears automatically at 6:00 PM India time, every day. Past days stay in the menu, so absent students can catch up."],
   ["🇮🇳", "Telugu support", "Telugu meaning, pronunciation in Telugu script and an Indian-English voice."],
   ["👩‍🏫", "Two modes", "Teacher-led smart-board view that reveals one step at a time, and student-led self-study."],
   ["🎤", "Say it", "A pronunciation check that listens and marks the word as learned when it is said correctly."],
