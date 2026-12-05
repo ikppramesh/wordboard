@@ -90,7 +90,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
           <div className="mobile-bar">
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open day history">☰</button>
             <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
-            <span className="mb-streak">{ready ? streak(progress) : 0}🔥</span>
+            <span className="mb-streak">{ready ? streak(progress, days.at(-1)?.date) : 0}🔥</span>
             <div className="mb-tag">by <b>{AUTHOR}</b></div>
           </div>
         )}

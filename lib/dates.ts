@@ -8,8 +8,9 @@ export const SITE_NAME = `${SITE_NAME_TE} | ${SITE_NAME_EN}`;
 export const CONTACT = {
   email: "netibalasiksha@gmail.com",
   whatsapp: "", // phone with country code, digits only, e.g. "919876543210"
-  facebook: "", // full page URL
+  facebook: "https://www.facebook.com/share/18uzgMYZtb/?mibextid=wwXIfr", // full page URL
   instagram: "https://www.instagram.com/netibalasiksha/", // full profile URL
+  youtube: "", // full channel or video URL; leave empty to hide the YouTube icon
 };
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";

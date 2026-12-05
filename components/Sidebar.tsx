@@ -46,7 +46,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
-            <div><b>{ready ? streak(progress) : "–"}🔥</b>streak</div>
+            <div><b>{ready ? streak(progress, days.at(-1)?.date) : "–"}🔥</b>streak</div>
             <div><b>{ready ? learnedCount : "–"}</b>learned</div>
             <div><b>{ready ? missed : "–"}</b>missed</div>
           </div>

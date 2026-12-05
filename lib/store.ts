@@ -17,7 +17,7 @@ import { summarize, type DayCount, type PageRow, type Stats } from "./analytics"
  *  - Without it (local computer): data/words.json + data/db.json files.
  */
 
-export const START_DATE = process.env.START_DATE || "2026-10-31";
+export const START_DATE = process.env.START_DATE || "2026-12-05";
 export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
 export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || "1234";
 export const COURSE_DAYS = 366;

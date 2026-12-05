@@ -72,12 +72,12 @@ export function useProgress() {
   return { progress: p, ready, markLearned, saveQuiz, setStudent };
 }
 
-/** Consecutive learned days ending today (or yesterday, if today isn't done yet). */
-export function streak(p: Progress): number {
+/** Consecutive learned days ending today (or yesterday, if today isn't done yet). Never goes before `firstDay`. */
+export function streak(p: Progress, firstDay = ""): number {
   let d = todayIST();
   if (!p.learned[d]) d = addDays(d, -1);
   let n = 0;
-  while (p.learned[d]) {
+  while (p.learned[d] && (!firstDay || d >= firstDay)) {
     n++;
     d = addDays(d, -1);
   }
