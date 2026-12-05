@@ -21,7 +21,8 @@
    "Our village has a benevolent doctor who treats people for free."
   ],
   "emoji": "🤝",
-  "tip": "bene = good (like 'benefit') + volent = wishing → wishing good to others."
+  "tip": "bene = good (like 'benefit') + volent = wishing → wishing good to others.",
+  "level": 3
  },
  {
   "word": "diligent",
@@ -45,7 +46,8 @@
    "Diligent farmers get a good harvest."
   ],
   "emoji": "📚",
-  "tip": "A diligent student never says 'I'll do it later'."
+  "tip": "A diligent student never says 'I'll do it later'.",
+  "level": 2
  },
  {
   "word": "resilient",
@@ -69,7 +71,8 @@
    "Bamboo is resilient; it bends in the storm but does not break."
   ],
   "emoji": "🎋",
-  "tip": "Think of a rubber ball: it bounces back. That is resilient."
+  "tip": "Think of a rubber ball: it bounces back. That is resilient.",
+  "level": 3
  },
  {
   "word": "candid",
@@ -93,7 +96,8 @@
    "Please be candid and tell me the truth."
   ],
   "emoji": "🗣️",
-  "tip": "A 'candid photo' is natural, not posed — just like candid words."
+  "tip": "A 'candid photo' is natural, not posed — just like candid words.",
+  "level": 3
  },
  {
   "word": "eloquent",
@@ -117,7 +121,8 @@
    "Her eloquent essay won first prize."
   ],
   "emoji": "🎤",
-  "tip": "'loqu' means speak (like 'dialogue')."
+  "tip": "'loqu' means speak (like 'dialogue').",
+  "level": 3
  },
  {
   "word": "frugal",
@@ -141,7 +146,8 @@
    "A frugal family turns off lights they are not using."
   ],
   "emoji": "🪙",
-  "tip": "Frugal people save their fruit for later."
+  "tip": "Frugal people save their fruit for later.",
+  "level": 3
  },
  {
   "word": "gratitude",
@@ -165,7 +171,8 @@
    "Write one line of gratitude every night."
   ],
   "emoji": "🙏",
-  "tip": "'grati' is like 'grateful'."
+  "tip": "'grati' is like 'grateful'.",
+  "level": 2
  },
  {
   "word": "humble",
@@ -189,7 +196,8 @@
    "A humble person listens to everyone."
   ],
   "emoji": "🌾",
-  "tip": "A tree full of fruit bends low — it is humble."
+  "tip": "A tree full of fruit bends low — it is humble.",
+  "level": 2
  },
  {
   "word": "curious",
@@ -213,7 +221,8 @@
    "Scientists are always curious."
   ],
   "emoji": "🔍",
-  "tip": "Curious people ask 'Why?' and 'How?'."
+  "tip": "Curious people ask 'Why?' and 'How?'.",
+  "level": 1
  },
  {
   "word": "vivid",
@@ -237,7 +246,8 @@
    "I have a vivid memory of my first day at school."
   ],
   "emoji": "🌈",
-  "tip": "'viv' means life (like 'vital') — vivid things look full of life."
+  "tip": "'viv' means life (like 'vital') — vivid things look full of life.",
+  "level": 2
  },
  {
   "word": "meticulous",
@@ -261,7 +271,8 @@
    "The tailor is meticulous about measurements."
   ],
   "emoji": "🧵",
-  "tip": "Meticulous = 'me tick' every box carefully."
+  "tip": "Meticulous = 'me tick' every box carefully.",
+  "level": 3
  },
  {
   "word": "ambitious",
@@ -285,7 +296,8 @@
    "An ambitious plan needs hard work."
   ],
   "emoji": "🚀",
-  "tip": "Ambition = a big aim."
+  "tip": "Ambition = a big aim.",
+  "level": 2
  },
  {
   "word": "abundant",
@@ -309,7 +321,8 @@
    "Andhra Pradesh has abundant rice fields."
   ],
   "emoji": "🥭",
-  "tip": "A bun-dance: so many buns!"
+  "tip": "A bun-dance: so many buns!",
+  "level": 2
  },
  {
   "word": "courage",
@@ -333,7 +346,8 @@
    "The soldier showed great courage."
   ],
   "emoji": "🦁",
-  "tip": "'cor' means heart — courage comes from the heart."
+  "tip": "'cor' means heart — courage comes from the heart.",
+  "level": 1
  },
  {
   "word": "serene",
@@ -357,7 +371,8 @@
    "Grandfather has a serene smile."
   ],
   "emoji": "🏞️",
-  "tip": "Serene rhymes with 'clean' — a clean, calm scene."
+  "tip": "Serene rhymes with 'clean' — a clean, calm scene.",
+  "level": 2
  },
  {
   "word": "generous",
@@ -381,7 +396,8 @@
    "Thank you for your generous gift."
   ],
   "emoji": "🎁",
-  "tip": "Generous people give generously."
+  "tip": "Generous people give generously.",
+  "level": 1
  },
  {
   "word": "punctual",
@@ -405,7 +421,8 @@
    "Our bus driver is always punctual."
   ],
   "emoji": "⏰",
-  "tip": "Punctual comes from 'point' — exactly at the point of time."
+  "tip": "Punctual comes from 'point' — exactly at the point of time.",
+  "level": 2
  },
  {
   "word": "enormous",
@@ -429,7 +446,8 @@
    "We ate an enormous plate of biryani."
   ],
   "emoji": "🐘",
-  "tip": "Enormous = beyond the normal size."
+  "tip": "Enormous = beyond the normal size.",
+  "level": 1
  },
  {
   "word": "fragile",
@@ -453,7 +471,8 @@
    "Handle the eggs carefully; they are fragile."
   ],
   "emoji": "🥚",
-  "tip": "'frag' like 'fragment' — a broken piece."
+  "tip": "'frag' like 'fragment' — a broken piece.",
+  "level": 1
  },
  {
   "word": "persevere",
@@ -477,7 +496,8 @@
    "She persevered and finished the marathon."
   ],
   "emoji": "🧗",
-  "tip": "Persevere = 'never ever' stop."
+  "tip": "Persevere = 'never ever' stop.",
+  "level": 2
  },
  {
   "word": "hesitate",
@@ -501,7 +521,8 @@
    "He hesitated before jumping into the pool."
   ],
   "emoji": "🤔",
-  "tip": "Hesitate = 'he sits and waits'."
+  "tip": "Hesitate = 'he sits and waits'.",
+  "level": 2
  },
  {
   "word": "brilliant",
@@ -525,7 +546,8 @@
    "The stars look brilliant tonight."
   ],
   "emoji": "💡",
-  "tip": "A brilliant diamond shines; a brilliant mind shines too."
+  "tip": "A brilliant diamond shines; a brilliant mind shines too.",
+  "level": 2
  },
  {
   "word": "ancient",
@@ -549,7 +571,8 @@
    "We read about ancient India in history class."
   ],
   "emoji": "🏛️",
-  "tip": "Say 'AYN-shunt', not 'an-see-ent'."
+  "tip": "Say 'AYN-shunt', not 'an-see-ent'.",
+  "level": 1
  },
  {
   "word": "cautious",
@@ -573,7 +596,8 @@
    "The cautious driver slowed down in the rain."
   ],
   "emoji": "🚸",
-  "tip": "Caution signs make us cautious."
+  "tip": "Caution signs make us cautious.",
+  "level": 2
  },
  {
   "word": "delighted",
@@ -597,7 +621,8 @@
    "I am delighted to meet you."
   ],
   "emoji": "😄",
-  "tip": "Delighted = full of light inside."
+  "tip": "Delighted = full of light inside.",
+  "level": 1
  },
  {
   "word": "obedient",
@@ -621,7 +646,8 @@
    "Obedient students follow the school rules."
   ],
   "emoji": "🐕",
-  "tip": "Obey → obedient."
+  "tip": "Obey → obedient.",
+  "level": 2
  },
  {
   "word": "scarce",
@@ -645,7 +671,8 @@
    "Good parking is scarce in the city."
   ],
   "emoji": "🏜️",
-  "tip": "When things are scarce, people get scared."
+  "tip": "When things are scarce, people get scared.",
+  "level": 3
  },
  {
   "word": "tranquil",
@@ -669,7 +696,8 @@
    "Yoga makes my mind tranquil."
   ],
   "emoji": "🧘",
-  "tip": "Tranquil sounds soft and slow, like the feeling."
+  "tip": "Tranquil sounds soft and slow, like the feeling.",
+  "level": 3
  },
  {
   "word": "vast",
@@ -693,7 +721,8 @@
    "He has vast knowledge of cricket."
   ],
   "emoji": "🌊",
-  "tip": "Vast space — no end in sight."
+  "tip": "Vast space — no end in sight.",
+  "level": 2
  },
  {
   "word": "wisdom",
@@ -717,7 +746,8 @@
    "Wisdom grows with reading."
   ],
   "emoji": "🦉",
-  "tip": "Wise → wisdom."
+  "tip": "Wise → wisdom.",
+  "level": 2
  },
  {
   "word": "zeal",
@@ -741,7 +771,8 @@
    "His zeal for science is inspiring."
   ],
   "emoji": "⚡",
-  "tip": "Zeal → 'zealous', full of energy."
+  "tip": "Zeal → 'zealous', full of energy.",
+  "level": 3
  },
  {
   "word": "honest",
@@ -765,7 +796,8 @@
    "Always give an honest answer."
   ],
   "emoji": "✅",
-  "tip": "The 'h' is silent: ON-ist."
+  "tip": "The 'h' is silent: ON-ist.",
+  "level": 1
  },
  {
   "word": "imitate",
@@ -789,7 +821,8 @@
    "Children imitate their parents."
   ],
   "emoji": "🦜",
-  "tip": "Imitation = a copy."
+  "tip": "Imitation = a copy.",
+  "level": 2
  },
  {
   "word": "jovial",
@@ -813,7 +846,8 @@
    "The party had a jovial mood."
   ],
   "emoji": "😂",
-  "tip": "Jovial sounds like 'jolly'."
+  "tip": "Jovial sounds like 'jolly'.",
+  "level": 3
  },
  {
   "word": "keen",
@@ -837,7 +871,8 @@
    "Eagles have keen eyesight."
   ],
   "emoji": "🦅",
-  "tip": "A keen eagle has keen eyes."
+  "tip": "A keen eagle has keen eyes.",
+  "level": 2
  },
  {
   "word": "opulent",
@@ -862,7 +897,8 @@
    "The wedding hall had opulent decorations."
   ],
   "emoji": "👑",
-  "tip": "Opulent = 'oh, plenty!' of gold."
+  "tip": "Opulent = 'oh, plenty!' of gold.",
+  "level": 3
  },
  {
   "word": "loyal",
@@ -886,7 +922,8 @@
    "He stayed loyal to his team."
   ],
   "emoji": "🐶",
-  "tip": "Loyal rhymes with royal — loyal to the king."
+  "tip": "Loyal rhymes with royal — loyal to the king.",
+  "level": 1
  },
  {
   "word": "modest",
@@ -910,7 +947,8 @@
    "They live in a modest house."
   ],
   "emoji": "🏡",
-  "tip": "Modest people keep their medals in a drawer."
+  "tip": "Modest people keep their medals in a drawer.",
+  "level": 2
  },
  {
   "word": "nimble",
@@ -934,7 +972,8 @@
    "Her nimble fingers played the veena."
   ],
   "emoji": "🐒",
-  "tip": "Nimble fingers nibble fast."
+  "tip": "Nimble fingers nibble fast.",
+  "level": 2
  },
  {
   "word": "optimistic",
@@ -958,7 +997,8 @@
    "The coach was optimistic about the match."
   ],
   "emoji": "🌞",
-  "tip": "Optimistic people see the 'optimum' (best)."
+  "tip": "Optimistic people see the 'optimum' (best).",
+  "level": 2
  },
  {
   "word": "radiant",
@@ -982,7 +1022,8 @@
    "The radiant sun rose over the hills."
   ],
   "emoji": "✨",
-  "tip": "Radiant rays of the sun."
+  "tip": "Radiant rays of the sun.",
+  "level": 2
  },
  {
   "word": "adore",
@@ -1006,7 +1047,8 @@
    "I adore mango ice cream."
   ],
   "emoji": "🥰",
-  "tip": "Adore = add more love."
+  "tip": "Adore = add more love.",
+  "level": 1
  },
  {
   "word": "brave",
@@ -1030,7 +1072,8 @@
    "Be brave and ask your question."
   ],
   "emoji": "🦸",
-  "tip": "Brave hearts behave bravely."
+  "tip": "Brave hearts behave bravely.",
+  "level": 1
  },
  {
   "word": "calm",
@@ -1054,7 +1097,8 @@
    "The sea was calm in the morning."
   ],
   "emoji": "🌊",
-  "tip": "The 'l' is silent: KAAM."
+  "tip": "The 'l' is silent: KAAM.",
+  "level": 1
  },
  {
   "word": "dazzling",
@@ -1078,7 +1122,8 @@
    "She gave a dazzling dance performance."
   ],
   "emoji": "🎆",
-  "tip": "Dazzling lights daze your eyes."
+  "tip": "Dazzling lights daze your eyes.",
+  "level": 2
  },
  {
   "word": "eager",
@@ -1102,7 +1147,8 @@
    "He is eager to learn swimming."
   ],
   "emoji": "🙋",
-  "tip": "An eager beaver works happily."
+  "tip": "An eager beaver works happily.",
+  "level": 1
  },
  {
   "word": "faithful",
@@ -1126,7 +1172,8 @@
    "She is a faithful friend."
   ],
   "emoji": "🐕",
-  "tip": "Full of faith = faithful."
+  "tip": "Full of faith = faithful.",
+  "level": 2
  },
  {
   "word": "graceful",
@@ -1150,7 +1197,8 @@
    "Swans are graceful birds."
   ],
   "emoji": "🦢",
-  "tip": "Full of grace = graceful."
+  "tip": "Full of grace = graceful.",
+  "level": 2
  },
  {
   "word": "harmony",
@@ -1174,7 +1222,8 @@
    "The choir sang in perfect harmony."
   ],
   "emoji": "🎶",
-  "tip": "Harmony = hearts in tune."
+  "tip": "Harmony = hearts in tune.",
+  "level": 2
  },
  {
   "word": "ignite",
@@ -1198,7 +1247,8 @@
    "A good teacher can ignite a love for books."
   ],
   "emoji": "🔥",
-  "tip": "Ignite → night light."
+  "tip": "Ignite → night light.",
+  "level": 3
  },
  {
   "word": "joyful",
@@ -1222,7 +1272,8 @@
    "The joyful children danced in the rain."
   ],
   "emoji": "😊",
-  "tip": "Full of joy = joyful."
+  "tip": "Full of joy = joyful.",
+  "level": 1
  },
  {
   "word": "kindle",
@@ -1246,7 +1297,8 @@
    "The story kindled her interest in history."
   ],
   "emoji": "🪵",
-  "tip": "Kindle a candle."
+  "tip": "Kindle a candle.",
+  "level": 3
  },
  {
   "word": "lively",
@@ -1270,7 +1322,8 @@
    "We had a lively discussion in class."
   ],
   "emoji": "💃",
-  "tip": "Lively = full of life."
+  "tip": "Lively = full of life.",
+  "level": 2
  },
  {
   "word": "mighty",
@@ -1294,7 +1347,8 @@
    "The mighty elephant lifted the log."
   ],
   "emoji": "💪",
-  "tip": "Mighty = full of might (power)."
+  "tip": "Mighty = full of might (power).",
+  "level": 2
  },
  {
   "word": "noble",
@@ -1318,7 +1372,8 @@
    "Gandhiji had noble ideas."
   ],
   "emoji": "🏅",
-  "tip": "Noble Prize? No — Nobel! But noble people deserve it."
+  "tip": "Noble Prize? No — Nobel! But noble people deserve it.",
+  "level": 2
  },
  {
   "word": "observe",
@@ -1342,7 +1397,8 @@
    "Birds can be observed early in the morning."
   ],
   "emoji": "🔭",
-  "tip": "Observe = look and serve your mind."
+  "tip": "Observe = look and serve your mind.",
+  "level": 1
  },
  {
   "word": "patient",
@@ -1366,7 +1422,8 @@
    "A farmer is patient while crops grow."
   ],
   "emoji": "⏳",
-  "tip": "Patient people wait with peace."
+  "tip": "Patient people wait with peace.",
+  "level": 1
  },
  {
   "word": "quiet",
@@ -1390,7 +1447,8 @@
    "The village is quiet at night."
   ],
   "emoji": "🤫",
-  "tip": "Don't mix with 'quite'. Quiet has two syllables."
+  "tip": "Don't mix with 'quite'. Quiet has two syllables.",
+  "level": 1
  },
  {
   "word": "rescue",
@@ -1414,7 +1472,8 @@
    "We rescued a kitten from the tree."
   ],
   "emoji": "🚒",
-  "tip": "Rescue team = saving team."
+  "tip": "Rescue team = saving team.",
+  "level": 1
  },
  {
   "word": "sincere",
@@ -1438,7 +1497,8 @@
    "He is a sincere student."
   ],
   "emoji": "💝",
-  "tip": "Sincerely yours = honestly yours."
+  "tip": "Sincerely yours = honestly yours.",
+  "level": 2
  },
  {
   "word": "thrive",
@@ -1462,7 +1522,8 @@
    "Students thrive with good teachers."
   ],
   "emoji": "🌱",
-  "tip": "From our motto: Innovate… Integrate… Thrive!"
+  "tip": "From our motto: Innovate… Integrate… Thrive!",
+  "level": 2
  },
  {
   "word": "unique",
@@ -1486,7 +1547,8 @@
    "Her painting style is unique."
   ],
   "emoji": "🦄",
-  "tip": "Uni = one; unique = only one."
+  "tip": "Uni = one; unique = only one.",
+  "level": 2
  },
  {
   "word": "valiant",
@@ -1510,7 +1572,8 @@
    "She made a valiant effort to win."
   ],
   "emoji": "⚔️",
-  "tip": "Valiant = valour (bravery)."
+  "tip": "Valiant = valour (bravery).",
+  "level": 3
  },
  {
   "word": "wander",
@@ -1534,7 +1597,8 @@
    "Don't let your mind wander in class."
   ],
   "emoji": "🚶",
-  "tip": "Wander (walk) is different from wonder (think)."
+  "tip": "Wander (walk) is different from wonder (think).",
+  "level": 2
  },
  {
   "word": "yearn",
@@ -1558,7 +1622,8 @@
    "I yearn for summer holidays."
   ],
   "emoji": "💭",
-  "tip": "Yearn all year."
+  "tip": "Yearn all year.",
+  "level": 3
  },
  {
   "word": "zealous",
@@ -1582,7 +1647,8 @@
    "He is zealous about cricket."
   ],
   "emoji": "⚡",
-  "tip": "Zeal → zealous (pronounced ZEL-us)."
+  "tip": "Zeal → zealous (pronounced ZEL-us).",
+  "level": 3
  },
  {
   "word": "accurate",
@@ -1606,7 +1672,8 @@
    "The clock is accurate."
   ],
   "emoji": "🎯",
-  "tip": "Accurate arrow hits the target."
+  "tip": "Accurate arrow hits the target.",
+  "level": 2
  },
  {
   "word": "bold",
@@ -1630,7 +1697,8 @@
    "Write the heading in bold letters."
   ],
   "emoji": "🦁",
-  "tip": "Bold letters stand out, bold people stand up."
+  "tip": "Bold letters stand out, bold people stand up.",
+  "level": 1
  },
  {
   "word": "clever",
@@ -1654,7 +1722,8 @@
    "That was a clever idea."
   ],
   "emoji": "🦊",
-  "tip": "Clever crow story = clever idea."
+  "tip": "Clever crow story = clever idea.",
+  "level": 1
  },
  {
   "word": "decent",
@@ -1678,7 +1747,8 @@
    "Wear decent clothes to the function."
   ],
   "emoji": "👔",
-  "tip": "Decent ≠ descent (going down)."
+  "tip": "Decent ≠ descent (going down).",
+  "level": 2
  },
  {
   "word": "elegant",
@@ -1702,7 +1772,8 @@
    "The answer was simple and elegant."
   ],
   "emoji": "👗",
-  "tip": "Elegant elephant? No — elegant swan!"
+  "tip": "Elegant elephant? No — elegant swan!",
+  "level": 2
  },
  {
   "word": "fierce",
@@ -1726,7 +1797,8 @@
    "There was fierce competition in the race."
   ],
   "emoji": "🐅",
-  "tip": "Fierce tiger, fierce fire."
+  "tip": "Fierce tiger, fierce fire.",
+  "level": 2
  },
  {
   "word": "gentle",
@@ -1750,7 +1822,8 @@
    "A gentle breeze was blowing."
   ],
   "emoji": "🕊️",
-  "tip": "Gentle man = gentleman."
+  "tip": "Gentle man = gentleman.",
+  "level": 1
  },
  {
   "word": "hearty",
@@ -1774,7 +1847,8 @@
    "Amma made a hearty breakfast."
   ],
   "emoji": "❤️",
-  "tip": "Hearty comes from the heart."
+  "tip": "Hearty comes from the heart.",
+  "level": 2
  },
  {
   "word": "idle",
@@ -1798,7 +1872,8 @@
    "The machine was idle all day."
   ],
   "emoji": "🦥",
-  "tip": "Idle ≠ idol (statue). Both say EYE-dul."
+  "tip": "Idle ≠ idol (statue). Both say EYE-dul.",
+  "level": 1
  },
  {
   "word": "jubilant",
@@ -1822,7 +1897,8 @@
    "Fans were jubilant after India won."
   ],
   "emoji": "🏆",
-  "tip": "Jubilee = celebration."
+  "tip": "Jubilee = celebration.",
+  "level": 3
  },
  {
   "word": "kindness",
@@ -1846,7 +1922,8 @@
    "Thank you for your kindness."
   ],
   "emoji": "🤗",
-  "tip": "Kind + ness = kindness."
+  "tip": "Kind + ness = kindness.",
+  "level": 2
  },
  {
   "word": "legend",
@@ -1870,7 +1947,8 @@
    "The legend of the king is told in our village."
   ],
   "emoji": "📜",
-  "tip": "Legends live forever."
+  "tip": "Legends live forever.",
+  "level": 1
  },
  {
   "word": "marvellous",
@@ -1894,7 +1972,8 @@
    "What a marvellous painting!"
   ],
   "emoji": "🤩",
-  "tip": "Marvel at something marvellous."
+  "tip": "Marvel at something marvellous.",
+  "level": 2
  },
  {
   "word": "neat",
@@ -1918,7 +1997,8 @@
    "His handwriting is very neat."
   ],
   "emoji": "🗂️",
-  "tip": "Neat and sweet."
+  "tip": "Neat and sweet.",
+  "level": 1
  },
  {
   "word": "obey",
@@ -1942,7 +2022,8 @@
    "The dog obeys its owner."
   ],
   "emoji": "🚦",
-  "tip": "Obey → obedient."
+  "tip": "Obey → obedient.",
+  "level": 1
  },
  {
   "word": "peculiar",
@@ -1966,7 +2047,8 @@
    "He has a peculiar way of walking."
   ],
   "emoji": "🤨",
-  "tip": "Peculiar = particular in a strange way."
+  "tip": "Peculiar = particular in a strange way.",
+  "level": 3
  },
  {
   "word": "quarrel",
@@ -1990,7 +2072,8 @@
    "Friends should not quarrel over small things."
   ],
   "emoji": "😠",
-  "tip": "Quarrel = quick angry talk."
+  "tip": "Quarrel = quick angry talk.",
+  "level": 2
  },
  {
   "word": "reliable",
@@ -2014,7 +2097,8 @@
    "This bus is reliable and always on time."
   ],
   "emoji": "🧰",
-  "tip": "You can rely on someone reliable."
+  "tip": "You can rely on someone reliable.",
+  "level": 2
  },
  {
   "word": "splendid",
@@ -2038,7 +2122,8 @@
    "You did a splendid job!"
   ],
   "emoji": "🌟",
-  "tip": "Splendid = splendour."
+  "tip": "Splendid = splendour.",
+  "level": 3
  },
  {
   "word": "timid",
@@ -2062,7 +2147,8 @@
    "She was timid on her first day."
   ],
   "emoji": "🐰",
-  "tip": "Timid Tim hides."
+  "tip": "Timid Tim hides.",
+  "level": 2
  },
  {
   "word": "upright",
@@ -2086,7 +2172,8 @@
    "He is an upright officer."
   ],
   "emoji": "🧍",
-  "tip": "Up + right = standing straight and right."
+  "tip": "Up + right = standing straight and right.",
+  "level": 2
  },
  {
   "word": "vibrant",
@@ -2110,7 +2197,8 @@
    "The kites had vibrant colours."
   ],
   "emoji": "🎨",
-  "tip": "Vibrant things seem to vibrate with life."
+  "tip": "Vibrant things seem to vibrate with life.",
+  "level": 2
  },
  {
   "word": "witty",
@@ -2134,7 +2222,8 @@
    "Our teacher is witty and makes class fun."
   ],
   "emoji": "😜",
-  "tip": "Wit = clever humour."
+  "tip": "Wit = clever humour.",
+  "level": 2
  },
  {
   "word": "youthful",
@@ -2158,7 +2247,8 @@
    "Exercise keeps you youthful."
   ],
   "emoji": "🧒",
-  "tip": "Full of youth = youthful."
+  "tip": "Full of youth = youthful.",
+  "level": 2
  },
  {
   "word": "admire",
@@ -2182,7 +2272,8 @@
    "We admired the view from the hill."
   ],
   "emoji": "👏",
-  "tip": "Admire = add + mire (look with wonder)."
+  "tip": "Admire = add + mire (look with wonder).",
+  "level": 1
  },
  {
   "word": "blossom",
@@ -2206,7 +2297,8 @@
    "She blossomed into a great singer."
   ],
   "emoji": "🌸",
-  "tip": "Blossom = bloom."
+  "tip": "Blossom = bloom.",
+  "level": 2
  },
  {
   "word": "cherish",
@@ -2230,7 +2322,8 @@
    "Cherish your friends."
   ],
   "emoji": "💖",
-  "tip": "Cherish = keep it dear."
+  "tip": "Cherish = keep it dear.",
+  "level": 2
  },
  {
   "word": "dedicate",
@@ -2254,7 +2347,8 @@
    "I dedicate this song to my mother."
   ],
   "emoji": "🙇",
-  "tip": "Dedicated people never quit."
+  "tip": "Dedicated people never quit.",
+  "level": 2
  },
  {
   "word": "efficient",
@@ -2278,7 +2372,8 @@
    "She is an efficient class leader."
   ],
   "emoji": "⚙️",
-  "tip": "Efficient = effective + quick."
+  "tip": "Efficient = effective + quick.",
+  "level": 3
  },
  {
   "word": "flourish",
@@ -2302,7 +2397,8 @@
    "Roses flourish in cool weather."
   ],
   "emoji": "🌻",
-  "tip": "Flowers flourish."
+  "tip": "Flowers flourish.",
+  "level": 2
  },
  {
   "word": "glorious",
@@ -2326,7 +2422,8 @@
    "It was a glorious sunny day."
   ],
   "emoji": "🌅",
-  "tip": "Full of glory = glorious."
+  "tip": "Full of glory = glorious.",
+  "level": 2
  },
  {
   "word": "hospitable",
@@ -2350,7 +2447,8 @@
    "The hospitable hosts served us lunch."
   ],
   "emoji": "🏠",
-  "tip": "Atithi Devo Bhava — be hospitable."
+  "tip": "Atithi Devo Bhava — be hospitable.",
+  "level": 3
  },
  {
   "word": "innocent",
@@ -2374,7 +2472,8 @@
    "Babies have innocent smiles."
   ],
   "emoji": "👶",
-  "tip": "In-no-cent: not even one cent of guilt."
+  "tip": "In-no-cent: not even one cent of guilt.",
+  "level": 2
  },
  {
   "word": "jolly",
@@ -2398,7 +2497,8 @@
    "We had a jolly time at the picnic."
   ],
   "emoji": "🎅",
-  "tip": "Jolly = jovial."
+  "tip": "Jolly = jovial.",
+  "level": 2
  },
  {
   "word": "knowledge",
@@ -2422,7 +2522,8 @@
    "Knowledge is power."
   ],
   "emoji": "📖",
-  "tip": "The 'k' is silent: NOL-ij."
+  "tip": "The 'k' is silent: NOL-ij.",
+  "level": 1
  },
  {
   "word": "lofty",
@@ -2446,7 +2547,8 @@
    "He has lofty goals."
   ],
   "emoji": "🏔️",
-  "tip": "Lofty = up in the loft (high)."
+  "tip": "Lofty = up in the loft (high).",
+  "level": 3
  },
  {
   "word": "mature",
@@ -2470,7 +2572,8 @@
    "Mature mangoes are sweet."
   ],
   "emoji": "🧑",
-  "tip": "Mature = ready, like ripe fruit."
+  "tip": "Mature = ready, like ripe fruit.",
+  "level": 2
  },
  {
   "word": "nurture",
@@ -2494,7 +2597,8 @@
    "Teachers nurture talent."
   ],
   "emoji": "🌿",
-  "tip": "Nurture = nurse + culture."
+  "tip": "Nurture = nurse + culture.",
+  "level": 3
  },
  {
   "word": "outstanding",
@@ -2518,7 +2622,8 @@
    "The team's performance was outstanding."
   ],
   "emoji": "🥇",
-  "tip": "It stands out from the rest."
+  "tip": "It stands out from the rest.",
+  "level": 2
  },
  {
   "word": "prudent",
@@ -2542,7 +2647,8 @@
    "A prudent driver slows down at turns."
   ],
   "emoji": "🧠",
-  "tip": "Prudent people plan ahead."
+  "tip": "Prudent people plan ahead.",
+  "level": 3
  },
  {
   "word": "quench",
@@ -2566,7 +2672,8 @@
    "Water quenched the fire."
   ],
   "emoji": "🥤",
-  "tip": "Quench your thirst with water."
+  "tip": "Quench your thirst with water.",
+  "level": 3
  },
  {
   "word": "remarkable",
@@ -2590,7 +2697,8 @@
    "She made remarkable progress."
   ],
   "emoji": "🌠",
-  "tip": "Worth a remark = remarkable."
+  "tip": "Worth a remark = remarkable.",
+  "level": 2
  },
  {
   "word": "steady",
@@ -2614,7 +2722,8 @@
    "Slow and steady wins the race."
   ],
   "emoji": "🐢",
-  "tip": "The tortoise was steady."
+  "tip": "The tortoise was steady.",
+  "level": 1
  },
  {
   "word": "tremendous",
@@ -2638,7 +2747,8 @@
    "She has tremendous talent."
   ],
   "emoji": "💥",
-  "tip": "Tremendous = tremble with size!"
+  "tip": "Tremendous = tremble with size!",
+  "level": 2
  },
  {
   "word": "unity",
@@ -2662,7 +2772,8 @@
    "India shows unity in diversity."
   ],
   "emoji": "🤝",
-  "tip": "Unit → unity: one team."
+  "tip": "Unit → unity: one team.",
+  "level": 2
  },
  {
   "word": "vigilant",
@@ -2686,7 +2797,8 @@
    "The vigilant guard noticed the thief."
   ],
   "emoji": "👀",
-  "tip": "Vigilant guard, vigil all night."
+  "tip": "Vigilant guard, vigil all night.",
+  "level": 3
  },
  {
   "word": "worthy",
@@ -2710,7 +2822,8 @@
    "This book is worthy of reading."
   ],
   "emoji": "🏅",
-  "tip": "Worth → worthy."
+  "tip": "Worth → worthy.",
+  "level": 2
  },
  {
   "word": "zest",
@@ -2734,7 +2847,8 @@
    "He ate the biryani with zest."
   ],
   "emoji": "🍋",
-  "tip": "Zest is also lemon peel — fresh and lively."
+  "tip": "Zest is also lemon peel — fresh and lively.",
+  "level": 3
  },
  {
   "word": "astonish",
@@ -2758,7 +2872,8 @@
    "Her result astonished everyone."
   ],
   "emoji": "😲",
-  "tip": "Astonished — like turned to stone with surprise."
+  "tip": "Astonished — like turned to stone with surprise.",
+  "level": 3
  },
  {
   "word": "boast",
@@ -2782,7 +2897,8 @@
    "He boasted about his new bike."
   ],
   "emoji": "🦚",
-  "tip": "A boaster rows a 'boast'."
+  "tip": "A boaster rows a 'boast'.",
+  "level": 2
  },
  {
   "word": "compassion",
@@ -2806,7 +2922,8 @@
    "Treat animals with compassion."
   ],
   "emoji": "💗",
-  "tip": "Com (with) + passion (feeling) = feeling with others."
+  "tip": "Com (with) + passion (feeling) = feeling with others.",
+  "level": 2
  },
  {
   "word": "devour",
@@ -2830,7 +2947,8 @@
    "She devours storybooks."
   ],
   "emoji": "🍽️",
-  "tip": "The lion devoured its meal."
+  "tip": "The lion devoured its meal.",
+  "level": 3
  },
  {
   "word": "endure",
@@ -2854,7 +2972,8 @@
    "Their friendship endured for years."
   ],
   "emoji": "🏋️",
-  "tip": "Endure = last till the end."
+  "tip": "Endure = last till the end.",
+  "level": 3
  },
  {
   "word": "fortunate",
@@ -2878,7 +2997,8 @@
    "He was fortunate to catch the last bus."
   ],
   "emoji": "🍀",
-  "tip": "Fortune → fortunate."
+  "tip": "Fortune → fortunate.",
+  "level": 2
  },
  {
   "word": "genuine",
@@ -2902,7 +3022,8 @@
    "She showed genuine concern."
   ],
   "emoji": "💯",
-  "tip": "Say JEN-yoo-in, not 'jenu-wine'."
+  "tip": "Say JEN-yoo-in, not 'jenu-wine'.",
+  "level": 2
  },
  {
   "word": "humorous",
@@ -2926,7 +3047,8 @@
    "He gave a humorous speech."
   ],
   "emoji": "🤣",
-  "tip": "Humour → humorous."
+  "tip": "Humour → humorous.",
+  "level": 2
  },
  {
   "word": "immense",
@@ -2950,7 +3072,8 @@
    "She has immense patience."
   ],
   "emoji": "🌌",
-  "tip": "Immense = can't measure."
+  "tip": "Immense = can't measure.",
+  "level": 3
  },
  {
   "word": "justice",
@@ -2974,7 +3097,8 @@
    "The court delivered justice."
   ],
   "emoji": "⚖️",
-  "tip": "Just → justice."
+  "tip": "Just → justice.",
+  "level": 2
  },
  {
   "word": "lament",
@@ -2998,7 +3122,8 @@
    "Don't lament over spilt milk."
   ],
   "emoji": "😢",
-  "tip": "Lament = mourning song."
+  "tip": "Lament = mourning song.",
+  "level": 3
  },
  {
   "word": "mischief",
@@ -3022,7 +3147,8 @@
    "Stop your mischief in class!"
   ],
   "emoji": "😈",
-  "tip": "Say MIS-chif, not mis-CHEE-vee-us."
+  "tip": "Say MIS-chif, not mis-CHEE-vee-us.",
+  "level": 2
  },
  {
   "word": "negligent",
@@ -3046,7 +3172,8 @@
    "Don't be negligent with homework."
   ],
   "emoji": "🙈",
-  "tip": "Neglect → negligent."
+  "tip": "Neglect → negligent.",
+  "level": 3
  },
  {
   "word": "ordinary",
@@ -3070,7 +3197,8 @@
    "Ordinary people do extraordinary things."
   ],
   "emoji": "🧺",
-  "tip": "Extra + ordinary = special."
+  "tip": "Extra + ordinary = special.",
+  "level": 1
  },
  {
   "word": "precious",
@@ -3094,7 +3222,8 @@
    "Gold is a precious metal."
   ],
   "emoji": "💎",
-  "tip": "Precious = price-ious."
+  "tip": "Precious = price-ious.",
+  "level": 2
  },
  {
   "word": "quaint",
@@ -3118,7 +3247,8 @@
    "The shop sells quaint toys."
   ],
   "emoji": "🏡",
-  "tip": "Quaint = cute and old."
+  "tip": "Quaint = cute and old.",
+  "level": 3
  },
  {
   "word": "reluctant",
@@ -3142,7 +3272,8 @@
    "She was reluctant to speak on stage."
   ],
   "emoji": "🙅",
-  "tip": "Reluctant = no luck tant (no interest)."
+  "tip": "Reluctant = no luck tant (no interest).",
+  "level": 3
  },
  {
   "word": "sturdy",
@@ -3166,7 +3297,8 @@
    "Wear sturdy shoes for trekking."
   ],
   "emoji": "🪑",
-  "tip": "Sturdy = steady and strong."
+  "tip": "Sturdy = steady and strong.",
+  "level": 2
  },
  {
   "word": "tedious",
@@ -3190,7 +3322,8 @@
    "The journey was long and tedious."
   ],
   "emoji": "🥱",
-  "tip": "Tedious = makes you tired."
+  "tip": "Tedious = makes you tired.",
+  "level": 3
  },
  {
   "word": "urgent",
@@ -3214,7 +3347,8 @@
    "The patient needs urgent care."
   ],
   "emoji": "🚨",
-  "tip": "Urgent = do it now."
+  "tip": "Urgent = do it now.",
+  "level": 2
  },
  {
   "word": "vacant",
@@ -3238,7 +3372,8 @@
    "There is a vacant plot near our house."
   ],
   "emoji": "🪑",
-  "tip": "Vacant = vacation for the seat."
+  "tip": "Vacant = vacation for the seat.",
+  "level": 2
  },
  {
   "word": "weary",
@@ -3262,7 +3397,8 @@
    "She was weary after the long walk."
   ],
   "emoji": "😩",
-  "tip": "Weary = worn out."
+  "tip": "Weary = worn out.",
+  "level": 2
  },
  {
   "word": "adapt",
@@ -3286,7 +3422,8 @@
    "New students quickly adapt to school."
   ],
   "emoji": "🦎",
-  "tip": "Adapt (change) ≠ adopt (take as your own)."
+  "tip": "Adapt (change) ≠ adopt (take as your own).",
+  "level": 2
  },
  {
   "word": "brisk",
@@ -3310,7 +3447,8 @@
    "Business was brisk during the festival."
   ],
   "emoji": "🚶‍♀️",
-  "tip": "Brisk walk = quick walk."
+  "tip": "Brisk walk = quick walk.",
+  "level": 2
  },
  {
   "word": "cordial",
@@ -3334,7 +3472,8 @@
    "The two leaders had a cordial meeting."
   ],
   "emoji": "☕",
-  "tip": "Cordial = from the heart (cor)."
+  "tip": "Cordial = from the heart (cor).",
+  "level": 3
  },
  {
   "word": "dwindle",
@@ -3358,7 +3497,8 @@
    "Our savings dwindled."
   ],
   "emoji": "📉",
-  "tip": "Dwindle = dwarf + little."
+  "tip": "Dwindle = dwarf + little.",
+  "level": 3
  },
  {
   "word": "earnest",
@@ -3382,7 +3522,8 @@
    "He is an earnest student."
   ],
   "emoji": "📝",
-  "tip": "In earnest = seriously."
+  "tip": "In earnest = seriously.",
+  "level": 2
  },
  {
   "word": "feeble",
@@ -3406,7 +3547,8 @@
    "He gave a feeble excuse."
   ],
   "emoji": "🥀",
-  "tip": "Feeble = weak and frail."
+  "tip": "Feeble = weak and frail.",
+  "level": 3
  },
  {
   "word": "gigantic",
@@ -3430,7 +3572,8 @@
    "They built a gigantic statue."
   ],
   "emoji": "🐋",
-  "tip": "Giant → gigantic."
+  "tip": "Giant → gigantic.",
+  "level": 2
  },
  {
   "word": "hostile",
@@ -3454,7 +3597,8 @@
    "They faced hostile weather."
   ],
   "emoji": "😾",
-  "tip": "Hostile is the opposite of hospitable."
+  "tip": "Hostile is the opposite of hospitable.",
+  "level": 3
  },
  {
   "word": "inspire",
@@ -3478,7 +3622,8 @@
    "Her story inspired me to work hard."
   ],
   "emoji": "🌠",
-  "tip": "Inspire = breathe life into."
+  "tip": "Inspire = breathe life into.",
+  "level": 2
  },
  {
   "word": "integrity",
@@ -3502,7 +3647,8 @@
    "He showed integrity by returning the extra change."
   ],
   "emoji": "🛡️",
-  "tip": "Integrity = being whole and honest."
+  "tip": "Integrity = being whole and honest.",
+  "level": 3
  },
  {
   "word": "innovate",
@@ -3526,7 +3672,8 @@
    "Companies innovate to stay ahead."
   ],
   "emoji": "💡",
-  "tip": "From our motto: Innovate… Integrate… Thrive!"
+  "tip": "From our motto: Innovate… Integrate… Thrive!",
+  "level": 3
  },
  {
   "word": "integrate",
@@ -3550,7 +3697,8 @@
    "New students integrate quickly into class."
   ],
   "emoji": "🧩",
-  "tip": "From our motto: Innovate… Integrate… Thrive!"
+  "tip": "From our motto: Innovate… Integrate… Thrive!",
+  "level": 3
  },
  {
   "word": "intelligent",
@@ -3574,7 +3722,8 @@
    "Artificial Intelligence makes machines intelligent."
   ],
   "emoji": "🤖",
-  "tip": "AI = Artificial Intelligence."
+  "tip": "AI = Artificial Intelligence.",
+  "level": 2
  },
  {
   "word": "artificial",
@@ -3598,7 +3747,8 @@
    "Artificial Intelligence helps doctors."
   ],
   "emoji": "🤖",
-  "tip": "Art + made = artificial."
+  "tip": "Art + made = artificial.",
+  "level": 3
  },
  {
   "word": "automation",
@@ -3622,7 +3772,8 @@
    "Automation and efficiency go together."
   ],
   "emoji": "🦾",
-  "tip": "Auto = self; automation = works by itself."
+  "tip": "Auto = self; automation = works by itself.",
+  "level": 3
  },
  {
   "word": "environment",
@@ -3645,7 +3796,8 @@
    "Plastic harms the environment."
   ],
   "emoji": "🌍",
-  "tip": "Environment surrounds us."
+  "tip": "Environment surrounds us.",
+  "level": 2
  },
  {
   "word": "technology",
@@ -3669,7 +3821,8 @@
    "Mobile technology connects villages."
   ],
   "emoji": "💻",
-  "tip": "Techno + logy = study of making."
+  "tip": "Techno + logy = study of making.",
+  "level": 2
  },
  {
   "word": "curiosity",
@@ -3693,7 +3846,8 @@
    "The child's curiosity made her ask many questions."
   ],
   "emoji": "🧐",
-  "tip": "Curious → curiosity."
+  "tip": "Curious → curiosity.",
+  "level": 2
  },
  {
   "word": "discover",
@@ -3717,7 +3871,8 @@
    "We discovered a small cave."
   ],
   "emoji": "🗺️",
-  "tip": "Dis + cover = remove the cover."
+  "tip": "Dis + cover = remove the cover.",
+  "level": 1
  },
  {
   "word": "explore",
@@ -3741,7 +3896,8 @@
    "Let's explore the forest trail."
   ],
   "emoji": "🧭",
-  "tip": "Explorers explore."
+  "tip": "Explorers explore.",
+  "level": 1
  },
  {
   "word": "invent",
@@ -3765,7 +3921,8 @@
    "She invented a new game."
   ],
   "emoji": "🔧",
-  "tip": "Inventors invent inventions."
+  "tip": "Inventors invent inventions.",
+  "level": 2
  },
  {
   "word": "analyse",
@@ -3789,7 +3946,8 @@
    "Analyse the poem line by line."
   ],
   "emoji": "📊",
-  "tip": "Analyse = break into parts."
+  "tip": "Analyse = break into parts.",
+  "level": 3
  },
  {
   "word": "creative",
@@ -3813,7 +3971,8 @@
    "Be creative with your project."
   ],
   "emoji": "🎨",
-  "tip": "Create → creative."
+  "tip": "Create → creative.",
+  "level": 2
  },
  {
   "word": "logical",
@@ -3837,7 +3996,8 @@
    "Computers follow logical steps."
   ],
   "emoji": "🧮",
-  "tip": "Logic → logical."
+  "tip": "Logic → logical.",
+  "level": 3
  },
  {
   "word": "precise",
@@ -3861,7 +4021,8 @@
    "Robots make precise movements."
   ],
   "emoji": "📏",
-  "tip": "Precise = perfectly correct."
+  "tip": "Precise = perfectly correct.",
+  "level": 3
  },
  {
   "word": "solution",
@@ -3885,7 +4046,8 @@
    "Smarter solutions for a brighter future."
   ],
   "emoji": "✅",
-  "tip": "Solve → solution."
+  "tip": "Solve → solution.",
+  "level": 2
  },
  {
   "word": "sustainable",
@@ -3909,7 +4071,8 @@
    "We need sustainable farming."
   ],
   "emoji": "♻️",
-  "tip": "Sustain = keep going."
+  "tip": "Sustain = keep going.",
+  "level": 3
  },
  {
   "word": "agriculture",
@@ -3932,7 +4095,8 @@
    "Drones help in smart agriculture."
   ],
   "emoji": "🌾",
-  "tip": "Agri = field."
+  "tip": "Agri = field.",
+  "level": 2
  },
  {
   "word": "healthcare",
@@ -3955,7 +4119,8 @@
    "Good healthcare saves lives."
   ],
   "emoji": "🩺",
-  "tip": "Health + care."
+  "tip": "Health + care.",
+  "level": 2
  },
  {
   "word": "governance",
@@ -3979,7 +4144,8 @@
    "Good governance helps citizens."
   ],
   "emoji": "🏛️",
-  "tip": "Govern → governance."
+  "tip": "Govern → governance.",
+  "level": 3
  },
  {
   "word": "economy",
@@ -4002,7 +4168,8 @@
    "Technology boosts the economy."
   ],
   "emoji": "📈",
-  "tip": "Economy → economic growth."
+  "tip": "Economy → economic growth.",
+  "level": 3
  },
  {
   "word": "digital",
@@ -4026,7 +4193,8 @@
    "We use digital classrooms."
   ],
   "emoji": "📱",
-  "tip": "Digit = number; digital = numbers inside computers."
+  "tip": "Digit = number; digital = numbers inside computers.",
+  "level": 2
  },
  {
   "word": "robot",
@@ -4049,7 +4217,8 @@
    "Students built a robot for the science fair."
   ],
   "emoji": "🤖",
-  "tip": "Robot = worker machine."
+  "tip": "Robot = worker machine.",
+  "level": 1
  },
  {
   "word": "network",
@@ -4072,7 +4241,8 @@
    "She has a large network of friends."
   ],
   "emoji": "🕸️",
-  "tip": "Net + work."
+  "tip": "Net + work.",
+  "level": 2
  },
  {
   "word": "evolve",
@@ -4096,7 +4266,8 @@
    "Technology keeps evolving."
   ],
   "emoji": "🐒",
-  "tip": "Evolve → evolution."
+  "tip": "Evolve → evolution.",
+  "level": 3
  },
  {
   "word": "achieve",
@@ -4120,7 +4291,8 @@
    "She achieved first rank."
   ],
   "emoji": "🎯",
-  "tip": "Achieve = arrive at your aim."
+  "tip": "Achieve = arrive at your aim.",
+  "level": 2
  },
  {
   "word": "believe",
@@ -4144,7 +4316,8 @@
    "I believe she will win."
   ],
   "emoji": "🙏",
-  "tip": "Never 'be-lie' in believe."
+  "tip": "Never 'be-lie' in believe.",
+  "level": 1
  },
  {
   "word": "confident",
@@ -4168,7 +4341,8 @@
    "Practice makes you confident."
   ],
   "emoji": "😎",
-  "tip": "Confident people stand tall."
+  "tip": "Confident people stand tall.",
+  "level": 2
  },
  {
   "word": "determined",
@@ -4192,7 +4366,8 @@
    "Determined students succeed."
   ],
   "emoji": "🧗‍♂️",
-  "tip": "Determined = decided mind."
+  "tip": "Determined = decided mind.",
+  "level": 2
  },
  {
   "word": "encourage",
@@ -4216,7 +4391,8 @@
    "Encourage your friends to play."
   ],
   "emoji": "📣",
-  "tip": "En + courage = give courage."
+  "tip": "En + courage = give courage.",
+  "level": 2
  },
  {
   "word": "friendly",
@@ -4240,7 +4416,8 @@
    "The new boy is very friendly."
   ],
   "emoji": "🙂",
-  "tip": "Friend → friendly."
+  "tip": "Friend → friendly.",
+  "level": 1
  },
  {
   "word": "grateful",
@@ -4264,7 +4441,8 @@
    "Be grateful for small things."
   ],
   "emoji": "🙏",
-  "tip": "Grateful → gratitude."
+  "tip": "Grateful → gratitude.",
+  "level": 2
  },
  {
   "word": "helpful",
@@ -4288,7 +4466,8 @@
    "This dictionary is helpful."
   ],
   "emoji": "🙌",
-  "tip": "Full of help = helpful."
+  "tip": "Full of help = helpful.",
+  "level": 1
  },
  {
   "word": "imagine",
@@ -4311,7 +4490,8 @@
    "Children imagine wonderful stories."
   ],
   "emoji": "💭",
-  "tip": "Imagine → image in mind."
+  "tip": "Imagine → image in mind.",
+  "level": 1
  },
  {
   "word": "journey",
@@ -4335,7 +4515,8 @@
    "Life is a journey."
   ],
   "emoji": "🚆",
-  "tip": "Journey = a long trip."
+  "tip": "Journey = a long trip.",
+  "level": 1
  },
  {
   "word": "leader",
@@ -4358,7 +4539,8 @@
    "A good leader listens."
   ],
   "emoji": "🧑‍✈️",
-  "tip": "Lead → leader."
+  "tip": "Lead → leader.",
+  "level": 1
  },
  {
   "word": "memory",
@@ -4381,7 +4563,8 @@
    "That trip is my happiest memory."
   ],
   "emoji": "🧠",
-  "tip": "Memory memorises."
+  "tip": "Memory memorises.",
+  "level": 1
  },
  {
   "word": "nature",
@@ -4404,7 +4587,8 @@
    "Nature walks are relaxing."
   ],
   "emoji": "🌳",
-  "tip": "Nature is natural."
+  "tip": "Nature is natural.",
+  "level": 1
  },
  {
   "word": "opportunity",
@@ -4427,7 +4611,8 @@
    "Education gives opportunity."
   ],
   "emoji": "🚪",
-  "tip": "Opportunity knocks once."
+  "tip": "Opportunity knocks once.",
+  "level": 2
  },
  {
   "word": "patience",
@@ -4451,7 +4636,8 @@
    "Have patience; the results will come."
   ],
   "emoji": "⏳",
-  "tip": "Patient → patience."
+  "tip": "Patient → patience.",
+  "level": 2
  },
  {
   "word": "question",
@@ -4475,7 +4661,8 @@
    "That is a good question."
   ],
   "emoji": "❓",
-  "tip": "Question → quest for answers."
+  "tip": "Question → quest for answers.",
+  "level": 1
  },
  {
   "word": "respect",
@@ -4499,7 +4686,8 @@
    "She earned everyone's respect."
   ],
   "emoji": "🙇‍♀️",
-  "tip": "Respect = look again with honour."
+  "tip": "Respect = look again with honour.",
+  "level": 1
  },
  {
   "word": "science",
@@ -4522,7 +4710,8 @@
    "I love science experiments."
   ],
   "emoji": "🔬",
-  "tip": "Science = knowing."
+  "tip": "Science = knowing.",
+  "level": 1
  },
  {
   "word": "talent",
@@ -4546,7 +4735,8 @@
    "Every child has a talent."
   ],
   "emoji": "🎤",
-  "tip": "Talent show = show your gift."
+  "tip": "Talent show = show your gift.",
+  "level": 2
  },
  {
   "word": "victory",
@@ -4570,7 +4760,8 @@
    "Hard work leads to victory."
   ],
   "emoji": "✌️",
-  "tip": "V for victory!"
+  "tip": "V for victory!",
+  "level": 2
  },
  {
   "word": "welcome",
@@ -4594,7 +4785,8 @@
    "You are always welcome here."
   ],
   "emoji": "🎉",
-  "tip": "Well + come = welcome."
+  "tip": "Well + come = welcome.",
+  "level": 1
  },
  {
   "word": "excellent",
@@ -4618,7 +4810,8 @@
    "The food was excellent."
   ],
   "emoji": "💯",
-  "tip": "Excel → excellent."
+  "tip": "Excel → excellent.",
+  "level": 2
  },
  {
   "word": "favourite",
@@ -4642,7 +4835,8 @@
    "Who is your favourite teacher?"
   ],
   "emoji": "⭐",
-  "tip": "Favour → favourite."
+  "tip": "Favour → favourite.",
+  "level": 2
  },
  {
   "word": "gather",
@@ -4666,7 +4860,8 @@
    "Gather the fallen leaves."
   ],
   "emoji": "🧺",
-  "tip": "Gather together."
+  "tip": "Gather together.",
+  "level": 1
  },
  {
   "word": "harvest",
@@ -4690,7 +4885,8 @@
    "This year's harvest was good."
   ],
   "emoji": "🌾",
-  "tip": "Harvest time = happy farmers."
+  "tip": "Harvest time = happy farmers.",
+  "level": 1
  },
  {
   "word": "improve",
@@ -4714,7 +4910,8 @@
    "Her handwriting has improved."
   ],
   "emoji": "📈",
-  "tip": "Improve = prove you are better."
+  "tip": "Improve = prove you are better.",
+  "level": 1
  },
  {
   "word": "judge",
@@ -4737,7 +4934,8 @@
    "Who will judge the drawing contest?"
   ],
   "emoji": "⚖️",
-  "tip": "A judge judges."
+  "tip": "A judge judges.",
+  "level": 2
  },
  {
   "word": "kingdom",
@@ -4760,7 +4958,8 @@
    "The lion is king of the animal kingdom."
   ],
   "emoji": "🏰",
-  "tip": "King + dom = king's land."
+  "tip": "King + dom = king's land.",
+  "level": 2
  },
  {
   "word": "landscape",
@@ -4783,7 +4982,8 @@
    "She painted a mountain landscape."
   ],
   "emoji": "🏞️",
-  "tip": "Land + scape = land view."
+  "tip": "Land + scape = land view.",
+  "level": 2
  },
  {
   "word": "magnificent",
@@ -4807,7 +5007,8 @@
    "We saw a magnificent sunset."
   ],
   "emoji": "🕌",
-  "tip": "Magnify → magnificent: big and grand."
+  "tip": "Magnify → magnificent: big and grand.",
+  "level": 3
  },
  {
   "word": "neighbour",
@@ -4830,7 +5031,8 @@
    "Help your neighbours."
   ],
   "emoji": "🏘️",
-  "tip": "The 'gh' is silent: NAY-ber."
+  "tip": "The 'gh' is silent: NAY-ber.",
+  "level": 1
  },
  {
   "word": "obstacle",
@@ -4854,7 +5056,8 @@
    "Fear is an obstacle to success."
   ],
   "emoji": "🚧",
-  "tip": "Obstacle course = race with blocks."
+  "tip": "Obstacle course = race with blocks.",
+  "level": 2
  },
  {
   "word": "peaceful",
@@ -4878,7 +5081,8 @@
    "Gandhiji led a peaceful protest."
   ],
   "emoji": "☮️",
-  "tip": "Full of peace = peaceful."
+  "tip": "Full of peace = peaceful.",
+  "level": 1
  },
  {
   "word": "quality",
@@ -4901,7 +5105,8 @@
    "Honesty is a good quality."
   ],
   "emoji": "🏷️",
-  "tip": "Quality matters more than quantity."
+  "tip": "Quality matters more than quantity.",
+  "level": 2
  },
  {
   "word": "rapid",
@@ -4925,7 +5130,8 @@
    "There was a rapid change in weather."
   ],
   "emoji": "🏎️",
-  "tip": "Rapid fire round = quick round."
+  "tip": "Rapid fire round = quick round.",
+  "level": 2
  },
  {
   "word": "shelter",
@@ -4949,7 +5155,8 @@
    "Animals need food and shelter."
   ],
   "emoji": "⛺",
-  "tip": "Shell → shelter: protects like a shell."
+  "tip": "Shell → shelter: protects like a shell.",
+  "level": 2
  },
  {
   "word": "treasure",
@@ -4973,7 +5180,8 @@
    "Books are a treasure."
   ],
   "emoji": "💰",
-  "tip": "Treasure hunt!"
+  "tip": "Treasure hunt!",
+  "level": 1
  },
  {
   "word": "universe",
@@ -4996,7 +5204,8 @@
    "Earth is a small part of the universe."
   ],
   "emoji": "🌌",
-  "tip": "Uni = one; universe = all as one."
+  "tip": "Uni = one; universe = all as one.",
+  "level": 2
  },
  {
   "word": "voyage",
@@ -5019,7 +5228,8 @@
    "The spacecraft's voyage took months."
   ],
   "emoji": "⛵",
-  "tip": "Bon voyage = have a good trip."
+  "tip": "Bon voyage = have a good trip.",
+  "level": 3
  },
  {
   "word": "wealthy",
@@ -5043,7 +5253,8 @@
    "Being wealthy is not everything."
   ],
   "emoji": "🤑",
-  "tip": "Wealth → wealthy."
+  "tip": "Wealth → wealthy.",
+  "level": 2
  },
  {
   "word": "admit",
@@ -5067,7 +5278,8 @@
    "She was admitted to the hospital."
   ],
   "emoji": "🙋‍♂️",
-  "tip": "Admit your mistake bravely."
+  "tip": "Admit your mistake bravely.",
+  "level": 2
  },
  {
   "word": "appreciate",
@@ -5091,7 +5303,8 @@
    "We appreciate good music."
   ],
   "emoji": "👍",
-  "tip": "Appreciate = praise + rate high."
+  "tip": "Appreciate = praise + rate high.",
+  "level": 2
  },
  {
   "word": "attentive",
@@ -5115,7 +5328,8 @@
    "The nurse was very attentive."
   ],
   "emoji": "👂",
-  "tip": "Pay attention = be attentive."
+  "tip": "Pay attention = be attentive.",
+  "level": 3
  },
  {
   "word": "blend",
@@ -5139,7 +5353,8 @@
    "Her voice blends with the music."
   ],
   "emoji": "🥤",
-  "tip": "Blender blends."
+  "tip": "Blender blends.",
+  "level": 2
  },
  {
   "word": "capable",
@@ -5163,7 +5378,8 @@
    "He is a capable doctor."
   ],
   "emoji": "🦸‍♀️",
-  "tip": "Capable = can do."
+  "tip": "Capable = can do.",
+  "level": 2
  },
  {
   "word": "daring",
@@ -5187,7 +5403,8 @@
    "Kids love daring stunts."
   ],
   "emoji": "🪂",
-  "tip": "Dare → daring."
+  "tip": "Dare → daring.",
+  "level": 2
  },
  {
   "word": "dignity",
@@ -5211,7 +5428,8 @@
    "She accepted defeat with dignity."
   ],
   "emoji": "🎖️",
-  "tip": "Dignity = respect for self."
+  "tip": "Dignity = respect for self.",
+  "level": 3
  },
  {
   "word": "effort",
@@ -5235,7 +5453,8 @@
    "It takes effort to learn English."
   ],
   "emoji": "🏋️‍♀️",
-  "tip": "Effort = energy + work."
+  "tip": "Effort = energy + work.",
+  "level": 1
  },
  {
   "word": "envy",
@@ -5259,7 +5478,8 @@
    "His new bike was the envy of the class."
   ],
   "emoji": "💚",
-  "tip": "Green with envy."
+  "tip": "Green with envy.",
+  "level": 2
  },
  {
   "word": "fearless",
@@ -5283,7 +5503,8 @@
    "Be fearless in asking doubts."
   ],
   "emoji": "🦅",
-  "tip": "Fear + less = no fear."
+  "tip": "Fear + less = no fear.",
+  "level": 2
  },
  {
   "word": "fortune",
@@ -5307,7 +5528,8 @@
    "He made a fortune selling mangoes."
   ],
   "emoji": "🍀",
-  "tip": "Fortune → fortunate."
+  "tip": "Fortune → fortunate.",
+  "level": 2
  },
  {
   "word": "glimpse",
@@ -5331,7 +5553,8 @@
    "We got a glimpse of the elephant."
   ],
   "emoji": "👁️",
-  "tip": "Glimpse = quick glance."
+  "tip": "Glimpse = quick glance.",
+  "level": 3
  },
  {
   "word": "gloomy",
@@ -5355,7 +5578,8 @@
    "Don't be gloomy; things will get better."
   ],
   "emoji": "🌧️",
-  "tip": "Gloomy = full of gloom."
+  "tip": "Gloomy = full of gloom.",
+  "level": 3
  },
  {
   "word": "hasty",
@@ -5379,7 +5603,8 @@
    "He wrote a hasty reply."
   ],
   "emoji": "🏃",
-  "tip": "Haste makes waste."
+  "tip": "Haste makes waste.",
+  "level": 2
  },
  {
   "word": "humility",
@@ -5403,7 +5628,8 @@
    "Accept praise with humility."
   ],
   "emoji": "🌾",
-  "tip": "Humble → humility."
+  "tip": "Humble → humility.",
+  "level": 3
  },
  {
   "word": "illuminate",
@@ -5427,7 +5653,8 @@
    "The teacher illuminated the topic with examples."
   ],
   "emoji": "🪔",
-  "tip": "Illuminate = lumen (light)."
+  "tip": "Illuminate = lumen (light).",
+  "level": 2
  },
  {
   "word": "irritate",
@@ -5451,7 +5678,8 @@
    "Don't irritate the dog."
   ],
   "emoji": "😤",
-  "tip": "Irritate = make irate (angry)."
+  "tip": "Irritate = make irate (angry).",
+  "level": 3
  },
  {
   "word": "loyalty",
@@ -5475,7 +5703,8 @@
    "He showed loyalty to his team."
   ],
   "emoji": "🐾",
-  "tip": "Loyal → loyalty."
+  "tip": "Loyal → loyalty.",
+  "level": 3
  },
  {
   "word": "miserable",
@@ -5499,7 +5728,8 @@
    "The cold made us miserable."
   ],
   "emoji": "😞",
-  "tip": "Misery → miserable."
+  "tip": "Misery → miserable.",
+  "level": 2
  },
  {
   "word": "mysterious",
@@ -5523,7 +5753,8 @@
    "The old fort looks mysterious."
   ],
   "emoji": "🕵️",
-  "tip": "Mystery → mysterious."
+  "tip": "Mystery → mysterious.",
+  "level": 2
  },
  {
   "word": "narrate",
@@ -5546,7 +5777,8 @@
    "Narrate what happened."
   ],
   "emoji": "🗣️",
-  "tip": "Narrator narrates."
+  "tip": "Narrator narrates.",
+  "level": 3
  },
  {
   "word": "nourish",
@@ -5570,7 +5802,8 @@
    "Books nourish the mind."
   ],
   "emoji": "🥛",
-  "tip": "Nourishing food = good food."
+  "tip": "Nourishing food = good food.",
+  "level": 2
  },
  {
   "word": "oblige",
@@ -5593,7 +5826,8 @@
    "Students are obliged to wear uniforms."
   ],
   "emoji": "🤲",
-  "tip": "Much obliged = very thankful."
+  "tip": "Much obliged = very thankful.",
+  "level": 3
  },
  {
   "word": "orderly",
@@ -5617,7 +5851,8 @@
    "Keep your desk orderly."
   ],
   "emoji": "📚",
-  "tip": "In order = orderly."
+  "tip": "In order = orderly.",
+  "level": 2
  },
  {
   "word": "panic",
@@ -5641,7 +5876,8 @@
    "People panicked when the lights went out."
   ],
   "emoji": "😱",
-  "tip": "Don't panic — stay calm."
+  "tip": "Don't panic — stay calm.",
+  "level": 2
  },
  {
   "word": "permanent",
@@ -5665,7 +5901,8 @@
    "She got a permanent job."
   ],
   "emoji": "🖊️",
-  "tip": "Permanent marker never fades."
+  "tip": "Permanent marker never fades.",
+  "level": 2
  },
  {
   "word": "polite",
@@ -5689,7 +5926,8 @@
    "He gave a polite reply."
   ],
   "emoji": "🙇",
-  "tip": "Polite people say please."
+  "tip": "Polite people say please.",
+  "level": 1
  },
  {
   "word": "ponder",
@@ -5713,7 +5951,8 @@
    "Ponder before you answer."
   ],
   "emoji": "🤔",
-  "tip": "Ponder by the pond."
+  "tip": "Ponder by the pond.",
+  "level": 3
  },
  {
   "word": "praise",
@@ -5737,7 +5976,8 @@
    "Praise good work."
   ],
   "emoji": "👏",
-  "tip": "Praise ≠ prize, but praise can win a prize."
+  "tip": "Praise ≠ prize, but praise can win a prize.",
+  "level": 1
  },
  {
   "word": "proud",
@@ -5761,7 +6001,8 @@
    "I am proud to be Indian."
   ],
   "emoji": "🇮🇳",
-  "tip": "Proud parents smile wide."
+  "tip": "Proud parents smile wide.",
+  "level": 1
  },
  {
   "word": "puzzle",
@@ -5785,7 +6026,8 @@
    "His behaviour is a puzzle."
   ],
   "emoji": "🧩",
-  "tip": "Puzzles make you think."
+  "tip": "Puzzles make you think.",
+  "level": 1
  },
  {
   "word": "rare",
@@ -5809,7 +6051,8 @@
    "Snow is rare in Hyderabad."
   ],
   "emoji": "🐼",
-  "tip": "Rare = hardly there."
+  "tip": "Rare = hardly there.",
+  "level": 1
  },
  {
   "word": "recall",
@@ -5832,7 +6075,8 @@
    "Recall the poem from memory."
   ],
   "emoji": "🧠",
-  "tip": "Re + call = call back to mind."
+  "tip": "Re + call = call back to mind.",
+  "level": 2
  },
  {
   "word": "refuse",
@@ -5856,7 +6100,8 @@
    "Never refuse to help a friend."
   ],
   "emoji": "🙅‍♀️",
-  "tip": "Refuse = say no."
+  "tip": "Refuse = say no.",
+  "level": 2
  },
  {
   "word": "relief",
@@ -5880,7 +6125,8 @@
    "The medicine gave relief from pain."
   ],
   "emoji": "😌",
-  "tip": "Relief = relaxed and free."
+  "tip": "Relief = relaxed and free.",
+  "level": 2
  },
  {
   "word": "reward",
@@ -5904,7 +6150,8 @@
    "He got a reward for honesty."
   ],
   "emoji": "🎁",
-  "tip": "Reward = return for good work."
+  "tip": "Reward = return for good work.",
+  "level": 1
  },
  {
   "word": "scatter",
@@ -5928,7 +6175,8 @@
    "The birds scattered when the cat came."
   ],
   "emoji": "🌰",
-  "tip": "Scatter = spread all over."
+  "tip": "Scatter = spread all over.",
+  "level": 2
  },
  {
   "word": "scold",
@@ -5952,7 +6200,8 @@
    "Don't scold the little ones."
   ],
   "emoji": "😠",
-  "tip": "Scold = speak cold and angry."
+  "tip": "Scold = speak cold and angry.",
+  "level": 2
  },
  {
   "word": "shrink",
@@ -5976,7 +6225,8 @@
    "The pond shrank in summer."
   ],
   "emoji": "🔽",
-  "tip": "Shrink ≠ stretch."
+  "tip": "Shrink ≠ stretch.",
+  "level": 2
  },
  {
   "word": "silent",
@@ -6000,7 +6250,8 @@
    "'K' in 'knife' is silent."
   ],
   "emoji": "🔇",
-  "tip": "Silent = listen (same letters!)."
+  "tip": "Silent = listen (same letters!).",
+  "level": 1
  },
  {
   "word": "simple",
@@ -6024,7 +6275,8 @@
    "Grandpa lives a simple life."
   ],
   "emoji": "🙂",
-  "tip": "Simple = keep it easy."
+  "tip": "Simple = keep it easy.",
+  "level": 1
  },
  {
   "word": "sincerity",
@@ -6048,7 +6300,8 @@
    "She spoke with sincerity."
   ],
   "emoji": "🤍",
-  "tip": "Sincere → sincerity."
+  "tip": "Sincere → sincerity.",
+  "level": 3
  },
  {
   "word": "sorrow",
@@ -6072,7 +6325,8 @@
    "Share your sorrow with friends."
   ],
   "emoji": "😔",
-  "tip": "Sorrow → sorry."
+  "tip": "Sorrow → sorry.",
+  "level": 1
  },
  {
   "word": "sparkle",
@@ -6096,7 +6350,8 @@
    "Diamonds sparkle."
   ],
   "emoji": "✨",
-  "tip": "Spark → sparkle."
+  "tip": "Spark → sparkle.",
+  "level": 3
  },
  {
   "word": "spectacular",
@@ -6120,7 +6375,8 @@
    "We saw a spectacular waterfall."
   ],
   "emoji": "🚀",
-  "tip": "Spectacles help you see; spectacular is worth seeing."
+  "tip": "Spectacles help you see; spectacular is worth seeing.",
+  "level": 3
  },
  {
   "word": "strive",
@@ -6144,7 +6400,8 @@
    "We strive to keep our school clean."
   ],
   "emoji": "🏃‍♀️",
-  "tip": "Strive and thrive!"
+  "tip": "Strive and thrive!",
+  "level": 2
  },
  {
   "word": "stubborn",
@@ -6168,7 +6425,8 @@
    "Don't be stubborn; listen to advice."
   ],
   "emoji": "🐐",
-  "tip": "Stubborn as a goat."
+  "tip": "Stubborn as a goat.",
+  "level": 2
  },
  {
   "word": "summit",
@@ -6192,7 +6450,8 @@
    "Leaders met at the G20 summit."
   ],
   "emoji": "🏔️",
-  "tip": "Summit = top."
+  "tip": "Summit = top.",
+  "level": 2
  },
  {
   "word": "swift",
@@ -6216,7 +6475,8 @@
    "We need a swift decision."
   ],
   "emoji": "💨",
-  "tip": "Swift as the wind."
+  "tip": "Swift as the wind.",
+  "level": 2
  },
  {
   "word": "sympathy",
@@ -6240,7 +6500,8 @@
    "He sent a sympathy card."
   ],
   "emoji": "💐",
-  "tip": "Sym (together) + pathy (feeling)."
+  "tip": "Sym (together) + pathy (feeling).",
+  "level": 3
  },
  {
   "word": "tender",
@@ -6264,7 +6525,8 @@
    "The meat was tender."
   ],
   "emoji": "🤱",
-  "tip": "Tender = gentle and soft."
+  "tip": "Tender = gentle and soft.",
+  "level": 2
  },
  {
   "word": "terrific",
@@ -6288,7 +6550,8 @@
    "The match was terrific."
   ],
   "emoji": "🤩",
-  "tip": "Terrific is good; terrible is bad."
+  "tip": "Terrific is good; terrible is bad.",
+  "level": 2
  },
  {
   "word": "thoughtful",
@@ -6312,7 +6575,8 @@
    "She is a thoughtful girl."
   ],
   "emoji": "💭",
-  "tip": "Full of thought = thoughtful."
+  "tip": "Full of thought = thoughtful.",
+  "level": 2
  },
  {
   "word": "thrilled",
@@ -6336,7 +6600,8 @@
    "The children were thrilled by the magic show."
   ],
   "emoji": "🎢",
-  "tip": "Thrill → thrilled."
+  "tip": "Thrill → thrilled.",
+  "level": 2
  },
  {
   "word": "tidy",
@@ -6360,7 +6625,8 @@
    "She has tidy handwriting."
   ],
   "emoji": "🧹",
-  "tip": "Tidy up!"
+  "tip": "Tidy up!",
+  "level": 1
  },
  {
   "word": "tolerant",
@@ -6384,7 +6650,8 @@
    "Be tolerant of different opinions."
   ],
   "emoji": "🤝",
-  "tip": "Tolerate → tolerant."
+  "tip": "Tolerate → tolerant.",
+  "level": 3
  },
  {
   "word": "triumph",
@@ -6408,7 +6675,8 @@
    "She smiled in triumph."
   ],
   "emoji": "🏆",
-  "tip": "Triumph = big win."
+  "tip": "Triumph = big win.",
+  "level": 2
  },
  {
   "word": "trustworthy",
@@ -6432,7 +6700,8 @@
    "He is a trustworthy shopkeeper."
   ],
   "emoji": "🔐",
-  "tip": "Worthy of trust."
+  "tip": "Worthy of trust.",
+  "level": 2
  },
  {
   "word": "uncertain",
@@ -6456,7 +6725,8 @@
    "I am uncertain about the answer."
   ],
   "emoji": "🤷",
-  "tip": "Un + certain = not sure."
+  "tip": "Un + certain = not sure.",
+  "level": 2
  },
  {
   "word": "useful",
@@ -6480,7 +6750,8 @@
    "This tip is very useful."
   ],
   "emoji": "🛠️",
-  "tip": "Full of use = useful."
+  "tip": "Full of use = useful.",
+  "level": 1
  },
  {
   "word": "vanish",
@@ -6504,7 +6775,8 @@
    "The fog vanished in the sun."
   ],
   "emoji": "🪄",
-  "tip": "Vanish = van is gone!"
+  "tip": "Vanish = van is gone!",
+  "level": 2
  },
  {
   "word": "victorious",
@@ -6528,7 +6800,8 @@
    "Our school was victorious in kabaddi."
   ],
   "emoji": "🏅",
-  "tip": "Victory → victorious."
+  "tip": "Victory → victorious.",
+  "level": 3
  },
  {
   "word": "warmth",
@@ -6552,7 +6825,8 @@
    "She greeted us with warmth."
   ],
   "emoji": "🔥",
-  "tip": "Warm → warmth."
+  "tip": "Warm → warmth.",
+  "level": 2
  },
  {
   "word": "wholesome",
@@ -6576,7 +6850,8 @@
    "It is a wholesome family film."
   ],
   "emoji": "🥗",
-  "tip": "Wholesome = whole and healthy."
+  "tip": "Wholesome = whole and healthy.",
+  "level": 3
  },
  {
   "word": "wisely",
@@ -6600,7 +6875,8 @@
    "Choose your friends wisely."
   ],
   "emoji": "🦉",
-  "tip": "Wise → wisely."
+  "tip": "Wise → wisely.",
+  "level": 2
  },
  {
   "word": "wonder",
@@ -6623,7 +6899,8 @@
    "Children look at stars with wonder."
   ],
   "emoji": "🌠",
-  "tip": "Wonder (think) ≠ wander (walk)."
+  "tip": "Wonder (think) ≠ wander (walk).",
+  "level": 1
  },
  {
   "word": "worship",
@@ -6646,7 +6923,8 @@
    "They worship nature."
   ],
   "emoji": "🛕",
-  "tip": "Worship = worth + ship."
+  "tip": "Worship = worth + ship.",
+  "level": 2
  },
  {
   "word": "absorb",
@@ -6670,7 +6948,8 @@
    "Children absorb new words quickly."
   ],
   "emoji": "🧽",
-  "tip": "Absorb = soak."
+  "tip": "Absorb = soak.",
+  "level": 3
  },
  {
   "word": "abundance",
@@ -6694,7 +6973,8 @@
    "Kerala has water in abundance."
   ],
   "emoji": "🍇",
-  "tip": "Abundant → abundance."
+  "tip": "Abundant → abundance.",
+  "level": 3
  },
  {
   "word": "accomplish",
@@ -6718,7 +6998,8 @@
    "She accomplished her goal."
   ],
   "emoji": "✔️",
-  "tip": "Accomplish = complete."
+  "tip": "Accomplish = complete.",
+  "level": 3
  },
  {
   "word": "adequate",
@@ -6742,7 +7023,8 @@
    "The hall has adequate seating."
   ],
   "emoji": "🥤",
-  "tip": "Adequate = equal to the need."
+  "tip": "Adequate = equal to the need.",
+  "level": 3
  },
  {
   "word": "affection",
@@ -6766,7 +7048,8 @@
    "The puppy showed affection."
   ],
   "emoji": "🤗",
-  "tip": "Affection = love you can feel."
+  "tip": "Affection = love you can feel.",
+  "level": 3
  },
  {
   "word": "agile",
@@ -6790,7 +7073,8 @@
    "Yoga keeps the body agile."
   ],
   "emoji": "🤸",
-  "tip": "Agile athletes move fast."
+  "tip": "Agile athletes move fast.",
+  "level": 3
  },
  {
   "word": "amaze",
@@ -6813,7 +7097,8 @@
    "Your progress amazes me."
   ],
   "emoji": "😮",
-  "tip": "Amaze → amazing."
+  "tip": "Amaze → amazing.",
+  "level": 2
  },
  {
   "word": "ambition",
@@ -6836,7 +7121,8 @@
    "Ambition drives success."
   ],
   "emoji": "🎯",
-  "tip": "Ambitious → ambition."
+  "tip": "Ambitious → ambition.",
+  "level": 2
  },
  {
   "word": "anxious",
@@ -6860,7 +7146,8 @@
    "Don't be anxious; you are prepared."
   ],
   "emoji": "😟",
-  "tip": "Anxious = full of anxiety."
+  "tip": "Anxious = full of anxiety.",
+  "level": 2
  },
  {
   "word": "apologise",
@@ -6883,7 +7170,8 @@
    "Always apologise when you're wrong."
   ],
   "emoji": "🙏",
-  "tip": "Apology → apologise."
+  "tip": "Apology → apologise.",
+  "level": 2
  },
  {
   "word": "aware",
@@ -6907,7 +7195,8 @@
    "She is aware of the problem."
   ],
   "emoji": "💡",
-  "tip": "Aware = know where."
+  "tip": "Aware = know where.",
+  "level": 2
  },
  {
   "word": "balance",
@@ -6931,7 +7220,8 @@
    "She lost her balance on the bike."
   ],
   "emoji": "⚖️",
-  "tip": "Balance = equal on both sides."
+  "tip": "Balance = equal on both sides.",
+  "level": 2
  },
  {
   "word": "beneficial",
@@ -6955,7 +7245,8 @@
    "AI is beneficial in healthcare."
   ],
   "emoji": "🍎",
-  "tip": "Benefit → beneficial."
+  "tip": "Benefit → beneficial.",
+  "level": 3
  },
  {
   "word": "bewildered",
@@ -6979,7 +7270,8 @@
    "The tricky question bewildered us."
   ],
   "emoji": "😵‍💫",
-  "tip": "Bewildered = lost in the wild."
+  "tip": "Bewildered = lost in the wild.",
+  "level": 3
  },
  {
   "word": "bountiful",
@@ -7003,7 +7295,8 @@
    "Nature is bountiful."
   ],
   "emoji": "🧺",
-  "tip": "Bounty → bountiful."
+  "tip": "Bounty → bountiful.",
+  "level": 3
  },
  {
   "word": "celebrate",
@@ -7027,7 +7320,8 @@
    "Let's celebrate your success."
   ],
   "emoji": "🎊",
-  "tip": "Celebration time!"
+  "tip": "Celebration time!",
+  "level": 1
  },
  {
   "word": "challenge",
@@ -7050,7 +7344,8 @@
    "She accepted the challenge."
   ],
   "emoji": "🧗‍♀️",
-  "tip": "Challenges make you stronger."
+  "tip": "Challenges make you stronger.",
+  "level": 2
  },
  {
   "word": "companion",
@@ -7074,7 +7369,8 @@
    "Books are good companions."
   ],
   "emoji": "🐶",
-  "tip": "Companion = company."
+  "tip": "Companion = company.",
+  "level": 2
  },
  {
   "word": "conquer",
@@ -7098,7 +7394,8 @@
    "The king conquered many lands."
   ],
   "emoji": "🗡️",
-  "tip": "Conquer = win over."
+  "tip": "Conquer = win over.",
+  "level": 2
  },
  {
   "word": "consistent",
@@ -7122,7 +7419,8 @@
    "He is a consistent player."
   ],
   "emoji": "📅",
-  "tip": "One word a day = consistent learning!"
+  "tip": "One word a day = consistent learning!",
+  "level": 3
  },
  {
   "word": "cooperate",
@@ -7146,7 +7444,8 @@
    "Ants cooperate to carry food."
   ],
   "emoji": "🐜",
-  "tip": "Co (together) + operate (work)."
+  "tip": "Co (together) + operate (work).",
+  "level": 2
  },
  {
   "word": "delicious",
@@ -7170,7 +7469,8 @@
    "The mangoes are delicious."
   ],
   "emoji": "😋",
-  "tip": "Delicious = delightful dish."
+  "tip": "Delicious = delightful dish.",
+  "level": 1
  },
  {
   "word": "dependable",
@@ -7194,7 +7494,8 @@
    "Our old car is dependable."
   ],
   "emoji": "🧱",
-  "tip": "Depend → dependable."
+  "tip": "Depend → dependable.",
+  "level": 3
  },
  {
   "word": "diverse",
@@ -7218,7 +7519,8 @@
    "Our class has diverse talents."
   ],
   "emoji": "🌈",
-  "tip": "Diverse → diversity."
+  "tip": "Diverse → diversity.",
+  "level": 3
  },
  {
   "word": "eagerness",
@@ -7242,7 +7544,8 @@
    "She ran with eagerness."
   ],
   "emoji": "🙋‍♀️",
-  "tip": "Eager → eagerness."
+  "tip": "Eager → eagerness.",
+  "level": 3
  },
  {
   "word": "ecstatic",
@@ -7266,7 +7569,8 @@
    "Fans were ecstatic."
   ],
   "emoji": "🥳",
-  "tip": "Ecstatic = extra happy."
+  "tip": "Ecstatic = extra happy.",
+  "level": 3
  },
  {
   "word": "emerge",
@@ -7290,7 +7594,8 @@
    "New leaders emerge in tough times."
   ],
   "emoji": "🌤️",
-  "tip": "Emerge = come out."
+  "tip": "Emerge = come out.",
+  "level": 3
  },
  {
   "word": "encounter",
@@ -7314,7 +7619,8 @@
    "You will encounter many problems."
   ],
   "emoji": "🐍",
-  "tip": "Encounter = meet by chance."
+  "tip": "Encounter = meet by chance.",
+  "level": 3
  },
  {
   "word": "enthusiasm",
@@ -7338,7 +7644,8 @@
    "Students showed great enthusiasm."
   ],
   "emoji": "🎉",
-  "tip": "Enthusiastic → enthusiasm."
+  "tip": "Enthusiastic → enthusiasm.",
+  "level": 3
  },
  {
   "word": "essential",
@@ -7362,7 +7669,8 @@
    "Sleep is essential for students."
   ],
   "emoji": "💧",
-  "tip": "Essential = the essence."
+  "tip": "Essential = the essence.",
+  "level": 3
  },
  {
   "word": "excel",
@@ -7386,7 +7694,8 @@
    "Practice helps you excel."
   ],
   "emoji": "⭐",
-  "tip": "Excel → excellent."
+  "tip": "Excel → excellent.",
+  "level": 2
  },
  {
   "word": "fascinate",
@@ -7410,7 +7719,8 @@
    "The robot fascinated everyone."
   ],
   "emoji": "🪐",
-  "tip": "Fascinating = very interesting."
+  "tip": "Fascinating = very interesting.",
+  "level": 3
  },
  {
   "word": "flexible",
@@ -7434,7 +7744,8 @@
    "Be flexible with your plans."
   ],
   "emoji": "🧘‍♀️",
-  "tip": "Flex your muscles = bend."
+  "tip": "Flex your muscles = bend.",
+  "level": 3
  },
  {
   "word": "gallant",
@@ -7457,7 +7768,8 @@
    "He made a gallant effort."
   ],
   "emoji": "🎖️",
-  "tip": "Gallant knight."
+  "tip": "Gallant knight.",
+  "level": 3
  },
  {
   "word": "hygiene",
@@ -7481,7 +7793,8 @@
    "Hygiene prevents disease."
   ],
   "emoji": "🧼",
-  "tip": "Hygiene = healthy + clean."
+  "tip": "Hygiene = healthy + clean.",
+  "level": 3
  },
  {
   "word": "identical",
@@ -7505,7 +7818,8 @@
    "These two coins are identical."
   ],
   "emoji": "👯",
-  "tip": "Identical = same identity."
+  "tip": "Identical = same identity.",
+  "level": 2
  },
  {
   "word": "independent",
@@ -7529,7 +7843,8 @@
    "She is an independent learner."
   ],
   "emoji": "🇮🇳",
-  "tip": "In + dependent = not depending."
+  "tip": "In + dependent = not depending.",
+  "level": 3
  },
  {
   "word": "industrious",
@@ -7553,7 +7868,8 @@
    "She is an industrious student."
   ],
   "emoji": "🐝",
-  "tip": "Industrious = works like an industry."
+  "tip": "Industrious = works like an industry.",
+  "level": 2
  },
  {
   "word": "insight",
@@ -7576,7 +7892,8 @@
    "Data gives useful insights."
   ],
   "emoji": "🔎",
-  "tip": "In + sight = seeing inside."
+  "tip": "In + sight = seeing inside.",
+  "level": 3
  },
  {
   "word": "invaluable",
@@ -7600,7 +7917,8 @@
    "Teachers are invaluable."
   ],
   "emoji": "💎",
-  "tip": "Invaluable means VERY valuable, not 'not valuable'."
+  "tip": "Invaluable means VERY valuable, not 'not valuable'.",
+  "level": 3
  },
  {
   "word": "liberty",
@@ -7624,7 +7942,8 @@
    "Birds enjoy liberty in the sky."
   ],
   "emoji": "🗽",
-  "tip": "Liberty = liberation."
+  "tip": "Liberty = liberation.",
+  "level": 2
  },
  {
   "word": "linger",
@@ -7648,7 +7967,8 @@
    "Don't linger after school."
   ],
   "emoji": "🌼",
-  "tip": "Linger = stay longer."
+  "tip": "Linger = stay longer.",
+  "level": 3
  },
  {
   "word": "magnify",
@@ -7672,7 +7992,8 @@
    "Don't magnify small problems."
   ],
   "emoji": "🔍",
-  "tip": "Magnifying glass."
+  "tip": "Magnifying glass.",
+  "level": 3
  },
  {
   "word": "merit",
@@ -7696,7 +8017,8 @@
    "The plan has many merits."
   ],
   "emoji": "🎓",
-  "tip": "Merit list = top students."
+  "tip": "Merit list = top students.",
+  "level": 3
  },
  {
   "word": "moderate",
@@ -7720,7 +8042,8 @@
    "There will be moderate rain today."
   ],
   "emoji": "🌦️",
-  "tip": "Moderate = middle."
+  "tip": "Moderate = middle.",
+  "level": 3
  },
  {
   "word": "motivate",
@@ -7744,7 +8067,8 @@
    "Rewards motivate children."
   ],
   "emoji": "🚀",
-  "tip": "Motive → motivate."
+  "tip": "Motive → motivate.",
+  "level": 2
  },
  {
   "word": "nervous",
@@ -7768,7 +8092,8 @@
    "Don't be nervous; take a deep breath."
   ],
   "emoji": "😬",
-  "tip": "Nervous nerves."
+  "tip": "Nervous nerves.",
+  "level": 3
  },
  {
   "word": "notable",
@@ -7792,7 +8117,8 @@
    "It was a notable success."
   ],
   "emoji": "📝",
-  "tip": "Worth a note = notable."
+  "tip": "Worth a note = notable.",
+  "level": 1
  },
  {
   "word": "patriotic",
@@ -7816,7 +8142,8 @@
    "Bhagat Singh was patriotic."
   ],
   "emoji": "🇮🇳",
-  "tip": "Patriot → patriotic."
+  "tip": "Patriot → patriotic.",
+  "level": 3
  },
  {
   "word": "perfect",
@@ -7840,7 +8167,8 @@
    "Practice makes perfect."
   ],
   "emoji": "💯",
-  "tip": "Practice makes perfect!"
+  "tip": "Practice makes perfect!",
+  "level": 1
  },
  {
   "word": "pleasant",
@@ -7864,7 +8192,8 @@
    "She has a pleasant voice."
   ],
   "emoji": "🌤️",
-  "tip": "Please → pleasant."
+  "tip": "Please → pleasant.",
+  "level": 2
  },
  {
   "word": "plentiful",
@@ -7888,7 +8217,8 @@
    "Water was plentiful after the rains."
   ],
   "emoji": "🐟",
-  "tip": "Plenty → plentiful."
+  "tip": "Plenty → plentiful.",
+  "level": 2
  },
  {
   "word": "progress",
@@ -7912,7 +8242,8 @@
    "Technology brings progress."
   ],
   "emoji": "📶",
-  "tip": "Progress = go forward."
+  "tip": "Progress = go forward.",
+  "level": 2
  },
  {
   "word": "protect",
@@ -7936,7 +8267,8 @@
    "Protect the environment."
   ],
   "emoji": "🛡️",
-  "tip": "Protector protects."
+  "tip": "Protector protects.",
+  "level": 1
  },
  {
   "word": "rejoice",
@@ -7960,7 +8292,8 @@
    "Let us rejoice together."
   ],
   "emoji": "🎊",
-  "tip": "Re + joice = joy again."
+  "tip": "Re + joice = joy again.",
+  "level": 3
  },
  {
   "word": "renowned",
@@ -7984,7 +8317,8 @@
    "She is a renowned scientist."
   ],
   "emoji": "🌟",
-  "tip": "Renown = fame."
+  "tip": "Renown = fame.",
+  "level": 3
  },
  {
   "word": "resolve",
@@ -8007,7 +8341,8 @@
    "I resolve to read every day."
   ],
   "emoji": "🧩",
-  "tip": "Resolve = solve again."
+  "tip": "Resolve = solve again.",
+  "level": 3
  },
  {
   "word": "responsible",
@@ -8031,7 +8366,8 @@
    "Who is responsible for the plants?"
   ],
   "emoji": "🧑‍🏫",
-  "tip": "Responsible = able to respond."
+  "tip": "Responsible = able to respond.",
+  "level": 2
  },
  {
   "word": "reveal",
@@ -8055,7 +8391,8 @@
    "The results will be revealed tomorrow."
   ],
   "emoji": "🎭",
-  "tip": "Reveal = remove the veil."
+  "tip": "Reveal = remove the veil.",
+  "level": 2
  },
  {
   "word": "sacrifice",
@@ -8078,7 +8415,8 @@
    "Parents make sacrifices for children."
   ],
   "emoji": "🕯️",
-  "tip": "Sacrifice for a cause."
+  "tip": "Sacrifice for a cause.",
+  "level": 2
  },
  {
   "word": "secure",
@@ -8102,7 +8440,8 @@
    "The children felt secure at home."
   ],
   "emoji": "🔒",
-  "tip": "Security → secure."
+  "tip": "Security → secure.",
+  "level": 2
  },
  {
   "word": "serenity",
@@ -8126,7 +8465,8 @@
    "Meditation brings serenity."
   ],
   "emoji": "🧘",
-  "tip": "Serene → serenity."
+  "tip": "Serene → serenity.",
+  "level": 3
  },
  {
   "word": "skilful",
@@ -8150,7 +8490,8 @@
    "He is a skilful batsman."
   ],
   "emoji": "🏏",
-  "tip": "Full of skill = skilful."
+  "tip": "Full of skill = skilful.",
+  "level": 2
  },
  {
   "word": "sociable",
@@ -8174,7 +8515,8 @@
    "Dogs are sociable animals."
   ],
   "emoji": "👫",
-  "tip": "Social → sociable."
+  "tip": "Social → sociable.",
+  "level": 3
  },
  {
   "word": "spontaneous",
@@ -8198,7 +8540,8 @@
    "We made a spontaneous trip to the beach."
   ],
   "emoji": "🎈",
-  "tip": "Spontaneous = on the spot."
+  "tip": "Spontaneous = on the spot.",
+  "level": 3
  },
  {
   "word": "splendour",
@@ -8222,7 +8565,8 @@
    "We admired the splendour of the sunset."
   ],
   "emoji": "👑",
-  "tip": "Splendid → splendour."
+  "tip": "Splendid → splendour.",
+  "level": 3
  },
  {
   "word": "stable",
@@ -8246,7 +8590,8 @@
    "The patient is now stable."
   ],
   "emoji": "🧱",
-  "tip": "Stable = steady."
+  "tip": "Stable = steady.",
+  "level": 2
  },
  {
   "word": "superb",
@@ -8270,7 +8615,8 @@
    "What a superb catch!"
   ],
   "emoji": "🤌",
-  "tip": "Super → superb."
+  "tip": "Super → superb.",
+  "level": 2
  },
  {
   "word": "tactful",
@@ -8294,7 +8640,8 @@
    "She is tactful with angry parents."
   ],
   "emoji": "🕊️",
-  "tip": "Full of tact = tactful."
+  "tip": "Full of tact = tactful.",
+  "level": 3
  },
  {
   "word": "thankful",
@@ -8318,7 +8665,8 @@
    "Be thankful for food."
   ],
   "emoji": "🙏",
-  "tip": "Thank + full."
+  "tip": "Thank + full.",
+  "level": 1
  },
  {
   "word": "transform",
@@ -8342,7 +8690,8 @@
    "AI can transform education."
   ],
   "emoji": "🦋",
-  "tip": "Trans (across) + form (shape)."
+  "tip": "Trans (across) + form (shape).",
+  "level": 2
  },
  {
   "word": "tremble",
@@ -8365,7 +8714,8 @@
    "The ground trembled during the earthquake."
   ],
   "emoji": "🥶",
-  "tip": "Tremble → tremor."
+  "tip": "Tremble → tremor.",
+  "level": 2
  },
  {
   "word": "unite",
@@ -8389,7 +8739,8 @@
    "Let's unite to clean our village."
   ],
   "emoji": "🤝",
-  "tip": "Unite → unity."
+  "tip": "Unite → unity.",
+  "level": 2
  },
  {
   "word": "valuable",
@@ -8413,7 +8764,8 @@
    "Keep valuable things safe."
   ],
   "emoji": "💰",
-  "tip": "Value → valuable."
+  "tip": "Value → valuable.",
+  "level": 2
  },
  {
   "word": "versatile",
@@ -8436,7 +8788,8 @@
    "A mobile phone is a versatile tool."
   ],
   "emoji": "🎭",
-  "tip": "Versatile = various skills."
+  "tip": "Versatile = various skills.",
+  "level": 3
  },
  {
   "word": "vivacious",
@@ -8460,7 +8813,8 @@
    "She has a vivacious personality."
   ],
   "emoji": "💃",
-  "tip": "Viva = life."
+  "tip": "Viva = life.",
+  "level": 3
  },
  {
   "word": "willpower",
@@ -8483,7 +8837,8 @@
    "Her willpower helped her win."
   ],
   "emoji": "💪",
-  "tip": "Will + power."
+  "tip": "Will + power.",
+  "level": 3
  },
  {
   "word": "yield",
@@ -8507,7 +8862,8 @@
    "Yield to traffic on the main road."
   ],
   "emoji": "🌽",
-  "tip": "Crop yield = harvest amount."
+  "tip": "Crop yield = harvest amount.",
+  "level": 3
  },
  {
   "word": "zenith",
@@ -8531,7 +8887,8 @@
    "He was at the zenith of his career."
   ],
   "emoji": "☀️",
-  "tip": "Zenith = very top."
+  "tip": "Zenith = very top.",
+  "level": 3
  },
  {
   "word": "horizon",
@@ -8555,7 +8912,8 @@
    "Travel broadens your horizons."
   ],
   "emoji": "🌅",
-  "tip": "Horizon = where earth meets sky."
+  "tip": "Horizon = where earth meets sky.",
+  "level": 2
  },
  {
   "word": "journal",
@@ -8579,7 +8937,8 @@
    "She reads a science journal."
   ],
   "emoji": "📔",
-  "tip": "Journal = jour (day) + record."
+  "tip": "Journal = jour (day) + record.",
+  "level": 2
  },
  {
   "word": "venture",
@@ -8603,7 +8962,8 @@
    "Space travel is a bold venture."
   ],
   "emoji": "🧗",
-  "tip": "Adventure → venture."
+  "tip": "Adventure → venture.",
+  "level": 3
  },
  {
   "word": "zone",
@@ -8627,7 +8987,8 @@
    "School zone: drive slowly."
   ],
   "emoji": "🚸",
-  "tip": "Zone = area."
+  "tip": "Zone = area.",
+  "level": 2
  },
  {
   "word": "destiny",
@@ -8651,7 +9012,8 @@
    "It was her destiny to be a star."
   ],
   "emoji": "🌠",
-  "tip": "Destination → destiny."
+  "tip": "Destination → destiny.",
+  "level": 2
  },
  {
   "word": "gesture",
@@ -8675,7 +9037,8 @@
    "Giving flowers is a kind gesture."
   ],
   "emoji": "👋",
-  "tip": "Gesture = body language."
+  "tip": "Gesture = body language.",
+  "level": 2
  },
  {
   "word": "habitat",
@@ -8699,7 +9062,8 @@
    "Save the habitats of birds."
   ],
   "emoji": "🦜",
-  "tip": "Habitat = where animals inhabit."
+  "tip": "Habitat = where animals inhabit.",
+  "level": 2
  },
  {
   "word": "heritage",
@@ -8723,7 +9087,8 @@
    "Protect our heritage."
   ],
   "emoji": "🏯",
-  "tip": "Inherit → heritage."
+  "tip": "Inherit → heritage.",
+  "level": 3
  },
  {
   "word": "purpose",
@@ -8747,6 +9112,7 @@
    "Live with a purpose."
   ],
   "emoji": "🎯",
-  "tip": "On purpose = deliberately."
+  "tip": "On purpose = deliberately.",
+  "level": 2
  }
 ]

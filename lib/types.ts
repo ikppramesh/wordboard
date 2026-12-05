@@ -1,5 +1,8 @@
+import type { Level } from "./levels";
+
 export type Word = {
   word: string;
+  level: Level; // 1 Easy, 2 Medium, 3 Higher
   ipa: string;
   easy: string; // easy spelling, stressed syllable in CAPS
   pos: string;
@@ -14,7 +17,7 @@ export type Word = {
 };
 
 export type DayWord = Word & { date: string; day: number };
-export type DaySummary = { date: string; day: number; word: string; meaning: string };
+export type DaySummary = { date: string; day: number; word: string; meaning: string; level: Level };
 
 export type Student = { id: string; name: string; classCode: string; joined: string };
 export type ClassRoom = { code: string; name: string; created: string };

@@ -1,6 +1,37 @@
 [
- {"id":"act-reels","date":"2026-12-05","title":"Latest reels: short English learning clips","summary":"Short classroom-friendly reels on English words, spelling and speaking. Watch them on our Instagram reels page.","link":"https://www.instagram.com/netibalasiksha/reels/"},
- {"id":"act-classroom-tasks","date":"2026-12-04","title":"Classroom Tasks (Instagram highlight)","summary":"Activities to try in class: word games and simple tasks to practise new words every day.","link":"https://www.instagram.com/netibalasiksha/"},
- {"id":"act-vocabulary","date":"2026-12-04","title":"Vocabulary (Instagram highlight)","summary":"Vocabulary-building ideas: learn a word, use it in a sentence, and remember it with a quick trick.","link":"https://www.instagram.com/netibalasiksha/"},
- {"id":"act-home-activities","date":"2026-12-02","title":"Learning activities to try at home (YouTube)","summary":"Longer videos from Madhavi Vlogs with learning activities that children can try at home.","link":"https://www.youtube.com/@madhavivlogs5998"}
+ {
+  "id": "act-prepositions-tpr",
+  "date": "2026-12-05",
+  "title": "Prepositions through TPR",
+  "summary": "Ninth-grade students at ZPPHS Sandhipudi use Total Physical Response movement to demonstrate English prepositions like in, on, under, and between for visual grammar learning.",
+  "link": "https://www.instagram.com/reel/DZ451pUTFT0/"
+ },
+ {
+  "id": "act-reels",
+  "date": "2026-12-05",
+  "title": "Latest reels: short English learning clips",
+  "summary": "Short classroom-friendly reels on English words, spelling and speaking. Watch them on our Instagram reels page.",
+  "link": "https://www.instagram.com/netibalasiksha/reels/"
+ },
+ {
+  "id": "act-classroom-tasks",
+  "date": "2026-12-04",
+  "title": "Classroom Tasks (Instagram highlight)",
+  "summary": "Activities to try in class: word games and simple tasks to practise new words every day.",
+  "link": "https://www.instagram.com/netibalasiksha/"
+ },
+ {
+  "id": "act-vocabulary",
+  "date": "2026-12-04",
+  "title": "Vocabulary (Instagram highlight)",
+  "summary": "Vocabulary-building ideas: learn a word, use it in a sentence, and remember it with a quick trick.",
+  "link": "https://www.instagram.com/netibalasiksha/"
+ },
+ {
+  "id": "act-home-activities",
+  "date": "2026-12-02",
+  "title": "Learning activities to try at home (YouTube)",
+  "summary": "Longer videos from Madhavi Vlogs with learning activities that children can try at home.",
+  "link": "https://www.youtube.com/@madhavivlogs5998"
+ }
 ]

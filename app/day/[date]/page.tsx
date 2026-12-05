@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
   const { date } = await params;
   const w = isValidDate(date) && date <= todayIST() ? await wordForDate(date) : null;
-  return { title: w ? `${w.word} · Word of the Day · ${prettyDate(date)}` : "Word of the Day" };
+  return { title: w ? `${w.word} · ${prettyDate(date)}` : undefined };
 }
 
 export default async function DayPage({ params, searchParams }: { params: Promise<{ date: string }>; searchParams: Promise<{ display?: string }> }) {

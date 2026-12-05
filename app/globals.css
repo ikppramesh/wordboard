@@ -412,7 +412,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .site-header { display: flex; align-items: center; gap: 16px; max-width: 980px; margin-bottom: 12px; padding: 8px 16px 8px 8px; border-radius: 18px;
   background: radial-gradient(ellipse 40% 90% at 20% 50%, rgba(255,120,170,.22), transparent 70%), radial-gradient(ellipse 40% 90% at 70% 50%, rgba(255,160,80,.2), transparent 70%), #fffaf4;
   border: 1px solid #f3d6c6; box-shadow: 0 10px 24px -20px rgba(150,60,40,.5); }
-.news-main .site-header, .news-main .tabs, .act-main .site-header, .act-main .tabs { max-width: none; }
+.news-main .site-header, .news-main .tabs, .act-main .site-header, .act-main .tabs, .home-main .site-header, .ai-main .site-header { max-width: none; }
 .sh-logo img { display: block; width: 118px; height: auto; }
 .sh-text { flex: 1; min-width: 0; }
 .sh-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; line-height: 1.15; }
@@ -491,4 +491,102 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 @media (max-width: 860px) {
   .act-grid { grid-template-columns: 1fr; }
   .act-card { border-width: 6px; padding: 12px; }
+}
+
+/* ---------- levels (Easy / Medium / Higher) ---------- */
+.lv1 { --lv: #2e9e55; } .lv2 { --lv: #e2a100; } .lv3 { --lv: #d63aa5; }
+.level-badge { display: block; width: fit-content; margin: 0 auto 14px; padding: 3px 16px; border-radius: 99px; border: 2px solid var(--lv); color: var(--lv); font-family: var(--chalkfont); font-weight: 700; font-size: 1.05rem; background: rgba(255,255,255,.04); }
+.level-badge .te { font-family: "Noto Sans Telugu", system-ui, sans-serif; font-weight: 600; margin-left: 4px; }
+.level-badge.inline { display: inline-block; margin: 0 0 0 6px; font-size: .8rem; padding: 1px 10px; vertical-align: middle; color: #fff; background: var(--lv); border-color: var(--lv); font-family: "Nunito", sans-serif; }
+.lvl-tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 99px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--lv); vertical-align: middle; }
+.lvl-dot { font-weight: 800; color: var(--lv); }
+.lvl-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.lvl-filter button { flex: 1 1 auto; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 3px 8px; font-size: .78rem; font-weight: 700; color: var(--ink); }
+.lvl-filter button.on { background: var(--lv, #13235b); border-color: var(--lv, #13235b); color: #fff; }
+.lvl-filter button.lv1 { --lv: #2e9e55; } .lvl-filter button.lv2 { --lv: #e2a100; } .lvl-filter button.lv3 { --lv: #d63aa5; }
+.lvl-filter button:not(.on).lv1 { color: #2e9e55; } .lvl-filter button:not(.on).lv2 { color: #a77a00; } .lvl-filter button:not(.on).lv3 { color: #d63aa5; }
+.soon-tag { color: #ffe27a; font-weight: 700; }
+.sh-ai { display: inline-flex; align-items: center; white-space: nowrap; padding: 6px 12px; border-radius: 99px; background: #13235b; color: #fff; text-decoration: none; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .85rem; margin-right: 8px; }
+@media (max-width: 860px) { .sh-contact .sh-ai { display: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- home: three tiles ---------- */
+.home-main { max-width: 1100px; margin: 0 auto; padding-top: 20px; }
+.home-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.home-tile { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; border-radius: 20px; background: var(--board); color: var(--chalk); font-family: var(--chalkfont); border: 8px solid var(--frame); box-shadow: 0 14px 30px -20px rgba(20,30,60,.6); min-width: 0; }
+.home-tile.t-word { border-color: #35d0e6; }
+.home-tile.t-act { border-color: #79f07c; }
+.home-tile.t-news { border-color: #ffa53d; }
+.home-tile h2 { font-family: var(--chalkfont); font-size: 1.4rem; line-height: 1.2; margin: 0; color: var(--yellow); overflow-wrap: anywhere; }
+.t-news h2 { color: var(--orange); font-size: 1.2rem; }
+.ht-head { display: flex; gap: 12px; align-items: center; }
+.ht-ico { font-size: 2.4rem; line-height: 1; }
+.ht-te { font-family: "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: .95rem; margin-top: 2px; }
+.ht-main { margin: 4px 0 0; font-size: 1.15rem; }
+.ht-word { color: var(--yellow); font-size: 1.6rem; font-weight: 800; }
+.ht-desc { margin: 0; font-family: "Nunito", sans-serif; font-size: 1rem; line-height: 1.45; color: #e8e8e4; }
+.ht-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.ht-actions .btn { font-family: "Nunito", sans-serif; color: var(--ink); }
+.ht-actions .btn.primary { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.ht-latest { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.3); color: var(--chalk); text-decoration: none; font-family: "Nunito", sans-serif; }
+.ht-latest b { font-family: var(--chalkfont); font-size: 1.05rem; color: var(--cyan); }
+.ht-latest:hover b { color: var(--yellow); }
+.soon-ribbon { position: absolute; top: -12px; right: 14px; background: var(--orange); color: #3a1c08; padding: 3px 14px; border-radius: 99px; font-weight: 800; font-size: .9rem; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5); }
+.t-news .ht-te { color: #ffd9a8; }
+.ai-banner { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; padding: 14px 18px; border-radius: 16px; background: linear-gradient(135deg, #1d2a6b, #5b2a6b); color: #fff; text-decoration: none; font-family: "Nunito", sans-serif; box-shadow: 0 12px 24px -18px rgba(20,30,60,.7); }
+.ai-banner > span:first-child { font-size: 1.8rem; }
+.ai-banner > span:nth-child(2) { flex: 1; min-width: 0; }
+.ai-banner .te { font-family: "Noto Sans Telugu", system-ui, sans-serif; color: #ffe27a; margin-right: 6px; }
+.ai-banner:hover { filter: brightness(1.08); }
+@media (max-width: 860px) {
+  .home-tiles { grid-template-columns: 1fr; gap: 20px; }
+  .home-tile { padding: 14px 14px 16px; border-width: 6px; }
+  .home-tile h2 { font-size: 1.25rem; }
+  .ht-ico { font-size: 2rem; }
+}
+
+/* ---------- AI Knowledge Center ---------- */
+.ai-main { max-width: 1100px; margin: 0 auto; padding-top: 20px; }
+.ai-back { display: inline-block; margin: 4px 0 8px; font-size: .9rem; color: #13235b; font-weight: 700; text-decoration: none; }
+.ai-title { font-family: "Fredoka", sans-serif; text-align: center; font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 6px 0 4px; line-height: 1.15; }
+.ai-title .a { color: #d63aa5; } .ai-title .b { color: #13235b; } .ai-title .c { color: #a0412a; }
+.ai-title .te { display: block; font-family: "Noto Sans Telugu", system-ui, sans-serif; font-size: .6em; color: #6b4a3e; font-weight: 600; margin-top: 4px; }
+.ai-intro { text-align: center; color: var(--muted); margin: 0 0 18px; }
+.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.flyer { background: var(--board); color: var(--chalk); font-family: var(--chalkfont); border: 8px solid var(--frame); border-radius: 18px; padding: 16px 18px 18px; min-width: 0; box-shadow: 0 14px 30px -20px rgba(20,30,60,.6); }
+.flyer h2 { font-family: var(--chalkfont); font-size: 1.4rem; line-height: 1.2; margin: 0; color: var(--yellow); overflow-wrap: anywhere; }
+.flyer h3 { font-family: var(--chalkfont); font-size: 1.15rem; margin: 14px 0 4px; color: var(--green); }
+.f-build { border-color: #35d0e6; } .f-ai { border-color: #ff5fc8; } .f-feat { border-color: #ffe94d; } .f-teach { border-color: #79f07c; }
+.f-ai h2 { color: var(--pink); } .f-feat h2 { color: var(--yellow); } .f-teach h2 { color: var(--green); } .f-build h2 { color: var(--cyan); }
+.te-h { font-family: "Noto Sans Telugu", system-ui, sans-serif; color: #ffd2ef; font-size: .95rem; margin: 2px 0 10px; }
+.flyer ol.steps, .flyer ul.bul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-family: "Nunito", sans-serif; font-size: .98rem; line-height: 1.45; }
+.flyer ul.bul li { position: relative; padding-left: 18px; }
+.flyer ul.bul li::before { content: "•"; position: absolute; left: 4px; color: var(--cyan); font-weight: 800; }
+.flyer ul.bul.icons li { padding-left: 0; display: flex; gap: 10px; align-items: flex-start; }
+.flyer ul.bul.icons li::before { content: none; }
+.flyer ul.bul.icons li > span:first-child { font-size: 1.35rem; line-height: 1.2; flex: 0 0 auto; }
+.flyer ol.steps li { display: flex; gap: 10px; align-items: flex-start; }
+.flyer ol.steps li > span:first-child { font-size: 1.35rem; line-height: 1.2; flex: 0 0 auto; }
+.flyer b { color: var(--yellow); font-weight: 800; }
+.resp-h { color: var(--orange) !important; }
+.ai-sec { font-family: "Fredoka", sans-serif; font-size: 1.35rem; margin: 26px 0 12px; color: #13235b; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.tool-card { background: #fff; border: 2px solid var(--line); border-top: 6px solid #13235b; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 22px -18px rgba(0,0,0,.45); min-width: 0; }
+.tool-card:nth-child(4n+2) { border-top-color: #a0412a; }
+.tool-card:nth-child(4n+3) { border-top-color: #15473c; }
+.tool-card:nth-child(4n+4) { border-top-color: #7b4fd1; }
+.tool-head { display: flex; gap: 10px; align-items: center; }
+.tool-ico { font-size: 1.7rem; line-height: 1; }
+.tool-head b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.05rem; line-height: 1.15; }
+.tool-head small { display: block; color: var(--muted); font-size: .78rem; }
+.tool-card p { margin: 0; font-size: .95rem; line-height: 1.45; flex: 1; }
+.tool-link { align-self: flex-start; font-weight: 700; color: #a0412a; text-decoration: none; font-size: .92rem; }
+.tool-link:hover { text-decoration: underline; }
+.ai-note { margin: 12px 2px 0; }
+@media (max-width: 860px) {
+  .ai-grid { grid-template-columns: 1fr; gap: 16px; }
+  .flyer { border-width: 6px; padding: 14px 14px 16px; }
+  .flyer h2 { font-size: 1.22rem; }
+  .flyer ol.steps, .flyer ul.bul { font-size: .95rem; }
+  .tool-grid { grid-template-columns: 1fr; }
 }

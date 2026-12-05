@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import PageFrame from "@/components/PageFrame";
 import { prettyDate } from "@/lib/dates";
 import type { Word } from "@/lib/types";
+import { LEVELS, LEVEL_LIST } from "@/lib/levels";
 
 type Row = Word & { index: number; date: string; locked: boolean };
-const EMPTY = { word: "", ipa: "", easy: "", pos: "Adjective", meaning: "", telugu: "", teluguSay: "", synonyms: "", antonyms: "", sentences: "", emoji: "📘", tip: "" };
+const EMPTY = { word: "", level: 2, ipa: "", easy: "", pos: "Adjective", meaning: "", telugu: "", teluguSay: "", synonyms: "", antonyms: "", sentences: "", emoji: "📘", tip: "" };
 type Form = typeof EMPTY;
 
 export default function Admin() {
@@ -68,11 +69,17 @@ export default function Admin() {
 
   return (
     <PageFrame title="⚙️ Manage words">
-      <p className="small"><Link href="/admin/activities">🎨 Manage classroom activities →</Link> · <Link href="/admin/news">🗞️ Manage newsletter →</Link></p>
+      <p className="small"><Link href="/admin/activities">🎨 Manage language activities →</Link> · <Link href="/admin/news">🗞️ Manage newsletter →</Link></p>
       <form className="panel" onSubmit={submit}>
         <h2>{editing === null ? `➕ Add a new word (${rows.length}/366 days filled)` : `✏️ Edit Day ${editing + 1}`}</h2>
         <div className="form-grid">
-          {f("word", "Word *")}{f("pos", "Part of speech")}{f("ipa", "IPA", false, "/ˈɒp.jʊ.lənt/")}{f("easy", "Easy spelling (stress in CAPS)", false, "OP-yoo-lunt")}
+          {f("word", "Word *")}
+          <label>Level
+            <select value={form.level} onChange={(e) => setForm({ ...form, level: Number(e.target.value) })}>
+              {LEVEL_LIST.map((l) => <option key={l} value={l}>Level {l} · {LEVELS[l].en} · {LEVELS[l].te}</option>)}
+            </select>
+          </label>
+          {f("pos", "Part of speech")}{f("ipa", "IPA", false, "/ˈɒp.jʊ.lənt/")}{f("easy", "Easy spelling (stress in CAPS)", false, "OP-yoo-lunt")}
           {f("meaning", "Meaning *")}{f("telugu", "Telugu meaning")}{f("teluguSay", "Pronunciation in Telugu script")}{f("emoji", "Emoji")}
           {f("synonyms", "Synonyms (comma separated)")}{f("antonyms", "Antonyms (comma separated)")}{f("sentences", "Sentences (one per line)", true)}{f("tip", "Memory trick", true)}
         </div>
@@ -91,7 +98,7 @@ export default function Admin() {
           <tbody>
             {upcoming.map((r) => (
               <tr key={r.index}>
-                <td>#{r.index + 1}</td><td>{prettyDate(r.date)}</td><td><b>{r.emoji} {r.word}</b></td><td className="muted">{r.meaning}</td>
+                <td>#{r.index + 1}</td><td>{prettyDate(r.date)}</td><td><b>{r.emoji} {r.word}</b> <span className={`lvl-tag ${LEVELS[r.level].cls}`}>L{r.level} {LEVELS[r.level].en}</span></td><td className="muted">{r.meaning}</td>
                 <td style={{ whiteSpace: "nowrap" }}>
                   <button className="btn" onClick={() => call("PUT", { index: r.index, move: "up" })}>↑</button>{" "}
                   <button className="btn" onClick={() => call("PUT", { index: r.index, move: "down" })}>↓</button>{" "}

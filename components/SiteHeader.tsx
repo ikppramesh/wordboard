@@ -19,7 +19,10 @@ export default function SiteHeader({ className = "" }: { className?: string }) {
           <span className="te">{SITE_SUBTITLE}</span> · by <b>{AUTHOR}</b> <i>· AI for Better Life</i>
         </div>
       </div>
-      <div className="sh-contact"><Contact compact /></div>
+      <div className="sh-contact">
+        <Link href="/ai-knowledge" className="sh-ai">🧠 AI Knowledge</Link>
+        <Contact compact />
+      </div>
     </header>
   );
 }

@@ -5,7 +5,7 @@ import { AUTHOR, SITE_NAME, SITE_NAME_EN, TAGLINE } from "@/lib/dates";
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME_EN}` },
   authors: [{ name: AUTHOR }],
-  appleWebApp: { capable: true, title: "Bala Siksha", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Neti Bala Siksha", statusBarStyle: "default" },
   description: `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`,
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13235b" };

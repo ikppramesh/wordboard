@@ -137,6 +137,7 @@ export default function DayView({ w, days, display }: { w: DayWord; days: DaySum
               <button className="btn primary" onClick={() => setQuiz((q) => !q)}>{quiz ? "Hide quiz" : "📝 Take the quiz"}</button>
               <button className={`btn ${learned ? "good" : ""}`} onClick={() => markLearned(w.date)}>{learned ? "✓ Learned" : "☑️ I learned this word"}</button>
               <button className="btn" onClick={() => downloadCard(w)}>🖼️ Download card</button>
+              <button className="btn" onClick={() => downloadCard(w, "pdf")}>📄 Download PDF</button>
               <a className="btn" target="_blank" rel="noreferrer"
                 href={`https://wa.me/?text=${encodeURIComponent(`📘 Word of the Day (${prettyDate(w.date)}): ${w.word.toUpperCase()} — ${w.meaning}\nLearn here: ${typeof window !== "undefined" ? location.origin : ""}/day/${w.date}`)}`}>
                 💬 Share on WhatsApp

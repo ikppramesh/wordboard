@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { diffDays, todayIST } from "@/lib/dates";
 import type { Word } from "@/lib/types";
+import { toLevel } from "@/lib/levels";
 import { ADMIN_PIN, COURSE_DAYS, START_DATE, dateForIndex, getWords, saveWords } from "@/lib/store";
 
 const authed = (req: Request) => req.headers.get("x-pin") === ADMIN_PIN;
@@ -16,6 +17,7 @@ function clean(b: Partial<Word>): Word | string {
   const list = (v: unknown) => (Array.isArray(v) ? v : String(v || "").split(",")).map((s) => String(s).trim()).filter(Boolean);
   const w: Word = {
     word: String(b.word || "").trim().toLowerCase(),
+    level: toLevel(b.level),
     ipa: String(b.ipa || "").trim(),
     easy: String(b.easy || "").trim(),
     pos: String(b.pos || "").trim(),

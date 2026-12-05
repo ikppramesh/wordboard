@@ -6,17 +6,19 @@ import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
 import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, prettyDate, todayIST } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
+import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
 
 export default function Sidebar({ days, current, open, onClose, mini, onToggleMini }: { days: DaySummary[]; current: string; open: boolean; onClose: () => void; mini: boolean; onToggleMini: () => void }) {
   const { progress, ready, setStudent } = useProgress();
   const [q, setQ] = useState("");
+  const [level, setLevel] = useState<Level | 0>(0); // 0 = all levels
   const router = useRouter();
   const today = todayIST();
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return s ? days.filter((d) => d.word.toLowerCase().includes(s) || d.meaning.toLowerCase().includes(s)) : days;
-  }, [days, q]);
+    return days.filter((d) => (!level || d.level === level) && (!s || d.word.toLowerCase().includes(s) || d.meaning.toLowerCase().includes(s)));
+  }, [days, q, level]);
 
   const groups = useMemo(() => {
     const m = new Map<string, DaySummary[]>();
@@ -50,6 +52,16 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
             <div><b>{ready ? missed : "–"}</b>missed</div>
           </div>
           <input type="search" placeholder="Search a word…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search words" />
+          {!mini && (
+            <div className="lvl-filter" role="group" aria-label="Filter by level">
+              <button className={level === 0 ? "on" : ""} onClick={() => setLevel(0)}>All</button>
+              {LEVEL_LIST.map((l) => (
+                <button key={l} className={`${LEVELS[l].cls} ${level === l ? "on" : ""}`} onClick={() => setLevel(l)} title={`Level ${l} · ${LEVELS[l].en}`}>
+                  L{l} <span className="long">{LEVELS[l].en}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <input
             type="date"
             aria-label="Go to date"
@@ -75,7 +87,7 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
                     </span>
                     <span className="day-text">
                       <div className="w">{d.word}</div>
-                      <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })}</div>
+                      <div className="d">{isToday ? "Today" : prettyDate(d.date, { weekday: "short", day: "numeric", month: "short" })} · <span className={`lvl-dot ${LEVELS[d.level].cls}`} title={`Level ${d.level} · ${LEVELS[d.level].en}`}>L{d.level}</span></div>
                     </span>
                     <span className="d day-num">#{d.day}</span>
                   </Link>
@@ -89,13 +101,14 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
         <div className="side-foot">
           {!mini && <JoinClass student={progress.student} onJoin={setStudent} />}
           <Link href="/newsletter">📰<span className="lbl"> Newsletter / మాస పత్రిక</span></Link>
-          <Link href="/activities">🎨<span className="lbl"> Classroom activities</span></Link>
+          <Link href="/activities">🎨<span className="lbl"> Language activities</span></Link>
+          <Link href="/ai-knowledge">🧠<span className="lbl"> AI Knowledge Center</span></Link>
           <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>
           <Link href="/worksheet">🖨️<span className="lbl"> Weekly worksheet</span></Link>
           <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
           <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
           <Link href="/admin/news">🗞️<span className="lbl"> Manage newsletter</span></Link>
-          <Link href="/admin/activities">🎨<span className="lbl"> Manage activities</span></Link>
+          <Link href="/admin/activities">🎨<span className="lbl"> Manage language activities</span></Link>
           <div className="lbl"><Contact compact /></div>
           <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>
         </div>

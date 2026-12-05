@@ -5,7 +5,7 @@ import { AUTHOR } from "@/lib/dates";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "నేటి బాల శిక్ష | Neti Bala Siksha",
-    short_name: "Bala Siksha",
+    short_name: "Neti Bala Siksha",
     description: `Learn one new English word every day with Telugu meaning and pronunciation. By ${AUTHOR}.`,
     start_url: "/",
     display: "standalone",

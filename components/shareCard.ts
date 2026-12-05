@@ -1,9 +1,27 @@
 "use client";
 import type { DayWord } from "@/lib/types";
 import { AUTHOR, prettyDate } from "@/lib/dates";
+import { LEVELS } from "@/lib/levels";
 
-/** Draws the chalkboard card on a canvas and downloads it as a PNG (for WhatsApp / Instagram). */
-export async function downloadCard(w: DayWord) {
+/** Downloads the chalkboard flyer: PNG (for WhatsApp / Instagram) or PDF (for printing). */
+export async function downloadCard(w: DayWord, format: "png" | "pdf" = "png") {
+  const c = await drawCard(w);
+  const name = `word-of-the-day-${w.date}-${w.word}`;
+  if (format === "png") return save(c.toDataURL("image/png"), `${name}.png`);
+  const jpeg = Uint8Array.from(atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), (ch) => ch.charCodeAt(0));
+  const url = URL.createObjectURL(jpegToPdf(jpeg, c.width, c.height));
+  save(url, `${name}.pdf`);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function save(href: string, file: string) {
+  const a = document.createElement("a");
+  a.download = file;
+  a.href = href;
+  a.click();
+}
+
+async function drawCard(w: DayWord) {
   const W = 1080, H = 1350;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
@@ -38,14 +56,43 @@ export async function downloadCard(w: DayWord) {
   row("Synonyms:", "#ff5fc8", w.synonyms.join(", "));
   row("Antonyms:", "#63e6ff", w.antonyms.join(", "));
   row("Sentence:", "#ffe94d", w.sentences[0]);
+  row("Level:", "#79f07c", `${w.level} · ${LEVELS[w.level].en} · ${LEVELS[w.level].te}`);
 
   g.font = `30px ${chalk}`; g.fillStyle = "#9aa0b5"; g.textAlign = "center";
   g.fillText(`AI for Better Life · by ${AUTHOR} · Day ${w.day} · ${prettyDate(w.date)}`, W / 2, H - 70);
 
-  const a = document.createElement("a");
-  a.download = `word-of-the-day-${w.date}-${w.word}.png`;
-  a.href = c.toDataURL("image/png");
-  a.click();
+  return c;
+}
+
+/** A one-page PDF that holds the JPEG flyer at full size (no library needed). */
+function jpegToPdf(jpeg: Uint8Array, W: number, H: number): Blob {
+  const enc = new TextEncoder();
+  const parts: BlobPart[] = [];
+  const offsets: number[] = [];
+  let size = 0;
+  const push = (x: string | Uint8Array) => {
+    const b = typeof x === "string" ? enc.encode(x) : x;
+    parts.push(b as BlobPart);
+    size += b.length;
+  };
+  const obj = (n: number, body: string) => { offsets[n] = size; push(`${n} 0 obj\n${body}\nendobj\n`); };
+
+  push("%PDF-1.4\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  offsets[4] = size;
+  push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+  push(jpeg);
+  push("\nendstream\nendobj\n");
+  const content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+
+  const xref = size;
+  let table = "xref\n0 6\n0000000000 65535 f \n";
+  for (let i = 1; i <= 5; i++) table += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+  push(table + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, { type: "application/pdf" });
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

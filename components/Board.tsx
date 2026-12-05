@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DayWord } from "@/lib/types";
+import { LEVELS } from "@/lib/levels";
 import { heardWord, indianVoiceName, listenOnce, speak, speechRecognitionSupported } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
@@ -84,6 +85,9 @@ export default function Board({
       <div className="day-no">Day {w.day} / 366</div>
       <div className="board-title">
         <span className="a">Word </span><span className="b">of the </span><span className="c">day</span>
+      </div>
+      <div className={`level-badge ${LEVELS[w.level].cls}`} title="Word level">
+        Level {w.level} · {LEVELS[w.level].en} <span className="te">{LEVELS[w.level].te}</span>
       </div>
 
       {show(0) && (

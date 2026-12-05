@@ -4,6 +4,7 @@ import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
+import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
 import type { ClassRoom, DB, DayWord, DaySummary, ProgressEntry, Student, Word } from "./types";
 import { addDays, diffDays, todayIST } from "./dates";
@@ -69,12 +70,18 @@ function writeFileDB(db: DB) {
 
 let wordsCache: { at: number; words: Word[] } | null = null;
 
+/* Words saved before levels existed have none: take it from data/words.json, else Medium. */
+const seedLevels = new Map<string, Level>(
+  (JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")) as Word[]).map((w) => [w.word, toLevel(w.level)]),
+);
+const withLevel = (w: Word): Word => ({ ...w, level: toLevel(w.level, seedLevels.get(w.word) ?? 2) });
+
 export async function getWords(): Promise<Word[]> {
-  if (!sql) return JSON.parse(fs.readFileSync(WORDS_FILE, "utf8"));
+  if (!sql) return (JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")) as Word[]).map(withLevel);
   if (wordsCache && Date.now() - wordsCache.at < 30_000) return wordsCache.words;
   await setup();
   const rows = (await sql`SELECT data FROM words ORDER BY idx`) as { data: Word }[];
-  wordsCache = { at: Date.now(), words: rows.map((r) => r.data) };
+  wordsCache = { at: Date.now(), words: rows.map((r) => withLevel(r.data)) };
   return wordsCache.words;
 }
 
@@ -102,7 +109,7 @@ export async function publishedDays(): Promise<DaySummary[]> {
   const words = await getWords();
   const last = Math.min(diffDays(todayIST(), START_DATE), words.length - 1, COURSE_DAYS - 1);
   const out: DaySummary[] = [];
-  for (let i = last; i >= 0; i--) out.push({ date: dateForIndex(i), day: i + 1, word: words[i].word, meaning: words[i].meaning });
+  for (let i = last; i >= 0; i--) out.push({ date: dateForIndex(i), day: i + 1, word: words[i].word, meaning: words[i].meaning, level: words[i].level });
   return out;
 }
 
