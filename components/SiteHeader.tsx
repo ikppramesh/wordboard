@@ -23,6 +23,7 @@ export default function SiteHeader({ className = "" }: { className?: string }) {
       </div>
       <div className="sh-contact">
         <Link href="/ai-knowledge" className="sh-ai">🧠 AI Knowledge</Link>
+        <Link href="/control-center" className="sh-cc" title="Control Center" aria-label="Control Center">⚙️</Link>
         <Contact compact />
       </div>
     </header>

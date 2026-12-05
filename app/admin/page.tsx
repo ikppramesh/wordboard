@@ -48,7 +48,7 @@ export default function Admin() {
 
   if (!rows)
     return (
-      <PageFrame title="⚙️ Manage words">
+      <PageFrame title="⚙️ Manage words" back>
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
           <h2>Enter PIN</h2>
           <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />{" "}
@@ -68,8 +68,7 @@ export default function Admin() {
   const nextDate = rows.length ? rows[rows.length - 1].date : "";
 
   return (
-    <PageFrame title="⚙️ Manage words">
-      <p className="small"><Link href="/admin/activities">🎨 Manage children activities →</Link> · <Link href="/admin/news">🗞️ Manage newsletter →</Link> · <Link href="/admin/analytics">📊 Analytics →</Link></p>
+    <PageFrame title="⚙️ Manage words" back>
       <form className="panel" onSubmit={submit}>
         <h2>{editing === null ? `➕ Add a new word (${rows.length}/366 days filled)` : `✏️ Edit Day ${editing + 1}`}</h2>
         <div className="form-grid">

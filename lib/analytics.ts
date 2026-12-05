@@ -24,7 +24,7 @@ export const DEVICE_LABELS: Record<string, string> = { mobile: "📱 Mobile", de
 /** The page a visit counts for, or null for pages that are never tracked (admin, API). */
 export function pageKey(path: string): string | null {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-  if (clean.startsWith("/admin") || clean.startsWith("/api")) return null;
+  if (clean.startsWith("/admin") || clean.startsWith("/api") || clean.startsWith("/control-center") || clean.startsWith("/teacher")) return null;
   if (clean.startsWith("/day/")) return "/day";
   return clean.slice(0, 60);
 }

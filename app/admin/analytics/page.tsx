@@ -24,7 +24,7 @@ export default function AnalyticsAdmin() {
 
   if (!stats)
     return (
-      <PageFrame title="📊 Analytics">
+      <PageFrame title="📊 Analytics" back>
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(pin); }}>
           <h2>Enter PIN</h2>
           <p className="muted small">Only the teacher can see these numbers. No personal details are stored.</p>
@@ -48,7 +48,7 @@ export default function AnalyticsAdmin() {
   ];
 
   return (
-    <PageFrame title="📊 Analytics">
+    <PageFrame title="📊 Analytics" back>
       <div className="an-top">
         <button className="btn" onClick={() => load(pin)}>🔄 Refresh</button>
         <span className="muted small">Counts are kept per day in India time. Visitors are unique browsers, not people.</span>

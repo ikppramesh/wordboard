@@ -48,7 +48,7 @@ export default function Teacher() {
 
   if (!ok)
     return (
-      <PageFrame title="👩‍🏫 Teacher dashboard">
+      <PageFrame title="👩‍🏫 Teacher dashboard" back>
         <form className="panel" onSubmit={(e) => { e.preventDefault(); load(); }}>
           <h2>Enter PIN</h2>
           <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Enter PIN" autoFocus />{" "}
@@ -61,7 +61,7 @@ export default function Teacher() {
 
   const origin = typeof window !== "undefined" ? location.origin : "";
   return (
-    <PageFrame title="👩‍🏫 Teacher dashboard">
+    <PageFrame title="👩‍🏫 Teacher dashboard" back>
       <div className="panel">
         <h2>Your classes</h2>
         <table>

@@ -27,7 +27,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
     return <Message title="📅 Before the course started" text={`Day 1 was ${prettyDate(START_DATE)}.`} />;
 
   const w = await wordForDate(date);
-  if (!w) return <Message title="✍️ Word not added yet" text={`The teacher has not added the word for ${prettyDate(date)} yet. Add it in “Manage words”.`} />;
+  if (!w) return <Message title="✍️ Word not added yet" text={`The word for ${prettyDate(date)} has not been added yet. Please check back later.`} />;
 
   return <DayView w={w} days={await publishedDays()} display={display === "1"} />;
 }

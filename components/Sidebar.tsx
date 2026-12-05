@@ -103,12 +103,6 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
           <Link href="/activities">🎨<span className="lbl"> Children activities</span></Link>
           <Link href="/ai-knowledge">🧠<span className="lbl"> AI Knowledge Center</span></Link>
           <Link href="/catch-up">🧭<span className="lbl"> Catch up on missed days</span></Link>
-          <Link href="/worksheet">🖨️<span className="lbl"> Weekly worksheet</span></Link>
-          <Link href="/teacher">👩‍🏫<span className="lbl"> Teacher dashboard</span></Link>
-          <Link href="/admin">⚙️<span className="lbl"> Manage words</span></Link>
-          <Link href="/admin/news">🗞️<span className="lbl"> Manage newsletter</span></Link>
-          <Link href="/admin/analytics">📊<span className="lbl"> Analytics</span></Link>
-          <Link href="/admin/activities">🎨<span className="lbl"> Manage children activities</span></Link>
           <div className="lbl"><Contact compact /></div>
           <div className="muted small lbl" style={{ padding: "0 8px" }}>{SITE_NAME_EN} · © {AUTHOR}</div>
         </div>

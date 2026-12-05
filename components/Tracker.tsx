@@ -8,7 +8,7 @@ let trackedOnce = false; // the first page of a visit carries the referrer; late
 export default function Tracker() {
   const path = usePathname();
   useEffect(() => {
-    if (!path || path.startsWith("/admin") || navigator.doNotTrack === "1") return;
+    if (!path || /^\/(admin|control-center|teacher)/.test(path) || navigator.doNotTrack === "1") return;
     const ref = trackedOnce ? "__internal__" : document.referrer;
     trackedOnce = true;
     const body = JSON.stringify({ path, ref, vid: visitorId() });

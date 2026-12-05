@@ -40,7 +40,7 @@ export default function NewsAdmin() {
   );
 
   return (
-    <PageFrame title="📰 Manage newsletter / పత్రిక">
+    <PageFrame title="📰 Manage newsletter / పత్రిక" back>
       {!ok ? (
         <form className="panel" onSubmit={(e) => { e.preventDefault(); setOk(true); }}>
           <h2>Enter PIN</h2>
