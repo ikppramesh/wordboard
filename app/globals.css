@@ -1026,3 +1026,20 @@ img, iframe, video { max-width: 100%; }
   .nav-btns .nb-btn, .nav-btns.in-bar .nb-btn, .mb-btn, .side-toggle { min-height: 44px; height: auto; }
   .mb-btn, .side-toggle { min-width: 44px; }
 }
+
+/* Knowledge Center: plain-language journey and charts */
+.kc-note { font-family: "Nunito", sans-serif; margin: 12px 0 0; font-size: .92rem; opacity: .9; }
+.kc-journey { margin-top: 18px; }
+.kc-steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; font-family: "Nunito", sans-serif; font-size: .98rem; line-height: 1.45; }
+.kc-steps li { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.kc-num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: #13235b; font-weight: 800; display: grid; place-items: center; }
+.kc-ico { font-size: 1.3rem; line-height: 1.2; }
+.kc-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.kc-chart { margin: 0; background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 24px -18px rgba(20,30,60,.6); font-family: "Nunito", sans-serif; min-width: 0; }
+.kc-chart figcaption { margin-bottom: 10px; color: #13235b; }
+.kc-chart figcaption .te { display: block; font-family: "Noto Sans Telugu", sans-serif; font-size: .85rem; color: var(--muted); }
+.kc-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 3.5em; gap: 8px; align-items: center; margin: 7px 0; font-size: .92rem; }
+.kc-track { height: 14px; background: #eef0f6; border-radius: 7px; overflow: hidden; }
+.kc-bar { display: block; height: 100%; background: #13235b; border-radius: 7px; }
+.kc-val { text-align: right; font-weight: 800; color: #13235b; }
+@media (max-width: 760px) { .kc-steps, .kc-charts { grid-template-columns: minmax(0, 1fr); } .kc-row { grid-template-columns: 7.5em minmax(0, 1fr) 3em; } }

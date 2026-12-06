@@ -53,3 +53,39 @@ export const TOOLS = [
   ["DIKSHA", "Government of India", "🇮🇳", "Free national learning platform with teacher resources, videos and quizzes in Indian languages.", "https://diksha.gov.in"],
   ["SWAYAM", "Government of India", "🎓", "Free online courses for teacher training and professional development.", "https://swayam.gov.in"],
 ] as const;
+
+
+// ---- Plain-language sections: the idea, how AI built it, AI tools used, charts ----
+
+export const CONCEPT = [
+  ["🎯", "What is it?", "A free website that teaches children one new English word every day, explained in Telugu."],
+  ["📅", "Every day", "A new word comes on its own every day. Old words stay, so a child who missed school can still learn them."],
+  ["🔊", "Hear and say", "Press a button to hear the word in an Indian accent. Say it back, and the site tells you if you got it right."],
+  ["👩‍🏫", "In class or at home", "Teachers can show it on the classroom screen. Children can also learn alone on a phone."],
+  ["📝", "Small quiz", "After each word, five easy questions check what the child remembers."],
+  ["💸", "Free and easy", "No fee, no sign-up. Open it on any phone or computer, or install the Android app."],
+] as const;
+
+export const AI_JOURNEY = [
+  ["🎙️", "We spoke the idea", "We explained the idea in a voice message, in Telugu and English. AI listened to it and wrote down a clear plan."],
+  ["📚", "AI prepared the words", "AI wrote 366 words, each with its Telugu meaning, how to say it, similar and opposite words, and example sentences. We checked them."],
+  ["💻", "AI built the website", "We told the AI what we wanted in simple words. It made the pages, buttons and quiz by itself, like a helper who knows how to make websites."],
+  ["👀", "AI tested it", "AI opened the site on a computer, tablet and phone sizes, looked for mistakes and fixed them."],
+  ["🎨", "We gave feedback", "We said things like “make it look nicer on mobile” or “add our logo”. AI made each change in minutes."],
+  ["🌐", "It went online", "AI put the website on the internet, so anyone can open it with a link."],
+  ["📱", "AI made the Android app", "AI also made a phone app and a download button on the website."],
+  ["🛡️", "AI keeps it safe", "AI helpers keep checking the site for safety, speed and small problems, and fix them. We approve every change."],
+] as const;
+
+export const AI_TOOLS_USED = [
+  ["🧠", "Claude (by Anthropic)", "The main helper. It planned, wrote the words, built the website and the app, and tested everything."],
+  ["🤖", "OpenClaw helpers", "Our own AI assistants that make small fixes we ask for, and check safety and Google search ranking."],
+  ["🔊", "Google voice", "The voice that reads words aloud in an Indian accent, and listens when a child says the word."],
+  ["💬", "Website chat helper", "A small chat box on the site that answers visitors’ questions."],
+] as const;
+
+/** Changes made to the site, by which AI helper made them (project history, Dec 2026). */
+export const CHANGES_BY_TOOL = [
+  ["OpenClaw helpers", 33],
+  ["Claude", 15],
+] as const;

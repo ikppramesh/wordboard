@@ -2,12 +2,48 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import { AUTHOR } from "@/lib/dates";
-import { BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "@/lib/aiKnowledge";
+import { AI_JOURNEY, AI_TOOLS_USED, CHANGES_BY_TOOL, CONCEPT, BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "@/lib/aiKnowledge";
 import { pageAlternates } from "@/lib/seo";
+import { getWords } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = { title: "AI Knowledge Center · AI నాలెడ్జ్ సెంటర్", alternates: pageAlternates("/ai-knowledge") };
 
-export default function AiKnowledge() {
+function Bars({ title, te, rows }: { title: string; te: string; rows: [string, number][] }) {
+  const max = Math.max(...rows.map((r) => r[1]));
+  return (
+    <figure className="kc-chart">
+      <figcaption><b>{title}</b><span className="te">{te}</span></figcaption>
+      {rows.map(([label, n]) => (
+        <div className="kc-row" key={label}>
+          <span className="kc-lbl">{label}</span>
+          <span className="kc-track"><span className="kc-bar" style={{ width: `${(n / max) * 100}%` }} /></span>
+          <span className="kc-val">{n.toLocaleString("en-IN")}</span>
+        </div>
+      ))}
+    </figure>
+  );
+}
+
+function Cards({ items }: { items: readonly (readonly [string, string, string])[] }) {
+  return (
+    <ul className="bul icons">
+      {items.map(([ico, t, d]) => <li key={t}><span aria-hidden>{ico}</span><div><b>{t}.</b> {d}</div></li>)}
+    </ul>
+  );
+}
+
+export default async function AiKnowledge() {
+  const words = await getWords(3);
+  const sum = (f: (w: (typeof words)[number]) => number) => words.reduce((a, w) => a + f(w), 0);
+  const content: [string, number][] = [
+    ["Words", words.length],
+    ["Telugu meanings", sum((w) => (w.telugu ? 1 : 0))],
+    ["Example sentences", sum((w) => w.sentences.length)],
+    ["Similar words", sum((w) => w.synonyms.length)],
+    ["Opposite words", sum((w) => w.antonyms.length)],
+  ];
   return (
     <div className="main ai-main">
       <SiteHeader />
@@ -17,6 +53,37 @@ export default function AiKnowledge() {
       </h1>
       <p className="ai-intro">How this website was made, how AI helps teachers, and the tools worth trying. By {AUTHOR}.</p>
 
+      <section className="ai-grid">
+        <article className="flyer f-feat">
+          <h2>Our idea in simple words</h2>
+          <div className="te-h">మా ఆలోచన, సులభంగా</div>
+          <Cards items={CONCEPT} />
+        </article>
+        <article className="flyer f-ai">
+          <h2>AI tools we used</h2>
+          <div className="te-h">మేము వాడిన AI ఉపకరణాలు</div>
+          <Cards items={AI_TOOLS_USED} />
+          <p className="kc-note">AI did the hard technical work. People gave the idea, checked the Telugu and approved every change.</p>
+        </article>
+      </section>
+
+      <article className="flyer kc-journey">
+        <h2>How AI helped us build it, step by step</h2>
+        <div className="te-h">AI సహాయంతో ఎలా తయారు చేశాం — దశలవారీగా</div>
+        <ol className="kc-steps">
+          {AI_JOURNEY.map(([ico, t, d], i) => (
+            <li key={t}><span className="kc-num">{i + 1}</span><span aria-hidden className="kc-ico">{ico}</span><div><b>{t}.</b> {d}</div></li>
+          ))}
+        </ol>
+      </article>
+
+      <h2 className="ai-sec">In numbers · సంఖ్యల్లో</h2>
+      <section className="kc-charts">
+        <Bars title="What is inside the website" te="వెబ్‌సైట్‌లో ఏముంది" rows={content} />
+        <Bars title="Changes made by each AI helper (Dec 2026)" te="ఏ AI ఎన్ని మార్పులు చేసింది" rows={CHANGES_BY_TOOL.map(([a, b]) => [a, b])} />
+      </section>
+
+      <h2 className="ai-sec">For the curious: the technical parts · సాంకేతిక వివరాలు</h2>
       <section className="ai-grid">
         <article className="flyer f-build">
           <h2>How this website was built</h2>
