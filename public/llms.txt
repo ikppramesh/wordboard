@@ -1,0 +1,18 @@
+# Neti Bala Siksha | నేటి బాల శిక్ష
+
+> Neti Bala Siksha is a website that teaches students one new English word every day, with its Telugu meaning, pronunciation, synonyms, antonyms, example sentences and a quiz.
+
+A new word appears automatically at 6:00 PM India time every day, and every past day stays in the left menu, so a student who was absent can go back and learn it. Students can learn on their own (quiz, "Say it" pronunciation check, streaks) or with a teacher, who reveals one section at a time on a full-screen board. Teachers can create classes, share a class code and see who learned each day and their quiz scores. The site also has children's activities from Instagram and YouTube, an educational magazine, a printable weekly worksheet, catch-up for missed days and an AI Knowledge Center. It works on phones, tablets and desktops and can be added to the home screen.
+
+## Key pages
+
+- [Word of the Day](https://netibalasiksha.vercel.app/day/today): today's English word with Telugu meaning, pronunciation and audio
+- [Children Activities](https://netibalasiksha.vercel.app/activities): short activities from Instagram and YouTube, each linking to the original post
+- [Educational Magazine](https://netibalasiksha.vercel.app/newsletter): stories, reels and events from the Neti Bala Siksha family
+- [Catch-up](https://netibalasiksha.vercel.app/catch-up): missed days, oldest first
+- [Weekly worksheet](https://netibalasiksha.vercel.app/worksheet): last 7 words, for printing or saving as PDF
+- [AI Knowledge Center](https://netibalasiksha.vercel.app/ai-knowledge): how this website was built, AI for teachers and AI tools
+- [Sitemap](https://netibalasiksha.vercel.app/sitemap.xml)
+
+Run by Madhavi Varigonda, Teacher, Mentor and State Awardee.
+Made by [Ramesh Inampudi](https://iramesh.com).

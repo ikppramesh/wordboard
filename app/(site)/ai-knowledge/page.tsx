@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import MadeBy from "@/components/MadeBy";
 import SiteHeader from "@/components/SiteHeader";
 import { AUTHOR } from "@/lib/dates";
 import { AI_JOURNEY, AI_TOOLS_USED, CHANGES_BY_TOOL, CONCEPT, BUILD_STEPS, FEATURES, RESPONSIBLE, TEACHER_BENEFITS, TOOLS } from "@/lib/aiKnowledge";
@@ -144,6 +145,7 @@ export default async function AiKnowledge() {
       <footer className="paper-foot">
         <span>Want another tool added? Write to us:</span>
         <Contact compact />
+        <MadeBy />
       </footer>
     </div>
   );

@@ -4,6 +4,7 @@ import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
 import PrintIssue from "@/components/PrintIssue";
 import MagThumb from "@/components/MagThumb";
+import MadeBy from "@/components/MadeBy";
 import { AUTHOR, SITE_NAME_EN } from "@/lib/dates";
 import { platformOf, youtubeId, type Activity } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
@@ -149,6 +150,7 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
         <footer className="np-foot">
           <span>Have news for the next issue? Write to us:</span>
           <Contact compact />
+          <MadeBy />
         </footer>
       </article>
     </div>

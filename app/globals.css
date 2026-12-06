@@ -412,6 +412,8 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .columns { column-count: 2; column-gap: 32px; column-rule: 1px solid #e4dccb; }
 @media (max-width: 700px) { .columns { column-count: 1; } .mast-top { justify-content: center; } }
 .paper-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 16px; font-family: "Nunito", sans-serif; font-size: .9rem; }
+.made-by { width: 100%; margin: 6px 0 0; text-align: center; font-family: "Nunito", sans-serif; font-size: .8rem; color: var(--muted); }
+.made-by a { color: inherit; }
 
 /* ---------- compact shared header ---------- */
 .site-header { display: flex; align-items: center; gap: 16px; max-width: 980px; margin-bottom: 12px; padding: 8px 16px 8px 8px; border-radius: 18px;
@@ -546,6 +548,10 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .home-tile-link:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -20px rgba(20,30,60,.7); }
 .home-tile-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
 .ai-banner:hover { filter: brightness(1.08); }
+.home-faq { margin: 22px 0 0; font-family: "Nunito", sans-serif; }
+.home-faq h2 { font-family: "Fredoka", sans-serif; font-size: 1.3rem; margin: 0 0 6px; }
+.home-faq h3 { font-size: 1rem; margin: 14px 0 2px; }
+.home-faq p { margin: 0; line-height: 1.5; }
 @media (max-width: 860px) {
   .home-tiles { grid-template-columns: 1fr; gap: 20px; }
   .home-tile { padding: 14px 14px 16px; border-width: 6px; }

@@ -2,6 +2,7 @@ import Contact from "@/components/Contact";
 import Tabs from "@/components/Tabs";
 import SiteHeader from "@/components/SiteHeader";
 import ActivityCard from "@/components/ActivityCard";
+import MadeBy from "@/components/MadeBy";
 import { getActivities } from "@/lib/store";
 import { pageAlternates } from "@/lib/seo";
 
@@ -29,6 +30,7 @@ export default async function Activities() {
       <footer className="paper-foot">
         <span>Have an activity to share? Write to us:</span>
         <Contact compact />
+        <MadeBy />
       </footer>
     </div>
   );

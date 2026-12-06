@@ -9,6 +9,7 @@ import CallLink from "@/components/CallLink";
 import { platformOf } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
 import { courseToday, getActivities, wordsForDate } from "@/lib/store";
+import MadeBy from "@/components/MadeBy";
 import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,29 @@ export const metadata: Metadata = {
   title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
   alternates: pageAlternates("/"),
 };
+
+const FAQ = [
+  {
+    q: "What is Neti Bala Siksha?",
+    a: "A website that teaches students one new English word every day, with its Telugu meaning, pronunciation, synonyms, antonyms, example sentences and a quiz.",
+  },
+  {
+    q: "When does a new word appear?",
+    a: "A new word appears at 6:00 PM India time every day. Day 1 started on 5 December 2026, and every past day stays in the left menu so a student who was absent can learn it.",
+  },
+  {
+    q: "How can a teacher use it in class?",
+    a: "Teacher-led mode reveals one section at a time with the Space or → key, in a full-screen smart-board view. The teacher dashboard creates classes, shares a class code and shows who learned each day and their quiz scores.",
+  },
+  {
+    q: "Can students learn on their own?",
+    a: "Yes. Student-led mode has a quiz, a \"Say it\" pronunciation check, streaks and a downloadable share card.",
+  },
+  {
+    q: "Does it work on a phone?",
+    a: "Yes. It works on phones, tablets and desktops, and can be added to the home screen. An Android app can be downloaded from the site.",
+  },
+];
 
 /** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {
@@ -104,10 +128,36 @@ export default async function Home() {
         <span aria-hidden>→</span>
       </Link>
 
+      <section className="home-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        {FAQ.map((item) => (
+          <div key={item.q}>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </section>
+      <script
+        type="application/ld+json"
+        // Escaping "<" keeps the constant text from closing the script tag early.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <footer className="paper-foot">
         <CallLink />
         <span>Questions or ideas? Write to us:</span>
         <Contact compact />
+        <MadeBy />
       </footer>
       <ChatbotLoader />
     </div>

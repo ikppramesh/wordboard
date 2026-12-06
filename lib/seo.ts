@@ -3,6 +3,9 @@ import { CONTACT } from "./dates";
 
 export const SITE_URL = "https://netibalasiksha.vercel.app";
 
+/** Who built the website (footer credit, llms.txt and the WebSite creator). */
+export const MAKER = { name: "Ramesh Inampudi", url: "https://iramesh.com" };
+
 /** Canonical link and hreflang for one page. The site is in English only, so x-default is the same page. */
 export function pageAlternates(path: string) {
   const url = `${SITE_URL}${path}`;
@@ -25,6 +28,7 @@ export function siteJsonLd(description: string, siteName: string, siteNameTe: st
         description,
         inLanguage: "en",
         author: { "@id": personId },
+        creator: { "@type": "Person", name: MAKER.name, url: MAKER.url },
       },
       {
         "@type": "Person",
