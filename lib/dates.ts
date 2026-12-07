@@ -50,10 +50,3 @@ export function diffDays(a: string, b: string): number {
 export function prettyDate(d: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short", year: "numeric" }) {
   return new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { ...opts, timeZone: "UTC" });
 }
-
-/** Milliseconds until the next midnight in India (used to refresh the page automatically). */
-export function msUntilNextISTMidnight(now = new Date()): number {
-  const ist = new Date(now.getTime() + 5.5 * 3600000);
-  const next = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + 1);
-  return next - ist.getTime() + 2000;
-}

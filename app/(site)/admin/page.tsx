@@ -80,7 +80,7 @@ function Admin() {
 
       <div className="panel">
         <h2>Upcoming words ({upcoming.length})</h2>
-        <p className="muted small">These are not published yet, so you can edit, reorder or remove them. Each one goes live automatically at 12:00 AM on its date. Published days are locked so the history never changes.</p>
+        <p className="muted small">These are not published yet, so you can edit, reorder or remove them. Each one goes live automatically at 6:00 AM on its date. Published days are locked so the history never changes.</p>
         <table>
           <thead><tr><th>Day</th><th>Date</th><th>Word</th><th>Meaning</th><th /></tr></thead>
           <tbody>

@@ -7,7 +7,7 @@
 
 **Author: Madhavi Varigonda**
 
-A website that teaches students one new English word every day: pronunciation, Telugu meaning, synonyms, antonyms, example sentences and a quiz. A new word appears automatically at 6:00 PM (India time), every day. Every past day stays in the left menu, so a student who was absent can go back to that date and learn it.
+A website that teaches students one new English word every day: pronunciation, Telugu meaning, synonyms, antonyms, example sentences and a quiz. A new word appears automatically at 6:00 AM (India time), every day. Every past day stays in the left menu, so a student who was absent can go back to that date and learn it.
 
 ## Features
 
@@ -49,7 +49,7 @@ Classes, students and progress are saved in `data/db.json`, which is created aut
 
 ## Daily refresh
 
-A course day runs from 6:00 PM IST to 6:00 PM IST the next day. Day 1 (5 December 2026) starts at 6:00 PM IST on 5 December; Day 2 starts at 6:00 PM IST on 6 December, and so on. Before 6 PM the site shows the current day's word; at or after 6 PM it shows the next day's word. Pages are rendered per request, so they always show the live word, and open pages move to the new day at 6 PM by themselves. `GET /api/cron/daily` records the day's word as published; `vercel.json` schedules it at 12:30 UTC (6:00 PM IST). The start date is set by `START_DATE` (default `2026-12-05`); if a `START_DATE` variable is set on Vercel, it overrides the default, so set it to `2026-12-05` there too.
+A course day runs from 6:00 AM IST to 6:00 AM IST the next day. Day 1 (5 December 2026) starts at 6:00 AM IST on 5 December; Day 2 starts at 6:00 AM IST on 6 December, and so on. Before 6 AM the site shows the previous day's word (for example, at 5:59 AM on 7 December it still shows the 6 December word); from 6 AM it shows the new day's word. The day number only moves forward, once every 24 hours. Pages are rendered per request, so they always show the live word, and open pages move to the new day at 6 AM by themselves. `GET /api/cron/daily` records the day's word as published; `vercel.json` schedules it at 00:30 UTC (6:00 AM IST). The start date is set by `START_DATE` (default `2026-12-05`); if a `START_DATE` variable is set on Vercel, it overrides the default, so set it to `2026-12-05` there too.
 
 To check the boundary logic: `node --test scripts/course.test.ts`.
 

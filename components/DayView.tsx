@@ -68,7 +68,7 @@ function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord
     setQuiz(false);
   }, [mode, w.date]);
 
-  // At 6:00 PM IST the course day changes. A page still on the old word moves to the new one.
+  // At 6:00 AM IST the course day changes. A page still on the old word moves to the new one.
   const shownToday = useRef(today);
   useEffect(() => {
     if (shownToday.current === today) return;
@@ -200,7 +200,7 @@ function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord
         )}
         <div className="mobile-contact"><Contact compact /></div>
         <p className="muted small foot-note" style={{ maxWidth: 980 }}>
-          A new word appears automatically every day at 6:00 PM (India time). <NextWord /> · AI for Better Life · Author: <b>{AUTHOR}</b>
+          A new word appears automatically every day at 6:00 AM (India time). <NextWord /> · AI for Better Life · Author: <b>{AUTHOR}</b>
         </p>
     </div>
   );

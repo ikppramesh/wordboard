@@ -26,7 +26,7 @@ const FAQ = [
   },
   {
     q: "When does a new word appear?",
-    a: "A new word appears at 6:00 PM India time every day. Day 1 started on 5 December 2026, and every past day stays in the left menu so a student who was absent can learn it.",
+    a: "A new word appears at 6:00 AM India time every day. Day 1 started on 5 December 2026, and every past day stays in the left menu so a student who was absent can learn it.",
   },
   {
     q: "How can a teacher use it in class?",

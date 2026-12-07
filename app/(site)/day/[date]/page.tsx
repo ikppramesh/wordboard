@@ -9,7 +9,7 @@ import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-/** "/day/today" is the course day that is live now (it changes at 6:00 PM IST). */
+/** "/day/today" is the course day that is live now (it changes at 6:00 AM IST). */
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
   const { date: raw } = await params;
   const date = raw === "today" ? courseToday() : raw;
@@ -26,9 +26,9 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   const today = courseToday();
   await publishToday();
 
-  // A day's word unlocks at 6:00 PM IST on its date.
+  // A day's word unlocks at 6:00 AM IST on its date.
   if (date > today)
-    return <Message title="🔒 Not yet!" text={`The word for ${prettyDate(date)} unlocks at 6:00 PM IST on that day. Come back then.`} />;
+    return <Message title="🔒 Not yet!" text={`The word for ${prettyDate(date)} unlocks at 6:00 AM IST on that day. Come back then.`} />;
   if (date < START_DATE)
     return <Message title="📅 Before the course started" text={`Day 1 was ${prettyDate(START_DATE)}.`} />;
 

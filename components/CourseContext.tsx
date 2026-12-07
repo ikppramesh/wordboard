@@ -9,7 +9,7 @@ const CourseCtx = createContext<Course | null>(null);
 export function CourseProvider({ start, children }: { start: string; children: React.ReactNode }) {
   const [now, setNow] = useState(() => Date.now());
 
-  // Wake up at the next 6 PM IST to move to the new day; refresh every minute for the countdown.
+  // Wake up at the next 6 AM IST to move to the new day; refresh every minute for the countdown.
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const boundary = setTimeout(tick, Math.max(1000, nextChangeAt(Date.now()) - Date.now() + 500));
@@ -22,7 +22,7 @@ export function CourseProvider({ start, children }: { start: string; children: R
   return <CourseCtx.Provider value={value}>{children}</CourseCtx.Provider>;
 }
 
-/** The current course day (the date key of today's word), kept up to date across 6 PM IST. */
+/** The current course day (the date key of today's word), kept up to date across 6 AM IST. */
 export function useCourse(): Course {
   const c = useContext(CourseCtx);
   if (!c) throw new Error("useCourse must be used inside CourseProvider");

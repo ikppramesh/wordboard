@@ -25,7 +25,7 @@ export const ADMIN_PIN = process.env.ADMIN_PIN || "1234";
 export const ANALYTICS_PIN = process.env.ANALYTICS_PIN || ADMIN_PIN;
 export const COURSE_DAYS = 366;
 
-/** The date key of the course day live right now (the word changes at 6:00 PM IST). */
+/** The date key of the course day live right now (the word changes at 6:00 AM IST). */
 export const courseToday = (nowMs = Date.now()) => courseDateAt(nowMs, START_DATE);
 
 const DATA = path.join(process.cwd(), "data");
