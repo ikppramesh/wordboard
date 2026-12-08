@@ -9,6 +9,7 @@ const TOOLS = [
   { href: "/admin/news", icon: "📰", title: "Educational Magazine", te: "విద్యా వికాస పత్రిక", desc: "Stories, reels and events for the magazine page." },
   { href: "/teacher", icon: "👩‍🏫", title: "Teacher dashboard", te: "ఉపాధ్యాయ డాష్‌బోర్డ్", desc: "Create classes, share class codes, see who learned, and send missed days on WhatsApp." },
   { href: "/worksheet", icon: "🖨️", title: "Weekly worksheet", te: "వారపు వర్క్‌షీట్", desc: "Print or save the last 7 words as a PDF." },
+  { href: "/control-center/book", icon: "📖", title: "The Book", te: "పుస్తకం", desc: "The complete story of this website: idea, plan, timeline, and every page explained. Read online with page turns, or save as PDF." },
   { href: "/admin/analytics", icon: "📊", title: "Analytics", te: "విశ్లేషణ", desc: "Visitors, page views, devices, referrers and helper questions. Has its own PIN." },
 ];
 

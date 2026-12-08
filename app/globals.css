@@ -1120,3 +1120,63 @@ img, iframe, video { max-width: 100%; }
 .buddy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .buddy-chips button { border: 1px solid #3a4670; background: #18213f; color: #dfe7ff; border-radius: 99px; padding: 4px 10px; font: 700 .82rem "Nunito", "Noto Sans Telugu", sans-serif; cursor: pointer; }
 .buddy-chips button:hover { background: #24305a; }
+
+/* ===== The Book (Control Center): page-turning reader + print/PDF ===== */
+.book-main { max-width: 1240px; margin: 0 auto; padding-top: 20px; }
+.bk-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 16px; }
+.bk-tools select { padding: 8px 10px; border-radius: 12px; border: 1px solid #c9cde0; font: 600 .95rem "Nunito", sans-serif; background: #fff; max-width: 260px; }
+.bk-pos { font: 800 .95rem "Nunito", sans-serif; color: #13235b; min-width: 140px; text-align: center; }
+.book-screen { perspective: 2200px; }
+.bk-spread, .bk-single { position: relative; margin: 0 auto; display: grid; filter: drop-shadow(0 24px 30px rgba(40,25,10,.35)); }
+.bk-spread { grid-template-columns: 1fr 1fr; width: min(1180px, 100%); aspect-ratio: 1.42; }
+.bk-single { width: min(560px, 100%); height: min(80vh, 760px); height: min(78dvh, 760px); }
+.bk-side { position: relative; min-width: 0; min-height: 0; }
+.bk-spread .bk-side.left .bk-page { border-radius: 12px 0 0 12px; box-shadow: inset -26px 0 30px -22px rgba(80,50,20,.45); }
+.bk-spread .bk-side.right .bk-page { border-radius: 0 12px 12px 0; box-shadow: inset 26px 0 30px -22px rgba(80,50,20,.45); }
+.bk-spread.closed .bk-side.left { visibility: hidden; }
+.bk-page { position: absolute; inset: 0; background: #fffaf0 linear-gradient(90deg, rgba(0,0,0,.03), transparent 8%, transparent 92%, rgba(0,0,0,.03)); color: #2b2420; padding: 34px 38px 40px; overflow: auto; font: 400 .98rem/1.55 "Nunito", sans-serif; border-radius: 12px; scrollbar-width: thin; }
+.bk-inside { background: #f3eadb; }
+.bk-run { font: 700 .72rem "Nunito", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #a0412a; border-bottom: 1px solid #e6d8c2; padding-bottom: 6px; margin-bottom: 12px; }
+.bk-page h3 { font: 700 1.45rem/1.2 "Fredoka", sans-serif; color: #13235b; margin: 0 0 12px; }
+.bk-page h3 small { font: 600 .95rem "Noto Sans Telugu", sans-serif; color: #8a5a3c; }
+.bk-page h4 { font: 700 1.05rem "Fredoka", sans-serif; color: #a0412a; margin: 14px 0 4px; }
+.bk-page p { margin: 0 0 10px; }
+.bk-page ul, .bk-page ol { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 5px; }
+.bk-page table { width: 100%; border-collapse: collapse; font-size: .86rem; margin: 4px 0 10px; }
+.bk-page th { background: #13235b; color: #fff; text-align: left; padding: 6px 8px; font-weight: 800; }
+.bk-page td { border-bottom: 1px solid #eadfcd; padding: 6px 8px; vertical-align: top; }
+.bk-page tr:nth-child(even) td { background: rgba(160,65,42,.04); }
+.bk-note { background: #fff3cd; border-left: 4px solid #e2a100; padding: 8px 12px; border-radius: 8px; margin: 10px 0; font-size: .92rem; }
+.bk-num { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font: 700 .8rem "Nunito", sans-serif; color: #a08a70; }
+.bk-cover { background: radial-gradient(120% 90% at 30% 20%, #23347a, #13235b 60%, #0c173f); color: #fff; display: grid; place-items: center; text-align: center; border: 10px solid #c9a24a; }
+.bk-cover-in { max-width: 380px; }
+.bk-cover h2 { font: 700 1.8rem/1.25 "Fredoka", "Noto Sans Telugu", sans-serif; color: #ffd23f; margin: 10px 0 14px; }
+.bk-cover p { color: #e7ecff; margin: 6px 0; }
+.bk-logo { width: 120px; height: auto; border-radius: 16px; background: #fff; padding: 6px; }
+.bk-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; z-index: 5; }
+.bk-leaf.next { right: 0; transform-origin: left center; animation: bk-turn-next .75s cubic-bezier(.45,.05,.35,1) forwards; }
+.bk-leaf.prev { left: 0; transform-origin: right center; animation: bk-turn-prev .75s cubic-bezier(.45,.05,.35,1) forwards; }
+.bk-leaf.solo { width: 100%; }
+.bk-leaf.solo.prev { left: 0; }
+.bk-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bk-face.back { transform: rotateY(180deg); }
+.bk-leaf .bk-face .bk-page { border-radius: 0 12px 12px 0; }
+.bk-leaf.prev .bk-face.front .bk-page { border-radius: 12px 0 0 12px; }
+.bk-leaf.next .bk-face.back .bk-page { border-radius: 12px 0 0 12px; }
+.bk-leaf .bk-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; animation: bk-shade .75s ease-in-out forwards; }
+@keyframes bk-turn-next { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes bk-turn-prev { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+@keyframes bk-shade { 0% { background: rgba(0,0,0,0); } 50% { background: rgba(0,0,0,.18); } 100% { background: rgba(0,0,0,0); } }
+.bk-hint { text-align: center; margin-top: 14px; }
+.book-print { display: none; }
+@media (max-width: 899px) { .bk-page { padding: 24px 20px 36px; font-size: .95rem; } .bk-page table { font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .bk-leaf { animation-duration: .01s !important; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .book-main > .no-print, .bk-tools, .book-screen { display: none !important; }
+  .book-print { display: block !important; }
+  .book-print .bk-page { position: relative; inset: auto; overflow: visible; border-radius: 0; padding: 0 0 20px; background: #fff; box-shadow: none; break-after: page; page-break-after: always; min-height: 250mm; }
+  .book-print .bk-cover { display: grid; min-height: 260mm; border-width: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .book-print .bk-page th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .book-print .bk-num { position: static; margin-top: 14px; }
+}
