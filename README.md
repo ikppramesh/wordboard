@@ -71,3 +71,7 @@ A small chat button on the home page answers questions about this website only: 
   - or `GEMINI_API_KEY` (uses `gemini-2.0-flash`)
 - Optional: `CHAT_MODEL` to choose another model for the chosen provider.
 - Questions and answers are not stored. Only daily counts (answered / refused) appear on the analytics dashboard.
+
+## Word Buddy (no AI key needed)
+
+The talking helper on the Word of the Day page answers only from the word lists. Its prepared facts for every word (all 3 levels × 366 days: word forms, syllables, vowels, rhyming course words, extra course sentences) are stored in `data/word-buddy.json`. After changing any word list, run `node scripts/buddy-facts.ts` to refresh and check it. Words added later in Manage words are worked out on the spot.
