@@ -1106,3 +1106,14 @@ img, iframe, video { max-width: 100%; }
   .buddy-pop { left: 8px; right: 8px; width: auto; bottom: calc(166px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 190px); }
 }
 @media print { .buddy-fab, .buddy-pop { display: none !important; } }
+
+/* Say-it feedback: fireworks canvas, edge glow, gentle shake */
+.fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 90; }
+.fx-flash { position: fixed; inset: 0; pointer-events: none; z-index: 89; animation: fx-glow 1.2s ease-out forwards; }
+.fx-flash.ok { box-shadow: inset 0 0 90px 20px rgba(61,224,166,.55); }
+.fx-flash.bad { box-shadow: inset 0 0 90px 20px rgba(255,140,66,.5); }
+@keyframes fx-glow { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+.fx-shake { animation: fx-shake .6s ease-in-out; }
+@keyframes fx-shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(5px); } 30%, 50%, 70% { transform: translateX(-9px); } 40%, 60% { transform: translateX(9px); } }
+.mic-result.ok { animation: fx-pop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes fx-pop { from { transform: scale(.6); opacity: 0; } }

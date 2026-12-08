@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DayWord } from "@/lib/types";
 import { LEVELS } from "@/lib/levels";
+import { celebrate, tryAgain } from "@/lib/celebrate";
 import { heardWord, indianVoiceName, listenOnce, speak, speechRecognitionSupported, stopListening } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
@@ -57,9 +58,11 @@ export default function Board({
       const ok = heard.some((h) => heardWord(h, w.word));
       if (ok) {
         onSpoke?.();
+        celebrate(w.word);
         setMic({ ok, msg: `✅ Excellent! You said “${w.word}” correctly — marked as done for this day.` });
       } else {
-        setMic({ ok, msg: heard.length ? `🔁 I heard “${heard[0]}”. Tap 🔊 Listen, then try “${w.easy}” again.` : "🔁 I didn’t hear anything. Speak a little louder and close to the phone." });
+        tryAgain(heard.length > 0);
+        setMic({ ok, msg: heard.length ? `🙂 Almost! I heard “${heard[0]}”. Please say it again: “${w.easy}”. Tap 🔊 Listen first if you like.` : "🙂 I didn’t hear anything. Please say it again, a little louder and close to the phone." });
       }
     } catch (e) {
       setMic({ ok: false, msg: (e as Error).message });
