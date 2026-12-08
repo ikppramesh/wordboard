@@ -31,6 +31,9 @@ export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
   const want = norm(lang);
   const sameLang = all.filter((v) => norm(v.lang) === want);
   if (want === "en-in") {
+    // Natural / neural Indian voices sound far less robotic: use one if the device has it.
+    const natural = sameLang.find((v) => /natural|neural|online|enhanced|premium/i.test(v.name));
+    if (natural) return natural;
     for (const name of INDIAN_VOICE_NAMES) {
       const v = sameLang.find((x) => x.name.includes(name)) || all.find((x) => x.name.includes(name) && norm(x.lang).startsWith("en"));
       if (v) return v;

@@ -12,7 +12,7 @@ type P = { x: number; y: number; vx: number; vy: number; life: number; max: numb
 /** Full-screen fireworks + confetti for about 3 seconds. Never blocks taps. */
 export function celebrate(word?: string) {
   if (typeof document === "undefined") return;
-  speak(pick(["Excellent!", "Super! Well done!", "Wonderful! You got it!", "Great job!"]) + (word ? ` ${word}!` : ""), 0.95);
+  speak(pick(["Excellent! Chala bagundi!", "Super! Well done ra!", "Wah! Correct ga cheppavu!", "Great job! Keep it up!"]) + (word ? ` ${word}!` : ""), 0.95);
   try { navigator.vibrate?.([40, 60, 40]); } catch { /* not supported */ }
   if (reduced()) return flash("ok");
 
@@ -68,8 +68,8 @@ export function tryAgain(heardSomething: boolean) {
   if (typeof document === "undefined") return;
   try { navigator.vibrate?.([120, 80, 120]); } catch { /* not supported */ }
   speak(heardSomething
-    ? pick(["Almost! Please say it again.", "Nice try! Listen once more and say it again.", "So close! Let's try one more time."])
-    : pick(["I couldn't hear you. Please say it again, a little louder.", "Please try again, close to the phone."]), 0.9);
+    ? pick(["Almost! Parvaledu, once more cheppu.", "Nice try! Listen once more and say it again, ok?", "So close! One more time try cheyyi."])
+    : pick(["Konchem gattiga cheppu, I couldn't hear you.", "Phone daggara ga cheppu, once more please."]), 0.9);
   flash("bad");
   if (reduced()) return;
   const b = document.querySelector(".board");

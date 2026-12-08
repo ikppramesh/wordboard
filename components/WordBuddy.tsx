@@ -12,26 +12,27 @@ type State = "idle" | "speaking" | "listening" | "thinking";
 /** Turns the word card into lines to read aloud, in the order the card shows them. */
 function cardLines(w: DayWord): Line[] {
   const spell = w.word.toUpperCase().split("").join(", ");
+  const say = w.easy.replace(/-/g, " ");
   return [
-    { text: `Today's word is ${w.word}.` },
-    { text: w.word, rate: 0.7, show: `🔤 ${w.word}` },
-    { text: `It is spelt: ${spell}.`, rate: 0.8, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
-    { text: `Say it like this: ${w.easy.replace(/-/g, " ")}.`, rate: 0.75, show: `Pronunciation: ${w.easy}` },
-    { text: `It is a ${w.pos.toLowerCase()}.`, show: `Part of speech: ${w.pos}` },
-    { text: `Meaning: ${w.meaning}` },
-    { text: `తెలుగులో: ${w.telugu}`, lang: "te-IN", show: `తెలుగు: ${w.telugu}` },
-    ...(w.synonyms.length ? [{ text: `Words with the same meaning: ${w.synonyms.join(", ")}.` }] : []),
-    ...(w.antonyms.length ? [{ text: `Opposite words: ${w.antonyms.join(", ")}.` }] : []),
-    { text: "Example sentences.", show: "📝 Example sentences" },
-    ...w.sentences.map((s) => ({ text: s, rate: 0.85 })),
-    { text: `Memory trick: ${w.tip}` },
-    { text: `Now you say it: ${w.word}!`, rate: 0.8 },
+    { text: `Hello children! Namaskaram! Today our new word is… ${w.word}.`, rate: 0.88, show: `👋 Namaskaram! Today’s word: ${w.word}` },
+    { text: `${w.word}. Ok? Once more… ${w.word}.`, rate: 0.72, show: `🔤 ${w.word}` },
+    { text: `Spelling cheppandi with me: ${spell}.`, rate: 0.78, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
+    { text: `We say it like this… ${say}. Repeat after me… ${say}.`, rate: 0.74, show: `Pronunciation: ${w.easy}` },
+    { text: `It is a ${w.pos.toLowerCase()}, ok?`, rate: 0.88, show: `Part of speech: ${w.pos}` },
+    { text: `Meaning enti ante… ${w.meaning}`, rate: 0.86, show: `Meaning: ${w.meaning}` },
+    { text: `తెలుగులో చెప్పాలంటే… ${w.telugu}`, lang: "te-IN", show: `తెలుగు: ${w.telugu}` },
+    ...(w.synonyms.length ? [{ text: `Same meaning words also we have: ${w.synonyms.join(", ")}.`, rate: 0.86, show: `Same meaning: ${w.synonyms.join(", ")}` }] : []),
+    ...(w.antonyms.length ? [{ text: `And the opposite word is… ${w.antonyms.join(", ")}.`, rate: 0.86, show: `Opposite: ${w.antonyms.join(", ")}` }] : []),
+    { text: "Now see, how to use it in a sentence.", rate: 0.88, show: "📝 Example sentences" },
+    ...w.sentences.map((s) => ({ text: s, rate: 0.84 })),
+    { text: `Small trick to remember: ${w.tip}`, rate: 0.86, show: `💡 ${w.tip}` },
+    { text: `Super! Now you only say it… ${w.word}! Come on, try cheyyandi!`, rate: 0.84, show: `🎤 Now you say: ${w.word}!` },
   ];
 }
 
 function exampleLines(list: Ex[]): Line[] {
   return list.flatMap((e) => [
-    { text: `Level ${e.level}, ${LEVELS[e.level].en}. The word is ${e.word}.`, show: `Level ${e.level} · ${LEVELS[e.level].en} — ${e.word}` },
+    { text: `Ok, Level ${e.level}, ${LEVELS[e.level].en}. Our word is… ${e.word}.`, show: `Level ${e.level} · ${LEVELS[e.level].en} — ${e.word}` },
     ...e.sentences.map((s, i) => ({ text: s, rate: 0.85, show: `${i + 1}. ${s}` })),
   ]);
 }
@@ -67,7 +68,7 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
       const j = await r.json();
       if (!r.ok || !j.examples?.length) throw new Error(j.error || "No examples");
       setExamples(j.examples);
-      play([{ text: "Here are more examples for every level of today.", show: "✍️ More examples, all levels" }, ...exampleLines(j.examples)]);
+      play([{ text: "Ok children, more examples cheptanu, for all the levels. Listen carefully!", show: "✍️ More examples, all levels" }, ...exampleLines(j.examples)]);
     } catch (e) {
       setState("idle");
       setNote(e instanceof Error && e.message !== "No examples" ? e.message : "Sorry, I could not get examples now. Please try again.");
@@ -79,14 +80,14 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
     if (!t.trim()) return;
     if (/example|sentence|more|వాక్య/.test(t)) return moreExamples();
     if (/stop|quiet|ఆపు/.test(t)) return stopRef.current();
-    if (/spell/.test(t)) return play([{ text: `${w.word} is spelt: ${w.word.toUpperCase().split("").join(", ")}.`, rate: 0.8 }]);
-    if (/telugu|తెలుగు/.test(t)) return play([{ text: `తెలుగులో: ${w.telugu}`, lang: "te-IN" }]);
-    if (/synonym|same|similar/.test(t)) return play([{ text: `Words with the same meaning as ${w.word}: ${w.synonyms.join(", ") || "none listed"}.` }]);
-    if (/antonym|opposite/.test(t)) return play([{ text: `Opposite of ${w.word}: ${w.antonyms.join(", ") || "none listed"}.` }]);
-    if (/mean/.test(t)) return play([{ text: `${w.word} means: ${w.meaning}` }]);
-    if (/pronoun|say|sound/.test(t)) return play([{ text: w.word, rate: 0.7 }, { text: `Say it like this: ${w.easy.replace(/-/g, " ")}.`, rate: 0.75 }]);
-    if (/trick|remember/.test(t)) return play([{ text: `Memory trick: ${w.tip}` }]);
-    if (/level/.test(t)) return play(([1, 2, 3] as const).filter((l) => words[l]).map((l) => ({ text: `Level ${l}, ${LEVELS[l].en}: ${words[l]!.word}. It means ${words[l]!.meaning}` })));
+    if (/spell/.test(t)) return play([{ text: `Spelling cheppandi with me: ${w.word.toUpperCase().split("").join(", ")}.`, rate: 0.8 }]);
+    if (/telugu|తెలుగు/.test(t)) return play([{ text: `తెలుగులో అర్థం… ${w.telugu}`, lang: "te-IN" }]);
+    if (/synonym|same|similar/.test(t)) return play([{ text: `Same meaning words for ${w.word}: ${w.synonyms.join(", ") || "not given, sorry"}.` }]);
+    if (/antonym|opposite/.test(t)) return play([{ text: `Opposite of ${w.word} is… ${w.antonyms.join(", ") || "not given, sorry"}.` }]);
+    if (/mean/.test(t)) return play([{ text: `${w.word} ante meaning… ${w.meaning}` }]);
+    if (/pronoun|say|sound/.test(t)) return play([{ text: w.word, rate: 0.7 }, { text: `Say like this… ${w.easy.replace(/-/g, " ")}. Repeat after me!`, rate: 0.75 }]);
+    if (/trick|remember/.test(t)) return play([{ text: `Small trick to remember: ${w.tip}` }]);
+    if (/level/.test(t)) return play(([1, 2, 3] as const).filter((l) => words[l]).map((l) => ({ text: `Level ${l}, ${LEVELS[l].en}: ${words[l]!.word}. Meaning enti ante, ${words[l]!.meaning}` })));
     return play(cardLines(w)); // "read", "tell me", anything else: read the whole word
   }
 
@@ -126,7 +127,7 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
           <p aria-live="polite">
             {state === "listening" ? "🎤 Listening… say “read the word” or “more examples”."
               : state === "thinking" ? "✍️ Writing more examples…"
-              : caption ?? "Hi! Tap me to hear the whole word, or ask me for more examples."}
+              : caption ?? "Namaskaram! 🙏 Tap me, I’ll teach today’s word. Or ask me for more examples, ok?"}
           </p>
         </div>
       </div>
