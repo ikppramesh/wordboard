@@ -15,4 +15,4 @@ A new word appears automatically at 6:00 AM India time every day, and every past
 - [Sitemap](https://netibalasiksha.vercel.app/sitemap.xml)
 
 Run by Madhavi Varigonda, Teacher, Mentor and State Awardee.
-Made by [Ramesh Inampudi](https://iramesh.com).
+Made by [Madhavi Varigonda](https://www.instagram.com/netibalasiksha/).
