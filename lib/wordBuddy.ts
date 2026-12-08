@@ -78,7 +78,7 @@ export async function askBuddy(raw: string, words: Record<Level, DayWord | null>
   if (H(/last letter|end(s)? with/i)) return { en: `${w.word} ends with the letter ${word.at(-1)!.toUpperCase()}.`, te: `${w.word} చివరి అక్షరం ${word.at(-1)!.toUpperCase()}.` };
   if (H(/vowel/i)) { const v = f.vowels; return { en: `${w.word} has ${v.length} vowels: ${v.join(", ").toUpperCase()}.`, te: `${w.word} లో ${v.length} అచ్చులు (vowels) ఉన్నాయి.` }; }
   if (H(/syllable|parts|break/i)) { const s = f.syllables; return { en: `${w.word} has ${s.length} parts: ${s.join(" - ")}. The loud part is in capital letters.`, te: `${w.word} ని ${s.length} భాగాలుగా పలకాలి.` }; }
-  if (H(/spell|letters?|స్పెల్లింగ్|అక్షరా/i)) return { en: `${w.word} has ${word.length} letters: ${word.toUpperCase().split("").join(", ")}.`, te: `${w.word} లో ${word.length} అక్షరాలు ఉన్నాయి.` };
+  if (H(/spell|letters?|స్పెల్లింగ్|అక్షరా/i)) return { en: `${w.word} has ${word.length} letters: ${word.toUpperCase().split("").join(" ")}.`, te: `${w.word} లో ${word.length} అక్షరాలు ఉన్నాయి.` };
   if (H(/pronounc|how (do i|to|do you) say|sound|accent|ipa|పలక|ఉచ్చార/i)) return { en: `Say it like this… ${w.easy.replace(/-/g, " ")}. Repeat after me!`, te: `ఇలా పలకాలి: ${w.teluguSay}.` };
   if (H(/plural|many|more than one|past|tense|yesterday|\bforms?\b|-ing|ing form|comparative|bigger|ఎక్కువ|బహువచన|గతం/i)) return f.forms;
   if (H(/part of speech|noun|verb|adjective|adverb|what type|kind of word|ఏ రకం/i)) return { en: `${w.word} is a ${w.pos.toLowerCase()}.`, te: f.forms.te };

@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
@@ -24,6 +25,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -108,6 +110,11 @@ public class MainActivity extends Activity {
             if (status == TextToSpeech.SUCCESS) {
                 ttsReady = true;
                 tts.setLanguage(new Locale("en", "IN"));
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { report(id, "__nbsLine"); }
+                    @Override public void onDone(String id) { if (id.endsWith("_last")) report(id, "__nbsDone"); }
+                    @Override public void onError(String id) { if (id.endsWith("_last")) report(id, "__nbsDone"); }
+                });
             }
         });
 
@@ -174,6 +181,21 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    private volatile int queueGen = 0;
+
+    /** Utterance ids look like "q<gen>_<index>" or "q<gen>_<index>_last". Tells the page which line is being read. */
+    private void report(String id, String fn) {
+        if (id == null || !id.startsWith("q")) return;
+        String[] p = id.substring(1).split("_");
+        if (p.length < 2 || !String.valueOf(queueGen).equals(p[0])) return; // an old, stopped queue
+        final String js = "window." + fn + " && window." + fn + "(" + Integer.parseInt(p[1]) + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
+
+    private Locale localeFor(String lang) {
+        return Locale.forLanguageTag(lang == null || lang.isEmpty() ? "en-IN" : lang);
+    }
+
     /** Functions the website can call: window.NBSAndroid.speak(...) / listen() */
     class Bridge {
         @JavascriptInterface
@@ -186,6 +208,41 @@ public class MainActivity extends Activity {
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nbs");
             return true;
         }
+
+        /** Reads many lines in order, each waiting for the last to finish. JSON: [{text, lang, rate}, ...]. */
+        @JavascriptInterface
+        public boolean speakQueue(String json) {
+            if (!onOurSite() || !ttsReady || json == null) return false;
+            try {
+                JSONArray arr = new JSONArray(json);
+                int gen = ++queueGen;
+                tts.stop();
+                int n = arr.length();
+                for (int i = 0; i < n; i++) {
+                    JSONObject o = arr.getJSONObject(i);
+                    Locale loc = localeFor(o.optString("lang", "en-IN"));
+                    String text = o.optString("text", "");
+                    if (tts.isLanguageAvailable(loc) < 0) {
+                        // No voice for this language on the phone (often Telugu): skip it rather than read it wrongly.
+                        text = " ";
+                        loc = new Locale("en", "IN");
+                    }
+                    tts.setLanguage(loc);
+                    tts.setSpeechRate(Math.max(0.3f, Math.min(1.5f, (float) o.optDouble("rate", 0.9) * 1.05f)));
+                    tts.speak(text, TextToSpeech.QUEUE_ADD, null, "q" + gen + "_" + i + (i == n - 1 ? "_last" : ""));
+                }
+                tts.setLanguage(new Locale("en", "IN"));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void stopSpeaking() { queueGen++; if (tts != null) tts.stop(); }
+
+        @JavascriptInterface
+        public boolean hasVoice(String lang) { return ttsReady && tts.isLanguageAvailable(localeFor(lang)) >= 0; }
 
         @JavascriptInterface
         public boolean canSpeak() { return onOurSite() && ttsReady; }

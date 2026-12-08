@@ -13,13 +13,12 @@ type State = "idle" | "speaking" | "listening" | "thinking";
 const TE = (text: string, show?: string): Line => ({ text, lang: "te-IN", rate: 0.9, show: show ?? text });
 
 function cardLines(w: DayWord): Line[] {
-  const spell = w.word.toUpperCase().split("").join(", ");
   const say = w.easy.replace(/-/g, " ");
   return [
     TE("పిల్లలూ, నమస్కారం! ఈ రోజు మనం ఒక కొత్త ఇంగ్లీష్ పదం నేర్చుకుందాం."),
     { text: `Today our new word is… ${w.word}. Once more… ${w.word}.`, rate: 0.8, show: `🔤 ${w.word}` },
     TE(`స్పెల్లింగ్ నాతో పాటు చెప్పండి.`),
-    { text: `${spell}.`, rate: 0.75, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
+    { text: `${w.word.toUpperCase().split("").join(" ")}.`, rate: 0.95, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
     { text: `We say it like this… ${say}. Repeat after me… ${say}.`, rate: 0.74, show: `Pronunciation: ${w.easy}` },
     TE(`తెలుగు అక్షరాల్లో ఇలా పలకాలి: ${w.teluguSay}.`),
     { text: `It is a ${w.pos.toLowerCase()}, ok?`, rate: 0.88, show: `Part of speech: ${w.pos}` },
