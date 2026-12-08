@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { DayWord } from "@/lib/types";
 import type { Level } from "@/lib/levels";
 import { LEVELS } from "@/lib/levels";
-import { listenOnce, speak, speakAll } from "@/lib/speech";
+import { listenOnce, speak, speakAll, warmUpSpeech } from "@/lib/speech";
 
 type Line = { text: string; lang?: string; rate?: number; show?: string };
 type Ex = { level: Level; word: string; meaning: string; sentences: string[]; fresh: boolean };
@@ -15,8 +15,8 @@ const TE = (text: string, show?: string): Line => ({ text, lang: "te-IN", rate: 
 function cardLines(w: DayWord): Line[] {
   const say = w.easy.replace(/-/g, " ");
   return [
-    TE("పిల్లలూ, నమస్కారం! ఈ రోజు మనం ఒక కొత్త ఇంగ్లీష్ పదం నేర్చుకుందాం."),
-    { text: `Today our new word is… ${w.word}. Once more… ${w.word}.`, rate: 0.8, show: `🔤 ${w.word}` },
+    { text: `Hello children! Namaskaram! Today our new word is… ${w.word}. Once more… ${w.word}.`, rate: 0.85, show: `🔤 ${w.word}` },
+    TE("ఈ రోజు మనం ఈ కొత్త ఇంగ్లీష్ పదం నేర్చుకుందాం."),
     TE(`స్పెల్లింగ్ నాతో పాటు చెప్పండి.`),
     { text: `${w.word.toUpperCase().split("").join(" ")}.`, rate: 0.95, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
     { text: `We say it like this… ${say}. Repeat after me… ${say}.`, rate: 0.74, show: `Pronunciation: ${w.easy}` },
@@ -119,7 +119,7 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
 
   return (
     <>
-    <button className={`orb buddy-fab ${state}${open ? " open" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close Word Buddy" : "Open Word Buddy assistant"} title="Word Buddy">
+    <button className={`orb buddy-fab ${state}${open ? " open" : ""}`} onClick={() => { if (!open) warmUpSpeech(); setOpen((o) => !o); }} aria-expanded={open} aria-label={open ? "Close Word Buddy" : "Open Word Buddy assistant"} title="Word Buddy">
       <span className="orb-eyes" aria-hidden="true"><i /><i /></span>
       {!open && !busy && <span className="orb-hint" aria-hidden="true">Hi! 👋</span>}
     </button>

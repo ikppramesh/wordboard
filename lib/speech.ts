@@ -32,7 +32,8 @@ export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
   const sameLang = all.filter((v) => norm(v.lang) === want);
   if (want === "en-in") {
     // Natural / neural Indian voices sound far less robotic: use one if the device has it.
-    const natural = sameLang.find((v) => /natural|neural|online|enhanced|premium/i.test(v.name));
+    // Only voices stored on the device: online voices sound nice but take seconds to start on phones.
+    const natural = sameLang.find((v) => v.localService && /natural|neural|enhanced|premium/i.test(v.name));
     if (natural) return natural;
     for (const name of INDIAN_VOICE_NAMES) {
       const v = sameLang.find((x) => x.name.includes(name)) || all.find((x) => x.name.includes(name) && norm(x.lang).startsWith("en"));
@@ -57,7 +58,7 @@ export function speak(text: string, rate = 0.9, lang = "en-IN") {
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   if (!synth) return;
   try {
-    synth.cancel(); // one sentence at a time: a new tap replaces the old one
+    if (synth.speaking || synth.pending) synth.cancel(); // a new tap replaces the old one (cancelling when idle delays the start on phones)
     if (synth.paused) synth.resume(); // iOS and Chrome can leave the queue paused
     const u = new SpeechSynthesisUtterance(text);
     const voice = pickVoice(lang) || pickVoice("en-GB") || voices().find((v) => norm(v.lang).startsWith("en"));
@@ -255,7 +256,7 @@ export function speakAll(lines: { text: string; lang?: string; rate?: number }[]
   }
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   if (!synth) { onEnd(); return () => {}; }
-  synth.cancel();
+  if (synth.speaking || synth.pending) synth.cancel(); // cancelling when idle delays the next start on mobile Chrome
   if (synth.paused) synth.resume();
   const hasTe = voices().some((v) => norm(v.lang).startsWith("te"));
   const plan = lines.map((l, i) => ({ l, i })).filter(({ l }) => hasTe || !(l.lang ?? "en-IN").startsWith("te"));
@@ -272,4 +273,19 @@ export function speakAll(lines: { text: string; lang?: string; rate?: number }[]
     synth.speak(u);
   });
   return () => { stopped = true; synth.cancel(); onEnd(); };
+}
+
+/** Wakes the speech engine up (silently) so the first real line starts at once. Call when a voice panel opens. */
+export function warmUpSpeech() {
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+  if (!synth || androidBridge() || synth.speaking) return;
+  try {
+    voices();
+    const u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0;
+    const v = pickVoice("en-IN");
+    if (v) u.voice = v;
+    u.lang = "en-IN";
+    synth.speak(u);
+  } catch { /* ignore */ }
 }
