@@ -1117,3 +1117,6 @@ img, iframe, video { max-width: 100%; }
 @keyframes fx-shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(5px); } 30%, 50%, 70% { transform: translateX(-9px); } 40%, 60% { transform: translateX(9px); } }
 .mic-result.ok { animation: fx-pop .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes fx-pop { from { transform: scale(.6); opacity: 0; } }
+.buddy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.buddy-chips button { border: 1px solid #3a4670; background: #18213f; color: #dfe7ff; border-radius: 99px; padding: 4px 10px; font: 700 .82rem "Nunito", "Noto Sans Telugu", sans-serif; cursor: pointer; }
+.buddy-chips button:hover { background: #24305a; }

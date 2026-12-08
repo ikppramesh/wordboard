@@ -10,23 +10,27 @@ type Ex = { level: Level; word: string; meaning: string; sentences: string[]; fr
 type State = "idle" | "speaking" | "listening" | "thinking";
 
 /** Turns the word card into lines to read aloud, in the order the card shows them. */
+const TE = (text: string, show?: string): Line => ({ text, lang: "te-IN", rate: 0.9, show: show ?? text });
+
 function cardLines(w: DayWord): Line[] {
   const spell = w.word.toUpperCase().split("").join(", ");
   const say = w.easy.replace(/-/g, " ");
   return [
-    { text: `Hello children! Namaskaram! Today our new word is… ${w.word}.`, rate: 0.88, show: `👋 Namaskaram! Today’s word: ${w.word}` },
-    { text: `${w.word}. Ok? Once more… ${w.word}.`, rate: 0.72, show: `🔤 ${w.word}` },
-    { text: `Spelling cheppandi with me: ${spell}.`, rate: 0.78, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
+    TE("పిల్లలూ, నమస్కారం! ఈ రోజు మనం ఒక కొత్త ఇంగ్లీష్ పదం నేర్చుకుందాం."),
+    { text: `Today our new word is… ${w.word}. Once more… ${w.word}.`, rate: 0.8, show: `🔤 ${w.word}` },
+    TE(`స్పెల్లింగ్ నాతో పాటు చెప్పండి.`),
+    { text: `${spell}.`, rate: 0.75, show: `Spelling: ${w.word.toUpperCase().split("").join(" - ")}` },
     { text: `We say it like this… ${say}. Repeat after me… ${say}.`, rate: 0.74, show: `Pronunciation: ${w.easy}` },
+    TE(`తెలుగు అక్షరాల్లో ఇలా పలకాలి: ${w.teluguSay}.`),
     { text: `It is a ${w.pos.toLowerCase()}, ok?`, rate: 0.88, show: `Part of speech: ${w.pos}` },
     { text: `Meaning enti ante… ${w.meaning}`, rate: 0.86, show: `Meaning: ${w.meaning}` },
-    { text: `తెలుగులో చెప్పాలంటే… ${w.telugu}`, lang: "te-IN", show: `తెలుగు: ${w.telugu}` },
-    ...(w.synonyms.length ? [{ text: `Same meaning words also we have: ${w.synonyms.join(", ")}.`, rate: 0.86, show: `Same meaning: ${w.synonyms.join(", ")}` }] : []),
-    ...(w.antonyms.length ? [{ text: `And the opposite word is… ${w.antonyms.join(", ")}.`, rate: 0.86, show: `Opposite: ${w.antonyms.join(", ")}` }] : []),
-    { text: "Now see, how to use it in a sentence.", rate: 0.88, show: "📝 Example sentences" },
+    TE(`తెలుగులో దీని అర్థం… ${w.telugu}. అర్థమైందా?`),
+    ...(w.synonyms.length ? [{ text: `Same meaning words: ${w.synonyms.join(", ")}.`, rate: 0.86 }, TE(`ఇవి ${w.word} కి సమానార్థక పదాలు.`)] : []),
+    ...(w.antonyms.length ? [{ text: `Opposite word… ${w.antonyms.join(", ")}.`, rate: 0.86 }, TE(`ఇది వ్యతిరేక పదం.`)] : []),
+    TE("ఇప్పుడు వాక్యాల్లో ఎలా వాడాలో చూద్దాం.", "📝 Example sentences · వాక్యాలు"),
     ...w.sentences.map((s) => ({ text: s, rate: 0.84 })),
     { text: `Small trick to remember: ${w.tip}`, rate: 0.86, show: `💡 ${w.tip}` },
-    { text: `Super! Now you only say it… ${w.word}! Come on, try cheyyandi!`, rate: 0.84, show: `🎤 Now you say: ${w.word}!` },
+    TE(`చాలా బాగుంది! ఇప్పుడు మీరు చెప్పండి… ${w.word}!`, `🎤 ఇప్పుడు మీరు చెప్పండి: ${w.word}!`),
   ];
 }
 
@@ -68,27 +72,32 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
       const j = await r.json();
       if (!r.ok || !j.examples?.length) throw new Error(j.error || "No examples");
       setExamples(j.examples);
-      play([{ text: "Ok children, more examples cheptanu, for all the levels. Listen carefully!", show: "✍️ More examples, all levels" }, ...exampleLines(j.examples)]);
+      play([TE("సరే పిల్లలూ, అన్ని లెవెల్స్ కి ఇంకా ఉదాహరణలు చెబుతాను. జాగ్రత్తగా వినండి!"), { text: "More examples, all levels.", show: "✍️ More examples, all levels" }, ...exampleLines(j.examples)]);
     } catch (e) {
       setState("idle");
       setNote(e instanceof Error && e.message !== "No examples" ? e.message : "Sorry, I could not get examples now. Please try again.");
     }
   }
 
-  function handle(raw: string) {
-    const t = raw.toLowerCase();
-    if (!t.trim()) return;
-    if (/example|sentence|more|వాక్య/.test(t)) return moreExamples();
-    if (/stop|quiet|ఆపు/.test(t)) return stopRef.current();
-    if (/spell/.test(t)) return play([{ text: `Spelling cheppandi with me: ${w.word.toUpperCase().split("").join(", ")}.`, rate: 0.8 }]);
-    if (/telugu|తెలుగు/.test(t)) return play([{ text: `తెలుగులో అర్థం… ${w.telugu}`, lang: "te-IN" }]);
-    if (/synonym|same|similar/.test(t)) return play([{ text: `Same meaning words for ${w.word}: ${w.synonyms.join(", ") || "not given, sorry"}.` }]);
-    if (/antonym|opposite/.test(t)) return play([{ text: `Opposite of ${w.word} is… ${w.antonyms.join(", ") || "not given, sorry"}.` }]);
-    if (/mean/.test(t)) return play([{ text: `${w.word} ante meaning… ${w.meaning}` }]);
-    if (/pronoun|say|sound/.test(t)) return play([{ text: w.word, rate: 0.7 }, { text: `Say like this… ${w.easy.replace(/-/g, " ")}. Repeat after me!`, rate: 0.75 }]);
-    if (/trick|remember/.test(t)) return play([{ text: `Small trick to remember: ${w.tip}` }]);
-    if (/level/.test(t)) return play(([1, 2, 3] as const).filter((l) => words[l]).map((l) => ({ text: `Level ${l}, ${LEVELS[l].en}: ${words[l]!.word}. Meaning enti ante, ${words[l]!.meaning}` })));
-    return play(cardLines(w)); // "read", "tell me", anything else: read the whole word
+  async function handle(raw: string) {
+    const t = raw.toLowerCase().trim();
+    if (!t) return;
+    if (/^(stop|quiet)|ఆపు/.test(t)) return stopRef.current();
+    if (/more example|more sentence|ఇంకా ఉదాహరణ|ఇంకా వాక్య/.test(t)) return moreExamples();
+    if (/^(read|start|teach|tell me the word)|whole word|చదువు|నేర్పు/.test(t)) return play(cardLines(w));
+    // Anything else about today's words: answered on the server, only from these words
+    stopRef.current();
+    setState("thinking"); setNote("");
+    try {
+      const r = await fetch("/api/word-buddy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ date: w.date, level: w.level, question: raw }) });
+      const j = await r.json();
+      const rep: { en: string; te?: string } | undefined = j.reply;
+      if (!r.ok || !rep) throw new Error(j.error || "Sorry, please ask again.");
+      play([{ text: rep.en, rate: 0.86 }, ...(rep.te ? [TE(rep.te)] : [])]);
+    } catch (e) {
+      setState("idle");
+      setNote(e instanceof Error ? e.message : "Sorry, please ask again.");
+    }
   }
 
   async function ask() {
@@ -97,7 +106,7 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
     try {
       const heard = await listenOnce(undefined, 6000);
       setState("idle");
-      if (!heard.length) return setNote("I didn’t hear anything. Tap 🎤 and say: “read the word” or “more examples”.");
+      if (!heard.length) return setNote("వినిపించలేదు. Tap 🎤 and ask again, konchem gattiga.");
       setNote(`You said: “${heard[0]}”`);
       handle(heard.join(" "));
     } catch (e) {
@@ -125,8 +134,8 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
           <b>Word Buddy</b> <span className="te">పద మిత్రుడు</span>
           <button className="buddy-x" onClick={() => setOpen(false)} aria-label="Close">✕</button>
           <p aria-live="polite">
-            {state === "listening" ? "🎤 Listening… say “read the word” or “more examples”."
-              : state === "thinking" ? "✍️ Writing more examples…"
+            {state === "listening" ? "🎤 వింటున్నాను… Ask me anything about today’s words!"
+              : state === "thinking" ? "🤔 ఆలోచిస్తున్నాను… thinking…"
               : caption ?? "Namaskaram! 🙏 Tap me, I’ll teach today’s word. Or ask me for more examples, ok?"}
           </p>
         </div>
@@ -138,9 +147,14 @@ export default function WordBuddy({ w, words }: { w: DayWord; words: Record<Leve
         {busy && <button className="btn" onClick={() => stopRef.current()}>⏹ Stop</button>}
       </div>
       <form className="buddy-ask" onSubmit={(e) => { e.preventDefault(); handle(q); setQ(""); }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type: more examples, meaning, spell it, Telugu…" aria-label="Ask Word Buddy" maxLength={120} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about today’s words: meaning, Telugu, opposite, use in a sentence… / ఏదైనా అడగండి" aria-label="Ask Word Buddy" maxLength={200} />
         <button className="btn" type="submit">Ask</button>
       </form>
+      <div className="buddy-chips">
+        {["Meaning?", "తెలుగులో అర్థం?", "Opposite word?", "How to say it?", "Spelling?", "Today’s all words", "More examples"].map((c) => (
+          <button key={c} onClick={() => handle(c)} disabled={state === "thinking"}>{c}</button>
+        ))}
+      </div>
       {note && <p className="buddy-note">{note}</p>}
       {examples && (
         <div className="buddy-ex">

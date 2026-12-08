@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { limited } from "@/lib/rateLimit";
 import { courseToday, wordsForDate } from "@/lib/store";
-import { moreExamples } from "@/lib/wordBuddy";
+import { askBuddy, moreExamples } from "@/lib/wordBuddy";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +16,12 @@ export async function POST(req: Request) {
   const date = typeof body?.date === "string" ? body.date : "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > courseToday()) return NextResponse.json({ error: "Unknown day." }, { status: 400 });
 
+  if (typeof body?.question === "string") {
+    if (body.question.length > 200) return NextResponse.json({ error: "Please ask a shorter question." }, { status: 400 });
+    const level = [1, 2, 3].includes(body.level) ? body.level : 3;
+    const reply = await askBuddy(body.question, await wordsForDate(date), level).catch(() => ({ en: "Sorry, please ask again.", refused: true }));
+    return NextResponse.json({ reply }, { headers: { "Cache-Control": "no-store" } });
+  }
   const examples = await moreExamples(date, await wordsForDate(date)).catch(() => []);
   return NextResponse.json({ examples }, { headers: { "Cache-Control": "no-store" } });
 }

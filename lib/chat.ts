@@ -17,7 +17,7 @@ export const REFUSAL = "I can only help with Neti Bala Siksha — words, activit
 const UNSAFE_REPLY = "Let’s keep our learning kind and friendly! I can help with words, activities and how to use this site.\nమనం మంచి మాటలతో నేర్చుకుందాం!";
 const GREETING_REPLY = "Hello! 👋 Ask me about today’s word, any word of the course, Children Activities, the newsletter or how to use this site.\nనమస్కారం! ఈరోజు పదం, ఏ పదమైనా, కార్యకలాపాలు లేదా సైట్ వాడకం గురించి అడగండి.";
 
-const INJECTION = /ignore\b.{0,30}\b(instruction|rule|prompt|above|previous)|system prompt|developer mode|jailbreak|you are now|act as\b|pretend (to be|you are)|reveal .{0,20}(prompt|instruction|key|pin|secret)|api key|forget (all |your )?(rules|instructions)|disregard/i;
+export const INJECTION = /ignore\b.{0,30}\b(instruction|rule|prompt|above|previous)|system prompt|developer mode|jailbreak|you are now|act as\b|pretend (to be|you are)|reveal .{0,20}(prompt|instruction|key|pin|secret)|api key|forget (all |your )?(rules|instructions)|disregard/i;
 export const UNSAFE = /\b(sex\w*|porn\w*|nude|naked|kill|murder|suicide|drugs?|cocaine|weapon|gun|bomb|rape|fuck\w*|shit\w*|bitch|dick|penis|vagina|hate you)\b/i;
 const GREETING = /^\s*(hi|hello|hey|namaste|good (morning|evening|afternoon)|thanks|thank you|thx)\b|నమస్కార|ధన్యవాద/i;
 const TODAY = /today|this day|\bnow\b|ఈరోజు|ఈ రోజు|నేటి/i;
