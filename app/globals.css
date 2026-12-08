@@ -1180,3 +1180,21 @@ img, iframe, video { max-width: 100%; }
   .book-print .bk-page th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .book-print .bk-num { position: static; margin-top: 14px; }
 }
+
+/* Book print: dark text on white everywhere, so it is clear even when the browser leaves out background colours */
+@media print {
+  .book-print, .book-print .bk-page { color: #000 !important; font-size: 11.5pt; line-height: 1.5; }
+  .book-print .bk-page p, .book-print .bk-page li, .book-print .bk-page td { color: #111 !important; }
+  .book-print .bk-page h3 { color: #0b1a4a !important; font-size: 18pt; }
+  .book-print .bk-page h3 small { color: #5a2a14 !important; }
+  .book-print .bk-page h4, .book-print .bk-run { color: #7a2a14 !important; }
+  .book-print .bk-num { color: #333 !important; }
+  .book-print .bk-page th { background: none !important; color: #000 !important; border-bottom: 2px solid #000; font-weight: 800; }
+  .book-print .bk-page td { border-bottom: 1px solid #999; }
+  .book-print .bk-page tr:nth-child(even) td { background: none !important; }
+  .book-print .bk-note { background: none !important; border: 1.5px solid #b07a00; border-left-width: 5px; color: #111 !important; }
+  .book-print .bk-cover { background: #fff !important; color: #000 !important; border: 4px double #0b1a4a; }
+  .book-print .bk-cover h2 { color: #0b1a4a !important; font-size: 26pt; }
+  .book-print .bk-cover p { color: #111 !important; font-size: 13pt; }
+  .book-print .bk-logo { background: none; padding: 0; width: 140px; }
+}
