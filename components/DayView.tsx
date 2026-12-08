@@ -17,6 +17,7 @@ import SiteHeader from "./SiteHeader";
 import NavButtons from "./NavButtons";
 import { downloadCard } from "./shareCard";
 import LevelTabs from "./LevelTabs";
+import WordBuddy from "./WordBuddy";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
 import type { Level } from "@/lib/levels";
 import { LEVELS } from "@/lib/levels";
@@ -44,10 +45,10 @@ export default function DayView({ words, days, display }: { words: Record<Level,
         </div>
       </div>
     );
-  return <DayBody w={w} level={level} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
+  return <DayBody w={w} words={words} level={level} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
 }
 
-function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord; level: Level; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
+function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: DayWord; words: Record<Level, DayWord | null>; level: Level; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
   const router = useRouter();
   const { progress, ready, markLearned, saveQuiz, setStudent } = useProgress();
   const [joinOpen, setJoinOpen] = useState(false);
@@ -166,6 +167,7 @@ function DayBody({ w, level, days, display, wordIndex, levelTabs }: { w: DayWord
         <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date, level)} />
         </div>
         <p className="swipe-hint">👆 Swipe the board left / right to change day</p>
+        <WordBuddy w={w} words={words} />
 
         {mode === "student" && (
           <>

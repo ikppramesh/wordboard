@@ -216,3 +216,42 @@ export function heardWord(heard: string, target: string): boolean {
     (c) => c === t || editDistance(c, t) <= allowed || (c.length > 2 && soundKey(c) === soundKey(t)) || (c.startsWith(t) && c.length - t.length <= 2),
   );
 }
+
+/**
+ * Reads several lines one after another (the Word Buddy). `onLine(i)` fires as each line starts,
+ * `onEnd` when all are read or stopped. Returns a stop function.
+ */
+export function speakAll(lines: { text: string; lang?: string; rate?: number }[], onLine: (i: number) => void, onEnd: () => void): () => void {
+  let stopped = false;
+  const app = androidBridge();
+  if (app) {
+    // The Android voice reads one text at a time: speak line by line on a timer (about 70 ms a letter).
+    let i = 0, timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      if (stopped || i >= lines.length) return onEnd();
+      const l = lines[i];
+      onLine(i);
+      try { app.speak(l.text, (l.rate ?? 0.9) * 1.05, l.lang ?? "en-IN"); } catch { /* ignore */ }
+      i++;
+      timer = setTimeout(next, 900 + l.text.length * 70 / (l.rate ?? 0.9));
+    };
+    next();
+    return () => { stopped = true; clearTimeout(timer); try { app.speak(" ", 1, "en-IN"); } catch { /* ignore */ } onEnd(); };
+  }
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+  if (!synth) { onEnd(); return () => {}; }
+  synth.cancel();
+  if (synth.paused) synth.resume();
+  lines.forEach((l, i) => {
+    const u = new SpeechSynthesisUtterance(l.text);
+    const lang = l.lang ?? "en-IN";
+    const voice = pickVoice(lang) || (lang.startsWith("en") ? pickVoice("en-GB") : undefined);
+    if (voice) u.voice = voice;
+    u.lang = lang;
+    u.rate = l.rate ?? 0.9;
+    u.onstart = () => !stopped && onLine(i);
+    if (i === lines.length - 1) { u.onend = () => !stopped && onEnd(); u.onerror = () => !stopped && onEnd(); }
+    synth.speak(u);
+  });
+  return () => { stopped = true; synth.cancel(); onEnd(); };
+}
