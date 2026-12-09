@@ -22,6 +22,8 @@ export default function Reviews({ initial }: { initial: Review[] }) {
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     setTokens(readTokens());
@@ -46,6 +48,7 @@ export default function Reviews({ initial }: { initial: Review[] }) {
       setMessage("");
       setRating(5);
       setMsg({ ok: true, text: "Thank you! Your review is posted." });
+      setFormOpen(false);
     } finally {
       setBusy(false);
     }
@@ -76,7 +79,14 @@ export default function Reviews({ initial }: { initial: Review[] }) {
         <p className="rv-summary"><span className="rv-stars" aria-hidden>{stars(Math.round(avg))}</span> {avg.toFixed(1)} / 5 · {items.length} review{items.length === 1 ? "" : "s"}</p>
       )}
 
-      <form className="rv-form" onSubmit={submit}>
+      {!formOpen && (
+        <div className="rv-row">
+          <button type="button" className="btn primary" onClick={() => { setFormOpen(true); setMsg(null); }}>✍️ Write a review</button>
+          {msg && <span className={msg.ok ? "rv-ok" : "bad-msg"}>{msg.text}</span>}
+        </div>
+      )}
+
+      {formOpen && <form className="rv-form" onSubmit={submit}>
         <div className="rv-row">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" aria-label="Your name" maxLength={60} required />
           <div className="rv-rate" role="radiogroup" aria-label="Rating">
@@ -89,16 +99,17 @@ export default function Reviews({ initial }: { initial: Review[] }) {
         <input className="rv-hp" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} aria-hidden />
         <div className="rv-row">
           <button className="btn primary" disabled={busy}>{busy ? "Sending…" : "Post review"}</button>
+          <button type="button" className="btn" onClick={() => setFormOpen(false)}>Cancel</button>
           {msg && <span className={msg.ok ? "rv-ok" : "bad-msg"}>{msg.text}</span>}
         </div>
         <p className="muted small">Reviews are public. You can delete your own review from this browser.</p>
-      </form>
+      </form>}
 
       {items.length === 0 ? (
         <p className="muted">No reviews yet. Be the first!</p>
       ) : (
         <ul className="rv-list">
-          {items.map((r) => (
+          {(showAll ? items : items.slice(0, 3)).map((r) => (
             <li key={r.id} className="rv-item">
               <div className="rv-head">
                 <b>{r.name}</b>
@@ -112,6 +123,11 @@ export default function Reviews({ initial }: { initial: Review[] }) {
             </li>
           ))}
         </ul>
+      )}
+      {items.length > 3 && (
+        <button type="button" className="btn rv-more" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? "Show fewer" : `Show all ${items.length} reviews`}
+        </button>
       )}
     </section>
   );
