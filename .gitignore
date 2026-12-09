@@ -5,3 +5,4 @@ data/db.json
 *.tsbuildinfo
 next-env.d.ts
 data/analytics.json
+data/reviews.json

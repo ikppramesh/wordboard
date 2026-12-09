@@ -1198,3 +1198,25 @@ img, iframe, video { max-width: 100%; }
   .book-print .bk-cover p { color: #111 !important; font-size: 13pt; }
   .book-print .bk-logo { background: none; padding: 0; width: 140px; }
 }
+
+/* ---------- visitor reviews (home page) ---------- */
+.reviews { margin: 22px 0 0; font-family: "Nunito", sans-serif; }
+.reviews h2 { font-family: "Fredoka", sans-serif; font-size: 1.3rem; margin: 0 0 6px; }
+.reviews h2 .ht-te { font-size: .9rem; opacity: .75; margin-left: 6px; }
+.rv-summary { margin: 0 0 10px; }
+.rv-stars { color: #f5a623; letter-spacing: 1px; }
+.rv-form { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid rgba(0,0,0,.08); }
+.rv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.rv-form input, .rv-form textarea { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,.2); min-width: 0; }
+.rv-form input { flex: 1 1 180px; }
+.rv-form textarea { resize: vertical; width: 100%; box-sizing: border-box; }
+.rv-rate button { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #ccc; padding: 2px; }
+.rv-rate button.on { color: #f5a623; }
+.rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rv-ok { color: #1a7f37; font-weight: 700; }
+.rv-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.rv-item { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.75); border: 1px solid rgba(0,0,0,.07); }
+.rv-item p { margin: 6px 0 0; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rv-del { margin-left: auto; background: none; border: 1px solid #c0392b; color: #c0392b; border-radius: 8px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: .85rem; }
+.rv-del:hover { background: #c0392b; color: #fff; }

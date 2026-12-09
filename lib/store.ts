@@ -4,6 +4,7 @@ import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
+import type { Review } from "./reviews";
 import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
 import type { IssueIntro } from "./magazine";
@@ -51,6 +52,7 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS pageviews (day DATE NOT NULL, page TEXT NOT NULL, device TEXT NOT NULL, ref TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, page, device, ref))`;
     await sql`CREATE TABLE IF NOT EXISTS visitors (day DATE NOT NULL, vhash TEXT NOT NULL, PRIMARY KEY (day, vhash))`;
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
+    await sql`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT NOT NULL, rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5), message TEXT NOT NULL, token_hash TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
     await sql`CREATE TABLE IF NOT EXISTS word_levels (level INT NOT NULL, idx INT NOT NULL, data JSONB NOT NULL, PRIMARY KEY (level, idx))`;
@@ -361,6 +363,52 @@ export async function saveActivities(items: Activity[]) {
   await setup();
   await sql`INSERT INTO settings (key, value) VALUES ('activities', ${JSON.stringify(items)}::jsonb)
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
+
+/* ---------------- visitor reviews ---------------- */
+
+const REVIEWS_FILE = path.join(DATA, "reviews.json");
+type ReviewRow = Review & { tokenHash: string };
+const readReviewsFile = (): ReviewRow[] => (fs.existsSync(REVIEWS_FILE) ? JSON.parse(fs.readFileSync(REVIEWS_FILE, "utf8")) : []);
+
+/** Public reviews, newest first (the delete-token hash is never returned). */
+export async function getReviews(limit = 100): Promise<Review[]> {
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT id, name, rating, message, created FROM reviews ORDER BY created DESC LIMIT ${limit}`) as { id: string; name: string; rating: number; message: string; created: string | Date }[];
+    return rows.map((r) => ({ id: r.id, name: r.name, rating: r.rating, message: r.message, created: new Date(r.created).toISOString() }));
+  }
+  return readReviewsFile()
+    .sort((a, b) => b.created.localeCompare(a.created))
+    .slice(0, limit)
+    .map(({ tokenHash: _t, ...r }) => r);
+}
+
+export async function addReview(r: Review, tokenHash: string) {
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO reviews (id, name, rating, message, token_hash, created) VALUES (${r.id}, ${r.name}, ${r.rating}, ${r.message}, ${tokenHash}, ${r.created})`;
+    return;
+  }
+  const all = readReviewsFile();
+  all.push({ ...r, tokenHash });
+  fs.writeFileSync(REVIEWS_FILE, JSON.stringify(all, null, 1));
+}
+
+/** Deletes a review. With tokenHash, only if it matches (the reviewer's own); without it (teacher), always. */
+export async function deleteReview(id: string, tokenHash?: string): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const rows = tokenHash
+      ? await sql`DELETE FROM reviews WHERE id = ${id} AND token_hash = ${tokenHash} RETURNING id`
+      : await sql`DELETE FROM reviews WHERE id = ${id} RETURNING id`;
+    return rows.length > 0;
+  }
+  const all = readReviewsFile();
+  const keep = all.filter((x) => !(x.id === id && (!tokenHash || x.tokenHash === tokenHash)));
+  if (keep.length === all.length) return false;
+  fs.writeFileSync(REVIEWS_FILE, JSON.stringify(keep, null, 1));
+  return true;
 }
 
 /* ---------------- analytics (page views and unique visitors per day) ---------------- */

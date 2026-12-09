@@ -8,8 +8,9 @@ import NextWord from "@/components/NextWord";
 import CallLink from "@/components/CallLink";
 import { platformOf } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
-import { courseToday, getActivities, wordsForDate } from "@/lib/store";
+import { courseToday, getActivities, getReviews, wordsForDate } from "@/lib/store";
 import MadeBy from "@/components/MadeBy";
+import Reviews from "@/components/Reviews";
 import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ const FAQ = [
 /** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
 export default async function Home() {
   const today = courseToday();
-  const [words, activities] = await Promise.all([wordsForDate(today), getActivities()]);
+  const [words, activities, reviews] = await Promise.all([wordsForDate(today), getActivities(), getReviews().catch(() => [])]);
   const anyWord = words[1] ?? words[2] ?? words[3];
   const latest = activities[0];
   const latestPlatform = latest && platformOf(latest.link);
@@ -127,6 +128,8 @@ export default async function Home() {
         </span>
         <span aria-hidden>→</span>
       </Link>
+
+      <Reviews initial={reviews} />
 
       <section className="home-faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Frequently asked questions</h2>
