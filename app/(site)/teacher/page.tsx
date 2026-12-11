@@ -5,9 +5,10 @@ import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { DaySummary, ProgressEntry } from "@/lib/types";
+import { SPELL_AREAS, type SpellMark } from "@/lib/spellbee";
 
 type Cls = { code: string; name: string; students: number };
-type Dash = { class: { code: string; name: string }; days: DaySummary[]; students: { id: string; name: string; progress: Record<string, ProgressEntry> }[] };
+type Dash = { class: { code: string; name: string }; days: DaySummary[]; students: { id: string; name: string; progress: Record<string, ProgressEntry> }[]; spell?: SpellMark[] };
 
 function Teacher() {
   const [ok, setOk] = useState(false);
@@ -73,6 +74,35 @@ function Teacher() {
         </form>
         {err && <p style={{ color: "var(--bad)" }}>{err}</p>}
       </div>
+
+      {dash && (
+        <div className="panel">
+          <h2>🐝 {dash.class.name} · Spell Bee marks</h2>
+          <p className="muted small">Best score in each activity, out of 50 for each class book.</p>
+          <div className="grid-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Book</th><th>Total</th><th>Activities</th></tr></thead>
+              <tbody>
+                {dash.students.flatMap((s) =>
+                  [6, 7, 8, 9, 10].flatMap((g) => {
+                    const mine = (dash.spell ?? []).filter((m) => m.studentId === s.id && m.grade === g);
+                    if (!mine.length) return [];
+                    return [
+                      <tr key={s.id + g}>
+                        <td><b>{s.name}</b></td>
+                        <td>Grade {g}</td>
+                        <td><b>{mine.reduce((t, m) => t + m.score, 0)} / 50</b></td>
+                        <td className="small">{SPELL_AREAS[g].flatMap((a) => mine.filter((m) => m.area === a.key).map((m) => `${a.title} ${m.score}/${a.marks}`)).join(" · ")}</td>
+                      </tr>,
+                    ];
+                  }),
+                )}
+                {!dash.spell?.length && <tr><td colSpan={4} className="muted">No Spell Bee tests taken yet.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {dash && (
         <div className="panel">

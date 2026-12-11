@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { limited } from "@/lib/rateLimit";
 import { teacherAuthed } from "@/lib/session";
-import { addReview, deleteReview, getReviews } from "@/lib/store";
+import { addReview, deleteReview, getReviews, replyReview } from "@/lib/store";
 import type { Review } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +33,16 @@ export async function POST(req: Request) {
   const token = randomBytes(24).toString("base64url");
   await addReview(review, hash(token));
   return NextResponse.json({ ok: true, item: review, token }, { headers: noStore });
+}
+
+/** Reply as the author: only someone signed in to the Control Center. */
+export async function PATCH(req: Request) {
+  if (!teacherAuthed(req)) return NextResponse.json({ error: "Sign in at the Control Center to reply" }, { status: 401, headers: noStore });
+  const b = await req.json().catch(() => ({}));
+  const id = String(b.id ?? "");
+  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400, headers: noStore });
+  const ok = await replyReview(id, String(b.reply ?? "").trim().slice(0, 1000));
+  return ok ? NextResponse.json({ ok: true }, { headers: noStore }) : NextResponse.json({ error: "Review not found" }, { status: 404, headers: noStore });
 }
 
 /** Delete: the writer (with their token) or a signed-in teacher. */

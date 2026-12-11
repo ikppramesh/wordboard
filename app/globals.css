@@ -1274,3 +1274,21 @@ img, iframe, video { max-width: 100%; }
 .book-pop .pdf-screen .bk-spread { width: calc(min(1180px, 100%, (96dvh - 190px) * 1.42) * var(--z, 1)); }
 .book-pop .pdf-screen .bk-single { height: auto; width: calc(min(560px, 100%) * var(--z, 1)); }
 .book-pop .pdf-screen.reading .bk-single { width: calc(min(960px, 100%) * var(--z, 1)); }
+
+/* ---------- Spell Bee practice ---------- */
+.sb-me { margin-bottom: 12px; }
+.sb-total { font: 700 1.6rem "Fredoka", sans-serif; color: #13235b; }
+.sb-input { font: inherit; font-size: 1.15rem; padding: 10px 12px; border-radius: 12px; border: 2px solid #13235b; width: 100%; max-width: 420px; box-sizing: border-box; margin: 10px 0; display: block; }
+.sb-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.sb-word { font-size: 1.3rem; color: #13235b; display: block; margin: 2px 0; }
+.sb-list .btn { margin-top: 8px; }
+.sb-q .sb-bee { font-size: 1.2rem; font-weight: 700; }
+.sb-choices { display: grid; gap: 8px; margin: 12px 0; }
+.sb-choices .btn { justify-content: flex-start; text-align: left; white-space: normal; }
+.sb-ok { color: #1a7f37; font-weight: 800; }
+
+/* ---------- author replies on reviews ---------- */
+.rv-reply { margin: 10px 0 0 14px; padding: 8px 12px; border-left: 4px solid #13235b; background: #eef1fb; border-radius: 0 10px 10px 0; }
+.rv-badge { font-size: .7rem; font-weight: 800; background: #13235b; color: #fff; border-radius: 99px; padding: 1px 8px; vertical-align: middle; }
+.rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.rv-reply-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid #13235b; margin: 8px 0; resize: vertical; }

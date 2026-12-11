@@ -7,3 +7,4 @@ next-env.d.ts
 data/analytics.json
 data/reviews.json
 /spellBee/
+data/spellmarks.json

@@ -4,6 +4,7 @@ import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
+import type { SpellMark } from "./spellbee";
 import type { Review } from "./reviews";
 import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
@@ -53,6 +54,8 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS visitors (day DATE NOT NULL, vhash TEXT NOT NULL, PRIMARY KEY (day, vhash))`;
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     await sql`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT NOT NULL, rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5), message TEXT NOT NULL, token_hash TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reply TEXT`;
+    await sql`CREATE TABLE IF NOT EXISTS spell_marks (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score INT NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, grade, area))`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
     await sql`CREATE TABLE IF NOT EXISTS word_levels (level INT NOT NULL, idx INT NOT NULL, data JSONB NOT NULL, PRIMARY KEY (level, idx))`;
@@ -210,6 +213,7 @@ export async function deleteClass(code: string): Promise<boolean> {
     const found = await sql`SELECT 1 FROM classes WHERE code = ${code}`;
     if (!found.length) return false;
     await sql.transaction([
+      sql`DELETE FROM spell_marks WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
       sql`DELETE FROM progress WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
       sql`DELETE FROM students WHERE class_code = ${code}`,
       sql`DELETE FROM classes WHERE code = ${code}`,
@@ -279,13 +283,46 @@ export async function classDashboard(code: string, dayCount: number) {
       ...s,
       progress: Object.fromEntries(rows.filter((r) => r.student_id === s.id).map((r) => [r.day, { learned: r.learned, quiz: r.quiz ?? undefined, at: String(r.at) } as ProgressEntry])),
     }));
-    return { class: cls[0], days, students };
+    return { class: cls[0], days, students, spell: await spellMarks(studs.map((s) => s.id)) };
   }
   const db = readFileDB();
   const cls = db.classes.find((c) => c.code === code);
   if (!cls) return null;
   const students = db.students.filter((s) => s.classCode === code).map((s) => ({ id: s.id, name: s.name, progress: db.progress[s.id] || {} }));
-  return { class: cls, days, students };
+  return { class: cls, days, students, spell: await spellMarks(students.map((s) => s.id)) };
+}
+
+/* ---------------- spell bee marks (best score per student, class book and area) ---------------- */
+
+const SPELL_FILE = path.join(DATA, "spellmarks.json");
+const readSpellFile = (): SpellMark[] => (fs.existsSync(SPELL_FILE) ? JSON.parse(fs.readFileSync(SPELL_FILE, "utf8")) : []);
+
+/** Keeps the best score. False if the student does not exist. */
+export async function saveSpellMark(m: SpellMark): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const s = await sql`SELECT 1 FROM students WHERE id = ${m.studentId}`;
+    if (!s.length) return false;
+    await sql`INSERT INTO spell_marks (student_id, grade, area, score) VALUES (${m.studentId}, ${m.grade}, ${m.area}, ${m.score})
+      ON CONFLICT (student_id, grade, area) DO UPDATE SET score = GREATEST(spell_marks.score, EXCLUDED.score), at = now()`;
+    return true;
+  }
+  if (!readFileDB().students.some((s) => s.id === m.studentId)) return false;
+  const all = readSpellFile();
+  const old = all.find((x) => x.studentId === m.studentId && x.grade === m.grade && x.area === m.area);
+  if (old) old.score = Math.max(old.score, m.score);
+  else all.push(m);
+  fs.writeFileSync(SPELL_FILE, JSON.stringify(all, null, 1));
+  return true;
+}
+
+export async function spellMarks(studentIds: string[]): Promise<SpellMark[]> {
+  if (!studentIds.length) return [];
+  if (sql) {
+    await setup();
+    return (await sql`SELECT student_id AS "studentId", grade, area, score FROM spell_marks WHERE student_id = ANY(${studentIds})`) as SpellMark[];
+  }
+  return readSpellFile().filter((m) => studentIds.includes(m.studentId));
 }
 
 /* ---------------- newsletter / పత్రిక ---------------- */
@@ -375,8 +412,8 @@ const readReviewsFile = (): ReviewRow[] => (fs.existsSync(REVIEWS_FILE) ? JSON.p
 export async function getReviews(limit = 100): Promise<Review[]> {
   if (sql) {
     await setup();
-    const rows = (await sql`SELECT id, name, rating, message, created FROM reviews ORDER BY created DESC LIMIT ${limit}`) as { id: string; name: string; rating: number; message: string; created: string | Date }[];
-    return rows.map((r) => ({ id: r.id, name: r.name, rating: r.rating, message: r.message, created: new Date(r.created).toISOString() }));
+    const rows = (await sql`SELECT id, name, rating, message, created, reply FROM reviews ORDER BY created DESC LIMIT ${limit}`) as { id: string; name: string; rating: number; message: string; created: string | Date; reply: string | null }[];
+    return rows.map((r) => ({ id: r.id, name: r.name, rating: r.rating, message: r.message, created: new Date(r.created).toISOString(), reply: r.reply ?? undefined }));
   }
   return readReviewsFile()
     .sort((a, b) => b.created.localeCompare(a.created))
@@ -393,6 +430,21 @@ export async function addReview(r: Review, tokenHash: string) {
   const all = readReviewsFile();
   all.push({ ...r, tokenHash });
   fs.writeFileSync(REVIEWS_FILE, JSON.stringify(all, null, 1));
+}
+
+/** Adds, changes or (with an empty text) removes the author's reply. */
+export async function replyReview(id: string, reply: string): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const rows = await sql`UPDATE reviews SET reply = ${reply || null} WHERE id = ${id} RETURNING id`;
+    return rows.length > 0;
+  }
+  const all = readReviewsFile();
+  const r = all.find((x) => x.id === id);
+  if (!r) return false;
+  r.reply = reply || undefined;
+  fs.writeFileSync(REVIEWS_FILE, JSON.stringify(all, null, 1));
+  return true;
 }
 
 /** Deletes a review. With tokenHash, only if it matches (the reviewer's own); without it (teacher), always. */

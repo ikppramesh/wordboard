@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Review } from "@/lib/reviews";
+import { AUTHOR } from "@/lib/dates";
 
 const TOKENS_KEY = "nbs_review_tokens";
 const readTokens = (): Record<string, string> => {
@@ -24,6 +25,7 @@ export default function Reviews({ initial }: { initial: Review[] }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [replying, setReplying] = useState<{ id: string; text: string } | null>(null);
 
   useEffect(() => {
     setTokens(readTokens());
@@ -68,6 +70,16 @@ export default function Reviews({ initial }: { initial: Review[] }) {
     delete t[id];
     writeTokens(t);
     setTokens(t);
+  }
+
+  async function sendReply(id: string, text: string) {
+    const r = await fetch("/api/reviews", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, reply: text }) });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      return alert(j.error || "Could not save the reply");
+    }
+    setItems((xs) => xs.map((x) => (x.id === id ? { ...x, reply: text.trim() || undefined } : x)));
+    setReplying(null);
   }
 
   const avg = items.length ? items.reduce((s, x) => s + x.rating, 0) / items.length : 0;
@@ -120,6 +132,24 @@ export default function Reviews({ initial }: { initial: Review[] }) {
                 )}
               </div>
               <p>{r.message}</p>
+              {r.reply && replying?.id !== r.id && (
+                <div className="rv-reply">
+                  <b>↪ {AUTHOR}</b> <span className="rv-badge">Author</span>
+                  <p>{r.reply}</p>
+                </div>
+              )}
+              {teacher && (replying?.id === r.id ? (
+                <form className="rv-reply-form" onSubmit={(e) => { e.preventDefault(); sendReply(r.id, replying.text); }}>
+                  <textarea value={replying.text} onChange={(e) => setReplying({ id: r.id, text: e.target.value })} aria-label={`Reply to ${r.name}`} placeholder={`Reply as ${AUTHOR}`} maxLength={1000} rows={3} autoFocus required />
+                  <button className="btn primary">Post reply</button>{" "}
+                  <button type="button" className="btn" onClick={() => setReplying(null)}>Cancel</button>
+                </form>
+              ) : (
+                <div className="rv-actions">
+                  <button type="button" className="btn" onClick={() => setReplying({ id: r.id, text: r.reply ?? "" })}>{r.reply ? "✏️ Edit reply" : `↩️ Reply as ${AUTHOR}`}</button>
+                  {r.reply && <button type="button" className="btn" onClick={() => { if (confirm("Remove this reply?")) sendReply(r.id, ""); }}>Remove reply</button>}
+                </div>
+              ))}
             </li>
           ))}
         </ul>
