@@ -11,6 +11,7 @@ export default function TodayFlyer({ words }: { words: Record<Level, DayWord | n
   return (
     <div className="ht-actions">
       <button className="btn" disabled={!w} onClick={() => w && downloadCard(w, "png")}>🖼️ Flyer PNG</button>
+      <button className="btn" disabled={!w} onClick={() => w && downloadCard(w, "png", true)}>📤 Share flyer</button>
       <button className="btn" disabled={!w} onClick={() => w && downloadCard(w, "pdf")}>📄 Flyer PDF</button>
     </div>
   );

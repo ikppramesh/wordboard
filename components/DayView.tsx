@@ -175,6 +175,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
               <button className="btn primary" onClick={() => setQuiz((q) => !q)}>{quiz ? "Hide quiz" : "📝 Take the quiz"}</button>
               <button className={`btn ${learned ? "good" : ""}`} onClick={() => markLearned(w.date, level)}>{learned ? "✓ Learned" : "☑️ I learned this word"}</button>
               <button className="btn" onClick={() => downloadCard(w)}>🖼️ Download card</button>
+              <button className="btn" onClick={() => downloadCard(w, "png", true)}>📤 Share card</button>
               <button className="btn" onClick={() => downloadCard(w, "pdf")}>📄 Download PDF</button>
               <a className="btn" target="_blank" rel="noreferrer"
                 href={`https://wa.me/?text=${encodeURIComponent(`📘 Word of the Day (${prettyDate(w.date)}): ${w.word.toUpperCase()} — ${w.meaning}\nLearn here: ${typeof window !== "undefined" ? location.origin : ""}/day/${w.date}`)}`}>

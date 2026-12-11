@@ -8,28 +8,26 @@ declare global {
 }
 
 /** Downloads the chalkboard flyer: PNG (for WhatsApp / Instagram) or PDF (for printing).
- *  Android app: saved to Downloads by the app, then the share sheet opens.
- *  iPhone / Android browser: the share sheet opens ("Save Image", WhatsApp, …).
- *  Computer: a normal download. */
-export async function downloadCard(w: DayWord, format: "png" | "pdf" = "png") {
+ *  share = false: saved to the device (Android app: Downloads folder; browsers: normal download).
+ *  share = true: the share sheet opens to send it (the Android app also keeps a copy in Downloads). */
+export async function downloadCard(w: DayWord, format: "png" | "pdf" = "png", share = false) {
   const c = await drawCard(w);
   const name = `word-of-the-day-${w.date}-${w.word}`;
   const blob = format === "png"
     ? await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), "image/png"))
     : jpegToPdf(Uint8Array.from(atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), (ch) => ch.charCodeAt(0)), c.width, c.height);
-  await deliver(blob, `${name}.${format}`, format === "png" ? "image/png" : "application/pdf", `📘 Word of the Day: ${w.word.toUpperCase()} — ${w.meaning}`);
+  await deliver(blob, `${name}.${format}`, format === "png" ? "image/png" : "application/pdf", share, `📘 Word of the Day: ${w.word.toUpperCase()} — ${w.meaning}`);
 }
 
-async function deliver(blob: Blob, file: string, mime: string, text: string) {
+async function deliver(blob: Blob, file: string, mime: string, share: boolean, text: string) {
   // 1. Our Android app: hand the file to the app (WebViews cannot download blobs).
   if (window.NBSAndroid?.saveFile) {
     const b64 = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
-    if (window.NBSAndroid.saveFile(b64, file, mime, true)) return;
+    if (window.NBSAndroid.saveFile(b64, file, mime, share)) return;
   }
-  // 2. Phones and tablets: the share sheet (save to Photos/Files, or send on WhatsApp).
-  const touch = matchMedia("(pointer: coarse)").matches;
+  // 2. Share: the phone's share sheet (WhatsApp, Instagram, Save Image, …).
   const f = new File([blob], file, { type: mime });
-  if (touch && navigator.canShare?.({ files: [f] })) {
+  if (share && navigator.canShare?.({ files: [f] })) {
     try {
       await navigator.share({ files: [f], title: file, text });
       return;
@@ -37,7 +35,8 @@ async function deliver(blob: Blob, file: string, mime: string, text: string) {
       if ((e as DOMException)?.name === "AbortError") return; // the user closed the sheet
     }
   }
-  // 3. Download link (computers, and the fallback).
+  if (share) alert("Sharing is not supported on this browser, so the card will be downloaded. You can send it from your Downloads.");
+  // 3. Download link (works on iPhone Safari, Android Chrome and computers).
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
