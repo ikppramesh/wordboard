@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { DaySummary, DayWord } from "@/lib/types";
 import { speak } from "@/lib/speech";
 
-type Q = { title: string; options: string[]; answer: string; listen?: string };
+export type Q = { title: string; options: string[]; answer: string; listen?: string };
 
 // Small seeded shuffle so a day's quiz stays the same on reload.
 function rng(seed: string) {
@@ -22,7 +22,7 @@ function shuffle<T>(a: T[], r: () => number) {
 
 const FILLER_WORDS = ["happy", "quick", "table", "river", "silent", "bright", "gentle", "angry", "early", "heavy"];
 
-function build(w: DayWord, pool: DaySummary[]): Q[] {
+export function buildQuiz(w: DayWord, pool: DaySummary[]): Q[] {
   const r = rng(w.date);
   const others = shuffle(pool.filter((p) => p.word !== w.word && p.word !== "—"), r);
   const otherWords = [...others.map((o) => o.word), ...FILLER_WORDS].filter((x) => x !== w.word);
@@ -44,7 +44,7 @@ function build(w: DayWord, pool: DaySummary[]): Q[] {
 }
 
 export default function Quiz({ w, pool, onDone }: { w: DayWord; pool: DaySummary[]; onDone: (score: number) => void }) {
-  const qs = useMemo(() => build(w, pool), [w, pool]);
+  const qs = useMemo(() => buildQuiz(w, pool), [w, pool]);
   const [picked, setPicked] = useState<Record<number, string>>({});
   const answered = Object.keys(picked).length;
   const score = qs.filter((q, i) => picked[i] === q.answer).length;

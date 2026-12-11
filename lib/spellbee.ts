@@ -11,11 +11,34 @@ export const SPELL_AREAS: Record<number, { key: string; title: string; marks: nu
   };
 })();
 
+/** A correct answer is a gold coin; with the hint it is a silver coin (half a mark). */
+export type Coins = { gold: number; silver: number };
+export const coinsOf = (m: { score: number; gold?: number | null; silver?: number | null }): Coins => ({
+  gold: m.gold ?? Math.floor(m.score),
+  silver: m.silver ?? (m.score % 1 ? 1 : 0),
+});
+
 export type WrongAnswer = { q: string; a: string; given: string };
 
 /** One test taken: the log students and teachers see. */
-export type SpellAttempt = { studentId: string; grade: number; area: string; score: number; total: number; answered: number; wrong: WrongAnswer[]; at: string };
+export type SpellAttempt = { studentId: string; grade: number; area: string; score: number; total: number; answered: number; wrong: WrongAnswer[]; at: string; gold?: number; silver?: number };
 
 export const SPELL_LOG_LIMIT = 200;
 
-export type SpellMark = { studentId: string; grade: number; area: string; score: number };
+/** The weekly test is stored like an activity of "grade 0": its area is `w` + the Monday of that week. */
+export const WEEKLY_GRADE = 0;
+export const WEEKLY_MARKS = 10;
+export const isWeeklyArea = (key: string) => /^w\d{4}-\d{2}-\d{2}$/.test(key);
+export const weeklyAreaFor = (date: string) => {
+  const d = new Date(date + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // back to Monday
+  return "w" + d.toISOString().slice(0, 10);
+};
+
+/** The activity a score belongs to (a Spell Bee area, or the weekly test), or undefined if it does not exist. */
+export function findArea(grade: number, key: string): { key: string; title: string; marks: number } | undefined {
+  if (grade === WEEKLY_GRADE) return isWeeklyArea(key) ? { key, title: "Weekly test", marks: WEEKLY_MARKS } : undefined;
+  return SPELL_AREAS[grade]?.find((a) => a.key === key);
+}
+
+export type SpellMark = { studentId: string; grade: number; area: string; score: number; gold?: number; silver?: number };

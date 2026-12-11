@@ -13,7 +13,7 @@ export const BUILD_STEPS = [
 
 export const FEATURES = [
   ["⏰", "A new word every day", "Appears automatically at 6:00 AM India time, every day. Past days stay in the menu, so absent students can catch up."],
-  ["🇮🇳", "Telugu support", "Telugu meaning, pronunciation in Telugu script and an Indian-English voice."],
+  ["🇮🇳", "Telugu support", "Telugu meaning, pronunciation in Telugu script and a UK-English voice."],
   ["👩‍🏫", "Two modes", "Teacher-led smart-board view that reveals one step at a time, and student-led self-study."],
   ["🎤", "Say it", "A pronunciation check that listens and marks the word as learned when it is said correctly."],
   ["📝", "Quiz and streaks", "A five-question quiz after each word, with a daily streak."],
@@ -60,7 +60,7 @@ export const TOOLS = [
 export const CONCEPT = [
   ["🎯", "What is it?", "A free website that teaches children one new English word every day, explained in Telugu."],
   ["📅", "Every day", "A new word comes on its own every day. Old words stay, so a child who missed school can still learn them."],
-  ["🔊", "Hear and say", "Press a button to hear the word in an Indian accent. Say it back, and the site tells you if you got it right."],
+  ["🔊", "Hear and say", "Press a button to hear the word in a UK accent. Say it back, and the site tells you if you got it right."],
   ["👩‍🏫", "In class or at home", "Teachers can show it on the classroom screen. Children can also learn alone on a phone."],
   ["📝", "Small quiz", "After each word, five easy questions check what the child remembers."],
   ["💸", "Free and easy", "No fee, no sign-up. Open it on any phone or computer, or install the Android app."],
@@ -80,7 +80,7 @@ export const AI_JOURNEY = [
 export const AI_TOOLS_USED = [
   ["🧠", "Claude (by Anthropic)", "The main helper. It planned, wrote the words, built the website and the app, and tested everything."],
   ["🤖", "OpenClaw helpers", "Our own AI assistants that make small fixes we ask for, and check safety and Google search ranking."],
-  ["🔊", "Google voice", "The voice that reads words aloud in an Indian accent, and listens when a child says the word."],
+  ["🔊", "Google voice", "The voice that reads words aloud in a UK accent, and listens when a child says the word."],
   ["💬", "Website chat helper", "A small chat box on the site that answers visitors’ questions."],
 ] as const;
 

@@ -8,7 +8,9 @@ function androidBridge(): NBSBridge | null {
 }
 export const inAndroidApp = () => Boolean(androidBridge());
 
-// Preferred Indian English voices (Edge, Chrome/Android, Apple devices), best first.
+// Preferred British English voices (Edge, Chrome/Android, Apple devices), best first.
+const UK_VOICE_NAMES = ["Libby", "Sonia", "Ryan", "Google UK English Female", "Google UK English Male", "Daniel", "Kate", "Serena", "Martha", "Arthur", "Oliver", "Hazel", "George"];
+// Indian English voices, for the 🇮🇳 button.
 const INDIAN_VOICE_NAMES = ["Neerja", "Prabhat", "Google English (India)", "English India", "Isha", "Rishi", "Veena", "Sangeeta", "Heera", "Ravi"];
 
 let voiceCache: SpeechSynthesisVoice[] = [];
@@ -25,17 +27,18 @@ if (typeof window !== "undefined" && window.speechSynthesis) {
 
 const norm = (lang: string) => lang.replace("_", "-").toLowerCase();
 
-/** Picks the best voice for a language; for "en-IN" prefers natural Indian English voices. */
-export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
+/** Picks the best voice for a language; for "en-GB" (the default) and "en-IN" prefers natural voices of that accent. */
+export function pickVoice(lang = "en-GB"): SpeechSynthesisVoice | undefined {
   const all = voices();
   const want = norm(lang);
   const sameLang = all.filter((v) => norm(v.lang) === want);
-  if (want === "en-in") {
+  if (want === "en-in" || want === "en-gb") {
+    const names = want === "en-gb" ? UK_VOICE_NAMES : INDIAN_VOICE_NAMES;
     // Natural / neural Indian voices sound far less robotic: use one if the device has it.
     // Only voices stored on the device: online voices sound nice but take seconds to start on phones.
     const natural = sameLang.find((v) => v.localService && /natural|neural|enhanced|premium/i.test(v.name));
     if (natural) return natural;
-    for (const name of INDIAN_VOICE_NAMES) {
+    for (const name of names) {
       const v = sameLang.find((x) => x.name.includes(name)) || all.find((x) => x.name.includes(name) && norm(x.lang).startsWith("en"));
       if (v) return v;
     }
@@ -43,14 +46,14 @@ export function pickVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
   return sameLang.find((v) => /natural|online|enhanced|premium/i.test(v.name)) || sameLang[0];
 }
 
-/** Name of the Indian English voice in use, or null if this device has none installed. */
-export function indianVoiceName(): string | null {
-  if (androidBridge()) return "Android (India)";
-  const v = pickVoice("en-IN");
-  return v && norm(v.lang) === "en-in" ? v.name : null;
+/** Name of the British English voice in use, or null if this device has none installed. */
+export function ukVoiceName(): string | null {
+  if (androidBridge()) return "Android (UK)";
+  const v = pickVoice("en-GB");
+  return v && norm(v.lang) === "en-gb" ? v.name : null;
 }
 
-export function speak(text: string, rate = 0.9, lang = "en-IN") {
+export function speak(text: string, rate = 0.9, lang = "en-GB") {
   const app = androidBridge();
   if (app) {
     try { if (app.speak(text, rate * 1.05, lang)) return; } catch { /* fall through to the browser voice */ }
@@ -63,7 +66,7 @@ export function speak(text: string, rate = 0.9, lang = "en-IN") {
     const u = new SpeechSynthesisUtterance(text);
     const voice = pickVoice(lang) || pickVoice("en-GB") || voices().find((v) => norm(v.lang).startsWith("en"));
     if (voice) u.voice = voice;
-    u.lang = lang; // even without an installed voice, ask the engine for Indian English
+    u.lang = lang; // even without an installed voice, ask the engine for British English
     u.rate = rate;
     synth.speak(u);
   } catch {
@@ -234,36 +237,36 @@ export function speakAll(lines: { text: string; lang?: string; rate?: number }[]
     const finish = () => { w.__nbsLine = w.__nbsDone = undefined; onEnd(); };
     w.__nbsLine = (i) => !stopped && onLine(i);
     w.__nbsDone = () => !stopped && finish();
-    const ok = app.speakQueue(JSON.stringify(lines.map((l) => ({ text: l.text, lang: l.lang ?? "en-IN", rate: l.rate ?? 0.9 }))));
+    const ok = app.speakQueue(JSON.stringify(lines.map((l) => ({ text: l.text, lang: l.lang ?? "en-GB", rate: l.rate ?? 0.9 }))));
     if (!ok) { finish(); return () => {}; }
     return () => { stopped = true; try { app.stopSpeaking?.(); } catch { /* ignore */ } finish(); };
   }
   if (app) {
     // Older app: it reads one text at a time, so wait long enough for each line (commas are pauses).
-    const en = lines.filter((l) => !(l.lang ?? "en-IN").startsWith("te")); // old app has no Telugu check: skip Telugu
+    const en = lines.filter((l) => !(l.lang ?? "en-GB").startsWith("te")); // old app has no Telugu check: skip Telugu
     let i = 0, timer: ReturnType<typeof setTimeout>;
     const next = () => {
       if (stopped || i >= en.length) return onEnd();
       const l = en[i];
       onLine(lines.indexOf(l));
-      try { app.speak(l.text, (l.rate ?? 0.9) * 1.05, "en-IN"); } catch { /* ignore */ }
+      try { app.speak(l.text, (l.rate ?? 0.9) * 1.05, "en-GB"); } catch { /* ignore */ }
       i++;
       const commas = (l.text.match(/[,.…!?]/g) ?? []).length;
       timer = setTimeout(next, 700 + (l.text.length * 85 + commas * 380) / (l.rate ?? 0.9));
     };
     next();
-    return () => { stopped = true; clearTimeout(timer); try { app.speak(" ", 1, "en-IN"); } catch { /* ignore */ } onEnd(); };
+    return () => { stopped = true; clearTimeout(timer); try { app.speak(" ", 1, "en-GB"); } catch { /* ignore */ } onEnd(); };
   }
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   if (!synth) { onEnd(); return () => {}; }
   if (synth.speaking || synth.pending) synth.cancel(); // cancelling when idle delays the next start on mobile Chrome
   if (synth.paused) synth.resume();
   const hasTe = voices().some((v) => norm(v.lang).startsWith("te"));
-  const plan = lines.map((l, i) => ({ l, i })).filter(({ l }) => hasTe || !(l.lang ?? "en-IN").startsWith("te"));
+  const plan = lines.map((l, i) => ({ l, i })).filter(({ l }) => hasTe || !(l.lang ?? "en-GB").startsWith("te"));
   if (!plan.length) { onEnd(); return () => {}; }
   plan.forEach(({ l, i }, k) => {
     const u = new SpeechSynthesisUtterance(l.text);
-    const lang = l.lang ?? "en-IN";
+    const lang = l.lang ?? "en-GB";
     const voice = pickVoice(lang) || (lang.startsWith("en") ? pickVoice("en-GB") : undefined);
     if (voice) u.voice = voice;
     u.lang = lang;
@@ -283,9 +286,9 @@ export function warmUpSpeech() {
     voices();
     const u = new SpeechSynthesisUtterance(" ");
     u.volume = 0;
-    const v = pickVoice("en-IN");
+    const v = pickVoice("en-GB");
     if (v) u.voice = v;
-    u.lang = "en-IN";
+    u.lang = "en-GB";
     synth.speak(u);
   } catch { /* ignore */ }
 }

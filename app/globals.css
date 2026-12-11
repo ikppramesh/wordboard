@@ -1360,3 +1360,31 @@ img, iframe, video { max-width: 100%; }
 .sb-given { color: #b3261e; font-size: .9rem; }
 .sb-say { border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
 .sb-q .sb-wrong { margin-bottom: 14px; }
+
+/* ---------- gold and silver coins ---------- */
+.coins { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; white-space: nowrap; }
+.coins .coin + .coin, .coins .coin:not(:first-child) { margin-left: 8px; }
+.coin { display: inline-block; width: 1.05em; height: 1.05em; border-radius: 50%; vertical-align: -.15em; box-shadow: inset 0 0 0 .13em rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.35); }
+.coin.gold { background: radial-gradient(circle at 32% 30%, #fff3a6, #ffcf1a 55%, #c98f00); }
+.coin.silver { background: radial-gradient(circle at 32% 30%, #ffffff, #cfd5dd 55%, #8d97a5); }
+.sb-big { font-size: 2rem; }
+.sb-area .coin { box-shadow: inset 0 0 0 .13em rgba(0,0,0,.25); }
+.lb-top td { background: #fff8dc; }
+.sb-start { font-size: 1.1rem; min-height: 48px; }
+.sb-choices .btn.bad { background: #fdecec; border-color: #b3261e; }
+
+/* ---------- weekly test timetable ---------- */
+.wk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0; }
+.wk-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 12px; background: #eef1fb; text-align: center; min-width: 0; }
+.wk-day b { font: 700 .8rem "Fredoka", sans-serif; overflow-wrap: anywhere; line-height: 1.15; }
+.wk-day small { font-weight: 800; color: #13235b; opacity: .7; }
+.wk-day.done { background: #dff5e6; }
+.wk-day.later { opacity: .55; }
+.wk-day.test { background: #fff0b8; }
+.wk-day.test.now { background: #ffe94d; box-shadow: 0 0 0 3px #e0a800; }
+.wk-day.results { background: #efe3ff; }
+.wk-banner { padding: 12px 14px; border-radius: 14px; background: #eef1fb; font-size: 1.05rem; line-height: 1.7; }
+.wk-banner.open { background: #dff5e6; font-weight: 700; }
+.wk-timer { font-family: "Fredoka", sans-serif; font-size: 1.25rem; color: #13235b; font-variant-numeric: tabular-nums; }
+.wk-lock { padding: 12px 14px; border-radius: 12px; background: #fff7d6; }
+@media (max-width: 520px) { .wk-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -1,8 +1,16 @@
 "use client";
-import { SPELL_AREAS, type SpellAttempt, type WrongAnswer } from "@/lib/spellbee";
+import { WEEKLY_GRADE, findArea, coinsOf, type SpellAttempt, type WrongAnswer } from "@/lib/spellbee";
 import { speak } from "@/lib/speech";
 
-const half = (n: number) => (n % 1 ? `${Math.floor(n) || ""}½` : String(n));
+/** Gold and silver coins: a round badge and a count each. */
+export function Coins({ gold, silver, className = "" }: { gold: number; silver: number; className?: string }) {
+  return (
+    <span className={`coins ${className}`} role="img" aria-label={`${gold} gold coin${gold === 1 ? "" : "s"}, ${silver} silver coin${silver === 1 ? "" : "s"}`}>
+      <span className="coin gold" aria-hidden />{gold}<span className="coin silver" aria-hidden />{silver}
+    </span>
+  );
+}
+
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export function WrongList({ wrong, teacher = false }: { wrong: WrongAnswer[]; teacher?: boolean }) {
@@ -26,14 +34,14 @@ export default function SpellLog({ log, names }: { log: SpellAttempt[]; names?: 
   return (
     <ul className="sb-log">
       {log.map((a) => {
-        const title = SPELL_AREAS[a.grade]?.find((x) => x.key === a.area)?.title ?? a.area;
+        const title = findArea(a.grade, a.area)?.title ?? a.area;
         return (
           <li key={`${a.studentId}-${a.at}`}>
             <div className="sb-log-row">
               {names && <b>{names[a.studentId] ?? "?"}</b>}
-              <span>Grade {a.grade} · {title}</span>
-              <b className="sb-log-score">{half(a.score)} / {a.total}</b>
-              <span className="muted small">{when(a.at)}{a.answered < a.total ? ` · stopped after ${a.answered}` : ""}</span>
+              <span>{a.grade === WEEKLY_GRADE ? `Weekly test · week of ${a.area.slice(1)}` : `Grade ${a.grade} · ${title}`}</span>
+              <b className="sb-log-score"><Coins {...coinsOf(a)} /></b><span className="small">{a.answered} of {a.total} answered</span>
+              <span className="muted small">{when(a.at)}{a.answered < a.total ? " · stopped early" : ""}</span>
             </div>
             {a.wrong.length > 0 && (
               <details>

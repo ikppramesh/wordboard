@@ -6,7 +6,7 @@ export const HELP_FAQ: { text: string }[] = [
   { text: "How to use: Missed a day? Open that date from the left menu history, or use 🧭 Catch up on missed days, which goes through missed days oldest first. Days you missed show ✗ in the menu." },
   { text: "How to use: The weekly worksheet lists the last 7 words for printing (teachers open it from the Control Center). Use the Print button, or save it as a PDF." },
   { text: "How to use: In student mode, 📝 Take the quiz asks 5 questions about the word. The score is saved for that day." },
-  { text: "How to use: 🔊 Listen plays the word in Indian English, with Slow, US and UK voices. 🎤 Say it checks your pronunciation and marks the day learned when the word is said correctly. It needs microphone permission." },
+  { text: "How to use: 🔊 Listen plays the word in UK English, with Slow, US and India voices. 🎤 Say it checks your pronunciation and marks the day learned when the word is said correctly. It needs microphone permission." },
   { text: "How to use: The Android app is downloaded with the Download APK button at the bottom of the site. The app has its own voice and speech recognition. On a phone browser, use Add to Home screen to install the site." },
   { text: "How to use: Press ☑️ I learned this word to mark a day learned. Days learned in a row make your 🔥 streak. The left menu shows ✓ learned, ✗ missed and ● today." },
   { text: "How to use: Students join with the class code from their teacher (🏫 Join your class in the left menu). The teacher dashboard shows who learned each day and their quiz scores." },

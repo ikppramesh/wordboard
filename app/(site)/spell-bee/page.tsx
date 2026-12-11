@@ -18,7 +18,7 @@ export default function SpellBee() {
           <article key={g} className={`sb-card g${g}`}>
             <Link href={`/spell-bee/${g}`} className="sb-card-head">
               <img src={`/spellbee/covers/grade-${g}.jpg`} alt="" loading="lazy" />
-              <span><small>Spell Bee</small><b>Grade {g}</b><em>50 marks</em></span>
+              <span><small>Spell Bee</small><b>Grade {g}</b><em>Win up to 50 gold coins</em></span>
             </Link>
             <Link className="sb-btn main" href={`/spell-bee/${g}`}>🎯 Practise</Link>
             <div className="sb-row">

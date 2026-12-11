@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { limited } from "@/lib/rateLimit";
-import { SPELL_AREAS } from "@/lib/spellbee";
+import { WEEKLY_GRADE, findArea } from "@/lib/spellbee";
+import { phaseAt, weekKeyOf, weekTimes } from "@/lib/weekly";
 import { logSpellAttempt, saveSpellMark, spellAttempts, spellMarks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -18,16 +19,25 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
   const studentId = String(b.studentId ?? "");
   const grade = Number(b.grade);
-  const area = SPELL_AREAS[grade]?.find((a) => a.key === b.area);
-  const score = Number(b.score);
-  if (!studentId || !area || !Number.isInteger(score * 2) || score < 0 || score > area.marks) return NextResponse.json({ error: "bad request" }, { status: 400 });
+  const area = findArea(grade, String(b.area));
+  // Coins: gold = full answers, silver = answers with the hint (half a mark each).
+  const gold = Number.isInteger(b.gold) ? Number(b.gold) : Math.floor(Number(b.score));
+  const silver = Number.isInteger(b.silver) ? Number(b.silver) : Number(b.score) % 1 ? 1 : 0;
+  const score = gold + silver / 2;
+  if (!studentId || !area || !Number.isFinite(score) || gold < 0 || silver < 0 || gold + silver > area.marks) return NextResponse.json({ error: "bad request" }, { status: 400 });
+  if (grade === WEEKLY_GRADE && process.env.WEEKLY_TEST_ANY_DAY !== "1") {
+    // The weekly test counts only on Saturday, for the week that is running.
+    const now = Date.now();
+    if (area?.key !== weekKeyOf(now) || phaseAt(now, weekTimes(area.key)) !== "open")
+      return NextResponse.json({ error: "The weekly test is open only on Saturday." }, { status: 403, headers: noStore });
+  }
   if (limited(`spell|${studentId}`, 40)) return NextResponse.json({ error: "Too many tries. Wait a few minutes." }, { status: 429 });
-  const ok = await saveSpellMark({ studentId, grade, area: area.key, score });
+  const ok = await saveSpellMark({ studentId, grade, area: area.key, score, gold, silver });
   if (ok) {
     const text = (v: unknown) => String(v ?? "").slice(0, 300);
     const wrong = (Array.isArray(b.wrong) ? b.wrong : []).slice(0, area.marks).map((w: Record<string, unknown>) => ({ q: text(w?.q), a: text(w?.a), given: text(w?.given) }));
     const answered = Math.max(0, Math.min(area.marks, Math.round(Number(b.answered) || 0)));
-    await logSpellAttempt({ studentId, grade, area: area.key, score, total: area.marks, answered, wrong, at: new Date().toISOString() });
+    await logSpellAttempt({ studentId, grade, area: area.key, score, total: area.marks, answered, wrong, at: new Date().toISOString(), gold, silver });
   }
   return ok ? NextResponse.json({ ok: true }, { headers: noStore }) : NextResponse.json({ error: "Please join your class again" }, { status: 404 });
 }

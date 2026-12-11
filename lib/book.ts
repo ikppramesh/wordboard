@@ -71,7 +71,7 @@ export const BOOK: BookPage[] = [
       { p: "Many children in Telugu-medium and rural schools learn English mostly from textbooks. They rarely hear words spoken in an accent they can copy, and when a child misses school, the lesson is simply lost." },
       { p: "Teachers want short, daily practice that fits into a class period, works on the classroom screen and on a parent's phone, and needs no login, fee or special device." },
       { h: "Goals" },
-      { list: ["One useful English word every day, explained in Telugu.", "Hear the word in an Indian-English voice and practise saying it.", "Absent children can catch up on any missed day.", "Works for both teacher-led classes and self-study.", "Free, simple and safe for children."] },
+      { list: ["One useful English word every day, explained in Telugu.", "Hear the word in a UK-English voice and practise saying it.", "Absent children can catch up on any missed day.", "Works for both teacher-led classes and self-study.", "Free, simple and safe for children."] },
     ],
   },
   {
@@ -94,7 +94,7 @@ export const BOOK: BookPage[] = [
       { table: { head: ["Area", "Requirement"], rows: [
         ["Daily word", "A new word every day, automatically, with Telugu meaning."],
         ["History", "A left menu of every past day; absent students can open any day."],
-        ["Voice", "Indian-English pronunciation; a 'Say it' check that marks the day learned."],
+        ["Voice", "UK-English pronunciation; a 'Say it' check that marks the day learned."],
         ["Modes", "Teacher-led (reveal step by step) and student-led (self-study)."],
         ["Content", "366 days of words, later at three levels: Easy, Medium, Higher."],
         ["Branding", "Title నేటి బాల శిక్ష | Neti Bala Siksha; author Madhavi Varigonda highlighted."],
@@ -174,7 +174,7 @@ export const BOOK: BookPage[] = [
       { table: { head: ["Tool", "What it did"], rows: [
         ["Claude Code (Anthropic)", "Planned the site, wrote all the code and the word lists, built the Android app, tested pages with screenshots, published changes."],
         ["AI helper agents", "Applied requested fixes and ran regular checks for security, search engines (SEO) and answer engines (AEO)."],
-        ["Speech engines", "The phone or browser's own text-to-speech and speech recognition (Indian English, Telugu)."],
+        ["Speech engines", "The phone or browser's own text-to-speech and speech recognition (UK English, Telugu)."],
       ] } },
       { note: "No paid AI service is needed to run the website. Word Buddy and the helper answer only from the site's own content." },
     ],
@@ -347,7 +347,7 @@ export const BOOK: BookPage[] = [
     title: "Listen and Say it",
     te: "వినండి, చెప్పండి",
     blocks: [
-      { p: "Listen uses the device's own voice and prefers an Indian-English voice stored on the device (for example Neerja, Rishi or Google English India), because stored voices start instantly." },
+      { p: "Listen uses the device's own voice and prefers a UK-English voice stored on the device (for example Libby, Daniel or Google UK English), because stored voices start instantly." },
       { p: "Say it listens in Indian English and is lenient: it accepts common Indian sound swaps such as v/w and z/j and small differences, so children are not marked wrong for their accent." },
       { h: "Feedback" },
       { list: ["Correct: fireworks and confetti over the page, a green glow, a happy buzz and praise such as 'Excellent! Chala bagundi!'.", "Not yet: a gentle buzz, a small shake of the board, an orange glow, and a kind 'Almost! Parvaledu, once more cheppu.'"] },
@@ -397,7 +397,7 @@ export const BOOK: BookPage[] = [
     blocks: [
       { list: [
         "A small app (about 87 KB) that opens the live website full screen, named నేటి బాల శిక్ష with the నే icon.",
-        "It gives the website Android's own text-to-speech (Indian English and Telugu) and speech recognition.",
+        "It gives the website Android's own text-to-speech (UK English and Telugu) and speech recognition.",
         "Version 1.3 reads Word Buddy's lines in order and waits for each to finish; it skips Telugu if the phone has no Telugu voice.",
         "It only opens our own website inside the app; other links open in their own apps.",
         "Because it shows the live site, website updates appear in the app without reinstalling.",

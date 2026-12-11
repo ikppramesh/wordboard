@@ -56,11 +56,15 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     await sql`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT NOT NULL, rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5), message TEXT NOT NULL, token_hash TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reply TEXT`;
+    await sql`ALTER TABLE spell_marks ADD COLUMN IF NOT EXISTS gold INT`;
+    await sql`ALTER TABLE spell_marks ADD COLUMN IF NOT EXISTS silver INT`;
     await sql`CREATE TABLE IF NOT EXISTS spell_marks (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score REAL NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, grade, area))`;
     // Half marks (hint used): older tables stored whole numbers.
     const col = await sql`SELECT 1 FROM information_schema.columns WHERE table_name = 'spell_marks' AND column_name = 'score' AND data_type = 'integer'`;
     if (col.length) await sql`ALTER TABLE spell_marks ALTER COLUMN score TYPE REAL`;
     await sql`CREATE TABLE IF NOT EXISTS spell_attempts (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score REAL NOT NULL, total INT NOT NULL, answered INT NOT NULL, wrong JSONB NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`ALTER TABLE spell_attempts ADD COLUMN IF NOT EXISTS gold INT`;
+    await sql`ALTER TABLE spell_attempts ADD COLUMN IF NOT EXISTS silver INT`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
     await sql`CREATE TABLE IF NOT EXISTS word_levels (level INT NOT NULL, idx INT NOT NULL, data JSONB NOT NULL, PRIMARY KEY (level, idx))`;
@@ -338,14 +342,17 @@ export async function saveSpellMark(m: SpellMark): Promise<boolean> {
     await setup();
     const s = await sql`SELECT 1 FROM students WHERE id = ${m.studentId}`;
     if (!s.length) return false;
-    await sql`INSERT INTO spell_marks (student_id, grade, area, score) VALUES (${m.studentId}, ${m.grade}, ${m.area}, ${m.score})
-      ON CONFLICT (student_id, grade, area) DO UPDATE SET score = GREATEST(spell_marks.score, EXCLUDED.score), at = now()`;
+    await sql`INSERT INTO spell_marks (student_id, grade, area, score, gold, silver) VALUES (${m.studentId}, ${m.grade}, ${m.area}, ${m.score}, ${m.gold ?? Math.floor(m.score)}, ${m.silver ?? 0})
+      ON CONFLICT (student_id, grade, area) DO UPDATE SET
+        gold = CASE WHEN EXCLUDED.score > spell_marks.score THEN EXCLUDED.gold ELSE spell_marks.gold END,
+        silver = CASE WHEN EXCLUDED.score > spell_marks.score THEN EXCLUDED.silver ELSE spell_marks.silver END,
+        score = GREATEST(spell_marks.score, EXCLUDED.score), at = now()`;
     return true;
   }
   if (!readFileDB().students.some((s) => s.id === m.studentId)) return false;
   const all = readSpellFile();
   const old = all.find((x) => x.studentId === m.studentId && x.grade === m.grade && x.area === m.area);
-  if (old) old.score = Math.max(old.score, m.score);
+  if (old) { if (m.score > old.score) Object.assign(old, m); }
   else all.push(m);
   fs.writeFileSync(SPELL_FILE, JSON.stringify(all, null, 1));
   return true;
@@ -355,9 +362,33 @@ export async function spellMarks(studentIds: string[]): Promise<SpellMark[]> {
   if (!studentIds.length) return [];
   if (sql) {
     await setup();
-    return (await sql`SELECT student_id AS "studentId", grade, area, score FROM spell_marks WHERE student_id = ANY(${studentIds})`) as SpellMark[];
+    return (await sql`SELECT student_id AS "studentId", grade, area, score, gold, silver FROM spell_marks WHERE student_id = ANY(${studentIds})`) as SpellMark[];
   }
   return readSpellFile().filter((m) => studentIds.includes(m.studentId));
+}
+
+/** Every student's coins for one week's test, best first; students who skipped it are listed at the end. */
+export type WeeklyRow = { id: string; name: string; className: string; gold: number; silver: number; took: boolean };
+
+export async function weeklyBoard(week: string): Promise<{ rows: WeeklyRow[]; weeks: string[] }> {
+  let rows: WeeklyRow[], weeks: string[];
+  if (sql) {
+    await setup();
+    rows = (await sql`SELECT s.id, s.name, c.name AS "className", COALESCE(m.gold, FLOOR(m.score)::int, 0) AS gold, COALESCE(m.silver, CASE WHEN m.score::numeric % 1 > 0 THEN 1 ELSE 0 END, 0) AS silver, (m.student_id IS NOT NULL) AS took
+      FROM students s JOIN classes c ON c.code = s.class_code
+      LEFT JOIN spell_marks m ON m.student_id = s.id AND m.grade = 0 AND m.area = ${week}`) as WeeklyRow[];
+    weeks = ((await sql`SELECT DISTINCT area FROM spell_marks WHERE grade = 0 ORDER BY area DESC`) as { area: string }[]).map((r) => r.area);
+  } else {
+    const db = readFileDB();
+    const marks = readSpellFile().filter((m) => m.grade === 0);
+    rows = db.students.map((s) => {
+      const m = marks.find((x) => x.studentId === s.id && x.area === week);
+      return { id: s.id, name: s.name, className: db.classes.find((c) => c.code === s.classCode)?.name ?? s.classCode, gold: m ? (m.gold ?? Math.floor(m.score)) : 0, silver: m ? (m.silver ?? (m.score % 1 ? 1 : 0)) : 0, took: !!m };
+    });
+    weeks = [...new Set(marks.map((m) => m.area))].sort().reverse();
+  }
+  rows.sort((a, b) => Number(b.took) - Number(a.took) || b.gold - a.gold || b.silver - a.silver || a.name.localeCompare(b.name));
+  return { rows, weeks };
 }
 
 /* every test taken, newest first */
@@ -369,7 +400,7 @@ const readAttempts = (): SpellAttempt[] => (fs.existsSync(ATTEMPT_FILE) ? JSON.p
 export async function logSpellAttempt(a: SpellAttempt) {
   if (sql) {
     await setup();
-    await sql`INSERT INTO spell_attempts (student_id, grade, area, score, total, answered, wrong, at) VALUES (${a.studentId}, ${a.grade}, ${a.area}, ${a.score}, ${a.total}, ${a.answered}, ${JSON.stringify(a.wrong)}::jsonb, ${a.at})`;
+    await sql`INSERT INTO spell_attempts (student_id, grade, area, score, total, answered, wrong, at, gold, silver) VALUES (${a.studentId}, ${a.grade}, ${a.area}, ${a.score}, ${a.total}, ${a.answered}, ${JSON.stringify(a.wrong)}::jsonb, ${a.at}, ${a.gold ?? Math.floor(a.score)}, ${a.silver ?? 0})`;
     return;
   }
   fs.writeFileSync(ATTEMPT_FILE, JSON.stringify([...readAttempts(), a], null, 1));
@@ -379,7 +410,7 @@ export async function spellAttempts(studentIds: string[], limit = SPELL_LOG_LIMI
   if (!studentIds.length) return [];
   if (sql) {
     await setup();
-    const rows = (await sql`SELECT student_id AS "studentId", grade, area, score, total, answered, wrong, at FROM spell_attempts WHERE student_id = ANY(${studentIds}) ORDER BY at DESC LIMIT ${limit}`) as (Omit<SpellAttempt, "at"> & { at: string | Date })[];
+    const rows = (await sql`SELECT student_id AS "studentId", grade, area, score, total, answered, wrong, at, gold, silver FROM spell_attempts WHERE student_id = ANY(${studentIds}) ORDER BY at DESC LIMIT ${limit}`) as (Omit<SpellAttempt, "at"> & { at: string | Date })[];
     return rows.map((r) => ({ ...r, at: new Date(r.at).toISOString() }));
   }
   return readAttempts().filter((a) => studentIds.includes(a.studentId)).reverse().slice(0, limit);
