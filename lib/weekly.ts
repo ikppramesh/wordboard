@@ -21,7 +21,7 @@ export function mondayOf(date: string): string {
 }
 const plus = (date: string, n: number) => new Date(Date.parse(date + "T00:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
 
-/** The key the coins of a week are stored under: "w" + its Monday. */
+/** The key the marks of a week are stored under: "w" + its Monday. */
 export const weekKeyOf = (ms: number) => "w" + mondayOf(istDate(ms));
 
 export type WeekTimes = { monday: string; days: string[]; opensAt: number; closesAt: number; boardAt: number };

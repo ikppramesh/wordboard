@@ -11,7 +11,7 @@ export const SPELL_AREAS: Record<number, { key: string; title: string; marks: nu
   };
 })();
 
-/** A correct answer is a gold coin; with the hint it is a silver coin (half a mark). */
+/** A full answer counts 1 mark ("gold"); an answer won with the hint counts ½ mark ("silver"). */
 export type Coins = { gold: number; silver: number };
 export const coinsOf = (m: { score: number; gold?: number | null; silver?: number | null }): Coins => ({
   gold: m.gold ?? Math.floor(m.score),

@@ -1361,14 +1361,9 @@ img, iframe, video { max-width: 100%; }
 .sb-say { border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
 .sb-q .sb-wrong { margin-bottom: 14px; }
 
-/* ---------- gold and silver coins ---------- */
-.coins { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; white-space: nowrap; }
-.coins .coin + .coin, .coins .coin:not(:first-child) { margin-left: 8px; }
-.coin { display: inline-block; width: 1.05em; height: 1.05em; border-radius: 50%; vertical-align: -.15em; box-shadow: inset 0 0 0 .13em rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.35); }
-.coin.gold { background: radial-gradient(circle at 32% 30%, #fff3a6, #ffcf1a 55%, #c98f00); }
-.coin.silver { background: radial-gradient(circle at 32% 30%, #ffffff, #cfd5dd 55%, #8d97a5); }
+/* ---------- marks ---------- */
+.marks-val { font-weight: 800; }
 .sb-big { font-size: 2rem; }
-.sb-area .coin { box-shadow: inset 0 0 0 .13em rgba(0,0,0,.25); }
 .lb-top td { background: #fff8dc; }
 .sb-start { font-size: 1.1rem; min-height: 48px; }
 .sb-choices .btn.bad { background: #fdecec; border-color: #b3261e; }

@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Coins } from "./SpellLog";
+import { Marks, fmtMarks } from "./SpellLog";
 import { Countdown } from "./WeeklyTest";
 import type { WeeklyRow } from "@/lib/store";
 
 type Data = { week: string; weeks: string[]; locked: boolean; unlocksAt: number; now: number; rows: WeeklyRow[] };
+const total = (r: { gold: number; silver: number }) => r.gold + r.silver / 2;
 const label = (w: string) => new Date(w.slice(1) + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Control Center: the weekly leaderboard of all students, from Sunday 6:00 PM. */
@@ -17,8 +18,8 @@ export default function WeeklyBoard() {
   }, [week]);
 
   if (!data) return null;
-  const rank = (i: number): number => (i > 0 && data.rows[i].took && data.rows[i - 1].took && data.rows[i].gold === data.rows[i - 1].gold && data.rows[i].silver === data.rows[i - 1].silver ? rank(i - 1) : i + 1);
-  const text = `🏆 Weekly test leaderboard · week of ${label(data.week)}\n` + data.rows.filter((r) => r.took).map((r, i) => `${rank(i)}. ${r.name} (${r.className}): ${r.gold} gold, ${r.silver} silver`).join("\n");
+  const rank = (i: number): number => (i > 0 && data.rows[i].took && data.rows[i - 1].took && total(data.rows[i]) === total(data.rows[i - 1]) ? rank(i - 1) : i + 1);
+  const text = `🏆 Weekly test leaderboard · week of ${label(data.week)}\n` + data.rows.filter((r) => r.took).map((r, i) => `${rank(i)}. ${r.name} (${r.className}): ${fmtMarks(total(r))} / 10`).join("\n");
 
   return (
     <div className="panel">
@@ -35,14 +36,14 @@ export default function WeeklyBoard() {
         <>
           <div className="grid-wrap">
             <table>
-              <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Coins</th></tr></thead>
+              <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Marks</th></tr></thead>
               <tbody>
                 {data.rows.map((r, i) => (
                   <tr key={r.id} className={r.took && rank(i) <= 3 ? "lb-top" : ""}>
                     <td><b>{!r.took ? "–" : rank(i) === 1 ? "🥇" : rank(i) === 2 ? "🥈" : rank(i) === 3 ? "🥉" : rank(i)}</b></td>
                     <td><b>{r.name}</b></td>
                     <td>{r.className}</td>
-                    <td>{r.took ? <Coins gold={r.gold} silver={r.silver} /> : <span className="muted">Did not take the test</span>}</td>
+                    <td>{r.took ? <b><Marks gold={r.gold} silver={r.silver} /> / 10</b> : <span className="muted">Did not take the test</span>}</td>
                   </tr>
                 ))}
                 {!data.rows.length && <tr><td colSpan={4} className="muted">No students yet.</td></tr>}

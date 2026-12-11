@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { JoinClass } from "./Sidebar";
 import { buildQuiz, type Q } from "./Quiz";
-import SpellLog, { Coins, WrongList } from "./SpellLog";
+import SpellLog, { Marks, WrongList, fmtMarks } from "./SpellLog";
 import { learnedOn, useProgress } from "@/lib/progress";
 import { phaseAt, weekTimes } from "@/lib/weekly";
 import { useLevelChoice } from "@/lib/levelChoice";
@@ -80,10 +80,10 @@ export default function WeeklyTest({ words, week, serverNow, forceOpen }: { word
       {ready && (
         <div className="panel sb-me">
           {student ? (
-            <p><b>🧑‍🎓 {student.name}</b> · this week’s coins: {mine ? <b className="sb-total"><Coins {...coinsOf(mine)} /></b> : <b>not tried yet</b>}</p>
+            <p><b>🧑‍🎓 {student.name}</b> · this week’s marks: {mine ? <b className="sb-total"><Marks {...coinsOf(mine)} /> / {WEEKLY_MARKS}</b> : <b>not tried yet</b>}</p>
           ) : (
             <>
-              <p>Join your class to <b>save your coins</b>. You can take the test without joining.</p>
+              <p>Join your class to <b>save your marks</b>. You can take the test without joining.</p>
               <JoinClass student={undefined} onJoin={setStudent} />
             </>
           )}
@@ -157,7 +157,7 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
       const kind = hinted ? "silver" : "gold";
       coinRef.current = { ...coinRef.current, [kind]: coinRef.current[kind] + 1 };
       setCoins(coinRef.current);
-      speak(hinted ? "Correct! A silver coin." : "Correct! A gold coin.");
+      speak(hinted ? "Correct! Half a mark." : "Correct! One mark.");
     } else {
       wrongRef.current.push({ q: q.title.replace(/^🔊\s*/, ""), a: q.answer, given: o });
       speak("Not quite.");
@@ -183,15 +183,15 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
 
   async function finish() {
     const { gold, silver } = coinRef.current;
-    speak(`You won ${gold} gold ${gold === 1 ? "coin" : "coins"} and ${silver} silver ${silver === 1 ? "coin" : "coins"}`);
-    if (!studentId) return setSaved("Join your class to save your coins next time.");
+    speak(`You scored ${fmtMarks(gold + silver / 2)} out of ${qs.length}`);
+    if (!studentId) return setSaved("Join your class to save your marks next time.");
     setSaved("Saving…");
     const r = await fetch("/api/spellbee", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ studentId, grade: WEEKLY_GRADE, area: week, score: gold + silver / 2, gold, silver, answered: answeredRef.current, wrong: wrongRef.current }),
     }).catch(() => null);
-    if (r?.ok) { onDone(); setSaved("✅ Coins saved. Your teacher can see them."); }
-    else setSaved((await r?.json().catch(() => null))?.error ?? "Could not save your coins. Check your internet.");
+    if (r?.ok) { onDone(); setSaved("✅ Marks saved. Your teacher can see them."); }
+    else setSaved((await r?.json().catch(() => null))?.error ?? "Could not save your marks. Check your internet.");
   }
 
   function again() {
@@ -205,7 +205,7 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
     return (
       <div className="panel sb-q">
         <h2>🏆 Weekly test · L{level}</h2>
-        <p className="sb-total sb-big"><Coins {...coins} /></p>
+        <p className="sb-total sb-big"><Marks {...coins} /> / {qs.length}</p>
         <p>{answeredRef.current} of {qs.length} answered · {answeredRef.current - wrongRef.current.length} right · {wrongRef.current.length} wrong</p>
         <p>{saved}</p>
         <WrongList wrong={wrongRef.current} />
@@ -216,9 +216,9 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
 
   return (
     <div className="panel sb-q">
-      <button className="btn" onClick={stop}>⏹ Stop test and see coins</button>
+      <button className="btn" onClick={stop}>⏹ Stop test and see marks</button>
       <h2>📝 Weekly test</h2>
-      <p className="muted">Question {n + 1} of {qs.length} · <Coins {...coins} /></p>
+      <p className="muted">Question {n + 1} of {qs.length} · marks <Marks {...coins} /></p>
       <p className="sb-bee">🐝 {q.title}</p>
       {q.listen && <button className="btn" onClick={() => speak(q.listen!, 0.8)}>▶ Play</button>}
       <div className="sb-choices">
@@ -226,11 +226,11 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
           <button key={o} className={`btn ${picked !== null && o === q.answer ? "good" : picked === o ? "bad" : ""}`} disabled={picked !== null} onClick={() => choose(o)}>{o}</button>
         ))}
       </div>
-      {picked === null && !hinted && <button className="btn sb-hint-btn" type="button" onClick={hint}>💡 50-50 hint (silver coin)</button>}
-      {hinted && picked === null && <p className="sb-hint">💡 Two wrong answers removed. <small>A right answer now wins a silver coin.</small></p>}
+      {picked === null && !hinted && <button className="btn sb-hint-btn" type="button" onClick={hint}>💡 50-50 hint (½ mark)</button>}
+      {hinted && picked === null && <p className="sb-hint">💡 Two wrong answers removed. <small>A right answer is now worth ½ mark.</small></p>}
       {picked !== null && (
         <>
-          <p className={picked === q.answer ? "sb-ok" : "bad-msg"}>{picked === q.answer ? (hinted ? "✅ Correct! You win a silver coin" : "✅ Correct! You win a gold coin") : <>❌ The answer is <b>{q.answer}</b></>}</p>
+          <p className={picked === q.answer ? "sb-ok" : "bad-msg"}>{picked === q.answer ? (hinted ? "✅ Correct! +½ mark" : "✅ Correct! +1 mark") : <>❌ The answer is <b>{q.answer}</b></>}</p>
           <button className="btn primary" onClick={next} autoFocus>{n + 1 === qs.length ? "Finish ▶" : "Next ▶"}</button>
         </>
       )}

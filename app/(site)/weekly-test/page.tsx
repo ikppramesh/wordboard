@@ -22,7 +22,7 @@ export default async function Weekly() {
     <div className="main sec-main">
       <SiteHeader />
       <h1>📝 Weekly test</h1>
-      <p className="muted">Learn the words Monday to Friday, take the test on <b>Saturday</b>: 10 questions. A right answer wins a <b>gold coin</b>; use the 50-50 hint and it wins a <b>silver coin</b>.</p>
+      <p className="muted">Learn the words Monday to Friday, take the test on <b>Saturday</b>: 10 questions. A right answer is <b>1 mark</b>; use the 50-50 hint and it is <b>½ mark</b>.</p>
       <WeeklyTest words={words} week={week} serverNow={now} forceOpen={process.env.WEEKLY_TEST_ANY_DAY === "1"} />
     </div>
   );

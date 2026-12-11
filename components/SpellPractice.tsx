@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { JoinClass } from "./Sidebar";
 import { useProgress } from "@/lib/progress";
-import SpellLog, { Coins, WrongList } from "./SpellLog";
+import SpellLog, { Marks, WrongList, fmtMarks } from "./SpellLog";
 import { SPELL_AREAS, coinsOf, type SpellAttempt, type SpellMark, type WrongAnswer } from "@/lib/spellbee";
 import { heardWord, listenOnce, speak, speechRecognitionSupported, stopListening } from "@/lib/speech";
 
@@ -84,10 +84,10 @@ export default function SpellPractice({ grade }: { grade: number }) {
       {ready && (
         <div className="panel sb-me">
           {student ? (
-            <p><b>🧑‍🎓 {student.name}</b> · your Spell Bee coins: <b className="sb-total"><Coins {...total} /></b></p>
+            <p><b>🧑‍🎓 {student.name}</b> · your Spell Bee marks: <b className="sb-total"><Marks {...total} /> / 50</b></p>
           ) : (
             <>
-              <p>Join your class to <b>save your coins</b>. You can practise without joining.</p>
+              <p>Join your class to <b>save your marks</b>. You can practise without joining.</p>
               <JoinClass student={undefined} onJoin={setStudent} />
             </>
           )}
@@ -100,9 +100,9 @@ export default function SpellPractice({ grade }: { grade: number }) {
             <article key={a.key} className={`sb-area c${i % 6}`}>
               <span className="sb-ico" aria-hidden>{ICONS[a.key] ?? "⭐"}</span>
               <h2>{a.title}</h2>
-              <p>Up to {a.marks} gold coins · {a.items.length} words</p>
+              <p>{a.marks} marks · {a.items.length} words</p>
               <div className="sb-meter" aria-hidden><span style={{ width: `${((b?.score ?? 0) / a.marks) * 100}%` }} /></div>
-              <p className="sb-best">{!b ? "Not tried yet" : b.score === a.marks ? <>🏆 Full coins! <Coins {...coinsOf(b)} /></> : <>Best <Coins {...coinsOf(b)} /></>}</p>
+              <p className="sb-best">{!b ? "Not tried yet" : b.score === a.marks ? <>🏆 Full marks! {a.marks}/{a.marks}</> : <>Best <Marks {...coinsOf(b)} />/{a.marks}</>}</p>
               <div className="sb-area-btns">
                 <button type="button" onClick={() => setOpen({ area: a, test: false })}>📖 Learn</button>
                 <button type="button" className="go" onClick={() => setOpen({ area: a, test: true })}>🎯 Test</button>
@@ -163,7 +163,7 @@ function Learn({ area, mic, onBack }: { area: Area; mic: boolean; onBack: () => 
   );
 }
 
-/** One test: as many questions as the area has marks, one gold coin each. */
+/** One test: as many questions as the area has marks, one mark each. */
 function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number; area: Area; mic: boolean; studentId?: string; onBack: () => void; onSaved: () => void }) {
   const make = (): Question[] =>
     shuffle(area.items).slice(0, area.marks).map((it) => {
@@ -227,13 +227,13 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
 
   async function finish() {
     const { gold, silver } = coinRef.current;
-    speak(`You won ${gold} gold ${gold === 1 ? "coin" : "coins"} and ${silver} silver ${silver === 1 ? "coin" : "coins"}`);
+    speak(`You scored ${fmtMarks(gold + silver / 2)} out of ${qs.length}`);
     const result = { answered: answeredRef.current, wrong: wrongRef.current };
-    if (!studentId) return setSaved("Join your class to save your coins next time.");
+    if (!studentId) return setSaved("Join your class to save your marks next time.");
     setSaved("Saving…");
     const r = await fetch("/api/spellbee", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ studentId, grade, area: area.key, score: gold + silver / 2, gold, silver, ...result }) }).catch(() => null);
-    if (r?.ok) { onSaved(); setSaved("✅ Coins saved. Your teacher can see them."); }
-    else setSaved((await r?.json().catch(() => null))?.error ?? "Could not save your coins. Check your internet.");
+    if (r?.ok) { onSaved(); setSaved("✅ Marks saved. Your teacher can see them."); }
+    else setSaved((await r?.json().catch(() => null))?.error ?? "Could not save your marks. Check your internet.");
   }
 
   /** Stop early: what was answered still counts and is logged. */
@@ -256,7 +256,7 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
     return (
       <div className="panel sb-q">
         <h2>🏆 {area.title}</h2>
-        <p className="sb-total sb-big"><Coins {...coins} /></p>
+        <p className="sb-total sb-big"><Marks {...coins} /> / {qs.length}</p>
         <p>{answeredRef.current} of {qs.length} answered · {answeredRef.current - wrongRef.current.length} right · {wrongRef.current.length} wrong</p>
         <p>{saved}</p>
         <WrongList wrong={wrongRef.current} />
@@ -269,15 +269,15 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
     <div className="panel sb-q">
       <button className="btn" onClick={stop}>⏹ Stop test and see score</button>
       <h2>🎯 {area.title}</h2>
-      <p className="muted">Question {n + 1} of {qs.length} · <Coins {...coins} /></p>
+      <p className="muted">Question {n + 1} of {qs.length} · marks <Marks {...coins} /></p>
       <p className="sb-bee">🐝 {area.mode === "dictation" ? "Listen, then say the word or type it." : area.mode === "spell" ? "Listen, then spell it letter by letter, or type the spelling." : q.q}</p>
       {area.mode === "spell" && <p className="small">Meaning: {q.hint}</p>}
       <button className="btn" onClick={() => speak(prompt(area, q), 0.8)}>🔊 Listen again</button>{" "}
-      {!q.choices && !answered && !hinted && <button className="btn sb-hint-btn" type="button" onClick={() => setHinted(true)}>💡 Hint (silver coin)</button>}
+      {!q.choices && !answered && !hinted && <button className="btn sb-hint-btn" type="button" onClick={() => setHinted(true)}>💡 Hint (½ mark)</button>}
       {!q.choices && hinted && (
         <p className="sb-hint">
           {q.p ? <>💡 Say it like: <b>{q.p}</b></> : <>💡 Starts with “<b>{q.a[0]}</b>” · {q.a.replace(/[^a-z]/gi, "").length} letters</>}
-          {!answered && <small> With the hint this answer wins a silver coin, not gold.</small>}
+          {!answered && <small> With the hint this answer is worth ½ mark.</small>}
         </p>
       )}
 
@@ -303,7 +303,7 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
       {note && !answered && <p className="small">{note}</p>}
       {answered && (
         <>
-          <p className={answered.ok ? "sb-ok" : "bad-msg"}>{answered.ok ? hinted && !q.choices ? "✅ Correct! You win a silver coin" : "✅ Correct! You win a gold coin" : <>❌ The answer is <b>{q.a}</b></>}</p>
+          <p className={answered.ok ? "sb-ok" : "bad-msg"}>{answered.ok ? hinted && !q.choices ? "✅ Correct! +½ mark" : "✅ Correct! +1 mark" : <>❌ The answer is <b>{q.a}</b></>}</p>
           <button className="btn primary" onClick={next} autoFocus>{n + 1 === qs.length ? "Finish ▶" : "Next ▶"}</button>
         </>
       )}

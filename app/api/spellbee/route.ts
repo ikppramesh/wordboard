@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const studentId = String(b.studentId ?? "");
   const grade = Number(b.grade);
   const area = findArea(grade, String(b.area));
-  // Coins: gold = full answers, silver = answers with the hint (half a mark each).
+  // gold = full answers (1 mark each), silver = answers won with the hint (½ mark each).
   const gold = Number.isInteger(b.gold) ? Number(b.gold) : Math.floor(Number(b.score));
   const silver = Number.isInteger(b.silver) ? Number(b.silver) : Number(b.score) % 1 ? 1 : 0;
   const score = gold + silver / 2;

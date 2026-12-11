@@ -367,7 +367,7 @@ export async function spellMarks(studentIds: string[]): Promise<SpellMark[]> {
   return readSpellFile().filter((m) => studentIds.includes(m.studentId));
 }
 
-/** Every student's coins for one week's test, best first; students who skipped it are listed at the end. */
+/** Every student's marks for one week's test, best first; students who skipped it are listed at the end. */
 export type WeeklyRow = { id: string; name: string; className: string; gold: number; silver: number; took: boolean };
 
 export async function weeklyBoard(week: string): Promise<{ rows: WeeklyRow[]; weeks: string[] }> {
@@ -387,7 +387,7 @@ export async function weeklyBoard(week: string): Promise<{ rows: WeeklyRow[]; we
     });
     weeks = [...new Set(marks.map((m) => m.area))].sort().reverse();
   }
-  rows.sort((a, b) => Number(b.took) - Number(a.took) || b.gold - a.gold || b.silver - a.silver || a.name.localeCompare(b.name));
+  rows.sort((a, b) => Number(b.took) - Number(a.took) || b.gold + b.silver / 2 - (a.gold + a.silver / 2) || a.name.localeCompare(b.name));
   return { rows, weeks };
 }
 

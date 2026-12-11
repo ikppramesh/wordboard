@@ -5,7 +5,7 @@ import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { DaySummary, ProgressEntry } from "@/lib/types";
-import SpellLog from "@/components/SpellLog";
+import SpellLog, { Marks, fmtMarks } from "@/components/SpellLog";
 import WeeklyBoard from "@/components/WeeklyBoard";
 import { WEEKLY_GRADE, findArea, coinsOf, type SpellAttempt, type SpellMark } from "@/lib/spellbee";
 
@@ -49,7 +49,7 @@ function Teacher() {
   }
 
   async function removeStudent(s: { id: string; name: string }) {
-    if (!dash || !confirm(`Delete student “${s.name}”? Their learned words and coins will also be deleted. This cannot be undone.`)) return;
+    if (!dash || !confirm(`Delete student “${s.name}”? Their learned words and marks will also be deleted. This cannot be undone.`)) return;
     const r = await fetch(`/api/teacher?student=${encodeURIComponent(s.id)}`, { method: "DELETE" });
     if (!r.ok) return setErr((await r.json()).error);
     await open(dash.class.code);
@@ -94,23 +94,22 @@ function Teacher() {
             const c = mine.map(coinsOf);
             return { st, mine, gold: c.reduce((t, x) => t + x.gold, 0), silver: c.reduce((t, x) => t + x.silver, 0) };
           })
-          .sort((x, y) => y.gold - x.gold || y.silver - x.silver || x.st.name.localeCompare(y.st.name));
-        const rank = (i: number): number => (i > 0 && rows[i].gold === rows[i - 1].gold && rows[i].silver === rows[i - 1].silver ? rank(i - 1) : i + 1);
+          .sort((x, y) => y.gold + y.silver / 2 - (x.gold + x.silver / 2) || x.st.name.localeCompare(y.st.name));
+        const rank = (i: number): number => (i > 0 && rows[i].gold + rows[i].silver / 2 === rows[i - 1].gold + rows[i - 1].silver / 2 ? rank(i - 1) : i + 1);
         return (
           <div className="panel">
             <h2>🏆 {dash.class.name} · Spell Bee leaderboard</h2>
-            <p className="muted small">Ranked by gold coins, then silver coins (best score in each activity). A silver coin is an answer won with the hint.</p>
+            <p className="muted small">Ranked by total marks (best score in each activity). A full answer is 1 mark; an answer won with the hint is ½ mark.</p>
             <div className="grid-wrap">
               <table>
-                <thead><tr><th>#</th><th>Student</th><th>Gold</th><th>Silver</th><th>Activities</th></tr></thead>
+                <thead><tr><th>#</th><th>Student</th><th>Marks</th><th>Activities</th></tr></thead>
                 <tbody>
                   {rows.map((r, i) => (
                     <tr key={r.st.id} className={rank(i) <= 3 && (r.gold || r.silver) ? "lb-top" : ""}>
                       <td><b>{rank(i) === 1 ? "🥇" : rank(i) === 2 ? "🥈" : rank(i) === 3 ? "🥉" : rank(i)}</b></td>
                       <td><b>{r.st.name}</b></td>
-                      <td><span className="coin gold" aria-hidden /> <b>{r.gold}</b></td>
-                      <td><span className="coin silver" aria-hidden /> <b>{r.silver}</b></td>
-                      <td className="small">{r.mine.length ? r.mine.sort((p, q) => p.grade - q.grade).map((m) => { const a = findArea(m.grade, m.area); const c = coinsOf(m); return `${m.grade === WEEKLY_GRADE ? "Weekly" : `G${m.grade}`} ${m.grade === WEEKLY_GRADE ? m.area.slice(1) : a?.title ?? m.area}: ${c.gold} gold${c.silver ? `, ${c.silver} silver` : ""}`; }).join(" · ") : "No tests yet"}</td>
+                      <td><b><Marks gold={r.gold} silver={r.silver} /></b></td>
+                      <td className="small">{r.mine.length ? r.mine.sort((p, q) => p.grade - q.grade).map((m) => { const a = findArea(m.grade, m.area); const c = coinsOf(m); return `${m.grade === WEEKLY_GRADE ? "Weekly" : `G${m.grade}`} ${m.grade === WEEKLY_GRADE ? m.area.slice(1) : a?.title ?? m.area}: ${fmtMarks(c.gold + c.silver / 2)}`; }).join(" · ") : "No tests yet"}</td>
                     </tr>
                   ))}
                   {!rows.length && <tr><td colSpan={5} className="muted">No students yet.</td></tr>}
@@ -124,7 +123,7 @@ function Teacher() {
       {dash && (
         <div className="panel">
           <h2>📒 {dash.class.name} · test log</h2>
-          <p className="muted small">Every Spell Bee test, newest first (India time), with the coins won. Open “wrong” to see the words missed.</p>
+          <p className="muted small">Every Spell Bee test, newest first (India time), with the marks won. Open “wrong” to see the words missed.</p>
           <SpellLog log={dash.log ?? []} names={Object.fromEntries(dash.students.map((s) => [s.id, s.name]))} />
         </div>
       )}
