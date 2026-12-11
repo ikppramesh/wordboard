@@ -4,6 +4,7 @@ import path from "node:path";
 import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
+import { openClassNumber } from "./classes";
 import type { SpellMark } from "./spellbee";
 import type { Review } from "./reviews";
 import { toLevel, type Level } from "./levels";
@@ -231,8 +232,10 @@ export async function deleteClass(code: string): Promise<boolean> {
 
 /** Joins a class by name; the same name in the same class gets the same record back (e.g. a new phone). */
 export async function joinClass(name: string, code: string): Promise<Student | null> {
+  const open = openClassNumber(code); // the open classes are created the first time someone joins
   if (sql) {
     await setup();
+    if (open) await sql`INSERT INTO classes (code, name) VALUES (${code}, ${`Class ${open}`}) ON CONFLICT (code) DO NOTHING`;
     const cls = await sql`SELECT 1 FROM classes WHERE code = ${code}`;
     if (!cls.length) return null;
     const found = (await sql`SELECT id, name, class_code AS "classCode", joined FROM students WHERE class_code = ${code} AND lower(name) = lower(${name})`) as Student[];
@@ -242,6 +245,7 @@ export async function joinClass(name: string, code: string): Promise<Student | n
     return s;
   }
   const db = readFileDB();
+  if (open && !db.classes.some((c) => c.code === code)) db.classes.push({ code, name: `Class ${open}`, created: new Date().toISOString() });
   if (!db.classes.some((c) => c.code === code)) return null;
   let s = db.students.find((x) => x.classCode === code && x.name.toLowerCase() === name.toLowerCase());
   if (!s) {

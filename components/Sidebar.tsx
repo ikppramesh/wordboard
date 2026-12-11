@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { OPEN_CLASSES, openClassCode, openClassNumber } from "@/lib/classes";
 import Contact from "./Contact";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -141,12 +142,13 @@ export function JoinClass({ student, onJoin, startOpen = false }: { student?: { 
   const [open, setOpen] = useState(startOpen);
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
+  const [byCode, setByCode] = useState(false);
   const [err, setErr] = useState("");
 
   if (student)
     return (
       <div className="join">
-        🧑‍🎓 <b>{student.name}</b> · class <b>{student.classCode}</b>{" "}
+        🧑‍🎓 <b>{student.name}</b> · <b>{openClassNumber(student.classCode) ? `Class ${openClassNumber(student.classCode)}` : `class ${student.classCode}`}</b>{" "}
         <button className="icon-btn mini" style={{ color: "var(--ink)" }} onClick={() => onJoin(undefined)}>leave</button>
       </div>
     );
@@ -164,7 +166,15 @@ export function JoinClass({ student, onJoin, startOpen = false }: { student?: { 
     <form className="join" onSubmit={join}>
       <b>Join your class</b>
       <input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required />
-      <input placeholder="Class code from teacher" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} required />
+      {byCode ? (
+        <input placeholder="Class code from teacher" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} required />
+      ) : (
+        <select aria-label="Class" value={code} onChange={(e) => setCode(e.target.value)} required>
+          <option value="" disabled>Class</option>
+          {OPEN_CLASSES.map((n) => <option key={n} value={openClassCode(n)}>Class {n}</option>)}
+        </select>
+      )}
+      <button type="button" className="join-alt" onClick={() => { setByCode((v) => !v); setCode(""); setErr(""); }}>{byCode ? "Choose my class from the list" : "I have a code from my teacher"}</button>
       {err && <div style={{ color: "var(--bad)" }}>{err}</div>}
       <button className="btn primary" style={{ width: "100%", justifyContent: "center" }}>Join</button>
     </form>

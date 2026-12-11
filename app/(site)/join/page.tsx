@@ -9,7 +9,7 @@ export default function Join() {
     <div className="main sec-main">
       <SiteHeader />
       <h1>🏫 Join your class</h1>
-      <p className="muted">Type your name and the class code your teacher gave you. Your teacher will then see the words you learn.</p>
+      <p className="muted">Type your name and choose your class. Your teacher will then see the words you learn and your marks.</p>
       <JoinForm />
     </div>
   );

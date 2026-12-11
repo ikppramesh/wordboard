@@ -128,7 +128,7 @@ export default async function Home() {
               <div className="ht-te">మీ తరగతిలో చేరండి</div>
             </div>
           </div>
-          <p className="ht-desc">Enter your class code so your teacher can see your learning.</p>
+          <p className="ht-desc">Enter your name, choose your class and start the activities.</p>
           <span className="ht-actions"><span className="btn primary">Join ▶</span></span>
         </Link>
         <Link href="/spell-bee" className="home-tile t-bee home-tile-link">

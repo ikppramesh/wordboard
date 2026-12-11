@@ -1292,3 +1292,8 @@ img, iframe, video { max-width: 100%; }
 .rv-badge { font-size: .7rem; font-weight: 800; background: #13235b; color: #fff; border-radius: 99px; padding: 1px 8px; vertical-align: middle; }
 .rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .rv-reply-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid #13235b; margin: 8px 0; resize: vertical; }
+
+/* ---------- join: class dropdown and activities ---------- */
+.join select { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,.25); margin: 6px 0; background: #fff; }
+.join-alt { background: none; border: 0; padding: 4px 0 8px; font: inherit; font-size: .85rem; text-decoration: underline; color: #13235b; cursor: pointer; }
+.join-acts { display: flex; flex-wrap: wrap; gap: 8px; }
