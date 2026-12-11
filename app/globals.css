@@ -1233,3 +1233,13 @@ img, iframe, video { max-width: 100%; }
 .grade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 @media (max-width: 1000px) { .home-tiles.more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .home-tiles.more { grid-template-columns: 1fr; } }
+
+/* ---------- word page: highlighted quiz and catch-up buttons ---------- */
+.quick-links.tiles.study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quick-links.tiles.study .ql { min-height: 88px; font-size: 1.05rem; border-width: 3px; box-shadow: 0 10px 20px -14px rgba(20,30,60,.7); }
+.quick-links.tiles.study .ql-ic { font-size: 1.9rem; }
+.quick-links.tiles.study .ql-quiz { background: #ffe94d; border-color: #e0a800; color: #13235b; }
+.quick-links.tiles.study .ql-quiz:hover { background: #ffdf1a; }
+.quick-links.tiles.study .ql-catch { background: #13235b; border-color: #13235b; color: #fff; }
+.quick-links.tiles.study .ql-catch .te { color: #ffe27a; }
+.quick-links.tiles.study .ql-catch:hover { background: #1d3180; }

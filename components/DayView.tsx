@@ -8,7 +8,6 @@ import { useCourse } from "./CourseContext";
 import NextWord from "./NextWord";
 import { learnedOn, lvKey, useProgress } from "@/lib/progress";
 import { speak } from "@/lib/speech";
-import { JoinClass } from "./Sidebar";
 import Board, { SECTION_COUNT } from "./Board";
 import dynamic from "next/dynamic";
 import Contact from "./Contact";
@@ -50,8 +49,7 @@ export default function DayView({ words, days, display }: { words: Record<Level,
 
 function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: DayWord; words: Record<Level, DayWord | null>; level: Level; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
   const router = useRouter();
-  const { progress, ready, markLearned, saveQuiz, setStudent } = useProgress();
-  const [joinOpen, setJoinOpen] = useState(false);
+  const { progress, ready, markLearned, saveQuiz } = useProgress();
   const [mode, setMode] = useState<Mode>("student");
   const [revealed, setRevealed] = useState(SECTION_COUNT);
   const [quiz, setQuiz] = useState(false);
@@ -101,6 +99,12 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
     if (dx > 0 && older) router.push(`/day/${older.date}`);
   }
 
+  function openQuiz() {
+    setMode("student");
+    setQuiz(true);
+    setTimeout(() => document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" }), 50);
+  }
+
   const pos = days.findIndex((d) => d.date === w.date);
   const newer = pos > 0 ? days[pos - 1] : null;
   const older = pos >= 0 && pos < days.length - 1 ? days[pos + 1] : null;
@@ -112,27 +116,17 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
     <div className="main day-page" style={{ ["--hero-bg" as string]: colour }}>
         {!display && <SiteHeader className="desk-header" />}
 
-        {!display && <Tabs active="words" />}
+        {!display && <Tabs active="words" only />}
         {!display && (
-          <nav className="quick-links tiles" aria-label="Quick links">
-            <button type="button" className="ql" aria-expanded={joinOpen} onClick={() => setJoinOpen((o) => !o)}>
-              <span className="ql-ic" aria-hidden="true">🏫</span><span className="ql-txt">Join your class <span className="te">తరగతిలో చేరండి</span></span>
+          <nav className="quick-links tiles study" aria-label="Practise">
+            <button type="button" className="ql ql-quiz" onClick={openQuiz}>
+              <span className="ql-ic" aria-hidden="true">📝</span><span className="ql-txt">Take the quiz <span className="te">క్విజ్ రాయండి</span></span>
             </button>
-            <Link className="ql" href="/newsletter">
-              <span className="ql-ic" aria-hidden="true">📰</span><span className="ql-txt">Educational Magazine <span className="te">విద్యా వికాస పత్రిక</span></span>
-            </Link>
-            <Link className="ql" href="/activities">
-              <span className="ql-ic" aria-hidden="true">🎨</span><span className="ql-txt">Children Activities <span className="te">పిల్లల కార్యకలాపాలు</span></span>
-            </Link>
-            <Link className="ql" href="/ai-knowledge">
-              <span className="ql-ic" aria-hidden="true">🧠</span><span className="ql-txt">AI Knowledge Center <span className="te">AI జ్ఞాన కేంద్రం</span></span>
-            </Link>
-            <Link className="ql" href="/catch-up">
+            <Link className="ql ql-catch" href="/catch-up">
               <span className="ql-ic" aria-hidden="true">🧭</span><span className="ql-txt">Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></span>
             </Link>
           </nav>
         )}
-        {!display && joinOpen && <div className="join-panel"><JoinClass student={progress.student} onJoin={setStudent} startOpen /></div>}
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
@@ -196,7 +190,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
           <nav className="bottom-bar" aria-label="Quick actions">
             {older ? <Link href={`/day/${older.date}`} aria-label="Previous day">◀<small>Prev</small></Link> : <span className="off">◀<small>Prev</small></span>}
             <button onClick={() => speak(w.word, 0.85)}>🔊<small>Listen</small></button>
-            <button onClick={() => { setMode("student"); setQuiz(true); setTimeout(() => document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" }), 50); }}>📝<small>Quiz</small></button>
+            <button onClick={openQuiz}>📝<small>Quiz</small></button>
             <button className={learned ? "on" : ""} onClick={() => markLearned(w.date, level)}>{learned ? "✅" : "☑️"}<small>{learned ? "Done" : "Learned"}</small></button>
             {newer ? <Link href={`/day/${newer.date}`} aria-label="Next day">▶<small>Next</small></Link> : <span className="off">▶<small>Next</small></span>}
           </nav>
