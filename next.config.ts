@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
       { source: "/children-activities", destination: "/activities", permanent: true },
       { source: "/language-activities", destination: "/activities", permanent: true },
       { source: "/classroom-activities", destination: "/activities", permanent: true },
+      // Spell Bee links shared with the message stuck to the end (/spell-bee/6%20…) go to the grade.
+      { source: "/spell-bee/:grade(10|[6-9]){%20}:rest(.*)", destination: "/spell-bee/:grade", permanent: false },
     ];
   },
   async headers() {
