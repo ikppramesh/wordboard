@@ -1262,3 +1262,15 @@ img, iframe, video { max-width: 100%; }
 .book-pop-head small { display: block; font-weight: 400; opacity: .7; }
 .book-pop .bk-spread { width: min(1180px, 100%, calc((96dvh - 190px) * 1.42)); }
 .book-pop .bk-single { height: min(66dvh, 760px); }
+
+/* ---------- reader: read mode and zoom ---------- */
+.bk-zoom { display: inline-flex; align-items: center; gap: 6px; }
+.bk-pct { font: 800 .9rem "Nunito", sans-serif; min-width: 44px; text-align: center; }
+.pdf-screen { overflow: auto; max-height: 82dvh; padding-bottom: 8px; }
+.pdf-screen .bk-spread { width: calc(min(1180px, 100%) * var(--z, 1)); }
+.pdf-screen .bk-single { width: calc(min(560px, 100%) * var(--z, 1)); height: auto; aspect-ratio: .74; }
+.pdf-screen.reading .bk-single { width: calc(min(960px, 100%) * var(--z, 1)); }
+.book-pop .pdf-screen { max-height: calc(96dvh - 170px); }
+.book-pop .pdf-screen .bk-spread { width: calc(min(1180px, 100%, (96dvh - 190px) * 1.42) * var(--z, 1)); }
+.book-pop .pdf-screen .bk-single { height: auto; width: calc(min(560px, 100%) * var(--z, 1)); }
+.book-pop .pdf-screen.reading .bk-single { width: calc(min(960px, 100%) * var(--z, 1)); }

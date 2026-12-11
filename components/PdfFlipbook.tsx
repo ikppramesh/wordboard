@@ -2,6 +2,31 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const FLIP_MS = 750;
+/** Cuts away the empty white margins around a page, so the text appears larger. */
+function trim(c: HTMLCanvasElement) {
+  const { width: w, height: h } = c;
+  const d = c.getContext("2d")!.getImageData(0, 0, w, h).data;
+  let l = w, r = 0, t = h, b = 0;
+  for (let y = 0; y < h; y += 3)
+    for (let x = 0; x < w; x += 3) {
+      const i = (y * w + x) * 4;
+      if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) {
+        if (x < l) l = x;
+        if (x > r) r = x;
+        if (y < t) t = y;
+        if (y > b) b = y;
+      }
+    }
+  if (r <= l || b <= t) return c;
+  const pad = Math.round(w * 0.025);
+  l = Math.max(0, l - pad); t = Math.max(0, t - pad);
+  r = Math.min(w, r + pad); b = Math.min(h, b + pad);
+  const out = document.createElement("canvas");
+  out.width = r - l; out.height = b - t;
+  out.getContext("2d")!.drawImage(c, l, t, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
+
 type Flip = { dir: "next" | "prev"; front: number; back: number } | null;
 
 /** Shows a PDF as a book with a page-turn animation: two pages on wide screens, one on phones.
@@ -11,7 +36,10 @@ export default function PdfFlipbook({ src }: { src: string }) {
   const busy = useRef(new Set<number>());
   const [total, setTotal] = useState(0);
   const [imgs, setImgs] = useState<Record<number, string>>({});
-  const [wide, setWide] = useState(true);
+  const [wideScreen, setWide] = useState(true);
+  const [read, setRead] = useState(false); // read mode: one large page at a time
+  const [zoom, setZoom] = useState(1);
+  const wide = wideScreen && !read;
   const [page, setPage] = useState(1); // wide: 1 (cover) or the even left page; phone: the page shown
   const [flip, setFlip] = useState<Flip>(null);
   const [error, setError] = useState(false);
@@ -47,12 +75,12 @@ export default function PdfFlipbook({ src }: { src: string }) {
     busy.current.add(n);
     try {
       const p = await doc.current.getPage(n);
-      const viewport = p.getViewport({ scale: 1100 / p.getViewport({ scale: 1 }).width });
+      const viewport = p.getViewport({ scale: 1800 / p.getViewport({ scale: 1 }).width });
       const canvas = document.createElement("canvas");
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       await p.render({ canvas, canvasContext: canvas.getContext("2d")!, viewport }).promise;
-      const url = canvas.toDataURL("image/jpeg", 0.85);
+      const url = trim(canvas).toDataURL("image/jpeg", 0.85);
       setImgs((x) => ({ ...x, [n]: url }));
     } catch {
       busy.current.delete(n);
@@ -84,6 +112,14 @@ export default function PdfFlipbook({ src }: { src: string }) {
     return () => window.removeEventListener("keydown", k);
   }, [step]);
 
+  const toggleRead = () => {
+    if (flip) return;
+    // Back to the two-page view: land on a left-hand page again.
+    if (read && wideScreen) setPage((p) => (p === 1 ? 1 : p - (p % 2)));
+    setRead(!read);
+    setZoom(1);
+  };
+
   const view = (n: number) =>
     n < 1 || n > total ? <div className="bk-page bk-inside" /> : (
       <div className="bk-page bk-pdf">{imgs[n] ? <img src={imgs[n]} alt={`Page ${n}`} /> : <span className="muted">Loading page {n}…</span>}</div>
@@ -105,16 +141,23 @@ export default function PdfFlipbook({ src }: { src: string }) {
         <button className="btn" onClick={() => step("prev")} disabled={!canPrev || !!flip}>◀ Previous</button>
         <span className="bk-pos">{wide && page > 1 && page < total ? `Pages ${page}–${page + 1}` : `Page ${page}`} of {total}</span>
         <button className="btn" onClick={() => step("next")} disabled={!canNext || !!flip}>Next ▶</button>
+        <button className={`btn ${read ? "good" : ""}`} onClick={toggleRead} aria-pressed={read}>{read ? "📚 Book view" : "📖 Read book"}</button>
+        <span className="bk-zoom">
+          <button className="btn" onClick={() => setZoom((z) => Math.max(1, z - 0.25))} disabled={zoom <= 1} aria-label="Zoom out">🔍−</button>
+          <span className="bk-pct">{Math.round(zoom * 100)}%</span>
+          <button className="btn" onClick={() => setZoom((z) => Math.min(3, z + 0.25))} disabled={zoom >= 3} aria-label="Zoom in">🔍+</button>
+        </span>
         <a className="btn primary" href={src} download>⬇️ Download PDF</a>
       </div>
       <div
-        className="book-screen"
+        className={`book-screen pdf-screen ${read ? "reading" : ""}`}
+        style={{ "--z": zoom } as React.CSSProperties}
         onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => {
           if (touch.current === null) return;
           const dx = e.changedTouches[0].clientX - touch.current;
           touch.current = null;
-          if (Math.abs(dx) > 50) step(dx < 0 ? "next" : "prev");
+          if (zoom === 1 && Math.abs(dx) > 50) step(dx < 0 ? "next" : "prev");
         }}
       >
         {wide ? (
@@ -139,8 +182,8 @@ export default function PdfFlipbook({ src }: { src: string }) {
             )}
           </div>
         )}
-        <p className="muted small bk-hint">Turn pages with ◀ ▶, the arrow keys, or swipe.</p>
       </div>
+      <p className="muted small bk-hint">Turn pages with ◀ ▶, the arrow keys, or swipe. When zoomed in, drag to move around the page.</p>
     </div>
   );
 }
