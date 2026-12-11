@@ -25,8 +25,9 @@ def item(grade, key, c):
     c = [x for x in c if not x.startswith("/")]
     if len(c) < 1: return None
     if key in ("dictation", "spelling"):
+        printed = {"p": ipa[0]} if ipa else {}
         if key == "spelling" and grade == 10 and len(c) < 2: return None
-        return {"a": c[0], "hint": c[-1] if len(c) > 1 else ""}
+        return {"a": c[0], "hint": c[-1] if len(c) > 1 else "", **printed}
     if len(c) < 2: return None
     if grade == 6 and key == "meaning": return {"q": c[-2], "a": c[-1]} if len(c) >= 3 else None
     if grade == 6 and key == "building": return {"q": f"{c[-3]} + {c[-2]} = ?", "a": c[-1]} if len(c) >= 4 else None

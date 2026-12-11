@@ -11,4 +11,11 @@ export const SPELL_AREAS: Record<number, { key: string; title: string; marks: nu
   };
 })();
 
+export type WrongAnswer = { q: string; a: string; given: string };
+
+/** One test taken: the log students and teachers see. */
+export type SpellAttempt = { studentId: string; grade: number; area: string; score: number; total: number; answered: number; wrong: WrongAnswer[]; at: string };
+
+export const SPELL_LOG_LIMIT = 200;
+
 export type SpellMark = { studentId: string; grade: number; area: string; score: number };

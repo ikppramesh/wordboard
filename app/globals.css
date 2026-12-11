@@ -1343,3 +1343,20 @@ img, iframe, video { max-width: 100%; }
 .sb-area-btns button:active { transform: scale(.95); }
 .sb-area-btns button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sb-area, .sb-area .sb-ico { transition: none; animation: none !important; } }
+
+/* ---------- Spell Bee hint ---------- */
+.sb-hint-btn { background: #fff7d6; border-color: #f0cf4a; }
+.sb-hint { background: #fff7d6; border: 2px dashed #e0a800; border-radius: 12px; padding: 10px 12px; font-size: 1.15rem; }
+.sb-hint small { display: block; font-size: .8rem; opacity: .75; }
+
+/* ---------- Spell Bee results and test log ---------- */
+.sb-history { margin-top: 16px; }
+.sb-log, .sb-wrong { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.sb-log > li { padding: 10px 12px; border-radius: 12px; border: 1px solid #e3e0d6; background: #fff; }
+.sb-log-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.sb-log-score { font: 700 1.15rem "Fredoka", sans-serif; color: #13235b; }
+.sb-log summary { cursor: pointer; color: #b3261e; font-weight: 700; margin-top: 6px; }
+.sb-wrong li { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px; background: #fdecec; }
+.sb-given { color: #b3261e; font-size: .9rem; }
+.sb-say { border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
+.sb-q .sb-wrong { margin-bottom: 14px; }

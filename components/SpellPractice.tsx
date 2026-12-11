@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { JoinClass } from "./Sidebar";
 import { useProgress } from "@/lib/progress";
-import { SPELL_AREAS, type SpellMark } from "@/lib/spellbee";
+import SpellLog, { WrongList } from "./SpellLog";
+import { SPELL_AREAS, type SpellAttempt, type SpellMark, type WrongAnswer } from "@/lib/spellbee";
 import { heardWord, listenOnce, speak, speechRecognitionSupported, stopListening } from "@/lib/speech";
 
-type Item = { q?: string; a: string; hint?: string; accept?: string[]; options?: string[] };
+type Item = { q?: string; a: string; hint?: string; p?: string; accept?: string[]; options?: string[] };
 type Area = { key: string; title: string; marks: number; mode: "dictation" | "spell" | "choose" | "type"; items: Item[] };
 type Question = Item & { choices?: string[] };
 
@@ -19,6 +20,8 @@ const shuffle = <T,>(x: T[]) => {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 };
+/** 0.5 → "½", 7.5 → "7½". */
+const mk = (n: number) => (n % 1 ? `${Math.floor(n) || ""}½` : String(n));
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 /* How speech engines write single letters when a child spells a word aloud. */
 const LETTERS: Record<string, string> = { ay: "a", hey: "a", bee: "b", be: "b", see: "c", sea: "c", dee: "d", ee: "e", ef: "f", eff: "f", gee: "g", ji: "g", aitch: "h", age: "h", eye: "i", jay: "j", kay: "k", el: "l", ell: "l", em: "m", en: "n", oh: "o", pee: "p", pea: "p", cue: "q", queue: "q", are: "r", ar: "r", es: "s", ess: "s", tea: "t", tee: "t", you: "u", yu: "u", we: "v", vee: "v", ex: "x", why: "y", zed: "z", zee: "z" };
@@ -50,6 +53,8 @@ export default function SpellPractice({ grade }: { grade: number }) {
   const [marks, setMarks] = useState<SpellMark[]>([]);
   const [open, setOpen] = useState<{ area: Area; test: boolean } | null>(null);
   const [mic, setMic] = useState(false);
+  const [log, setLog] = useState<SpellAttempt[]>([]);
+  const [reload, setReload] = useState(0);
   const student = progress.student;
 
   useEffect(() => {
@@ -58,9 +63,9 @@ export default function SpellPractice({ grade }: { grade: number }) {
     return () => stopListening();
   }, [grade]);
   useEffect(() => {
-    if (!student?.id) return setMarks([]);
-    fetch(`/api/spellbee?studentId=${encodeURIComponent(student.id)}`, { cache: "no-store" }).then((r) => r.json()).then((j) => setMarks(j.marks ?? [])).catch(() => {});
-  }, [student?.id]);
+    if (!student?.id) { setMarks([]); setLog([]); return; }
+    fetch(`/api/spellbee?studentId=${encodeURIComponent(student.id)}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { setMarks(j.marks ?? []); setLog(j.log ?? []); }).catch(() => {});
+  }, [student?.id, reload]);
 
   const best = (key: string) => marks.find((m) => m.grade === grade && m.area === key)?.score;
   const total = SPELL_AREAS[grade].reduce((s, a) => s + (best(a.key) ?? 0), 0);
@@ -70,11 +75,7 @@ export default function SpellPractice({ grade }: { grade: number }) {
 
   if (open)
     return open.test ? (
-      <Test key={open.area.key} grade={grade} area={open.area} mic={mic} studentId={student?.id} onBack={() => setOpen(null)}
-        onSaved={(score) => student && setMarks((x) => {
-          const old = x.find((m) => m.grade === grade && m.area === open.area.key);
-          return [...x.filter((m) => m !== old), { studentId: student.id, grade, area: open.area.key, score: Math.max(score, old?.score ?? 0) }];
-        })} />
+      <Test key={open.area.key} grade={grade} area={open.area} mic={mic} studentId={student?.id} onBack={() => setOpen(null)} onSaved={() => setReload((x) => x + 1)} />
     ) : (
       <Learn area={open.area} mic={mic} onBack={() => setOpen(null)} />
     );
@@ -84,7 +85,7 @@ export default function SpellPractice({ grade }: { grade: number }) {
       {ready && (
         <div className="panel sb-me">
           {student ? (
-            <p><b>🧑‍🎓 {student.name}</b> · your Spell Bee marks: <b className="sb-total">{total} / 50</b></p>
+            <p><b>🧑‍🎓 {student.name}</b> · your Spell Bee marks: <b className="sb-total">{mk(total)} / 50</b></p>
           ) : (
             <>
               <p>Join your class to <b>save your marks</b>. You can practise without joining.</p>
@@ -102,7 +103,7 @@ export default function SpellPractice({ grade }: { grade: number }) {
               <h2>{a.title}</h2>
               <p>{a.marks} marks · {a.items.length} words</p>
               <div className="sb-meter" aria-hidden><span style={{ width: `${((b ?? 0) / a.marks) * 100}%` }} /></div>
-              <p className="sb-best">{b === undefined ? "Not tried yet" : b === a.marks ? `🏆 Full marks! ${b}/${a.marks}` : `⭐ Best ${b}/${a.marks}`}</p>
+              <p className="sb-best">{b === undefined ? "Not tried yet" : b === a.marks ? `🏆 Full marks! ${mk(b)}/${a.marks}` : `⭐ Best ${mk(b)}/${a.marks}`}</p>
               <div className="sb-area-btns">
                 <button type="button" onClick={() => setOpen({ area: a, test: false })}>📖 Learn</button>
                 <button type="button" className="go" onClick={() => setOpen({ area: a, test: true })}>🎯 Test</button>
@@ -111,6 +112,12 @@ export default function SpellPractice({ grade }: { grade: number }) {
           );
         })}
       </div>
+      {student && (
+        <div className="panel sb-history">
+          <h2>📒 My test history</h2>
+          <SpellLog log={log.filter((x) => x.grade === grade)} />
+        </div>
+      )}
     </>
   );
 }
@@ -158,7 +165,7 @@ function Learn({ area, mic, onBack }: { area: Area; mic: boolean; onBack: () => 
 }
 
 /** One test: as many questions as the area has marks, one mark each. */
-function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number; area: Area; mic: boolean; studentId?: string; onBack: () => void; onSaved: (score: number) => void }) {
+function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number; area: Area; mic: boolean; studentId?: string; onBack: () => void; onSaved: () => void }) {
   const make = (): Question[] =>
     shuffle(area.items).slice(0, area.marks).map((it) => {
       if (area.mode !== "choose") return it;
@@ -172,9 +179,13 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
   const [answered, setAnswered] = useState<{ ok: boolean; given: string } | null>(null);
   const [note, setNote] = useState("");
   const [listening, setListening] = useState(false);
+  const [hinted, setHinted] = useState(false); // using the hint halves the mark
   const [saved, setSaved] = useState("");
   const scoreRef = useRef(0);
-  const done = n >= qs.length;
+  const wrongRef = useRef<WrongAnswer[]>([]);
+  const answeredRef = useRef(0);
+  const [stopped, setStopped] = useState(false);
+  const done = stopped || n >= qs.length;
   const q = qs[n];
 
   // The bot reads each new question.
@@ -184,7 +195,9 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
     if (answered) return;
     stopListening();
     setAnswered({ ok, given });
-    if (ok) { scoreRef.current += 1; setScore(scoreRef.current); }
+    answeredRef.current += 1;
+    if (!ok) wrongRef.current.push({ q: q.q ?? (area.mode === "spell" ? `Spell: ${q.hint ?? ""}` : "Dictation"), a: q.a, given });
+    if (ok) { scoreRef.current += hinted ? 0.5 : 1; setScore(scoreRef.current); }
     speak(ok ? "Correct! Well done." : area.mode === "choose" ? `Not quite. The answer is ${q.a}` : `Not quite. The answer is ${q.a}. ${q.a.length < 25 ? q.a.split("").join(", ") : ""}`);
   }
 
@@ -206,6 +219,7 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
 
   function next() {
     setAnswered(null);
+    setHinted(false);
     setTyped("");
     setNote("");
     setN((x) => x + 1);
@@ -215,24 +229,38 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
   async function finish() {
     const s = scoreRef.current;
     speak(`You scored ${s} out of ${qs.length}`);
+    const result = { answered: answeredRef.current, wrong: wrongRef.current };
     if (!studentId) return setSaved("Join your class to save your marks next time.");
     setSaved("Saving…");
-    const r = await fetch("/api/spellbee", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ studentId, grade, area: area.key, score: s }) }).catch(() => null);
-    if (r?.ok) { onSaved(s); setSaved("✅ Marks saved. Your teacher can see them."); }
+    const r = await fetch("/api/spellbee", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ studentId, grade, area: area.key, score: s, ...result }) }).catch(() => null);
+    if (r?.ok) { onSaved(); setSaved("✅ Marks saved. Your teacher can see them."); }
     else setSaved((await r?.json().catch(() => null))?.error ?? "Could not save the marks. Check your internet.");
+  }
+
+  /** Stop early: what was answered still counts and is logged. */
+  function stop() {
+    stopListening();
+    if (!answeredRef.current) return onBack();
+    setStopped(true);
+    finish();
   }
 
   function again() {
     scoreRef.current = 0;
-    setScore(0); setN(0); setSaved(""); setQs(make());
+    wrongRef.current = [];
+    answeredRef.current = 0;
+    setStopped(false); setAnswered(null); setTyped(""); setNote("");
+    setScore(0); setHinted(false); setN(0); setSaved(""); setQs(make());
   }
 
   if (done)
     return (
       <div className="panel sb-q">
         <h2>🏆 {area.title}</h2>
-        <p className="sb-total">{score} / {qs.length}</p>
+        <p className="sb-total">{mk(score)} / {qs.length}</p>
+        <p>{answeredRef.current} of {qs.length} answered · {answeredRef.current - wrongRef.current.length} right · {wrongRef.current.length} wrong</p>
         <p>{saved}</p>
+        <WrongList wrong={wrongRef.current} />
         <button className="btn primary" onClick={again}>🔁 Try again</button>{" "}
         <button className="btn" onClick={onBack}>← All activities</button>
       </div>
@@ -240,12 +268,19 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
 
   return (
     <div className="panel sb-q">
-      <button className="btn" onClick={() => { stopListening(); onBack(); }}>← Stop test</button>
+      <button className="btn" onClick={stop}>⏹ Stop test and see score</button>
       <h2>🎯 {area.title}</h2>
-      <p className="muted">Question {n + 1} of {qs.length} · marks {score}</p>
+      <p className="muted">Question {n + 1} of {qs.length} · marks {mk(score)}</p>
       <p className="sb-bee">🐝 {area.mode === "dictation" ? "Listen, then say the word or type it." : area.mode === "spell" ? "Listen, then spell it letter by letter, or type the spelling." : q.q}</p>
       {area.mode === "spell" && <p className="small">Meaning: {q.hint}</p>}
-      <button className="btn" onClick={() => speak(prompt(area, q), 0.8)}>🔊 Listen again</button>
+      <button className="btn" onClick={() => speak(prompt(area, q), 0.8)}>🔊 Listen again</button>{" "}
+      {!q.choices && !answered && !hinted && <button className="btn sb-hint-btn" type="button" onClick={() => setHinted(true)}>💡 Hint (½ mark)</button>}
+      {!q.choices && hinted && (
+        <p className="sb-hint">
+          {q.p ? <>💡 Say it like: <b>{q.p}</b></> : <>💡 Starts with “<b>{q.a[0]}</b>” · {q.a.replace(/[^a-z]/gi, "").length} letters</>}
+          {!answered && <small> This question is now worth ½ mark.</small>}
+        </p>
+      )}
 
       {q.choices ? (
         <div className="sb-choices">
@@ -269,7 +304,7 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
       {note && !answered && <p className="small">{note}</p>}
       {answered && (
         <>
-          <p className={answered.ok ? "sb-ok" : "bad-msg"}>{answered.ok ? "✅ Correct! +1 mark" : <>❌ The answer is <b>{q.a}</b></>}</p>
+          <p className={answered.ok ? "sb-ok" : "bad-msg"}>{answered.ok ? `✅ Correct! +${hinted && !q.choices ? "½" : "1"} mark` : <>❌ The answer is <b>{q.a}</b></>}</p>
           <button className="btn primary" onClick={next} autoFocus>{n + 1 === qs.length ? "Finish ▶" : "Next ▶"}</button>
         </>
       )}

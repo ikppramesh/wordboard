@@ -5,10 +5,11 @@ import PageFrame from "@/components/PageFrame";
 import AdminGate from "@/components/AdminGate";
 import { prettyDate } from "@/lib/dates";
 import type { DaySummary, ProgressEntry } from "@/lib/types";
-import { SPELL_AREAS, type SpellMark } from "@/lib/spellbee";
+import SpellLog from "@/components/SpellLog";
+import { SPELL_AREAS, type SpellAttempt, type SpellMark } from "@/lib/spellbee";
 
 type Cls = { code: string; name: string; students: number };
-type Dash = { class: { code: string; name: string }; days: DaySummary[]; students: { id: string; name: string; progress: Record<string, ProgressEntry> }[]; spell?: SpellMark[] };
+type Dash = { class: { code: string; name: string }; days: DaySummary[]; students: { id: string; name: string; progress: Record<string, ProgressEntry> }[]; spell?: SpellMark[]; log?: SpellAttempt[] };
 
 function Teacher() {
   const [ok, setOk] = useState(false);
@@ -109,6 +110,14 @@ function Teacher() {
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {dash && (
+        <div className="panel">
+          <h2>📒 {dash.class.name} · test log</h2>
+          <p className="muted small">Every Spell Bee test, newest first (India time). Open “wrong” to see the words missed.</p>
+          <SpellLog log={dash.log ?? []} names={Object.fromEntries(dash.students.map((s) => [s.id, s.name]))} />
         </div>
       )}
 

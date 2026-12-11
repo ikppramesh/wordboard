@@ -5,7 +5,7 @@ import { randomInt } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { Activity } from "./activities";
 import { openClassNumber } from "./classes";
-import type { SpellMark } from "./spellbee";
+import { SPELL_LOG_LIMIT, type SpellAttempt, type SpellMark } from "./spellbee";
 import type { Review } from "./reviews";
 import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
@@ -56,7 +56,11 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     await sql`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT NOT NULL, rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5), message TEXT NOT NULL, token_hash TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reply TEXT`;
-    await sql`CREATE TABLE IF NOT EXISTS spell_marks (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score INT NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, grade, area))`;
+    await sql`CREATE TABLE IF NOT EXISTS spell_marks (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score REAL NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, grade, area))`;
+    // Half marks (hint used): older tables stored whole numbers.
+    const col = await sql`SELECT 1 FROM information_schema.columns WHERE table_name = 'spell_marks' AND column_name = 'score' AND data_type = 'integer'`;
+    if (col.length) await sql`ALTER TABLE spell_marks ALTER COLUMN score TYPE REAL`;
+    await sql`CREATE TABLE IF NOT EXISTS spell_attempts (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score REAL NOT NULL, total INT NOT NULL, answered INT NOT NULL, wrong JSONB NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now())`;
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM words`) as { n: number }[];
     if (n === 0) await replaceWordsInDb(JSON.parse(fs.readFileSync(WORDS_FILE, "utf8")));
     await sql`CREATE TABLE IF NOT EXISTS word_levels (level INT NOT NULL, idx INT NOT NULL, data JSONB NOT NULL, PRIMARY KEY (level, idx))`;
@@ -214,6 +218,7 @@ export async function deleteClass(code: string): Promise<boolean> {
     const found = await sql`SELECT 1 FROM classes WHERE code = ${code}`;
     if (!found.length) return false;
     await sql.transaction([
+      sql`DELETE FROM spell_attempts WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
       sql`DELETE FROM spell_marks WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
       sql`DELETE FROM progress WHERE student_id IN (SELECT id FROM students WHERE class_code = ${code})`,
       sql`DELETE FROM students WHERE class_code = ${code}`,
@@ -238,6 +243,7 @@ export async function deleteStudent(id: string): Promise<boolean> {
     const found = await sql`SELECT 1 FROM students WHERE id = ${id}`;
     if (!found.length) return false;
     await sql.transaction([
+      sql`DELETE FROM spell_attempts WHERE student_id = ${id}`,
       sql`DELETE FROM spell_marks WHERE student_id = ${id}`,
       sql`DELETE FROM progress WHERE student_id = ${id}`,
       sql`DELETE FROM students WHERE id = ${id}`,
@@ -249,6 +255,8 @@ export async function deleteStudent(id: string): Promise<boolean> {
   db.students = db.students.filter((s) => s.id !== id);
   delete db.progress[id];
   writeFileDB(db);
+  const log = readAttempts();
+  if (log.length) fs.writeFileSync(ATTEMPT_FILE, JSON.stringify(log.filter((a) => a.studentId !== id), null, 1));
   const marks = readSpellFile();
   if (marks.length) fs.writeFileSync(SPELL_FILE, JSON.stringify(marks.filter((m) => m.studentId !== id), null, 1));
   return true;
@@ -310,13 +318,13 @@ export async function classDashboard(code: string, dayCount: number) {
       ...s,
       progress: Object.fromEntries(rows.filter((r) => r.student_id === s.id).map((r) => [r.day, { learned: r.learned, quiz: r.quiz ?? undefined, at: String(r.at) } as ProgressEntry])),
     }));
-    return { class: cls[0], days, students, spell: await spellMarks(studs.map((s) => s.id)) };
+    return { class: cls[0], days, students, spell: await spellMarks(studs.map((s) => s.id)), log: await spellAttempts(studs.map((s) => s.id)) };
   }
   const db = readFileDB();
   const cls = db.classes.find((c) => c.code === code);
   if (!cls) return null;
   const students = db.students.filter((s) => s.classCode === code).map((s) => ({ id: s.id, name: s.name, progress: db.progress[s.id] || {} }));
-  return { class: cls, days, students, spell: await spellMarks(students.map((s) => s.id)) };
+  return { class: cls, days, students, spell: await spellMarks(students.map((s) => s.id)), log: await spellAttempts(students.map((s) => s.id)) };
 }
 
 /* ---------------- spell bee marks (best score per student, class book and area) ---------------- */
@@ -350,6 +358,31 @@ export async function spellMarks(studentIds: string[]): Promise<SpellMark[]> {
     return (await sql`SELECT student_id AS "studentId", grade, area, score FROM spell_marks WHERE student_id = ANY(${studentIds})`) as SpellMark[];
   }
   return readSpellFile().filter((m) => studentIds.includes(m.studentId));
+}
+
+/* every test taken, newest first */
+
+const ATTEMPT_FILE = path.join(DATA, "spellattempts.json");
+const readAttempts = (): SpellAttempt[] => (fs.existsSync(ATTEMPT_FILE) ? JSON.parse(fs.readFileSync(ATTEMPT_FILE, "utf8")) : []);
+
+/** Call after saveSpellMark has confirmed that the student exists. */
+export async function logSpellAttempt(a: SpellAttempt) {
+  if (sql) {
+    await setup();
+    await sql`INSERT INTO spell_attempts (student_id, grade, area, score, total, answered, wrong, at) VALUES (${a.studentId}, ${a.grade}, ${a.area}, ${a.score}, ${a.total}, ${a.answered}, ${JSON.stringify(a.wrong)}::jsonb, ${a.at})`;
+    return;
+  }
+  fs.writeFileSync(ATTEMPT_FILE, JSON.stringify([...readAttempts(), a], null, 1));
+}
+
+export async function spellAttempts(studentIds: string[], limit = SPELL_LOG_LIMIT): Promise<SpellAttempt[]> {
+  if (!studentIds.length) return [];
+  if (sql) {
+    await setup();
+    const rows = (await sql`SELECT student_id AS "studentId", grade, area, score, total, answered, wrong, at FROM spell_attempts WHERE student_id = ANY(${studentIds}) ORDER BY at DESC LIMIT ${limit}`) as (Omit<SpellAttempt, "at"> & { at: string | Date })[];
+    return rows.map((r) => ({ ...r, at: new Date(r.at).toISOString() }));
+  }
+  return readAttempts().filter((a) => studentIds.includes(a.studentId)).reverse().slice(0, limit);
 }
 
 /* ---------------- newsletter / పత్రిక ---------------- */
