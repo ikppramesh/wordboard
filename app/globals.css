@@ -1297,3 +1297,25 @@ img, iframe, video { max-width: 100%; }
 .join select { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,.25); margin: 6px 0; background: #fff; }
 .join-alt { background: none; border: 0; padding: 4px 0 8px; font: inherit; font-size: .85rem; text-decoration: underline; color: #13235b; cursor: pointer; }
 .join-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Spell Bee class cards, tabs and buttons ---------- */
+.sb-grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 14px; }
+.sb-card { --c: #13235b; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: #fff; border-top: 8px solid var(--c); box-shadow: 0 14px 30px -20px rgba(20,30,60,.55); }
+.sb-card.g6 { --c: #1fa971; } .sb-card.g7 { --c: #1d8fd1; } .sb-card.g8 { --c: #7a4fd0; } .sb-card.g9 { --c: #e0703a; } .sb-card.g10 { --c: #d63a7a; }
+.sb-card-head { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #13235b; margin-bottom: 4px; }
+.sb-card-head img { width: 62px; aspect-ratio: 620 / 860; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 12px -6px rgba(0,0,0,.5); }
+.sb-card-head span { display: flex; flex-direction: column; }
+.sb-card-head small { font: 700 .75rem "Nunito", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--c); }
+.sb-card-head b { font: 700 1.5rem "Fredoka", sans-serif; }
+.sb-card-head em { font: 600 .85rem "Nunito", sans-serif; opacity: .7; }
+.sb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 2px solid #dfe3f0; background: #fff; color: #13235b; font: 600 .95rem "Fredoka", sans-serif; text-decoration: none; cursor: pointer; }
+.sb-btn:hover { border-color: #13235b; }
+.sb-btn.main { background: var(--c, #13235b); border-color: var(--c, #13235b); color: #fff; font-size: 1.1rem; min-height: 48px; }
+.sb-btn.main:hover { filter: brightness(1.1); }
+.sb-btn.share { background: #fff7d6; border-color: #f0cf4a; }
+.sb-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+.sb-tabs a { text-align: center; padding: 10px 2px; border-radius: 12px; background: #fff; border: 2px solid #dfe3f0; color: #13235b; text-decoration: none; font: 600 .9rem "Fredoka", sans-serif; white-space: nowrap; }
+.sb-tabs a.on { background: #13235b; border-color: #13235b; color: #ffe94d; }
+.sb-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+@media (max-width: 420px) { .sb-tabs a { font-size: .74rem; } }

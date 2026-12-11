@@ -1,4 +1,6 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import ShareLink from "@/components/ShareLink";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata = { title: "Spell Bee study material (Grades 6–10)", alternates: pageAlternates("/spell-bee") };
@@ -10,15 +12,21 @@ export default function SpellBee() {
     <div className="main sec-main">
       <SiteHeader />
       <h1>🐝 Spell Bee</h1>
-      <p className="muted">AP SCERT study material: dictation, spelling round, word meaning, word building, synonyms and antonyms.</p>
-      <div className="grade-grid">
+      <p className="muted">AP SCERT study material. Pick your grade to practise, or share its link with your class.</p>
+      <div className="sb-grades">
         {GRADES.map((g) => (
-          <div key={g} className="panel">
-            <h2>Grade {g}</h2>
-            <a className="btn primary" href={`/spell-bee/${g}`}>🎯 Practise</a>{" "}
-            <a className="btn" href={`/spell-bee/${g}/book`} target="_blank" rel="noreferrer">📖 Open book</a>{" "}
-            <a className="btn" href={`/spellbee/spell-bee-grade-${g}.pdf`} download>⬇️ PDF</a>
-          </div>
+          <article key={g} className={`sb-card g${g}`}>
+            <Link href={`/spell-bee/${g}`} className="sb-card-head">
+              <img src={`/spellbee/covers/grade-${g}.jpg`} alt="" loading="lazy" />
+              <span><small>Spell Bee</small><b>Grade {g}</b><em>50 marks</em></span>
+            </Link>
+            <Link className="sb-btn main" href={`/spell-bee/${g}`}>🎯 Practise</Link>
+            <div className="sb-row">
+              <a className="sb-btn" href={`/spell-bee/${g}/book`} target="_blank" rel="noreferrer">📖 Book</a>
+              <a className="sb-btn" href={`/spellbee/spell-bee-grade-${g}.pdf`} download>⬇️ PDF</a>
+            </div>
+            <ShareLink grade={g} />
+          </article>
         ))}
       </div>
     </div>
