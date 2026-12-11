@@ -3,22 +3,50 @@ import type { DayWord } from "@/lib/types";
 import { AUTHOR, prettyDate } from "@/lib/dates";
 import { LEVELS } from "@/lib/levels";
 
-/** Downloads the chalkboard flyer: PNG (for WhatsApp / Instagram) or PDF (for printing). */
+declare global {
+  interface Window { NBSAndroid?: { saveFile?: (base64: string, name: string, mime: string, share: boolean) => boolean } }
+}
+
+/** Downloads the chalkboard flyer: PNG (for WhatsApp / Instagram) or PDF (for printing).
+ *  Android app: saved to Downloads by the app, then the share sheet opens.
+ *  iPhone / Android browser: the share sheet opens ("Save Image", WhatsApp, …).
+ *  Computer: a normal download. */
 export async function downloadCard(w: DayWord, format: "png" | "pdf" = "png") {
   const c = await drawCard(w);
   const name = `word-of-the-day-${w.date}-${w.word}`;
-  if (format === "png") return save(c.toDataURL("image/png"), `${name}.png`);
-  const jpeg = Uint8Array.from(atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), (ch) => ch.charCodeAt(0));
-  const url = URL.createObjectURL(jpegToPdf(jpeg, c.width, c.height));
-  save(url, `${name}.pdf`);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const blob = format === "png"
+    ? await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), "image/png"))
+    : jpegToPdf(Uint8Array.from(atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), (ch) => ch.charCodeAt(0)), c.width, c.height);
+  await deliver(blob, `${name}.${format}`, format === "png" ? "image/png" : "application/pdf", `📘 Word of the Day: ${w.word.toUpperCase()} — ${w.meaning}`);
 }
 
-function save(href: string, file: string) {
+async function deliver(blob: Blob, file: string, mime: string, text: string) {
+  // 1. Our Android app: hand the file to the app (WebViews cannot download blobs).
+  if (window.NBSAndroid?.saveFile) {
+    const b64 = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+    if (window.NBSAndroid.saveFile(b64, file, mime, true)) return;
+  }
+  // 2. Phones and tablets: the share sheet (save to Photos/Files, or send on WhatsApp).
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const f = new File([blob], file, { type: mime });
+  if (touch && navigator.canShare?.({ files: [f] })) {
+    try {
+      await navigator.share({ files: [f], title: file, text });
+      return;
+    } catch (e) {
+      if ((e as DOMException)?.name === "AbortError") return; // the user closed the sheet
+    }
+  }
+  // 3. Download link (computers, and the fallback).
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+  a.href = url;
   a.download = file;
-  a.href = href;
+  a.rel = "noopener";
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 async function drawCard(w: DayWord) {

@@ -238,6 +238,33 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** Saves a file the page made (flyer PNG/PDF) to Downloads, then opens the share sheet. */
+        @JavascriptInterface
+        public boolean saveFile(String base64, String name, String mime, boolean share) {
+            if (!onOurSite() || base64 == null || name == null) return false;
+            if (!("image/png".equals(mime) || "application/pdf".equals(mime))) return false;
+            final String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+            try {
+                byte[] bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                Uri uri = saveToDownloads(bytes, safe, mime);
+                if (uri == null) return false;
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "Saved to Downloads: " + safe, Toast.LENGTH_LONG).show();
+                    if (share && "content".equals(uri.getScheme())) {
+                        Intent send = new Intent(Intent.ACTION_SEND);
+                        send.setType(mime);
+                        send.putExtra(Intent.EXTRA_STREAM, uri);
+                        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        try { startActivity(Intent.createChooser(send, "Send the flyer")); } catch (ActivityNotFoundException ignored) { }
+                    }
+                });
+                return true;
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not save the file", Toast.LENGTH_LONG).show());
+                return false;
+            }
+        }
+
         @JavascriptInterface
         public void stopSpeaking() { queueGen++; if (tts != null) tts.stop(); }
 
@@ -264,6 +291,35 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    /** Android 10+: MediaStore Downloads (no permission needed). Older: public Downloads folder (asks storage permission once). */
+    private Uri saveToDownloads(byte[] bytes, String name, String mime) throws java.io.IOException {
+        if (Build.VERSION.SDK_INT >= 29) {
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
+            v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS);
+            Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+            if (uri == null) return null;
+            try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) { out.write(bytes); }
+            return uri;
+        }
+        if (checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            runOnUiThread(() -> {
+                requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7);
+                Toast.makeText(this, "Allow storage, then tap Download again", Toast.LENGTH_LONG).show();
+            });
+            return null;
+        }
+        java.io.File dir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS);
+        dir.mkdirs();
+        java.io.File f = new java.io.File(dir, name);
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(bytes); }
+        android.media.MediaScannerConnection.scanFile(this, new String[]{f.getAbsolutePath()}, new String[]{mime}, null);
+        // Older Android: share through the media store so other apps can read it.
+        String img = "image/png".equals(mime) ? android.provider.MediaStore.Images.Media.insertImage(getContentResolver(), f.getAbsolutePath(), name, null) : null;
+        return img != null ? Uri.parse(img) : Uri.fromFile(f);
     }
 
     static final String OFFLINE_HTML =
