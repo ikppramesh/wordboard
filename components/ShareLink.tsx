@@ -7,7 +7,8 @@ export default function ShareLink({ grade, className = "sb-btn share" }: { grade
 
   async function share() {
     const url = `${location.origin}/spell-bee/${grade}`;
-    const data = { title: `Spell Bee · Grade ${grade}`, text: `🐝 Spell Bee practice for Grade ${grade}`, url };
+    // No "text" here: some apps glue it onto the end of the link, which breaks it.
+    const data = { title: `Spell Bee · Grade ${grade}`, url };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
     }
