@@ -106,6 +106,22 @@ public class MainActivity extends Activity {
             }
         });
 
+        // PDFs (Spell Bee material) cannot be shown inside a WebView: save them to Downloads.
+        web.setDownloadListener((url, agent, disposition, mime, length) -> {
+            Uri u = Uri.parse(url);
+            if (!isTrusted(u)) return;
+            try {
+                android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(u);
+                String name = android.webkit.URLUtil.guessFileName(url, disposition, mime);
+                r.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                r.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, name);
+                ((android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(r);
+                Toast.makeText(this, "Downloading to Downloads: " + name, Toast.LENGTH_LONG).show();
+            } catch (Exception e) {
+                openOutside(u); // older Android without storage permission
+            }
+        });
+
         tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
                 ttsReady = true;

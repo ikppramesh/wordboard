@@ -1222,3 +1222,14 @@ img, iframe, video { max-width: 100%; }
 .rv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rv-del { margin-left: auto; background: none; border: 1px solid #c0392b; color: #c0392b; border-radius: 8px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: .85rem; }
 .rv-del:hover { background: #c0392b; color: #fff; }
+
+/* ---------- home: second row of tiles and their pages ---------- */
+.home-tiles.more { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+.home-tile.t-join { border-color: #ff5fc8; }
+.home-tile.t-bee { border-color: #ffe94d; }
+.home-tile.t-radio { border-color: #b18cff; }
+.home-tile.t-lib { border-color: #ff7a6b; }
+.sec-main { max-width: 900px; margin: 0 auto; padding-top: 16px; }
+.grade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .home-tiles.more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .home-tiles.more { grid-template-columns: 1fr; } }

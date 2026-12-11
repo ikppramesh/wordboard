@@ -119,6 +119,53 @@ export default async function Home() {
         </Link>
       </section>
 
+      <section className="home-tiles more" aria-label="More sections">
+        <Link href="/join" className="home-tile t-join home-tile-link">
+          <div className="ht-head">
+            <span className="ht-ico" aria-hidden>🏫</span>
+            <div>
+              <h2>Join your class</h2>
+              <div className="ht-te">మీ తరగతిలో చేరండి</div>
+            </div>
+          </div>
+          <p className="ht-desc">Enter your class code so your teacher can see your learning.</p>
+          <span className="ht-actions"><span className="btn primary">Join ▶</span></span>
+        </Link>
+        <Link href="/spell-bee" className="home-tile t-bee home-tile-link">
+          <div className="ht-head">
+            <span className="ht-ico" aria-hidden>🐝</span>
+            <div>
+              <h2>Spell Bee</h2>
+              <div className="ht-te">స్పెల్ బీ</div>
+            </div>
+          </div>
+          <p className="ht-desc">Study material for grades 6 to 10.</p>
+          <span className="ht-actions"><span className="btn primary">Practise ▶</span></span>
+        </Link>
+        <Link href="/school-radio" className="home-tile t-radio home-tile-link">
+          <div className="ht-head">
+            <span className="ht-ico" aria-hidden>📻</span>
+            <div>
+              <h2>School Radio</h2>
+              <div className="ht-te">పాఠశాల రేడియో</div>
+            </div>
+          </div>
+          <p className="ht-desc">Coming soon: audio programmes from our school.</p>
+          <span className="ht-actions"><span className="btn primary">Listen ▶</span></span>
+        </Link>
+        <Link href="/library" className="home-tile t-lib home-tile-link">
+          <div className="ht-head">
+            <span className="ht-ico" aria-hidden>📚</span>
+            <div>
+              <h2>Library</h2>
+              <div className="ht-te">గ్రంథాలయం</div>
+            </div>
+          </div>
+          <p className="ht-desc">Coming soon: books and reading material.</p>
+          <span className="ht-actions"><span className="btn primary">Visit ▶</span></span>
+        </Link>
+      </section>
+
       <Link className="ai-banner" href="/ai-knowledge">
         <span aria-hidden>🧠</span>
         <span>

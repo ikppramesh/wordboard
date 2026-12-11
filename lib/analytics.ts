@@ -15,6 +15,10 @@ export const PAGE_LABELS: Record<string, string> = {
   "/worksheet": "Weekly worksheet",
   "/catch-up": "Catch up on missed days",
   "/teacher": "Teacher dashboard",
+  "/join": "Join your class",
+  "/spell-bee": "Spell Bee",
+  "/school-radio": "School Radio",
+  "/library": "Library",
 };
 /** Pages always listed on the dashboard, even with no views yet. */
 export const KEY_PAGES = ["/day", "/activities", "/newsletter", "/ai-knowledge", "/worksheet"];
