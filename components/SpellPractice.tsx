@@ -9,6 +9,11 @@ type Item = { q?: string; a: string; hint?: string; accept?: string[]; options?:
 type Area = { key: string; title: string; marks: number; mode: "dictation" | "spell" | "choose" | "type"; items: Item[] };
 type Question = Item & { choices?: string[] };
 
+const ICONS: Record<string, string> = {
+  dictation: "🎧", spelling: "🔤", meaning: "💡", building: "🧱", synant: "🔁", vowel: "🗣️", pos: "🧩", family: "👨‍👩‍👧",
+  affix: "🔗", sentence: "✏️", vocab: "📚", jumbled: "🔀", oneword: "☝️", phrasal: "💬", homo: "👯", rapid: "⚡", formation: "🛠️",
+};
+
 const shuffle = <T,>(x: T[]) => {
   const a = [...x];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -88,15 +93,23 @@ export default function SpellPractice({ grade }: { grade: number }) {
           )}
         </div>
       )}
-      <div className="grade-grid">
-        {areas.map((a) => (
-          <div key={a.key} className="panel">
-            <h2>{a.title}</h2>
-            <p className="muted small">{a.marks} marks · {a.items.length} words in the bank{best(a.key) !== undefined && <> · best <b>{best(a.key)}/{a.marks}</b></>}</p>
-            <button className="btn" onClick={() => setOpen({ area: a, test: false })}>📖 Learn</button>{" "}
-            <button className="btn primary" onClick={() => setOpen({ area: a, test: true })}>🎯 Test</button>
-          </div>
-        ))}
+      <div className="sb-areas">
+        {areas.map((a, i) => {
+          const b = best(a.key);
+          return (
+            <article key={a.key} className={`sb-area c${i % 6}`}>
+              <span className="sb-ico" aria-hidden>{ICONS[a.key] ?? "⭐"}</span>
+              <h2>{a.title}</h2>
+              <p>{a.marks} marks · {a.items.length} words</p>
+              <div className="sb-meter" aria-hidden><span style={{ width: `${((b ?? 0) / a.marks) * 100}%` }} /></div>
+              <p className="sb-best">{b === undefined ? "Not tried yet" : b === a.marks ? `🏆 Full marks! ${b}/${a.marks}` : `⭐ Best ${b}/${a.marks}`}</p>
+              <div className="sb-area-btns">
+                <button type="button" onClick={() => setOpen({ area: a, test: false })}>📖 Learn</button>
+                <button type="button" className="go" onClick={() => setOpen({ area: a, test: true })}>🎯 Test</button>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </>
   );

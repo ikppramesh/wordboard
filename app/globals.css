@@ -1319,3 +1319,27 @@ img, iframe, video { max-width: 100%; }
 .sb-tabs a.on { background: #13235b; border-color: #13235b; color: #ffe94d; }
 .sb-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 @media (max-width: 420px) { .sb-tabs a { font-size: .74rem; } }
+
+/* ---------- Spell Bee activity tiles ---------- */
+.sb-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.sb-area { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 22px; color: #fff; background: linear-gradient(145deg, var(--a), var(--b)); box-shadow: 0 16px 28px -18px var(--b); transition: transform .2s, box-shadow .2s; }
+.sb-area::after { content: ""; position: absolute; width: 130px; height: 130px; right: -40px; top: -40px; border-radius: 50%; background: rgba(255,255,255,.16); }
+.sb-area:hover { transform: translateY(-5px); box-shadow: 0 24px 32px -18px var(--b); }
+.sb-area.c0 { --a: #168a5b; --b: #0d6b6b; } .sb-area.c1 { --a: #1f7ed0; --b: #2c4bb0; } .sb-area.c2 { --a: #7b4fd6; --b: #55309f; }
+.sb-area.c3 { --a: #cf5f1d; --b: #a83d12; } .sb-area.c4 { --a: #d23a7d; --b: #9c2268; } .sb-area.c5 { --a: #0f8c99; --b: #135c80; }
+.sb-ico { font-size: 2.8rem; line-height: 1; width: max-content; }
+.sb-area:hover .sb-ico { animation: sb-wiggle .6s ease-in-out; }
+@keyframes sb-wiggle { 25% { transform: rotate(-12deg) scale(1.12); } 75% { transform: rotate(12deg) scale(1.12); } }
+.sb-area h2 { margin: 4px 0 0; font: 700 1.3rem "Fredoka", sans-serif; color: #fff; }
+.sb-area p { margin: 0; font: 600 .88rem "Nunito", sans-serif; }
+.sb-meter { height: 10px; border-radius: 99px; background: rgba(0,0,0,.25); overflow: hidden; margin-top: 6px; }
+.sb-meter span { display: block; height: 100%; background: #ffe94d; border-radius: 99px; transition: width .6s; }
+.sb-area .sb-best { min-height: 1.3em; }
+.sb-area-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 8px; }
+.sb-area-btns button { min-height: 46px; border-radius: 99px; border: 2px solid rgba(255,255,255,.75); background: rgba(255,255,255,.12); color: #fff; font: 700 1rem "Fredoka", sans-serif; cursor: pointer; }
+.sb-area-btns button:hover { background: rgba(255,255,255,.26); }
+.sb-area-btns button.go { background: #ffe94d; border-color: #ffe94d; color: #13235b; }
+.sb-area-btns button.go:hover { background: #fff27d; }
+.sb-area-btns button:active { transform: scale(.95); }
+.sb-area-btns button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sb-area, .sb-area .sb-ico { transition: none; animation: none !important; } }
