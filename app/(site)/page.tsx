@@ -161,7 +161,7 @@ export default async function Home() {
               <div className="ht-te">గ్రంథాలయం</div>
             </div>
           </div>
-          <p className="ht-desc">Coming soon: books and reading material.</p>
+          <p className="ht-desc">Pick a book from the shelf and read it.</p>
           <span className="ht-actions"><span className="btn primary">Visit ▶</span></span>
         </Link>
       </section>

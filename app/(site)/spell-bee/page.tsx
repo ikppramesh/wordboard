@@ -15,7 +15,7 @@ export default function SpellBee() {
         {GRADES.map((g) => (
           <div key={g} className="panel">
             <h2>Grade {g}</h2>
-            <a className="btn primary" href={`/spellbee/spell-bee-grade-${g}.pdf`} target="_blank" rel="noreferrer">📖 Open</a>{" "}
+            <a className="btn primary" href={`/spell-bee/${g}`} target="_blank" rel="noreferrer">📖 Open</a>{" "}
             <a className="btn" href={`/spellbee/spell-bee-grade-${g}.pdf`} download>⬇️ Download</a>
           </div>
         ))}
