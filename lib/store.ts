@@ -231,6 +231,29 @@ export async function deleteClass(code: string): Promise<boolean> {
 }
 
 /** Joins a class by name; the same name in the same class gets the same record back (e.g. a new phone). */
+/** Removes one student with their learned words, quiz scores and Spell Bee marks. */
+export async function deleteStudent(id: string): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const found = await sql`SELECT 1 FROM students WHERE id = ${id}`;
+    if (!found.length) return false;
+    await sql.transaction([
+      sql`DELETE FROM spell_marks WHERE student_id = ${id}`,
+      sql`DELETE FROM progress WHERE student_id = ${id}`,
+      sql`DELETE FROM students WHERE id = ${id}`,
+    ]);
+    return true;
+  }
+  const db = readFileDB();
+  if (!db.students.some((s) => s.id === id)) return false;
+  db.students = db.students.filter((s) => s.id !== id);
+  delete db.progress[id];
+  writeFileDB(db);
+  const marks = readSpellFile();
+  if (marks.length) fs.writeFileSync(SPELL_FILE, JSON.stringify(marks.filter((m) => m.studentId !== id), null, 1));
+  return true;
+}
+
 export async function joinClass(name: string, code: string): Promise<Student | null> {
   const open = openClassNumber(code); // the open classes are created the first time someone joins
   if (sql) {

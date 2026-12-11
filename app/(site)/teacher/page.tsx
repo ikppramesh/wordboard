@@ -46,6 +46,14 @@ function Teacher() {
     setDash(await r.json());
   }
 
+  async function removeStudent(s: { id: string; name: string }) {
+    if (!dash || !confirm(`Delete student “${s.name}”? Their learned words and marks will also be deleted. This cannot be undone.`)) return;
+    const r = await fetch(`/api/teacher?student=${encodeURIComponent(s.id)}`, { method: "DELETE" });
+    if (!r.ok) return setErr((await r.json()).error);
+    await open(dash.class.code);
+    load();
+  }
+
   if (!ok) return <PageFrame title="👩‍🏫 Teacher dashboard" back><p className="muted">Loading…</p></PageFrame>;
 
   const origin = typeof window !== "undefined" ? location.origin : "";
@@ -127,7 +135,10 @@ function Teacher() {
                   const msg = `Hi ${s.name}, you missed these Word of the Day lessons:\n` + missed.map((d) => `• ${d.word}: ${origin}/day/${d.date}`).join("\n");
                   return (
                     <tr key={s.id}>
-                      <td><b>{s.name}</b></td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        <b>{s.name}</b>{" "}
+                        <button className="btn" style={{ color: "var(--bad)", padding: "2px 8px" }} onClick={() => removeStudent(s)} aria-label={`Delete student ${s.name}`} title="Delete student">🗑️</button>
+                      </td>
                       {dash.days.map((d) => {
                         const p = s.progress[d.date];
                         return <td key={d.date}><span className={`cell ${p?.learned ? "y" : "n"}`}>{p?.learned ? (p.quiz ?? "✓") : ""}</span></td>;
