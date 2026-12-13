@@ -3,8 +3,8 @@ import { CONTACT } from "./dates";
 
 export const SITE_URL = "https://netibalasiksha.vercel.app";
 
-/** Who built the website (footer credit, llms.txt and the WebSite creator). */
-export const MAKER = { name: "Madhavi Varigonda", url: "https://www.instagram.com/netibalasiksha/" };
+/** Who built the website and is named as its author (footer credit, llms.txt, JSON-LD). */
+export const MAKER = { name: "Ramesh Inampudi", url: "https://iramesh.com" };
 
 /** Canonical link and hreflang for one page. The site is in English only, so x-default is the same page. */
 export function pageAlternates(path: string) {
@@ -12,13 +12,28 @@ export function pageAlternates(path: string) {
   return { canonical: url, languages: { en: url, "x-default": url } };
 }
 
-/** Schema.org data for the site and its teacher: a WebSite and a Person, linked to each other. */
-export function siteJsonLd(description: string, siteName: string, siteNameTe: string, author: string) {
+/** Schema.org data for the site: a WebApplication and a WebSite by MAKER, plus the teacher as a Person. */
+export function siteJsonLd(description: string, siteName: string, siteNameTe: string, teacher: string) {
   const personId = `${SITE_URL}/#person`;
   const sameAs = [CONTACT.facebook, CONTACT.instagram, CONTACT.youtube].filter(Boolean);
+  const author = { "@type": "Person", name: MAKER.name, url: MAKER.url };
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE_URL}/#app`,
+        url: SITE_URL,
+        name: siteName,
+        alternateName: siteNameTe,
+        description,
+        inLanguage: "en",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        author,
+      },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
@@ -27,13 +42,13 @@ export function siteJsonLd(description: string, siteName: string, siteNameTe: st
         alternateName: siteNameTe,
         description,
         inLanguage: "en",
-        author: { "@id": personId },
-        creator: { "@type": "Person", name: MAKER.name, url: MAKER.url },
+        author,
+        about: { "@id": personId },
       },
       {
         "@type": "Person",
         "@id": personId,
-        name: author,
+        name: teacher,
         url: SITE_URL,
         jobTitle: "Teacher, Mentor and State Awardee",
         description: "Teacher and mentor behind Neti Bala Siksha, a daily English word and children's activities site.",
