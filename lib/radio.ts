@@ -186,7 +186,7 @@ export function audioKind(url: string): "youtube" | "audio" | "link" {
   return "link";
 }
 
-/** Prayers before food, played first at every lunch (chosen by the school). */
+/** MANDATORY: prayers before food, played first at lunch every day, Monday to Saturday (chosen by the school). Do not remove. */
 export const LUNCH_PRAYERS: Video[] = [
   v("iWuDM6nkUlU", "Annapoorne Sadapoorne – Annapurna prayer", "Nvss Prabhakar", "short", "Telugu"),
   v("Lo9yyxmpbdQ", "Saha Na Vavatu – Shanti Mantra", "Just Sudha Spirituality", "short", "Sanskrit"),
