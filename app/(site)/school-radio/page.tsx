@@ -9,10 +9,10 @@ import { getRadioItems, wordForDate } from "@/lib/store";
 import { todayIST } from "@/lib/dates";
 import {
   AUDIO_LIBRARY, BEHAVIOUR_LINKS, BEHAVIOUR_TOPICS, COLLECTIONS, COMMITTEE, COPYRIGHT, JANA_GANA_MANA, LUNCH_SEQUENCE, OFFICIAL, OPENING, ORGANISATION,
-  PROGRAMME, PURPOSE, SLOT_LANG, HELLO, CHANNELS, LANG_FLAG, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
+  PROGRAMME, PURPOSE, ANNA_PRARTHANA, SLOT_LANG, HELLO, CHANNELS, LANG_FLAG, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
 } from "@/lib/radio";
 
-export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio") };
+export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio"), openGraph: { title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.`, url: "/school-radio" }, twitter: { card: "summary_large_image" as const, title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.` } };
 export const dynamic = "force-dynamic";
 
 function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
@@ -46,7 +46,7 @@ export default async function Page() {
         { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: "Please stand for our national song.", videos: VANDE_MATARAM },
         { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
         { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.morning}.`, videos: p.morning, ...lang("morning") },
-        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: "Let us eat with gratitude.", videos: p.lunch, ...lang("lunch") },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: `🙏 Anna Prarthana (Telugu), then: ${d.lunch}`, say: "Let us begin with our Anna Prarthana in Telugu.", prayer: ANNA_PRARTHANA, videos: p.lunch, ...lang("lunch") },
         { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
         { time: TIMETABLE[5][0], title: "National Anthem", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
       ],
@@ -88,6 +88,8 @@ export default async function Page() {
       <section id="lunch" className="panel">
         <h2>🍱 Lunch-time Anna Prarthana and shlokas</h2>
         <Table head={["Shloka / prayer", "Purpose", "Audio"]} rows={SHLOKAS.map(([n, p, u]) => [n, p, <a key={u} href={u} target="_blank" rel="noreferrer">Listen / search</a>])} />
+        <h3>🙏 అన్న ప్రార్థన · Anna Prarthana (every day at 12:15 PM)</h3>
+        <div className="radio-opening">{ANNA_PRARTHANA.map((l) => <p key={l}><b>{l}</b></p>)}</div>
         <h3>Suggested lunch sequence</h3>
         <Table head={["Time", "Programme"]} rows={LUNCH_SEQUENCE} />
       </section>

@@ -4,7 +4,7 @@ import { speakAll } from "@/lib/speech";
 import { LANG_FLAG, type Video } from "@/lib/radio";
 
 /** One programme of the day. `say` is the anchor's announcement; `videos` play after it (none = spoken only). */
-export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean; hello?: { text: string; lang: string }; lang?: string };
+export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean; hello?: { text: string; lang: string }; lang?: string; prayer?: string[] };
 export type DayPlan = { day: string; theme: string; slots: Slot[] };
 
 const nowIST = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
@@ -77,7 +77,7 @@ function RadioSet({ slots, active, clock, onTune, onSkip, onStop }: { slots: Slo
               {!on ? <p className="rset-title">📻 Tap a time on the dial to tune in</p> : (
                 <>
                   <p className="rset-title">{now?.time} · {now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
-                  <p className="rset-sub">{active.speaking ? "🎙️ శుభోదయం… anchor announcement" : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
+                  <p className="rset-sub">{active.speaking ? (now?.prayer ? "🙏 అన్న ప్రార్థన · Anna Prarthana, then the programme" : "🎙️ Anchor announcement…") : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
                   <div className={`rset-eq${active.speaking ? " speaking" : ""}${on ? "" : " off"}`}>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 137) % 900}ms` }} />)}</div>
                 </>
               )}
@@ -130,7 +130,11 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     return [
       { text: te, lang: "te-IN", rate: 0.9 },
       { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${timeWords()}. Today is ${day.day}, and our theme is ${day.theme}.`, lang: "en-IN", rate: 0.92 },
-      ...slots.map((s) => ({ text: `${s.title}. ${s.say}${s.videos.length ? ` Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.` : ""}`, lang: "en-IN", rate: 0.92 })),
+      ...slots.flatMap((s) => [
+        { text: `${s.title}. ${s.say}`, lang: "en-IN", rate: 0.92 },
+        ...(s.prayer ?? []).map((t) => ({ text: t, lang: "te-IN", rate: 0.8 })),
+        ...(s.videos.length ? [{ text: `Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.`, lang: "en-IN", rate: 0.92 }] : []),
+      ]),
     ];
   }
 
