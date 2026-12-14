@@ -9,7 +9,7 @@ function androidBridge(): NBSBridge | null {
 export const inAndroidApp = () => Boolean(androidBridge());
 
 // Preferred British English voices (Edge, Chrome/Android, Apple devices), best first.
-const UK_VOICE_NAMES = ["Libby", "Sonia", "Ryan", "Google UK English Female", "Google UK English Male", "Daniel", "Kate", "Serena", "Martha", "Arthur", "Oliver", "Hazel", "George"];
+const UK_VOICE_NAMES = ["Alex", "Billie", "Libby", "Sonia", "Ryan", "Google UK English Female", "Google UK English Male", "Daniel", "Kate", "Serena", "Martha", "Arthur", "Oliver", "Hazel", "George"];
 // Indian English voices, for the 🇮🇳 button.
 const INDIAN_VOICE_NAMES = ["Neerja", "Prabhat", "Google English (India)", "English India", "Isha", "Rishi", "Veena", "Sangeeta", "Heera", "Ravi"];
 
