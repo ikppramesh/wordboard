@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mandali, Merriweather, Playfair_Display } from "next/font/google";
+import { Fredoka, Mandali, Merriweather, Nunito, Patrick_Hand, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AUTHOR, SITE_NAME, SITE_NAME_EN, SITE_NAME_TE, SUBTITLE } from "@/lib/dates";
 import { SITE_URL, siteJsonLd } from "@/lib/seo";
@@ -35,16 +35,17 @@ const telugu = Mandali({ subsets: ["telugu"], weight: "400", variable: "--font-t
 // Newspaper faces for the magazine: Playfair for headlines, Merriweather for body text.
 const headline = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-serif", display: "swap" });
 const body = Merriweather({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body", display: "swap" });
+// UI faces, self-hosted instead of a render-blocking Google Fonts stylesheet (it cost mobile performance).
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-fredoka", display: "swap" });
+const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-nunito", display: "swap" });
+const patrick = Patrick_Hand({ subsets: ["latin"], weight: "400", variable: "--font-patrick", display: "swap" });
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#13235b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${telugu.variable} ${headline.variable} ${body.variable}`}>
+    <html lang="en" className={`${telugu.variable} ${headline.variable} ${body.variable} ${fredoka.variable} ${nunito.variable} ${patrick.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" />
         <script
           type="application/ld+json"
           // Escaping "<" keeps the constant config from closing the script tag early.

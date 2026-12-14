@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
-// The only outside origins the pages load: Google Fonts (stylesheet and font files) and YouTube (no-cookie embeds).
+// The only outside origin the pages load is YouTube (no-cookie embeds). Fonts are self-hosted by next/font.
 const YOUTUBE = "https://www.youtube-nocookie.com";
 
 const contentSecurityPolicy = [
@@ -9,8 +9,8 @@ const contentSecurityPolicy = [
   // Next.js inlines its bootstrap script without nonces, so 'unsafe-inline' stays. 'unsafe-eval' and ws: are for next dev only.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   // React writes inline style attributes and next/font adds an inline stylesheet.
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: blob: https://i.ytimg.com",
   "media-src 'self' https:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
