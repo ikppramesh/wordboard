@@ -4,6 +4,7 @@ export const ITEM_KINDS: { key: string; en: string; te: string; emoji: string; s
   { key: "article", en: "Article", te: "వ్యాసం", emoji: "✍️", section: "Articles · వ్యాసాలు" },
   { key: "announcement", en: "Announcement", te: "ప్రకటన", emoji: "📣", section: "Announcements · ప్రకటనలు" },
   { key: "achievement", en: "Achievement", te: "విజయం", emoji: "🏆", section: "Achievements · విజయాలు" },
+  { key: "highlight", en: "School Highlight", te: "పాఠశాల ముఖ్యాంశం", emoji: "⭐", section: "School Highlights · పాఠశాల ముఖ్యాంశాలు" },
   { key: "photo", en: "Photo", te: "ఫోటో", emoji: "📷", section: "Photos · ఫోటోలు" },
   { key: "link", en: "Link", te: "లింక్", emoji: "🔗", section: "Links · లింకులు" },
   { key: "reel", en: "Reel", te: "రీల్", emoji: "🎬", section: "Reels · రీల్స్" },
