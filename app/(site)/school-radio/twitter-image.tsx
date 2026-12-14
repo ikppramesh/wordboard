@@ -21,7 +21,7 @@ export default async function Image() {
           {/* head */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <img src={logo} width={120} height={99} style={{ background: "#fff", borderRadius: 18, padding: 6 }} />
+              <img src={logo} width={150} height={120} />
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ fontSize: 50, fontWeight: 800, color: "#fff4d6", letterSpacing: 3 }}>NETI BALA SIKSHA</div>
                 <div style={{ display: "flex", fontSize: 30, fontWeight: 800, color: "#5e140e", background: "#f6c453", borderRadius: 40, padding: "4px 20px", marginTop: 4, alignSelf: "flex-start" }}>SCHOOL RADIO</div>

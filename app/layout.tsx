@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: SITE_NAME,
     description: DESCRIPTION,
-    images: [{ url: LOGO, width: 900, height: 742, alt: `${SITE_NAME_TE} | ${SITE_NAME_EN} logo` }],
+    images: [{ url: LOGO, width: 893, height: 714, alt: `${SITE_NAME_TE} | ${SITE_NAME_EN} logo` }],
   },
   twitter: {
     card: "summary_large_image",
