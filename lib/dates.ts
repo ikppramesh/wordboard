@@ -16,7 +16,6 @@ export const CONTACT = {
 };
 /** Subtitle shown under the site name on every page. */
 export const SUBTITLE = "AI Smart Learning Assistant";
-export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
 export const MOTTO = ["Innovate…", "Integrate…", "Thrive…"];
 export const PILLARS = [

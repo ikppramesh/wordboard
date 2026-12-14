@@ -1647,8 +1647,21 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
 @media (max-width: 640px) { .wb-grid { grid-template-columns: 1fr; } .wb-btn { padding: 8px 12px; font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .wb-page, .wb-page.turn-next, .wb-page.turn-prev { animation: none; } }
 @media print { .wb-page, .wb-nav { display: none !important; } .wb-print { display: grid !important; } }
-/* Subtitle under the site name: "AI Smart Learning Assistant" */
-.sh-subtitle { display: inline-block; margin: 2px 0 4px; padding: 2px 12px; border-radius: 99px; font: 800 .95rem var(--chalkfont); color: #fff; background: linear-gradient(90deg, #6a7bff, #b15cff, #ff5fc8); box-shadow: 0 4px 10px -6px rgba(80,20,120,.6); }
-.brand-subtitle { margin: 6px 0 2px; font: 800 .85rem var(--chalkfont); color: #ffd84d; }
-.mb-subtitle { display: block; font-size: .7rem; font-weight: 700; color: #6a3fd1; }
-@media (max-width: 600px) { .sh-subtitle { font-size: .8rem; padding: 2px 10px; } }
+/* Subtitle under the site name: small and plain */
+.sh-subtitle { margin: 0 0 2px; font: 700 .8rem "Fredoka", sans-serif; letter-spacing: .02em; color: #6a3fd1; }
+.brand-subtitle { margin: 4px 0 2px; font: 700 .72rem "Fredoka", sans-serif; color: #ffd84d; }
+.mb-subtitle { display: block; font-size: .62rem; font-weight: 700; color: #6a3fd1; }
+/* "Neti Bala Siksha" in English is the same size as the Telugu name, on every screen */
+.sh-name { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.sh-name .te, .sh-name .en { font-size: 1em !important; }
+@media (max-width: 900px) { .sh-name { font-size: 1.3rem; } }
+@media (max-width: 400px) { .sh-name { font-size: 1.15rem; } }
+.brand .te, .brand-en { font-size: 1.3rem; }
+.mb-brand .te, .mb-brand small:not(.mb-subtitle) { font-size: 1.05rem; }
+/* Ticker label: waving India flag */
+.tk-label { flex-direction: row !important; align-items: center !important; gap: 10px; }
+.tk-label-txt { display: flex; flex-direction: column; }
+.tk-flag { flex: none; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.35); transform-origin: left center; animation: tkWave 2.4s ease-in-out infinite; }
+@keyframes tkWave { 0%,100% { transform: perspective(80px) rotateY(0deg) skewY(0deg); } 50% { transform: perspective(80px) rotateY(-18deg) skewY(-3deg); } }
+@media (max-width: 600px) { .tk-flag { width: 32px; height: 21px; } }
+@media (prefers-reduced-motion: reduce) { .tk-flag { animation: none; } }

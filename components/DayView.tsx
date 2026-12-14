@@ -195,7 +195,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
         )}
         <div className="mobile-contact"><Contact compact /></div>
         <p className="muted small foot-note" >
-          A new word appears automatically every day at 6:00 AM (India time). <NextWord /> · AI for Better Life · Author: <b>{AUTHOR}</b>
+          A new word appears automatically every day at 6:00 AM (India time). <NextWord /> · Author: <b>{AUTHOR}</b>
         </p>
     </div>
   );

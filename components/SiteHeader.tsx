@@ -22,7 +22,7 @@ export default function SiteHeader({ className = "", nav = true }: { className?:
         </Link>
         <div className="sh-subtitle">✨ {SUBTITLE}</div>
         <div className="sh-sub">
-          by <b>{AUTHOR}</b> <i>· AI for Better Life</i>
+          by <b>{AUTHOR}</b>
         </div>
         <div className="sh-visitors"><VisitorCount /></div>
       </div>

@@ -86,7 +86,7 @@ async function drawCard(w: DayWord) {
   row("Level:", "#79f07c", `${w.level} · ${LEVELS[w.level].en} · ${LEVELS[w.level].te}`);
 
   g.font = `30px ${chalk}`; g.fillStyle = "#9aa0b5"; g.textAlign = "center";
-  g.fillText(`AI for Better Life · by ${AUTHOR} · Day ${w.day} · ${prettyDate(w.date)}`, W / 2, H - 70);
+  g.fillText(`AI Smart Learning Assistant · by ${AUTHOR} · Day ${w.day} · ${prettyDate(w.date)}`, W / 2, H - 70);
 
   return c;
 }

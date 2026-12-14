@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Mandali, Merriweather, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { AUTHOR, SITE_NAME, SITE_NAME_EN, SITE_NAME_TE, TAGLINE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME, SITE_NAME_EN, SITE_NAME_TE, SUBTITLE } from "@/lib/dates";
 import { SITE_URL, siteJsonLd } from "@/lib/seo";
 import Tracker from "@/components/Tracker";
 import TopProgress from "@/components/TopProgress";
 
-const DESCRIPTION = `By ${AUTHOR} · ${TAGLINE} — learn one new English word every day with Telugu meaning and pronunciation.`;
+const DESCRIPTION = `By ${AUTHOR} · ${SUBTITLE} — learn one new English word every day with Telugu meaning and pronunciation.`;
 const LOGO = `${SITE_URL}/logo.png`;
 
 export const metadata: Metadata = {

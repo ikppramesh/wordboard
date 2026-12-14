@@ -26,7 +26,7 @@ export default async function Worksheet({ searchParams }: { searchParams: Promis
       </div>
       <div className="sheet">
         <h1>Word of the Day — Weekly Worksheet</h1>
-        <p>AI for Better Life · Prepared by <b>{AUTHOR}</b></p>
+        <p>AI Smart Learning Assistant · Prepared by <b>{AUTHOR}</b></p>
         <p>Name: ________________________ &nbsp; Class: ________ &nbsp; Date: ____________</p>
         <p className="muted">Words from {week[0] && prettyDate(week[0].date)} to {week.at(-1) && prettyDate(week.at(-1)!.date)}</p>
 

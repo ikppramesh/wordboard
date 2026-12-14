@@ -5,7 +5,7 @@ import Contact from "./Contact";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { DaySummary } from "@/lib/types";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, TAGLINE, SUBTITLE, prettyDate } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SUBTITLE, prettyDate } from "@/lib/dates";
 import { useCourse } from "./CourseContext";
 import { learnedOn, streak, useProgress } from "@/lib/progress";
 import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
@@ -66,7 +66,6 @@ export default function Sidebar({ days, current, open, onClose, mini, onToggleMi
             <button className="side-toggle mob-only" onClick={onClose} aria-label="Close menu">✕</button>
           </div>
           {!mini && <div className="brand-subtitle">✨ {SUBTITLE}</div>}
-          <div className="brand-tag">{TAGLINE}</div>
           <div className="author-side">✍️ Created by <b>{AUTHOR}</b></div>
           <div className="side-stats">
             <div><b>{ready ? streak(progress, today, days.at(-1)?.date) : "–"}🔥</b>streak</div>

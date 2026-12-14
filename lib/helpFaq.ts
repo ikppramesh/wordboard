@@ -17,7 +17,7 @@ export const HELP_FAQ: { text: string }[] = [
   { text: "Home page: it has three tiles: English Word of the Day, Children Activities and the Educational Magazine (విద్యా వికాస పత్రిక). The AI Knowledge Center is linked below them." },
   { text: "Children Activities: short activities from our Instagram and YouTube for learning English in class and at home. Each card links to the original post." },
   { text: "Educational Magazine: the magazine (పత్రిక) of Neti Bala Siksha. The newsletter page shows stories, reels and events posted so far." },
-  { text: "About the site: Neti Bala Siksha is run by Madhavi Varigonda, Teacher, Mentor and State Awardee. The tagline is AI for Better Life." },
+  { text: "About the site: Neti Bala Siksha is run by Madhavi Varigonda, Teacher, Mentor and State Awardee. The subtitle is AI Smart Learning Assistant." },
   { text: "Contact: write to the email address shown at the bottom of each page, or use the Instagram button there." },
   { text: "Teachers manage words, activities, the magazine, classes and analytics from the Control Center (⚙️ in the header). It needs the teacher's PIN." },
 ];
