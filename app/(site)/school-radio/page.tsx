@@ -14,6 +14,8 @@ import {
 
 export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio"), openGraph: { title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.`, url: "/school-radio" }, twitter: { card: "summary_large_image" as const, title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.` } };
 export const dynamic = "force-dynamic";
+/** Set to true to let only Control Center teachers tune, skip and test the radio (visitors then only get the power button). */
+const RADIO_CONTROLS_ADMIN_ONLY = false;
 
 function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
@@ -65,8 +67,8 @@ export default async function Page() {
 
       <section id="today" className="panel">
         <h2>🎙️ Daily broadcast</h2>
-        <p className="muted small">{admin ? <>Teachers: press <b>▶ Play now</b> to test any programme.</> : <>Press <b>⏻</b> on the radio: it plays each programme at its time (India time), Monday to Saturday.</>} {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
-        <ScheduleTable days={days} initial={initial} admin={admin} />
+        <p className="muted small">{admin || !RADIO_CONTROLS_ADMIN_ONLY ? <>Press <b>▶ Play now</b> to test any programme.</> : <>Press <b>⏻</b> on the radio: it plays each programme at its time (India time), Monday to Saturday.</>} {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
+        <ScheduleTable days={days} initial={initial} admin={admin || !RADIO_CONTROLS_ADMIN_ONLY} />
         <p className="muted small">💡 {TIP}</p>
         <p className="muted small">📺 All programmes come from {CHANNELS.map(([n, u], i) => <span key={u}>{i ? " and " : ""}<a href={u} target="_blank" rel="noreferrer">{n}</a></span>)}, in English, Hindi and Telugu by turns.</p>
       </section>
