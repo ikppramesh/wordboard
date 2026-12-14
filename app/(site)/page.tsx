@@ -83,20 +83,6 @@ export default async function Home() {
       </section>
 
       <section className="home-tiles kid-grid" aria-label="Sections">
-        <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>🎨</span>
-          <h2>Activities</h2>
-          <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
-          <p className="ht-desc">Fun ways to learn English.</p>
-          <span className="btn primary">Play ▶</span>
-        </Link>
-        <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>📰</span>
-          <h2>Magazine</h2>
-          <div className="ht-te">విద్యా వికాస పత్రిక</div>
-          <p className="ht-desc">Stories, reels and events.</p>
-          <span className="btn primary">Read ▶</span>
-        </Link>
         <Link href="/join" className="home-tile t-join home-tile-link kid-tile">
           <span className="kt-ico" aria-hidden>🏫</span>
           <h2>Join your class</h2>
@@ -110,6 +96,20 @@ export default async function Home() {
           <div className="ht-te">స్పెల్ బీ</div>
           <p className="ht-desc">Grades 6 to 10.</p>
           <span className="btn primary">Practise ▶</span>
+        </Link>
+        <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>🎨</span>
+          <h2>Activities</h2>
+          <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
+          <p className="ht-desc">Fun ways to learn English.</p>
+          <span className="btn primary">Play ▶</span>
+        </Link>
+        <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>📰</span>
+          <h2>Magazine</h2>
+          <div className="ht-te">విద్యా వికాస పత్రిక</div>
+          <p className="ht-desc">Stories, reels and events.</p>
+          <span className="btn primary">Read ▶</span>
         </Link>
         <Link href="/school-radio" className="home-tile t-radio home-tile-link kid-tile">
           <span className="kt-ico" aria-hidden>📻</span>
