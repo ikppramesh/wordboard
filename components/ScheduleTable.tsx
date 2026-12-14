@@ -187,7 +187,7 @@ export default function ScheduleTable({ days, initial, admin = false }: { days: 
       const ranges = today.slots.map((s) => slotRange(s.time));
       const cur = weekday === 0 ? -1 : ranges.findIndex(([a, b]) => mins >= a && mins < b);
       const upcoming = weekday === 0 ? -1 : ranges.findIndex(([a]) => a > mins);
-      setNext(weekday === 0 ? "Sunday: no broadcast today." : cur >= 0 ? `On air now: ${today.slots[cur].title}` : upcoming >= 0 ? `Next: ${today.slots[upcoming].time.split("–")[0]}${/AM|PM/.test(today.slots[upcoming].time.split("–")[0]) ? "" : " " + today.slots[upcoming].time.slice(-2)} · ${today.slots[upcoming].title}` : "Today’s broadcast is over. See you tomorrow at 9:05 AM.");
+      setNext(weekday === 0 ? "Sunday: no broadcast today." : cur >= 0 ? `On air now: ${today.slots[cur].title}` : upcoming >= 0 ? `Next: ${today.slots[upcoming].time.split("–")[0]}${/AM|PM/.test(today.slots[upcoming].time.split("–")[0]) ? "" : " " + today.slots[upcoming].time.slice(-2)} · ${today.slots[upcoming].title}` : `Today’s broadcast is over. See you ${weekday === 6 ? "on Monday" : "tomorrow"} at 9:05 AM.`);
       if (!auto) return;
       const key = cur >= 0 ? `${date}|${cur}` : null;
       if (key && autoRow.current !== key) {

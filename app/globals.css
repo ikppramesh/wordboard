@@ -1490,7 +1490,7 @@ img, iframe, video { max-width: 100%; }
 .rset-dial button.on:disabled { color: #b3261e; }
 
 /* Radio page: keep times, days and buttons on one line */
-.radio-page td:first-child, .radio-page th:first-child, .radio-table td[data-l="Time"] b, .radio-page .btn, .rset-title, .radio-table td[data-l="Programme"] b { white-space: nowrap; }
+.radio-page td:first-child, .radio-page th:first-child, .radio-table td[data-l="Time"] b, .radio-page .btn, .radio-table td[data-l="Programme"] b { white-space: nowrap; }
 .radio-table td:last-child { width: 1%; white-space: nowrap; }
 .radio-table td[data-l="Time"] { width: 1%; }
 .radio-page table { width: 100%; }
@@ -1503,3 +1503,5 @@ img, iframe, video { max-width: 100%; }
   .radio-table td:last-child .btn { width: auto; margin: 0; }
   .rset-title { white-space: normal; }
 }
+.rset-title, .rset-sub { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.rset-lcd { min-width: 0; overflow: hidden; }
