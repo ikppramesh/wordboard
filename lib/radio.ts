@@ -186,14 +186,8 @@ export function audioKind(url: string): "youtube" | "audio" | "link" {
   return "link";
 }
 
-/** Anna Prarthana, recited in Telugu by the anchor at the start of lunch every day. */
-export const ANNA_PRARTHANA: string[] = [
-  "అన్నం పరబ్రహ్మ స్వరూపం.",
-  "బ్రహ్మార్పణం బ్రహ్మ హవిః బ్రహ్మాగ్నౌ బ్రహ్మణా హుతమ్. బ్రహ్మైవ తేన గంతవ్యం బ్రహ్మకర్మ సమాధినా.",
-  "అన్నపూర్ణే సదాపూర్ణే శంకర ప్రాణవల్లభే. జ్ఞాన వైరాగ్య సిద్ధ్యర్థం భిక్షాం దేహి చ పార్వతి.",
-  "ఓం సహనావవతు. సహనౌ భునక్తు. సహవీర్యం కరవావహై. తేజస్వినావధీతమస్తు. మా విద్విషావహై. ఓం శాంతిః శాంతిః శాంతిః.",
-  "మనకు ఆహారం ఇచ్చిన భగవంతునికి, రైతులకు, అమ్మానాన్నలకు కృతజ్ఞతలు. అందరం కలిసి ఆనందంగా భోజనం చేద్దాం.",
+/** Prayers before food, played first at every lunch (chosen by the school). */
+export const LUNCH_PRAYERS: Video[] = [
+  v("x5y06hIiyYw", "Annapoorne Sadapoorne – Annapurna prayer", "Bhakti Om", "short", "Telugu"),
+  v("Lo9yyxmpbdQ", "Saha Na Vavatu – Shanti Mantra", "Just Sudha Spirituality", "short", "Sanskrit"),
 ];
-
-/** Telugu Anna Prarthana, played first at every lunch (chosen by the school). */
-export const ANNA_PRARTHANA_VIDEO = v("x5y06hIiyYw", "Anna Prarthana – Annapoorne Sadapoorne (Telugu)", "Bhakti Om", "short", "Telugu");
