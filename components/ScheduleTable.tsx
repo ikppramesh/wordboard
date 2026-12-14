@@ -238,7 +238,7 @@ export default function ScheduleTable({ days, initial, admin = false }: { days: 
             <tr key={i} className={active?.row === i ? "lb-top" : ""}>
               <td data-l="Time"><b>{s.time}</b></td><td data-l="Programme"><b>{s.title}</b> <span className="muted small">({s.duration})</span></td>
               <td data-l="Content">{s.content}{s.videos.length > 0 && <div className="muted small">{s.lang && <b>{s.lang} · </b>}{s.videos.map((x) => `${x.title} (${LANG_FLAG[x.lang]}, ${x.len})`).join(" · ")}</div>}</td>
-              {admin && <td data-l=""><button className="btn" onClick={() => play([i], `${s.time} · ${s.title}`)}>▶ Play now</button></td>}
+              {admin && <td data-l=""><button className="btn" onClick={() => play([i], `${s.time} · ${s.title}`)}>▶ Play</button></td>}
             </tr>
           ))}
         </tbody>

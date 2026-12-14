@@ -1488,3 +1488,18 @@ img, iframe, video { max-width: 100%; }
 .radio-auto span { flex: 1; min-width: 200px; }
 .rset-dial button:disabled { cursor: default; color: #4a2c10; opacity: 1; }
 .rset-dial button.on:disabled { color: #b3261e; }
+
+/* Radio page: keep times, days and buttons on one line */
+.radio-page td:first-child, .radio-page th:first-child, .radio-table td[data-l="Time"] b, .radio-page .btn, .rset-title, .radio-table td[data-l="Programme"] b { white-space: nowrap; }
+.radio-table td:last-child { width: 1%; white-space: nowrap; }
+.radio-table td[data-l="Time"] { width: 1%; }
+.radio-page table { width: 100%; }
+@media (max-width: 640px) {
+  .radio-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; }
+  .radio-table td[data-l="Time"] { grid-column: 1; width: auto; }
+  .radio-table td[data-l="Programme"] { grid-column: 1; }
+  .radio-table td[data-l="Content"] { grid-column: 1 / -1; }
+  .radio-table td:last-child { grid-column: 2; grid-row: 1 / span 2; width: auto; }
+  .radio-table td:last-child .btn { width: auto; margin: 0; }
+  .rset-title { white-space: normal; }
+}
