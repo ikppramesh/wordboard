@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { RadioListen, ReadAloud, SuggestForm } from "@/components/RadioListen";
+import ScheduleTable from "@/components/ScheduleTable";
 import { pageAlternates } from "@/lib/seo";
 import { getRadioItems } from "@/lib/store";
 import { CATEGORIES, RESOURCES, ROLES, SAFETY, SCRIPT, SCRIPT_TITLE, SEGMENTS, SETUP_NOTES, SPEAKERS, TOPICS, WEEK_THEMES, topicFor } from "@/lib/radio";
@@ -49,11 +50,7 @@ export default async function Page() {
       <section id="schedule" className="panel">
         <h2>🕘 Daily broadcasting schedule</h2>
         {(["morning", "afternoon", "lunch"] as const).map((k) => (
-          <div key={k}>
-            <h3>{SEGMENTS[k].title}</h3>
-            <p className="muted small">{SEGMENTS[k].length}</p>
-            <Table head={["Time", "Segment", "What happens"]} rows={SEGMENTS[k].rows} />
-          </div>
+          <ScheduleTable key={k} title={SEGMENTS[k].title} length={SEGMENTS[k].length} rows={SEGMENTS[k].rows} />
         ))}
       </section>
 
