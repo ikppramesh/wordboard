@@ -88,42 +88,42 @@ export default async function Home() {
 
       <section className="home-tiles kid-grid" aria-label="Sections">
         <Link href="/join" className="home-tile t-join home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>🏫</span>
+          <img className="kt-ico kt-anim" src="/anim/join.webp" alt="" width={112} height={112} />
           <h2>Join your class</h2>
           <div className="ht-te">మీ తరగతిలో చేరండి</div>
           <p className="ht-desc">Enter your name and class.</p>
           <span className="btn primary">Join ▶</span>
         </Link>
         <Link href="/spell-bee" className="home-tile t-bee home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>🐝</span>
+          <img className="kt-ico kt-anim" src="/anim/bee.webp" alt="" width={112} height={112} />
           <h2>Spell Bee</h2>
           <div className="ht-te">స్పెల్ బీ</div>
           <p className="ht-desc">Grades 6 to 10.</p>
           <span className="btn primary">Practise ▶</span>
         </Link>
         <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>🎨</span>
+          <img className="kt-ico kt-anim" src="/anim/activities.webp" alt="" width={112} height={112} />
           <h2>Activities</h2>
           <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
           <p className="ht-desc">Fun ways to learn English.</p>
           <span className="btn primary">Play ▶</span>
         </Link>
         <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>📰</span>
+          <img className="kt-ico kt-anim" src="/anim/magazine.webp" alt="" width={112} height={112} />
           <h2>Magazine</h2>
           <div className="ht-te">విద్యా వికాస పత్రిక</div>
           <p className="ht-desc">Stories, reels and events.</p>
           <span className="btn primary">Read ▶</span>
         </Link>
         <Link href="/school-radio" className="home-tile t-radio home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>📻</span>
+          <img className="kt-ico kt-anim" src="/anim/radio.webp" alt="" width={112} height={112} />
           <h2>School Radio</h2>
           <div className="ht-te">పాఠశాల రేడియో</div>
           <p className="ht-desc">Listen • Learn • Grow.</p>
           <span className="btn primary">Listen ▶</span>
         </Link>
         <Link href="/library" className="home-tile t-lib home-tile-link kid-tile">
-          <span className="kt-ico" aria-hidden>📚</span>
+          <img className="kt-ico kt-anim" src="/anim/library.webp" alt="" width={112} height={112} />
           <h2>Library</h2>
           <div className="ht-te">గ్రంథాలయం</div>
           <p className="ht-desc">Pick a book and read.</p>
@@ -173,6 +173,7 @@ export default async function Home() {
         <span>Questions or ideas? Write to us:</span>
         <Contact compact />
         <MadeBy />
+        <p className="muted small">Animated icons: <a href="https://googlefonts.github.io/noto-emoji-animation/" target="_blank" rel="noreferrer">Noto Animated Emoji</a> by Google, CC BY 4.0</p>
       </footer>
       <ChatbotLoader />
     </div>

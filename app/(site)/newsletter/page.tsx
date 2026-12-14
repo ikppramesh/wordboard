@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import PrintIssue from "@/components/PrintIssue";
 import MagThumb from "@/components/MagThumb";
 import MadeBy from "@/components/MadeBy";
+import WordBook from "@/components/WordBook";
 import { AUTHOR, SITE_NAME_EN } from "@/lib/dates";
 import { platformOf, youtubeId, type Activity } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
@@ -113,24 +114,12 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
             {words.length > 0 && (
               <section className="np-sec">
                 <SectionHead label="Words of the Month · ఈ నెల పదాలు" />
-                <div className="np-grid">
-                  {words.flatMap(({ date, day, words: byLevel }) =>
-                    ([1, 2, 3] as const).map((lv) => {
-                      const w = byLevel[lv];
-                      if (!w) return null;
-                      return (
-                        <article key={`${date}-${lv}`} className="np-art np-word">
-                          <div className="np-by">Day {day} · {shortDate(date)}</div>
-                          <h3 className="np-head np-head-word">{w.word}</h3>
-                          <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>
-                          <p className="np-body">{w.meaning}</p>
-                          <div className="np-te te">{w.telugu}</div>
-                          <Link className="np-more" href={`/day/${date}`}>Read more ↗</Link>
-                        </article>
-                      );
-                    }),
-                  )}
-                </div>
+                <WordBook words={words.flatMap(({ date, day, words: byLevel }) =>
+                  ([1, 2, 3] as const).flatMap((lv) => {
+                    const w = byLevel[lv];
+                    return w ? [{ key: `${date}-${lv}`, date, day, dateLabel: shortDate(date), word: w.word, level: lv, levelLabel: LEVELS[lv].en, levelCls: LEVELS[lv].cls, meaning: w.meaning, telugu: w.telugu }] : [];
+                  }),
+                )} />
               </section>
             )}
 

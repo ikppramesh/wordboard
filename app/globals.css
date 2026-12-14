@@ -1618,3 +1618,32 @@ html { scrollbar-width: auto; scrollbar-color: #ff5fc8 #fff3fb; }
 @keyframes shBounce { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes shSpin { 0%,60% { rotate: 0deg; } 80% { rotate: 360deg; } 100% { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint, .sh-arrow { animation: none; } }
+.rknob { display: inline-grid; place-items: center; } .rknob svg { display: block; }
+/* Animated tile icons (Noto Animated Emoji, CC BY 4.0) */
+img.kt-anim { width: 72px; height: 72px; object-fit: contain; }
+@media (max-width: 600px) { img.kt-anim { width: 60px; height: 60px; } }
+img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0 55%, rgba(255,255,255,0) 72%); box-sizing: content-box; }
+
+/* Magazine: paper keeps a fixed, readable width on big screens */
+.np { max-width: 1120px; margin-left: auto; margin-right: auto; }
+/* Words of the Month: a book with turning pages */
+.wbook { perspective: 1600px; }
+.wb-page { position: relative; padding: 14px 14px 30px; border-radius: 4px 12px 12px 4px; background: #fffdf6; border: 1px solid #d9d0bc; box-shadow: inset 14px 0 18px -14px rgba(60,40,20,.35), 0 10px 22px -16px rgba(60,40,20,.6); transform-origin: left center; animation: wbIn .35s ease both; }
+.wb-page.turn-next { animation: wbOutNext .35s ease-in both; }
+.wb-page.turn-prev { animation: wbOutPrev .35s ease-in both; transform-origin: right center; }
+@keyframes wbIn { from { opacity: 0; transform: rotateY(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes wbOutNext { to { opacity: 0; transform: rotateY(-80deg); } }
+@keyframes wbOutPrev { to { opacity: 0; transform: rotateY(80deg); } }
+.wb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wb-num { position: absolute; right: 14px; bottom: 8px; font-size: .8rem; font-style: italic; color: #7a6a50; }
+.wb-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.wb-btn { border: 2px solid #1f1b16; background: #fff; color: #1f1b16; border-radius: 99px; padding: 8px 16px; font-weight: 800; cursor: pointer; }
+.wb-btn:hover:not(:disabled) { background: #ffd84d; }
+.wb-btn:disabled { opacity: .35; cursor: default; }
+.wb-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.wb-dots span { width: 9px; height: 9px; border-radius: 50%; background: #d9d0bc; }
+.wb-dots span.on { background: #c2185b; transform: scale(1.3); }
+@media (max-width: 900px) { .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wb-grid { grid-template-columns: 1fr; } .wb-btn { padding: 8px 12px; font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .wb-page, .wb-page.turn-next, .wb-page.turn-prev { animation: none; } }
+@media print { .wb-page, .wb-nav { display: none !important; } .wb-print { display: grid !important; } }

@@ -107,7 +107,7 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
           <div className="rset-panel">
             <div className="rset-lcd">
               <div className="rset-lcd-top"><span className="rset-clock">{clock || "--:--"}</span><span className="rset-state">{!on ? "STANDBY" : active.speaking ? "ANNOUNCING" : playing ? "LIVE" : "DONE"}</span></div>
-              {!on ? <><p className="rset-title">{next || "📻 Tap a time on the dial to tune in"}</p><p className="rset-sub">{admin ? "Tap a time on the dial to listen now" : power.on ? "Radio is on: programmes play at their times" : "Press ⏻ to switch the radio on"}</p></> : (
+              {!on ? <><p className="rset-title">{next || "📻 Tap a time on the dial to tune in"}</p><p className="rset-sub">{admin ? "Tap a time on the dial to listen now" : power.on ? "Radio is on: programmes play at their times" : "Press the power button to switch the radio on"}</p></> : (
                 <>
                   <p className="rset-title">{now?.time} · {now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
                   <p className="rset-sub">{active.speaking ? "🎙️ Anchor announcement…" : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
@@ -126,11 +126,11 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
           </div>
         </div>
         <div className="rset-controls">
-          {admin && <button className="rknob" disabled={row <= 0} onClick={() => onTune(row - 1)} aria-label="Previous programme">⏮</button>}
+          {admin && <button className="rknob" disabled={row <= 0} onClick={() => onTune(row - 1)} aria-label="Previous programme"><IcPrev /></button>}
           {admin
-            ? (on ? <button className="rknob big" onClick={onStop} aria-label="Stop">⏹</button> : <button className="rknob big go" onClick={() => onTune(0)} aria-label="Switch on">⏻</button>)
-            : <button className={`rknob big${power.on ? "" : " go"}`} onClick={power.toggle} aria-label={power.on ? "Switch off" : "Switch on"}>{power.on ? "⏹" : "⏻"}</button>}
-          {admin && <button className="rknob" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)} aria-label="Next programme">⏭</button>}
+            ? (on ? <button className="rknob big" onClick={onStop} aria-label="Stop"><IcStop /></button> : <button className="rknob big go" onClick={() => onTune(0)} aria-label="Switch on"><IcPower /></button>)
+            : <button className={`rknob big${power.on ? "" : " go"}`} onClick={power.toggle} aria-label={power.on ? "Switch off" : "Switch on"}>{power.on ? <IcStop /> : <IcPower />}</button>}
+          {admin && <button className="rknob" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)} aria-label="Next programme"><IcNext /></button>}
         </div>
         <div className="rset-extra">
           {admin && active?.speaking && <button className="btn" onClick={onSkip}>⏭ Skip announcement</button>}
@@ -147,6 +147,13 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
 }
 
 /** The day's broadcast: Play speaks the announcement (with the live time), then plays the programme's videos in order. */
+/* Knob icons are drawn (SVG), not font symbols: some Android phones and the app's WebView have no glyph for ⏻. */
+const svg = (d: React.ReactNode) => <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">{d}</svg>;
+const IcPrev = () => svg(<><rect x="4" y="5" width="3" height="14" rx="1" /><path d="M20 5v14L8 12z" /></>);
+const IcNext = () => svg(<><rect x="17" y="5" width="3" height="14" rx="1" /><path d="M4 5v14l12-7z" /></>);
+const IcStop = () => svg(<rect x="6" y="6" width="12" height="12" rx="2" />);
+const IcPower = () => <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M12 3v8" /><path d="M6.3 7.3a8 8 0 1 0 11.4 0" /></svg>;
+
 export default function ScheduleTable({ days, initial, admin = false }: { days: DayPlan[]; initial: number; admin?: boolean }) {
   const [d, setD] = useState(initial);
   const [active, setActive] = useState<{ label: string; videos: Video[]; speaking: boolean; row: number } | null>(null);
