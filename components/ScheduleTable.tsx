@@ -99,7 +99,16 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
   useEffect(() => () => stop.current(), []);
   const day = days[d];
 
-  const say = (s: Slot) => (s.open ? s.say.replace(/^Good morning/, greeting()) + ` The time now is ${nowIST()}. Today is ${day.day}, and our theme is ${day.theme}.` : s.say);
+  const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
+  /** Telugu greeting, welcome with the time, then what each programme will play. */
+  function announce(slots: Slot[]) {
+    const te = greeting() === "Good morning" ? "శుభోదయం పిల్లలూ!" : "శుభ మధ్యాహ్నం పిల్లలూ!";
+    return [
+      { text: te, lang: "te-IN", rate: 0.9 },
+      { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${nowIST()}. Today is ${day.day}, and our theme is ${day.theme}.`, rate: 0.92 },
+      ...slots.map((s) => ({ text: `${s.title}. ${s.say}${s.videos.length ? ` Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.` : ""}`, rate: 0.92 })),
+    ];
+  }
 
   function play(rows: number[], label: string) {
     stop.current();
@@ -108,7 +117,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     tuningNoise();
     setActive({ label, videos, speaking: true, row: rows[0] });
     setTimeout(() => player.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
-    const lines = slots.filter((s) => s.say).flatMap((s) => [...(s.hello ? [{ text: s.hello.text, lang: s.hello.lang, rate: 0.9 }] : []), { text: `${s.title}. ${say(s)}`, rate: 0.92 }]);
+    const lines = announce(slots);
     const start = () => { clearTimeout(timer.current); setActive((a) => (a && a.label === label && a.speaking ? { ...a, speaking: false } : a)); };
     skip.current = () => { stop.current(); start(); };
     // If the phone has no voice or never reports the end, start the programme anyway.

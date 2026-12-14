@@ -39,12 +39,12 @@ export default async function Page() {
     return {
       day: d.day, theme: d.theme,
       slots: [
-        { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: OPENING.slice(0, 5).join(" ") + " Please stand for our national song, Vande Mataram.", videos: VANDE_MATARAM },
+        { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: "Please stand for our national song.", videos: VANDE_MATARAM },
         { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
-        { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.day} is ${d.theme} day. ${d.morning}. Student corner: ${d.student}.`, videos: p.morning, ...lang("morning") },
-        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: `Lunch with Learning. ${d.lunch}. Let us eat with gratitude.`, videos: p.lunch, ...lang("lunch") },
-        { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `Life Skills and Sports. ${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
-        { time: TIMETABLE[5][0], title: "Jana Gana Mana", duration: "4 min", content: "National anthem", say: "Thank you for listening to Neti Bala Siksha School Radio today. Please stand for our national anthem, Jana Gana Mana. Listen, learn, think and grow!", videos: JANA_GANA_MANA },
+        { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.morning}.`, videos: p.morning, ...lang("morning") },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: "Let us eat with gratitude.", videos: p.lunch, ...lang("lunch") },
+        { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
+        { time: TIMETABLE[5][0], title: "Jana Gana Mana", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
       ],
     };
   });
