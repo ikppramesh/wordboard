@@ -188,6 +188,6 @@ export function audioKind(url: string): "youtube" | "audio" | "link" {
 
 /** Prayers before food, played first at every lunch (chosen by the school). */
 export const LUNCH_PRAYERS: Video[] = [
-  v("x5y06hIiyYw", "Annapoorne Sadapoorne – Annapurna prayer", "Bhakti Om", "short", "Telugu"),
+  v("iWuDM6nkUlU", "Annapoorne Sadapoorne – Annapurna prayer", "Nvss Prabhakar", "short", "Telugu"),
   v("Lo9yyxmpbdQ", "Saha Na Vavatu – Shanti Mantra", "Just Sudha Spirituality", "short", "Sanskrit"),
 ];
