@@ -4,7 +4,7 @@ import { CONTACT } from "./dates";
 export const SITE_URL = "https://netibalasiksha.vercel.app";
 
 /** Who built the website and is named as its author (footer credit, llms.txt, JSON-LD). */
-export const MAKER = { name: "Madhavi Varigonda" };
+export const MAKER = { name: "Ramesh Inampudi", url: "https://iramesh.com" };
 
 /** Canonical link and hreflang for one page. The site is in English only, so x-default is the same page. */
 export function pageAlternates(path: string) {
@@ -16,7 +16,7 @@ export function pageAlternates(path: string) {
 export function siteJsonLd(description: string, siteName: string, siteNameTe: string, teacher: string) {
   const personId = `${SITE_URL}/#person`;
   const sameAs = [CONTACT.facebook, CONTACT.instagram, CONTACT.youtube].filter(Boolean);
-  const author = { "@type": "Person", name: MAKER.name };
+  const author = { "@type": "Person", name: MAKER.name, url: MAKER.url };
   return {
     "@context": "https://schema.org",
     "@graph": [
