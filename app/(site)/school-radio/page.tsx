@@ -9,7 +9,7 @@ import { getRadioItems, wordForDate } from "@/lib/store";
 import { todayIST } from "@/lib/dates";
 import {
   AUDIO_LIBRARY, BEHAVIOUR_LINKS, BEHAVIOUR_TOPICS, COLLECTIONS, COMMITTEE, COPYRIGHT, JANA_GANA_MANA, LUNCH_SEQUENCE, OFFICIAL, OPENING, ORGANISATION,
-  PROGRAMME, PURPOSE, ANNA_PRARTHANA, SLOT_LANG, HELLO, CHANNELS, LANG_FLAG, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
+  PROGRAMME, PURPOSE, ANNA_PRARTHANA, ANNA_PRARTHANA_VIDEO, SLOT_LANG, HELLO, CHANNELS, LANG_FLAG, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
 } from "@/lib/radio";
 
 export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio"), openGraph: { title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.`, url: "/school-radio" }, twitter: { card: "summary_large_image" as const, title: "📻 Neti Bala Siksha School Radio", description: `${TAGLINE} · Daily programmes in English, Hindi and Telugu.` } };
@@ -48,7 +48,7 @@ export default async function Page() {
         { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: "Please stand for our national song.", videos: VANDE_MATARAM },
         { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
         { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.morning}.`, videos: p.morning, ...lang("morning") },
-        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: `🙏 Telugu Anna Prarthana, then: ${d.lunch.replace(/^Anna Prarthana; /, "")}`, say: "Let us begin with our Anna Prarthana in Telugu.", prayer: ANNA_PRARTHANA, videos: p.lunch, ...lang("lunch") },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: `🙏 Telugu Anna Prarthana, then: ${d.lunch.replace(/^Anna Prarthana; /, "")}`, say: "Let us begin with our Anna Prarthana in Telugu.", videos: [ANNA_PRARTHANA_VIDEO, ...p.lunch], ...lang("lunch") },
         { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
         { time: TIMETABLE[5][0], title: "National Anthem", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
       ],

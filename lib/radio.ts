@@ -194,3 +194,6 @@ export const ANNA_PRARTHANA: string[] = [
   "ఓం సహనావవతు. సహనౌ భునక్తు. సహవీర్యం కరవావహై. తేజస్వినావధీతమస్తు. మా విద్విషావహై. ఓం శాంతిః శాంతిః శాంతిః.",
   "మనకు ఆహారం ఇచ్చిన భగవంతునికి, రైతులకు, అమ్మానాన్నలకు కృతజ్ఞతలు. అందరం కలిసి ఆనందంగా భోజనం చేద్దాం.",
 ];
+
+/** Telugu Anna Prarthana, played first at every lunch (chosen by the school). */
+export const ANNA_PRARTHANA_VIDEO = v("x5y06hIiyYw", "Anna Prarthana – Annapoorne Sadapoorne (Telugu)", "Bhakti Om", "short", "Telugu");

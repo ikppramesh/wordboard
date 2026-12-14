@@ -90,7 +90,7 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
               {!on ? <><p className="rset-title">{next || "📻 Tap a time on the dial to tune in"}</p><p className="rset-sub">{admin ? "Tap a time on the dial to listen now" : power.on ? "Radio is on: programmes play at their times" : "Press ⏻ to switch the radio on"}</p></> : (
                 <>
                   <p className="rset-title">{now?.time} · {now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
-                  <p className="rset-sub">{active.speaking ? (now?.prayer ? "🙏 అన్న ప్రార్థన · Anna Prarthana, then the programme" : "🎙️ Anchor announcement…") : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
+                  <p className="rset-sub">{active.speaking ? "🎙️ Anchor announcement…" : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
                   <div className={`rset-eq${active.speaking ? " speaking" : ""}${on ? "" : " off"}`}>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 137) % 900}ms` }} />)}</div>
                 </>
               )}
