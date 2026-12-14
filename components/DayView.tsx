@@ -117,16 +117,6 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
         {!display && <SiteHeader className="desk-header" />}
 
         {!display && <Tabs active="words" only />}
-        {!display && (
-          <nav className="quick-links tiles study" aria-label="Practise">
-            <button type="button" className="ql ql-quiz" onClick={openQuiz}>
-              <span className="ql-ic" aria-hidden="true">📝</span><span className="ql-txt">Take the quiz <span className="te">క్విజ్ రాయండి</span></span>
-            </button>
-            <Link className="ql ql-catch" href="/catch-up">
-              <span className="ql-ic" aria-hidden="true">🧭</span><span className="ql-txt">Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></span>
-            </Link>
-          </nav>
-        )}
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
@@ -160,6 +150,16 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
         <div onTouchStart={(e) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })} onTouchEnd={onTouchEnd}>
         <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date, level)} />
         </div>
+        {!display && (
+          <nav className="quick-links tiles study" aria-label="Practise">
+            <button type="button" className="ql ql-quiz" onClick={openQuiz}>
+              <span className="ql-ic" aria-hidden="true">📝</span><span className="ql-txt">Take the quiz <span className="te">క్విజ్ రాయండి</span></span>
+            </button>
+            <Link className="ql ql-catch" href="/catch-up">
+              <span className="ql-ic" aria-hidden="true">🧭</span><span className="ql-txt">Catch up on missed days <span className="te">మిస్ అయిన రోజులు</span></span>
+            </Link>
+          </nav>
+        )}
         <p className="swipe-hint">👆 Swipe the board left / right to change day</p>
         <WordBuddy w={w} words={words} />
 
