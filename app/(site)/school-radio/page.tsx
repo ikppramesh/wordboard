@@ -54,7 +54,7 @@ export default async function Page() {
   });
 
   const nav: [string, string][] = [["today", "▶ Today’s broadcast"], ["week", "Weekly plan"], ["stories", "Stories"], ["lunch", "Shlokas"], ["afternoon", "Life skills & sports"], ["resources", "Resources"], ["students", "Students"], ["listen", "Our recordings"], ["notes", "Teacher notes"], ["suggest", "Suggest"]];
-  const shown = nav.filter(([id]) => admin || !["afternoon", "resources", "students", "listen", "notes"].includes(id));
+  const shown = nav.filter(([id]) => admin || !["stories", "lunch", "afternoon", "resources", "students", "listen", "notes"].includes(id));
   return (
     <div className="main sec-main radio-page">
       <SiteHeader />
@@ -79,12 +79,16 @@ export default async function Page() {
         <p className="muted small">Daily fixed programmes: Vande Mataram and Word of the Day in the morning; the National Anthem at the end of the school day.</p>
       </section>
 
+      {admin && (
       <section id="stories" className="panel">
+        <p className="muted small">🔒 Teachers only: the sections below are hidden from visitors (you are signed in to the Control Center).</p>
         <h2>📖 Story library</h2>
         {STORIES.map((s) => <div key={s.title}><p><b>{s.title}:</b> {s.episodes}</p><Links links={s.links} /></div>)}
         <p className="muted small">{STORY_NOTE}</p>
       </section>
+      )}
 
+      {admin && (
       <section id="lunch" className="panel">
         <h2>🍱 Lunch-time Anna Prarthana and shlokas</h2>
         <Table head={["Shloka / prayer", "Purpose", "Audio"]} rows={SHLOKAS.map(([n, p, u]) => [n, p, <a key={u} href={u} target="_blank" rel="noreferrer">Listen / search</a>])} />
@@ -93,10 +97,10 @@ export default async function Page() {
         <h3>Suggested lunch sequence</h3>
         <Table head={["Time", "Programme"]} rows={LUNCH_SEQUENCE} />
       </section>
+      )}
 
       {admin && (
       <section id="afternoon" className="panel">
-        <p className="muted small">🔒 Teachers only (you are signed in to the Control Center).</p>
         <h2>🏃 Afternoon: behavioural talks and sports</h2>
         <p><b>Behavioural topics:</b> {BEHAVIOUR_TOPICS.join(" • ")}</p>
         <Links links={BEHAVIOUR_LINKS} />
