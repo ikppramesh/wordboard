@@ -1564,3 +1564,7 @@ body { background-image: linear-gradient(120deg, #ffd1dc, #ffe8a3, #c8f7c5, #b5e
 .side-head .author-side, .side-head .author-side * { color: #6b2a7a; }
 .side-head .author-side b { color: #c2185b; }
 .side-head .side-toggle { color: #2b1d6b; font-weight: 800; }
+/* Home: "Open today's word" blinks and glows to catch the eye. */
+@keyframes goBlink { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,216,77,.9); filter: brightness(1); } 50% { transform: scale(1.07); box-shadow: 0 0 0 10px rgba(255,216,77,0); filter: brightness(1.25); } }
+.hero-go { animation: goBlink 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-go { animation: none; } }
