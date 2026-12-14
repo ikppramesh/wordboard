@@ -102,9 +102,9 @@ export default function Board({
           <div>
             <div className="big-word">{w.word.charAt(0).toUpperCase() + w.word.slice(1)}</div>
             <div className="speak-row">
-              <button className="icon-btn" onClick={() => speak(w.word, 0.85)}>🔊 Listen 🇬🇧</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85)}>🔊 Listen</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.45)}>🐢 Slow</button>
-              <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-US")}>🇺🇸 US</button>
+              <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-US")}>🗣️ US</button>
               <button className="icon-btn" onClick={() => speak(w.word, 0.85, "en-IN")}>🇮🇳 India</button>
               {canMic && (
                 <button className="icon-btn" onClick={sayIt} disabled={listening}>{listening ? "🎙️ Listening… say the word" : "🎤 Say it"}</button>
@@ -112,7 +112,7 @@ export default function Board({
             </div>
             {inVoice === null && (
               <details className="voice-note">
-                <summary>🇬🇧 UK voice not installed — how to add</summary>
+                <summary>UK voice not installed — how to add</summary>
                 Android: Settings → Text-to-speech → Google → install “English (United Kingdom)”. iPhone/iPad: Settings → Accessibility → Spoken Content → Voices → English → United Kingdom. Windows: use Microsoft Edge.
               </details>
             )}

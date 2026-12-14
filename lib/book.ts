@@ -316,7 +316,7 @@ export const BOOK: BookPage[] = [
     te: "పద కార్డు",
     blocks: [
       { table: { head: ["Row", "What it shows"], rows: [
-        ["Word", "The word in big letters, with 🔊 Listen (India), 🐢 Slow, 🇺🇸 US, 🇬🇧 UK, 🎤 Say it."],
+        ["Word", "The word in big letters, with 🔊 Listen (India), 🐢 Slow, US, UK, 🎤 Say it."],
         ["Pronunciation", "IPA symbols, easy spelling with the loud part in capitals, and Telugu script."],
         ["Part of speech", "Noun, verb, adjective…"],
         ["Meaning", "Simple English meaning and the Telugu meaning."],

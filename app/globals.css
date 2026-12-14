@@ -1505,3 +1505,4 @@ img, iframe, video { max-width: 100%; }
 }
 .rset-title, .rset-sub { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
 .rset-lcd { min-width: 0; overflow: hidden; }
+.rset-tap { width: 100%; text-align: center; margin: 4px 0 0; font-weight: 700; color: #ffe08a; animation: radioBlink 1.4s infinite; }

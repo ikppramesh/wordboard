@@ -24,7 +24,7 @@ export type Video = { id: string; title: string; channel: string; len: string; l
 const N = "NCERT Official", D = "DIKSHA Andhra Pradesh";
 const v = (id: string, title: string, channel: string, len: string, lang: Lang): Video => ({ id, title, channel, len, lang });
 export const CHANNELS: [string, string][] = [["NCERT Official", "https://www.youtube.com/@ncertofficial"], ["DIKSHA Andhra Pradesh", "https://www.youtube.com/@DIKSHA_ANDHRA_PRADESH"]];
-export const LANG_FLAG: Record<Lang, string> = { English: "🇬🇧 English", Hindi: "हिंदी Hindi", Telugu: "తెలుగు Telugu", Sanskrit: "संस्कृत Sanskrit", Music: "🎵 Music" };
+export const LANG_FLAG: Record<Lang, string> = { English: "English", Hindi: "हिंदी Hindi", Telugu: "తెలుగు Telugu", Sanskrit: "संस्कृत Sanskrit", Music: "🎵 Music" };
 
 export const VANDE_MATARAM = [v("-3GwAV_iI5c", "Vande Mataram (Sing Along With Me)", N, "1:47", "Sanskrit")];
 export const JANA_GANA_MANA = [v("uOEXNsPgvJ0", "National Anthem (Sing Along With Me)", N, "1:01", "English")];

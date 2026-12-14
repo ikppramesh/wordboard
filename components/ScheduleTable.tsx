@@ -62,14 +62,33 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
   const row = active?.row ?? -1;
   const now = active ? slots[row] : null;
   const [show, setShow] = useState(false);
+  const [blocked, setBlocked] = useState(false); // the phone did not let the sound start by itself
   const frame = useRef<HTMLIFrameElement>(null);
+  const ytState = useRef(-1); // YouTube player state: 1 = playing
+  // Listen to the player, so we know whether the sound really started.
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      try {
+        const d = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        const st = d?.event === "onStateChange" ? d.info : d?.info?.playerState;
+        if (typeof st === "number") { ytState.current = st; if (st === 1) setBlocked(false); }
+      } catch { /* not a player message */ }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+  useEffect(() => { ytState.current = -1; setShow(false); setBlocked(false); }, [active?.label]);
   // The player is loaded at the tap (so the browser allows sound) and told to play when the announcement ends.
   useEffect(() => {
     if (!active || active.speaking || !active.videos.length) return;
-    const cmd = (func: string, args: unknown[] = []) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-    const go = () => { cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); };
-    const ts = [0, 600, 1500, 3000].map((t) => setTimeout(go, t));
-    return () => ts.forEach(clearTimeout);
+    const win = () => frame.current?.contentWindow;
+    const cmd = (func: string, args: unknown[] = []) => win()?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    const go = () => { win()?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); };
+    const ts = [0, 400, 1200, 2500].map((t) => setTimeout(go, t));
+    // Phones (and the Android app) only start sound from a tap: show the player so one tap starts it.
+    const check = setTimeout(() => { if (ytState.current !== 1) { setBlocked(true); setShow(true); } }, 4500);
+    return () => { ts.forEach(clearTimeout); clearTimeout(check); };
   }, [active]);
   const ICON = ["🇮🇳", "🔤", "📚", "🍱", "🏃", "🇮🇳"];
   const SHORT = ["Vande Mataram", "Word of the Day", "Learning Hour", "Lunch", "Life Skills", "National Anthem"];
@@ -115,12 +134,13 @@ function RadioSet({ slots, active, clock, next, admin, power, onTune, onSkip, on
         </div>
         <div className="rset-extra">
           {admin && active?.speaking && <button className="btn" onClick={onSkip}>⏭ Skip announcement</button>}
-          {playing && <button className="btn" onClick={() => setShow(!show)}>{show ? "Hide player" : "🔈 No sound? Tap here"}</button>}
+          {playing && !blocked && <button className="btn" onClick={() => setShow(!show)}>{show ? "Hide player" : "🔈 No sound? Tap here"}</button>}
+          {playing && blocked && <p className="rset-tap">👇 Your phone needs one tap: press ▶ on the player below to start the sound.</p>}
         </div>
         {playing && active.videos.length > 1 && <ol className="rset-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span>· {LANG_FLAG[x.lang]} · {x.len}</span></li>)}</ol>}
       </div>
       {active && active.videos.length > 0 && (
-        <iframe ref={frame} key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" />
+        <iframe ref={frame} key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" onLoad={() => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*")} />
       )}
     </div>
   );
