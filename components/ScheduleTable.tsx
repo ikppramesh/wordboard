@@ -8,6 +8,15 @@ export type Slot = { time: string; title: string; duration: string; content: str
 export type DayPlan = { day: string; theme: string; slots: Slot[] };
 
 const nowIST = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty"];
+/** The India time in English words, e.g. "eight twenty-nine p.m.", so every voice reads it in English. */
+const timeWords = () => {
+  const [h, m] = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).split(":").map(Number);
+  const hh = ONES[h % 12 || 12];
+  const mm = m === 0 ? "o'clock" : m < 10 ? `oh ${ONES[m]}` : m < 20 ? ONES[m] : `${TENS[Math.floor(m / 10)]}${m % 10 ? "-" + ONES[m % 10] : ""}`;
+  return `${hh} ${mm} ${h < 12 ? "in the morning" : h < 17 ? "in the afternoon" : "in the evening"}`;
+};
 const greeting = () => {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" })) % 24;
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
@@ -120,7 +129,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     const te = greeting() === "Good morning" ? "శుభోదయం పిల్లలూ!" : "శుభ మధ్యాహ్నం పిల్లలూ!";
     return [
       { text: te, lang: "te-IN", rate: 0.9 },
-      { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${nowIST()}. Today is ${day.day}, and our theme is ${day.theme}.`, lang: "en-IN", rate: 0.92 },
+      { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${timeWords()}. Today is ${day.day}, and our theme is ${day.theme}.`, lang: "en-IN", rate: 0.92 },
       ...slots.map((s) => ({ text: `${s.title}. ${s.say}${s.videos.length ? ` Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.` : ""}`, lang: "en-IN", rate: 0.92 })),
     ];
   }
