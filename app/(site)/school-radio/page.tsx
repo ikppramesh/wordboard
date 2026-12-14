@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { sessionValid } from "@/lib/session";
 import SiteHeader from "@/components/SiteHeader";
 import ScheduleTable, { type DayPlan } from "@/components/ScheduleTable";
 import { RadioListen, ReadAloud, SuggestForm } from "@/components/RadioListen";
@@ -24,6 +26,8 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
 const Links = ({ links }: { links: L[] }) => <p className="rep-btns">{links.map(([t, u]) => <a key={u} className="btn" href={u} target="_blank" rel="noreferrer">▶ {t}</a>)}</p>;
 
 export default async function Page() {
+  // Teacher-only sections are rendered only for a signed-in Control Center session.
+  const admin = sessionValid(new Request("https://local/", { headers: { cookie: (await headers()).get("cookie") ?? "" } }));
   const date = todayIST();
   const [items, w] = await Promise.all([getRadioItems(), wordForDate(date).catch(() => null)]);
   const weekday = new Date(date + "T00:00:00Z").getUTCDay(); // 0 = Sunday
@@ -50,13 +54,14 @@ export default async function Page() {
   });
 
   const nav: [string, string][] = [["today", "▶ Today’s broadcast"], ["week", "Weekly plan"], ["stories", "Stories"], ["lunch", "Shlokas"], ["afternoon", "Life skills & sports"], ["resources", "Resources"], ["students", "Students"], ["listen", "Our recordings"], ["notes", "Teacher notes"], ["suggest", "Suggest"]];
+  const shown = nav.filter(([id]) => admin || !["afternoon", "resources", "students", "listen", "notes"].includes(id));
   return (
     <div className="main sec-main radio-page">
       <SiteHeader />
       <h1>📻 NETI BALA SIKSHA SCHOOL RADIO</h1>
       <p><b>{TAGLINE}</b></p>
       <p className="muted">{PURPOSE}</p>
-      <p className="rep-btns">{nav.map(([id, t]) => <a key={id} className="btn" href={`#${id}`}>{t}</a>)}</p>
+      <p className="rep-btns">{shown.map(([id, t]) => <a key={id} className="btn" href={`#${id}`}>{t}</a>)}</p>
 
       <section id="today" className="panel">
         <h2>🎙️ Daily broadcast</h2>
@@ -87,21 +92,27 @@ export default async function Page() {
         <Table head={["Time", "Programme"]} rows={LUNCH_SEQUENCE} />
       </section>
 
+      {admin && (
       <section id="afternoon" className="panel">
+        <p className="muted small">🔒 Teachers only (you are signed in to the Control Center).</p>
         <h2>🏃 Afternoon: behavioural talks and sports</h2>
         <p><b>Behavioural topics:</b> {BEHAVIOUR_TOPICS.join(" • ")}</p>
         <Links links={BEHAVIOUR_LINKS} />
         <p><b>Sports and motivation:</b> {SPORTS_TOPICS.join(" • ")}</p>
         <Links links={SPORTS_LINKS} />
       </section>
+      )}
 
+      {admin && (
       <section id="resources" className="panel">
         <h2>🔗 Official educational websites</h2>
         <Table head={["Resource", "Link", "Useful content"]} rows={OFFICIAL.map(([r, t, u, c]) => [r, <a key={u} href={u} target="_blank" rel="noreferrer">{t}</a>, c])} />
         <h3>YouTube collections</h3>
         <Table head={["Category", "Link"]} rows={COLLECTIONS.map(([c, t, u]) => [c, <a key={u} href={u} target="_blank" rel="noreferrer">{t}</a>])} />
       </section>
+      )}
 
+      {admin && (
       <section id="students" className="panel">
         <h2>🧑‍🎓 Student participation</h2>
         <Table head={["Day", "Student contribution"]} rows={WEEK.map((d) => [d.day, d.student])} />
@@ -110,12 +121,16 @@ export default async function Page() {
         <div className="radio-opening">{OPENING.map((l) => <p key={l}><b>{l}</b></p>)}</div>
         <ReadAloud text={OPENING.join(" ")} label="🔊 Play the opening announcement" />
       </section>
+      )}
 
+      {admin && (
       <section id="listen" className="panel">
         <h2>🎧 Our school recordings</h2>
         <RadioListen items={items} />
       </section>
+      )}
 
+      {admin && (
       <section id="notes" className="panel">
         <h2>🛠️ Teacher notes</h2>
         <h3>Radio committee</h3>
@@ -126,6 +141,7 @@ export default async function Page() {
         <ul>{COPYRIGHT.map((s) => <li key={s}>☑️ {s}</li>)}</ul>
         <p><a href={AUDIO_LIBRARY} target="_blank" rel="noreferrer">YouTube Audio Library / YouTube Studio</a></p>
       </section>
+      )}
 
       <section id="suggest"><SuggestForm /></section>
       <Link className="btn" href="/">← Home</Link>
