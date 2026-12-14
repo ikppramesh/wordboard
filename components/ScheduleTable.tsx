@@ -12,7 +12,7 @@ const greeting = () => {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" })) % 24;
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 };
-const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=1&rel=0&controls=0${vs.length > 1 ? `&playlist=${vs.slice(1).map((x) => x.id).join(",")}` : ""}`;
+const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=0&enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}${vs.length > 1 ? `&playlist=${vs.slice(1).map((x) => x.id).join(",")}` : ""}`;
 
 /** A short burst of radio static while the needle moves. */
 function tuningNoise() {
@@ -41,6 +41,15 @@ function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; ac
   const pos = row < 0 ? 0 : (row / (slots.length - 1)) * 100;
   const now = active ? slots[row] : null;
   const [show, setShow] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  // The player is loaded at the tap (so the browser allows sound) and told to play when the announcement ends.
+  useEffect(() => {
+    if (!active || active.speaking || !active.videos.length) return;
+    const cmd = (func: string, args: unknown[] = []) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    const go = () => { cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); };
+    const ts = [0, 600, 1500, 3000].map((t) => setTimeout(go, t));
+    return () => ts.forEach(clearTimeout);
+  }, [active]);
   return (
     <div className="radio-set">
       <div className="radio-top">
@@ -70,8 +79,8 @@ function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; ac
         <button className="btn" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)}>Next ⏭</button>
       </div>
       {/* The programme's sound: the player is kept off-screen so it sounds like a radio. */}
-      {active && !active.speaking && active.videos.length > 0 && (
-        <iframe key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" />
+      {active && active.videos.length > 0 && (
+        <iframe ref={frame} key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" />
       )}
     </div>
   );
@@ -97,10 +106,10 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     const slots = rows.map((i) => day.slots[i]);
     const videos = slots.flatMap((s) => s.videos);
     tuningNoise();
-    setActive({ label, videos: [], speaking: true, row: rows[0] });
+    setActive({ label, videos, speaking: true, row: rows[0] });
     setTimeout(() => player.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
     const lines = slots.filter((s) => s.say).map((s) => ({ text: `${s.title}. ${say(s)}`, rate: 0.92 }));
-    const start = () => { clearTimeout(timer.current); setActive((a) => (a && a.label === label && a.speaking ? { ...a, speaking: false, videos } : a)); };
+    const start = () => { clearTimeout(timer.current); setActive((a) => (a && a.label === label && a.speaking ? { ...a, speaking: false } : a)); };
     skip.current = () => { stop.current(); start(); };
     // If the phone has no voice or never reports the end, start the programme anyway.
     const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);

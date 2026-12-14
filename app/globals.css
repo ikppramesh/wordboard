@@ -1426,6 +1426,7 @@ img, iframe, video { max-width: 100%; }
 .radio-eq.speaking i { background: #ffd166; }
 @keyframes radioEq { 0%,100% { height: 4px } 50% { height: 22px } }
 .radio-knobs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-.radio-audio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; left: -9999px; }
-.radio-audio.shown { position: static; width: 100%; height: 80px; opacity: 1; pointer-events: auto; margin-top: 10px; border-radius: 8px; }
+.radio-audio { position: absolute; right: 16px; bottom: 16px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; border: 0; z-index: 0; }
+.radio-audio.shown { position: static; width: 100%; height: 220px; opacity: 1; pointer-events: auto; margin-top: 10px; border-radius: 8px; }
 .radio-set { position: relative; }
+.radio-set > *:not(.radio-audio) { position: relative; z-index: 1; }
