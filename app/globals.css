@@ -1397,3 +1397,5 @@ img, iframe, video { max-width: 100%; }
 .radio-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .radio-cats .panel { margin: 0; }
 .radio-item audio { margin-top: 8px; }
+.radio-opening { text-align: center; color: var(--accent, #1f3a2e); }
+.radio-now iframe { margin-top: 6px; }

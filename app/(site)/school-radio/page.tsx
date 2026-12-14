@@ -1,16 +1,19 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import ScheduleTable, { type DayPlan } from "@/components/ScheduleTable";
 import { RadioListen, ReadAloud, SuggestForm } from "@/components/RadioListen";
-import ScheduleTable from "@/components/ScheduleTable";
 import { pageAlternates } from "@/lib/seo";
-import { getRadioItems } from "@/lib/store";
-import { CATEGORIES, RESOURCES, ROLES, SAFETY, SCRIPT, SCRIPT_TITLE, SEGMENTS, SETUP_NOTES, SPEAKERS, TOPICS, WEEK_THEMES, topicFor } from "@/lib/radio";
-import { istDate } from "@/lib/weekly";
+import { getRadioItems, wordForDate } from "@/lib/store";
+import { todayIST } from "@/lib/dates";
+import {
+  AUDIO_LIBRARY, BEHAVIOUR_LINKS, BEHAVIOUR_TOPICS, COLLECTIONS, COMMITTEE, COPYRIGHT, JANA_GANA_MANA, LUNCH_SEQUENCE, OFFICIAL, OPENING, ORGANISATION,
+  PROGRAMME, PURPOSE, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
+} from "@/lib/radio";
 
-export const metadata = { title: "Neti Bala School Radio", description: "Listen • Learn • Laugh • Lead: school radio programmes, daily schedule, stories, expert talks and more.", alternates: pageAlternates("/school-radio") };
+export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio") };
 export const dynamic = "force-dynamic";
 
-function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
     <div className="grid-wrap"><table>
       <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
@@ -18,79 +21,107 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
     </table></div>
   );
 }
+const Links = ({ links }: { links: L[] }) => <p className="rep-btns">{links.map(([t, u]) => <a key={u} className="btn" href={u} target="_blank" rel="noreferrer">▶ {t}</a>)}</p>;
 
 export default async function Page() {
-  const items = await getRadioItems();
-  const today = new Date(istDate(Date.now()) + "T00:00:00Z");
-  const weekday = today.getUTCDay(); // 0 = Sunday
-  const theme = WEEK_THEMES[(weekday + 6) % 7 % 6];
-  const [tTheme, tTopic, tQ] = topicFor(today.getUTCDate());
-  const nav: [string, string][] = [["listen", "Listen"], ["today", "Today"], ["schedule", "Schedule"], ["themes", "Weekly themes"], ["plan", "30-day plan"], ["talks", "Expert talks"], ["club", "Radio club"], ["resources", "Resources"], ["notes", "Teacher notes"], ["suggest", "Suggest"]];
+  const date = todayIST();
+  const [items, w] = await Promise.all([getRadioItems(), wordForDate(date).catch(() => null)]);
+  const weekday = new Date(date + "T00:00:00Z").getUTCDay(); // 0 = Sunday
+  const initial = weekday === 0 ? 0 : weekday - 1;
+  const wordSay = w
+    ? `Today's English word is ${w.word}. ${w.word}. It is spelt ${w.word.toUpperCase().split("").join(", ")}. It is ${/^[aeiou]/i.test(w.pos) ? "an" : "a"} ${w.pos.toLowerCase()}. It means: ${w.meaning.replace(/\.+$/, "")}.${w.synonyms.length ? ` Synonyms: ${w.synonyms.slice(0, 3).join(", ")}.` : ""}${w.sentences[0] ? ` Example: ${w.sentences[0]}` : ""} Once more: ${w.word}.`
+    : "Open the Word of the Day page to learn today's word.";
+
+  const days: DayPlan[] = WEEK.map((d) => {
+    const p = PROGRAMME[d.day];
+    return {
+      day: d.day, theme: d.theme,
+      slots: [
+        { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: OPENING.slice(0, 5).join(" ") + " Please stand for our national song, Vande Mataram.", videos: VANDE_MATARAM },
+        { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
+        { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.day} is ${d.theme} day. ${d.morning}. Student corner: ${d.student}.`, videos: p.morning },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: `Lunch with Learning. ${d.lunch}. Let us begin with the food prayer, and eat with gratitude.`, videos: p.lunch },
+        { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `Life Skills and Sports. ${d.afternoon}.`, videos: p.afternoon },
+        { time: TIMETABLE[5][0], title: "Jana Gana Mana", duration: "4 min", content: "National anthem", say: "Thank you for listening to Neti Bala Siksha School Radio today. Please stand for our national anthem, Jana Gana Mana. Listen, learn, think and grow!", videos: JANA_GANA_MANA },
+      ],
+    };
+  });
+
+  const nav: [string, string][] = [["today", "▶ Today’s broadcast"], ["week", "Weekly plan"], ["stories", "Stories"], ["lunch", "Shlokas"], ["afternoon", "Life skills & sports"], ["resources", "Resources"], ["students", "Students"], ["listen", "Our recordings"], ["notes", "Teacher notes"], ["suggest", "Suggest"]];
   return (
     <div className="main sec-main">
       <SiteHeader />
-      <h1>📻 NETI BALA SCHOOL RADIO</h1>
-      <p className="muted"><b>Listen • Learn • Laugh • Lead</b></p>
+      <h1>📻 NETI BALA SIKSHA SCHOOL RADIO</h1>
+      <p><b>{TAGLINE}</b></p>
+      <p className="muted">{PURPOSE}</p>
       <p className="rep-btns">{nav.map(([id, t]) => <a key={id} className="btn" href={`#${id}`}>{t}</a>)}</p>
 
-      <section id="listen" className="panel">
-        <h2>🎧 Listen live &amp; listen again</h2>
-        <RadioListen items={items} />
-      </section>
-
       <section id="today" className="panel">
-        <h2>📅 Today on the radio</h2>
-        <p><b>Theme:</b> {weekday === 0 ? "Sunday: rest day. Catch up with Listen Again." : `${theme[0]} — ${theme[1]}`}</p>
-        <p className="muted">{weekday === 0 ? "" : theme[2]}</p>
-        <p><b>Topic of the day ({tTheme}):</b> {tTopic}</p>
-        <p><b>Reflection question:</b> {tQ}</p>
-        <ReadAloud text={`Today's topic: ${tTopic}. Reflection question: ${tQ}`} />
+        <h2>🎙️ Daily broadcast</h2>
+        <p className="muted small">Press <b>▶ Play now</b> on any programme: the anchor announces it, then the programme plays. {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
+        <ScheduleTable days={days} initial={initial} />
+        <p className="muted small">💡 {TIP}</p>
       </section>
 
-      <section id="schedule" className="panel">
-        <h2>🕘 Daily broadcasting schedule</h2>
-        {(["morning", "afternoon", "lunch"] as const).map((k) => (
-          <ScheduleTable key={k} title={SEGMENTS[k].title} length={SEGMENTS[k].length} rows={SEGMENTS[k].rows} />
-        ))}
-      </section>
-
-      <section id="themes" className="panel">
+      <section id="week" className="panel">
         <h2>🗓️ Weekly theme schedule</h2>
-        <Table head={["Day", "Theme", "Content"]} rows={WEEK_THEMES} />
-        <h3>Programme categories</h3>
-        <div className="radio-cats">{CATEGORIES.map(([i, t, d]) => <div key={t} className="panel"><b>{i} {t}</b><div className="muted small">{d}</div></div>)}</div>
+        <Table head={["Day", "Theme", "Main focus"]} rows={WEEK.map((d) => [d.day, d.theme, d.focus])} />
+        <h3>Detailed weekly programme</h3>
+        <Table head={["Day", "10:40–10:55 AM Morning", "12:15–1:00 PM Lunch", "2:30–2:40 PM Afternoon"]} rows={WEEK.map((d) => [d.day, d.morning, d.lunch, d.afternoon])} />
+        <p className="muted small">Daily fixed programmes: Vande Mataram and Word of the Day in the morning; Jana Gana Mana at the end of the school day.</p>
       </section>
 
-      <section id="plan" className="panel">
-        <h2>📚 30-day content plan</h2>
-        <Table head={["Day", "Theme", "Topic", "Reflection question"]} rows={TOPICS.map((t, i) => [String(i + 1), ...t])} />
+      <section id="stories" className="panel">
+        <h2>📖 Story library</h2>
+        {STORIES.map((s) => <div key={s.title}><p><b>{s.title}:</b> {s.episodes}</p><Links links={s.links} /></div>)}
+        <p className="muted small">{STORY_NOTE}</p>
       </section>
 
-      <section id="talks" className="panel">
-        <h2>🎤 Expert talks &amp; suggested speakers</h2>
-        <ul>{SPEAKERS.map((s) => <li key={s}>{s}</li>)}</ul>
-        <details><summary><b>{SCRIPT_TITLE}</b></summary>
-          {SCRIPT.map(([who, line], i) => <p key={i}><b>{who}:</b> {line}</p>)}
-          <ReadAloud text={SCRIPT.map(([, l]) => l).join(" ")} label="🔊 Read the script aloud" />
-        </details>
+      <section id="lunch" className="panel">
+        <h2>🍱 Lunch-time Anna Prarthana and shlokas</h2>
+        <Table head={["Shloka / prayer", "Purpose", "Audio"]} rows={SHLOKAS.map(([n, p, u]) => [n, p, <a key={u} href={u} target="_blank" rel="noreferrer">Listen / search</a>])} />
+        <h3>Suggested lunch sequence</h3>
+        <Table head={["Time", "Programme"]} rows={LUNCH_SEQUENCE} />
       </section>
 
-      <section id="club" className="panel">
-        <h2>🧑‍🎓 Student radio club roles</h2>
-        <Table head={["Role", "Job"]} rows={ROLES} />
+      <section id="afternoon" className="panel">
+        <h2>🏃 Afternoon: behavioural talks and sports</h2>
+        <p><b>Behavioural topics:</b> {BEHAVIOUR_TOPICS.join(" • ")}</p>
+        <Links links={BEHAVIOUR_LINKS} />
+        <p><b>Sports and motivation:</b> {SPORTS_TOPICS.join(" • ")}</p>
+        <Links links={SPORTS_LINKS} />
       </section>
 
       <section id="resources" className="panel">
-        <h2>🔗 Resources</h2>
-        <ul>{RESOURCES.map(([n, d, u]) => <li key={n}><a href={u} target="_blank" rel="noreferrer"><b>{n}</b></a>: {d}</li>)}</ul>
+        <h2>🔗 Official educational websites</h2>
+        <Table head={["Resource", "Link", "Useful content"]} rows={OFFICIAL.map(([r, t, u, c]) => [r, <a key={u} href={u} target="_blank" rel="noreferrer">{t}</a>, c])} />
+        <h3>YouTube collections</h3>
+        <Table head={["Category", "Link"]} rows={COLLECTIONS.map(([c, t, u]) => [c, <a key={u} href={u} target="_blank" rel="noreferrer">{t}</a>])} />
+      </section>
+
+      <section id="students" className="panel">
+        <h2>🧑‍🎓 Student participation</h2>
+        <Table head={["Day", "Student contribution"]} rows={WEEK.map((d) => [d.day, d.student])} />
+        <p><b>Recurring features:</b> {RECURRING.join(" • ")}</p>
+        <h3>Radio opening announcement</h3>
+        <div className="radio-opening">{OPENING.map((l) => <p key={l}><b>{l}</b></p>)}</div>
+        <ReadAloud text={OPENING.join(" ")} label="🔊 Play the opening announcement" />
+      </section>
+
+      <section id="listen" className="panel">
+        <h2>🎧 Our school recordings</h2>
+        <RadioListen items={items} />
       </section>
 
       <section id="notes" className="panel">
         <h2>🛠️ Teacher notes</h2>
-        <h3>Setup</h3>
+        <h3>Radio committee</h3>
+        <Table head={["Role", "Responsibility"]} rows={COMMITTEE} />
+        <p className="muted">{ORGANISATION}</p>
         <ul>{SETUP_NOTES.map((s) => <li key={s}>{s}</li>)}</ul>
-        <h3>Copyright &amp; child-safety checklist</h3>
-        <ul>{SAFETY.map((s) => <li key={s}>☑️ {s}</li>)}</ul>
+        <h3>Copyright and safe-use guidelines</h3>
+        <ul>{COPYRIGHT.map((s) => <li key={s}>☑️ {s}</li>)}</ul>
+        <p><a href={AUDIO_LIBRARY} target="_blank" rel="noreferrer">YouTube Audio Library / YouTube Studio</a></p>
       </section>
 
       <section id="suggest"><SuggestForm /></section>
