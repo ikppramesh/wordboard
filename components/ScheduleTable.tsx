@@ -4,7 +4,7 @@ import { speakAll, warmUpSpeech } from "@/lib/speech";
 import { LANG_FLAG, type Video } from "@/lib/radio";
 
 /** One programme of the day. `say` is the anchor's announcement; `videos` play after it (none = spoken only). */
-export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean; hello?: { text: string; lang: string }; lang?: string; prayer?: string[] };
+export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean; hello?: { text: string; lang: string }; lang?: string; prayer?: string[]; quiet?: boolean };
 export type DayPlan = { day: string; theme: string; slots: Slot[] };
 
 const nowIST = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
@@ -148,7 +148,7 @@ export default function ScheduleTable({ days, initial, admin = false }: { days: 
       ...slots.flatMap((s) => [
         { text: `${s.title}. ${s.say}`, lang: "en-IN", rate: 0.92 },
         ...(s.prayer ?? []).map((t) => ({ text: t, lang: "te-IN", rate: 0.8 })),
-        ...(s.videos.length ? [{ text: `Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.`, lang: "en-IN", rate: 0.92 }] : []),
+        ...(s.videos.length && !s.quiet ? [{ text: `Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.`, lang: "en-IN", rate: 0.92 }] : []),
       ]),
     ];
   }

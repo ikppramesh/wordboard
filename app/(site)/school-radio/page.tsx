@@ -48,7 +48,7 @@ export default async function Page() {
         { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: "Please stand for our national song.", videos: VANDE_MATARAM },
         { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
         { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.morning}.`, videos: p.morning, ...lang("morning") },
-        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: `🙏 ${LUNCH_PRAYERS.map((x) => x.title).join(" · then ")} · then: ${d.lunch.replace(/^(Anna Prarthana|Food gratitude prayer|Food prayer|Prayer); /, "")}`, say: "Let us begin with our prayers before food.", videos: [...LUNCH_PRAYERS, ...p.lunch], ...lang("lunch") },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: `🙏 Prarthana · then: ${d.lunch.replace(/^(Anna Prarthana|Food gratitude prayer|Food prayer|Prayer); /, "")}`, say: "We start the lunch with Prarthana.", quiet: true, videos: [...LUNCH_PRAYERS, ...p.lunch], ...lang("lunch") },
         { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
         { time: TIMETABLE[5][0], title: "National Anthem", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
       ],
