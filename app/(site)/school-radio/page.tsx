@@ -7,7 +7,7 @@ import { getRadioItems, wordForDate } from "@/lib/store";
 import { todayIST } from "@/lib/dates";
 import {
   AUDIO_LIBRARY, BEHAVIOUR_LINKS, BEHAVIOUR_TOPICS, COLLECTIONS, COMMITTEE, COPYRIGHT, JANA_GANA_MANA, LUNCH_SEQUENCE, OFFICIAL, OPENING, ORGANISATION,
-  PROGRAMME, PURPOSE, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
+  PROGRAMME, PURPOSE, SLOT_LANG, HELLO, CHANNELS, LANG_FLAG, RECURRING, SETUP_NOTES, SHLOKAS, SPORTS_LINKS, SPORTS_TOPICS, STORIES, STORY_NOTE, TAGLINE, TIMETABLE, TIP, VANDE_MATARAM, WEEK, type Link as L,
 } from "@/lib/radio";
 
 export const metadata = { title: "Neti Bala Siksha School Radio", description: `${TAGLINE}: a daily school radio programme for values, knowledge, English, health and life skills.`, alternates: pageAlternates("/school-radio") };
@@ -34,14 +34,16 @@ export default async function Page() {
 
   const days: DayPlan[] = WEEK.map((d) => {
     const p = PROGRAMME[d.day];
+    const L = SLOT_LANG[d.day];
+    const lang = (l: keyof typeof L) => ({ hello: HELLO[L[l]], lang: LANG_FLAG[L[l]] });
     return {
       day: d.day, theme: d.theme,
       slots: [
         { time: TIMETABLE[0][0], title: "Vande Mataram", duration: "5 min", content: "National song", open: true, say: OPENING.slice(0, 5).join(" ") + " Please stand for our national song, Vande Mataram.", videos: VANDE_MATARAM },
         { time: TIMETABLE[1][0], title: "English Word of the Day", duration: "5 min", content: w ? `${w.word} – ${w.meaning}` : "Today’s word", say: wordSay, videos: [] },
-        { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.day} is ${d.theme} day. ${d.morning}. Student corner: ${d.student}.`, videos: p.morning },
-        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: `Lunch with Learning. ${d.lunch}. Let us begin with the food prayer, and eat with gratitude.`, videos: p.lunch },
-        { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `Life Skills and Sports. ${d.afternoon}.`, videos: p.afternoon },
+        { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.day} is ${d.theme} day. ${d.morning}. Student corner: ${d.student}.`, videos: p.morning, ...lang("morning") },
+        { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: `Lunch with Learning. ${d.lunch}. Let us eat with gratitude.`, videos: p.lunch, ...lang("lunch") },
+        { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `Life Skills and Sports. ${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
         { time: TIMETABLE[5][0], title: "Jana Gana Mana", duration: "4 min", content: "National anthem", say: "Thank you for listening to Neti Bala Siksha School Radio today. Please stand for our national anthem, Jana Gana Mana. Listen, learn, think and grow!", videos: JANA_GANA_MANA },
       ],
     };
@@ -61,6 +63,7 @@ export default async function Page() {
         <p className="muted small">Press <b>▶ Play now</b> on any programme: the anchor announces it, then the programme plays. {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
         <ScheduleTable days={days} initial={initial} />
         <p className="muted small">💡 {TIP}</p>
+        <p className="muted small">📺 All programmes come from {CHANNELS.map(([n, u], i) => <span key={u}>{i ? " and " : ""}<a href={u} target="_blank" rel="noreferrer">{n}</a></span>)}, in English, Hindi and Telugu by turns.</p>
       </section>
 
       <section id="week" className="panel">

@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { speakAll } from "@/lib/speech";
-import type { Video } from "@/lib/radio";
+import { LANG_FLAG, type Video } from "@/lib/radio";
 
 /** One programme of the day. `say` is the anchor's announcement; `videos` play after it (none = spoken only). */
-export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean };
+export type Slot = { time: string; title: string; duration: string; content: string; say: string; videos: Video[]; open?: boolean; hello?: { text: string; lang: string }; lang?: string };
 export type DayPlan = { day: string; theme: string; slots: Slot[] };
 
 const nowIST = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
@@ -65,9 +65,9 @@ function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; ac
         {!active ? <p>📻 Choose a station on the dial, or press ▶ Play now in the timetable.</p> : (
           <>
             <p className="radio-title">{now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
-            <p className="radio-sub">{active.speaking ? "🎙️ Anchor announcement…" : active.videos.length ? `🎵 ${active.videos[0].title}` : "✅ Done"}</p>
+            <p className="radio-sub">{active.speaking ? "🎙️ Anchor announcement…" : active.videos.length ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Done"}</p>
             {active.speaking ? <div className="radio-eq speaking"><i /><i /><i /><i /><i /></div> : active.videos.length > 0 && <div className="radio-eq"><i /><i /><i /><i /><i /></div>}
-            {!active.speaking && active.videos.length > 1 && <ol className="small radio-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span className="muted">· {x.len}</span></li>)}</ol>}
+            {!active.speaking && active.videos.length > 1 && <ol className="small radio-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span className="muted">· {LANG_FLAG[x.lang]} · {x.len} · {x.channel}</span></li>)}</ol>}
           </>
         )}
       </div>
@@ -108,7 +108,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     tuningNoise();
     setActive({ label, videos, speaking: true, row: rows[0] });
     setTimeout(() => player.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
-    const lines = slots.filter((s) => s.say).map((s) => ({ text: `${s.title}. ${say(s)}`, rate: 0.92 }));
+    const lines = slots.filter((s) => s.say).flatMap((s) => [...(s.hello ? [{ text: s.hello.text, lang: s.hello.lang, rate: 0.9 }] : []), { text: `${s.title}. ${say(s)}`, rate: 0.92 }]);
     const start = () => { clearTimeout(timer.current); setActive((a) => (a && a.label === label && a.speaking ? { ...a, speaking: false } : a)); };
     skip.current = () => { stop.current(); start(); };
     // If the phone has no voice or never reports the end, start the programme anyway.
@@ -137,7 +137,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
           {day.slots.map((s, i) => (
             <tr key={i} className={active?.row === i ? "lb-top" : ""}>
               <td><b>{s.time}</b></td><td><b>{s.title}</b></td><td>{s.duration}</td>
-              <td>{s.content}{s.videos.length > 0 && <div className="muted small">{s.videos.map((x) => `${x.title} (${x.channel}, ${x.len})`).join(" · ")}</div>}</td>
+              <td>{s.content}{s.videos.length > 0 && <div className="muted small">{s.lang && <b>{s.lang} · </b>}{s.videos.map((x) => `${x.title} (${LANG_FLAG[x.lang]}, ${x.len})`).join(" · ")}</div>}</td>
               <td><button className="btn" onClick={() => play([i], `${s.time} · ${s.title}`)}>▶ Play now</button></td>
             </tr>
           ))}

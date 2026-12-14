@@ -18,47 +18,65 @@ export const TIMETABLE: [string, string, string, string][] = [
 export const TIP = "Keep individual audio items between 3 and 7 minutes. Use remaining time for introductions, announcements, student participation and transitions. During lunch, keep the volume comfortable and include quiet intervals.";
 
 /** Monday … Saturday: theme, focus, morning, lunch, afternoon, student contribution */
-/** A YouTube video, checked to exist and to allow embedding. */
-export type Video = { id: string; title: string; channel: string; len: string };
-const v = (id: string, title: string, channel: string, len: string): Video => ({ id, title, channel, len });
+/** A YouTube video from NCERT Official or DIKSHA Andhra Pradesh, checked to exist and to allow embedding. */
+export type Lang = "English" | "Hindi" | "Telugu" | "Sanskrit" | "Music";
+export type Video = { id: string; title: string; channel: string; len: string; lang: Lang };
+const N = "NCERT Official", D = "DIKSHA Andhra Pradesh";
+const v = (id: string, title: string, channel: string, len: string, lang: Lang): Video => ({ id, title, channel, len, lang });
+export const CHANNELS: [string, string][] = [["NCERT Official", "https://www.youtube.com/@ncertofficial"], ["DIKSHA Andhra Pradesh", "https://www.youtube.com/@DIKSHA_ANDHRA_PRADESH"]];
+export const LANG_FLAG: Record<Lang, string> = { English: "🇬🇧 English", Hindi: "हिंदी Hindi", Telugu: "తెలుగు Telugu", Sanskrit: "संस्कृत Sanskrit", Music: "🎵 Music" };
 
-export const VANDE_MATARAM = [v("dm8ZdK8b0oY", "150 Years of Vande Mataram", "Ministry of Culture, Govt. of India", "3:16")];
-export const JANA_GANA_MANA = [v("HtMF973tXIY", "Jana Gana Mana – National Anthem with lyrics", "Shemaroo", "1:02")];
-const ANNA = v("1x8EgXu51Qc", "Annapoorne Sadapoorne (food prayer)", "Strumm Spiritual", "3:05");
-const BRAHMARPANAM = v("xl3JulDyR6s", "Brahmarpanam – food prayer", "Sai Bhajans", "1:00");
-const FLUTE = v("M_qRB-HbOpg", "Peaceful flute – Pandit Hariprasad Chaurasia (play till 1:00 PM)", "Saregama Hindustani Classical", "long");
+export const VANDE_MATARAM = [v("-3GwAV_iI5c", "Vande Mataram (Aao Milkar Gaayein)", N, "1:47", "Sanskrit")];
+export const JANA_GANA_MANA = [v("uOEXNsPgvJ0", "Raashtra Gaan – Jana Gana Mana (Aao Milkar Gaayein)", N, "1:01", "Hindi")];
+const TELUGU_SONG = v("ud4TC8pKBcU", "Pillallara Pappallara (Aao Milkar Gaayein)", N, "4:12", "Telugu");
+
+/** Language of the anchor's opening line for each programme of the day (Hindi, English and Telugu by turns). */
+export const SLOT_LANG: Record<string, { morning: Lang; lunch: Lang; afternoon: Lang }> = {
+  Monday: { morning: "English", lunch: "Telugu", afternoon: "Telugu" },
+  Tuesday: { morning: "English", lunch: "Hindi", afternoon: "English" },
+  Wednesday: { morning: "Telugu", lunch: "Hindi", afternoon: "Telugu" },
+  Thursday: { morning: "Hindi", lunch: "Hindi", afternoon: "Hindi" },
+  Friday: { morning: "English", lunch: "Hindi", afternoon: "English" },
+  Saturday: { morning: "English", lunch: "Telugu", afternoon: "Hindi" },
+};
 
 export const PROGRAMME: Record<string, { morning: Video[]; lunch: Video[]; afternoon: Video[] }> = {
   Monday: {
-    morning: [v("qVcJmyvrKSw", "3 Fables About Truth and Honesty", "Little Fox – Kids Stories", "13:33")],
-    lunch: [ANNA, BRAHMARPANAM, v("hJbbXX6ldT8", "A Dinner of My Life – Dr Abdul Kalam story", "Pebbles Kids Stories", "4:46"), FLUTE],
-    afternoon: [v("xkw9WWo16Pg", "Self Discipline – moral story", "Read With Promila", "3:02"), v("SczhbM-nno0", "The Honest Woodcutter", "Educatup Learning", "2:19")],
+    morning: [v("7r8s-qwFIZs", "Lion and the Mouse", N, "4:15", "English"), v("LqIrzHQ-3UA", "Fox and the Crow", N, "4:16", "English"), v("vxUhTy04tmU", "Six Wise Men", N, "7:46", "English")],
+    lunch: [TELUGU_SONG, v("5-CgzAxl5TM", "Values and Responsible Citizenship", N, "5:00", "English"), v("1xb7z6Ni8LI", "Rag Bhairavi (instrumental)", N, "8:29", "Music"), v("vAzW1c--LqY", "Rag Bhairav (instrumental)", N, "8:07", "Music")],
+    afternoon: [v("YailXqwElH0", "Interpersonal Relationships", N, "4:40", "Telugu"), v("X4GMmq4BU0g", "Mental Health Awareness", D, "0:41", "English")],
   },
   Tuesday: {
-    morning: [v("COxB_GvdzWI", "Invention of Paper – Dr. Binocs", "Peekaboo Kidz", "7:55"), v("Ok-xpKjKp2g", "How AI Works", "Code.org (CodeAI)", "1:30"), v("29L1WyqjoYg", "Story of Mission Chandrayaan-3", "Peekaboo Kidz", "6:21")],
-    lunch: [ANNA, v("2K_A_UNibAw", "School Topper – Dr Abdul Kalam story", "Pebbles Kids Stories", "6:59"), v("ndDpjT0_IM0", "How Your Brain Works – Dr. Binocs", "Peekaboo Kidz", "4:49"), FLUTE],
-    afternoon: [v("FUfKMcanxfk", "The Life of Olympic Medallist PV Sindhu", "Brut India", "5:59")],
+    morning: [v("zjfB_myi0sw", "Air Exerts Pressure", N, "4:05", "English"), v("8iC6tKl57tE", "Light travels in a straight line", N, "1:20", "English"), v("BBpQsrx5K6c", "Image formation by a concave mirror", N, "7:01", "English"), v("tbFesWjmP0k", "Dr. A.P.J. Abdul Kalam", N, "1:23", "English")],
+    lunch: [v("tCaWaK1IKSU", "Hind Desh Ke Nivasi (Aao Milkar Gaayein)", N, "4:00", "Hindi"), v("rMChOLrMbFA", "Birbal's Khichdi", N, "5:54", "Hindi"), v("fiRfulUvldU", "Rag Malkauns (instrumental)", N, "9:16", "Music")],
+    afternoon: [v("Dc42DYan9DY", "Khel Yatra – Warm up and Cool Down", N, "8:26", "English")],
   },
   Wednesday: {
-    morning: [v("RptRjBZXeE0", "How to handwash correctly", "UNICEF India", "1:50"), v("tsgyWIsYvxs", "Food Pyramid – Dr. Binocs", "Peekaboo Kidz", "5:25"), v("3ZHYQ6f1BhU", "Cavities – Dr. Binocs", "Peekaboo Kidz", "4:42"), v("kwqjTIO_fLY", "Say No To Drugs", "DOH Academy", "0:32")],
-    lunch: [ANNA, BRAHMARPANAM, v("gV9386Jv21c", "Are Vegetables Really Healthy? – Dr. Binocs", "Peekaboo Kidz", "3:16"), FLUTE],
-    afternoon: [v("_eCHrcq5wRY", "Learn Yoga – Surya Namaskar", "APPUSERIES", "3:26"), v("Vs-MyQgfH3A", "Coping Skills – Managing Feelings & Emotions", "Mental Health Center Kids", "5:30")],
+    morning: [v("0K3MU2reyuQ", "Growing up Healthy", N, "4:12", "Telugu"), v("s1evrsrojcs", "Nutrition, Health and Sanitation", N, "6:21", "Telugu"), v("2TiRRabLgpo", "Prevention of Substance Misuse (say no to drugs)", N, "5:19", "Telugu")],
+    lunch: [v("IpDXzF_8dFQ", "Safai Hai Zaroori", N, "1:37", "Telugu"), v("CDnbN69R20E", "Growing up healthy", N, "4:20", "Hindi"), v("PYZ5oC0yjGA", "Rag Ahir Bhairav (instrumental)", N, "11:33", "Music")],
+    afternoon: [v("5AodGd9kNE8", "Emotional Well-being and Mental Health", N, "4:58", "Telugu"), v("AipCTjea5iA", "PM SHRI Yoga – Chair Yoga, Sitting tall (stop at 2:40 PM)", D, "47:41", "English")],
   },
   Thursday: {
-    morning: [v("BpE9FuYCqB0", "The Foolish Lion and the Clever Rabbit (Panchatantra)", "T-Series Kids Hut", "6:09"), v("9D1hV0VgXH0", "The Monkey and the Crocodile (Panchatantra)", "FlueeToons", "2:46"), v("g0K18yj7Qmk", "Eklavya – Mahabharata", "Pebbles", "1:38"), v("Ia83wT0TbOg", "Hanuman Meets Ram – Ramayana", "Geethanjali Kids", "7:32")],
-    lunch: [v("O3UGXvKE8pI", "Vakratunda Mahakaya – Ganesh Shloka", "Saregama Kids", "4:24"), v("O4RO7Hnd3Vc", "Saraswati Namastubhyam with lyrics", "Manutopia", "3:25"), v("vuJl97ZGiSI", "Tenali Raman – the chess story", "Bloomtelly Kids", "4:49"), FLUTE],
-    afternoon: [v("eeqQCyQOCPg", "Be an Upstander – Prevent Bullying", "The NED Shows", "4:01")],
+    morning: [v("7quDfk5WEaQ", "Arjun Ka Nishana (Mahabharata)", N, "6:04", "Hindi"), v("esWQJh96JAE", "Chalak Lomdi", N, "8:11", "Hindi")],
+    lunch: [v("1UfQEKdhf_U", "Himalaya – Sohanlal Dwivedi (geet)", N, "4:32", "Hindi"), v("JoUbplZbqUg", "Aa Rahi Ravi Ki Sawari – Harivansh Rai Bachchan", N, "5:50", "Hindi"), v("-ScgMMY5DYk", "Basanti Hawa – Kedarnath Agrawal", N, "8:45", "Hindi"), v("nLw5klz6zas", "Rag Jai Jai Wanti (instrumental)", N, "7:26", "Music")],
+    afternoon: [v("hOUZATi7gKY", "Olympic", N, "10:32", "Hindi")],
   },
   Friday: {
-    morning: [v("QlaYLOHl3bQ", "Freedom Fighters of India for Kids", "Kutuki", "4:48"), v("ZrN4y4zyJ1c", "Mahatma Gandhi and the Salt March", "Peekaboo Kidz", "6:42"), v("belXC_IoW4o", "How to Take Care of the Environment", "Fun World For Kids", "4:42")],
-    lunch: [ANNA, v("qVM1IYO4fHg", "Vande Mataram", "Doordarshan National", "6:41"), v("sRd04r7mDjA", "Dr Abdul Kalam stories", "Pebbles Kids Stories", "23:46"), FLUTE],
-    afternoon: [v("aT61nwd5U-s", "Road Safety & Traffic Rules", "T-Series Kids Hut", "6:02"), v("ALafNmKrfoM", "Save Water, Save the Earth", "T-Series Kids Hut", "4:02")],
+    morning: [v("O3DhsP7kWQU", "Subramania Bharathi", N, "7:16", "English"), v("gh8rrb7ohG4", "Maulana Abul Kalam Azad", N, "7:48", "Hindi")],
+    lunch: [v("5jxDuE34HV4", "Jai Jan Bharat Jan Man Abhimat", N, "3:53", "Hindi"), v("F4uC_sh20X8", "Sare Jahan Se Achcha (Aao Milkar Gaayein)", N, "3:35", "Hindi"), v("5kBIJPEl9q4", "Honge Kaamyab (Aao Milkar Gaayein)", N, "3:14", "Hindi"), v("t-9oyWXc4jU", "Rag Vrindawani Sarang (instrumental)", N, "7:19", "Music")],
+    afternoon: [v("8scsV4kTcM8", "Jojo on the road (road safety)", N, "7:39", "English"), v("CPKfnaspgo8", "Water Conservation", N, "1:41", "English")],
   },
   Saturday: {
-    morning: [v("rKB1_wBueFM", "Jack and the Beanstalk", "British Council – LearnEnglish Kids", "3:25"), v("9Q2t6o5TlwI", "The Bear and the Bee (UK English)", "The Fable Cottage", "3:38"), v("-qWX4KnuQcs", "Tongue Twisters – pronunciation practice", "Easy English Boana", "2:59"), v("tv6eCHYsOS4", "20 Riddles to Test Your Intelligence", "M-Quiz", "7:05")],
-    lunch: [v("gNiC09Zr368", "Asato Ma Sadgamaya – Shanti Mantra", "Just Sudha Spirituality", "0:44"), ANNA, v("CcxH4GpoNcg", "The Blue Jackal (Panchatantra)", "BookBox.com", "5:17"), FLUTE],
-    afternoon: [v("FUfKMcanxfk", "The Life of Olympic Medallist PV Sindhu", "Brut India", "5:59")],
+    morning: [v("4ej8keSlW0w", "The Cap Seller and the Monkeys", N, "9:02", "English"), v("rLxQ5mbISZo", "Tap and spell", D, "4:02", "English")],
+    lunch: [TELUGU_SONG, v("SWkqDG1ZffY", "NIPUN Andhra song", D, "5:07", "Telugu"), v("qX9n4-c0zCg", "Birbal Finds the Thief", N, "7:47", "English"), v("eas36Yart8o", "Rag Poorwi (instrumental)", N, "8:46", "Music")],
+    afternoon: [v("ToybB7cwRlQ", "Khel Sandhya", N, "6:32", "Hindi"), v("ODOhRza5NHs", "A song on NIPUN Bharat", D, "2:52", "Telugu")],
   },
+};
+
+/** The anchor's first line in each language (spoken before the English announcement). */
+export const HELLO: Partial<Record<Lang, { text: string; lang: string }>> = {
+  Hindi: { text: "नमस्ते बच्चों! नेति बाल शिक्षा स्कूल रेडियो में आपका स्वागत है।", lang: "hi-IN" },
+  Telugu: { text: "నమస్కారం పిల్లలూ! నేటి బాల శిక్ష స్కూల్ రేడియోకి స్వాగతం.", lang: "te-IN" },
 };
 
 export type RadioDay = { day: string; theme: string; focus: string; morning: string; lunch: string; afternoon: string; student: string };
@@ -71,7 +89,7 @@ export const WEEK: RadioDay[] = [
   { day: "Saturday", theme: "Spell & Speak", focus: "English, spelling bee, communication, public speaking and weekly quiz", morning: "English stories, pronunciation, riddles and spelling bee", lunch: "Prayer; inspirational talks; student songs and performances", afternoon: "Sports quiz, motivation, achievements and weekly recap", student: "English quiz, spelling bee and student interviews" },
 ];
 
-const yt = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+const yt = (q: string) => `https://www.youtube.com/@ncertofficial/search?query=${encodeURIComponent(q.replace(/ for (kids|children|school children|students)$/i, ""))}`;
 export type Link = [string, string];
 
 export const STORIES: { title: string; episodes: string; links: Link[] }[] = [
