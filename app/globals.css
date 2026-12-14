@@ -1647,3 +1647,8 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
 @media (max-width: 640px) { .wb-grid { grid-template-columns: 1fr; } .wb-btn { padding: 8px 12px; font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .wb-page, .wb-page.turn-next, .wb-page.turn-prev { animation: none; } }
 @media print { .wb-page, .wb-nav { display: none !important; } .wb-print { display: grid !important; } }
+/* Subtitle under the site name: "AI Smart Learning Assistant" */
+.sh-subtitle { display: inline-block; margin: 2px 0 4px; padding: 2px 12px; border-radius: 99px; font: 800 .95rem var(--chalkfont); color: #fff; background: linear-gradient(90deg, #6a7bff, #b15cff, #ff5fc8); box-shadow: 0 4px 10px -6px rgba(80,20,120,.6); }
+.brand-subtitle { margin: 6px 0 2px; font: 800 .85rem var(--chalkfont); color: #ffd84d; }
+.mb-subtitle { display: block; font-size: .7rem; font-weight: 700; color: #6a3fd1; }
+@media (max-width: 600px) { .sh-subtitle { font-size: .8rem; padding: 2px 10px; } }

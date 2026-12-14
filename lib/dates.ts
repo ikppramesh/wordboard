@@ -14,6 +14,8 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/netibalasiksha/", // full profile URL
   youtube: "https://youtube.com/@madhavivlogs5998", // full channel or video URL; leave empty to hide the YouTube icon
 };
+/** Subtitle shown under the site name on every page. */
+export const SUBTITLE = "AI Smart Learning Assistant";
 export const TAGLINE = "Artificial Intelligence (AI) for Better Life";
 export const SLOGAN = "Smarter Solutions… A Brighter Future…";
 export const MOTTO = ["Innovate…", "Integrate…", "Thrive…"];

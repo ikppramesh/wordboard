@@ -3,7 +3,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Sidebar from "./Sidebar";
 import NavButtons from "./NavButtons";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SUBTITLE } from "@/lib/dates";
 import { streak, useProgress } from "@/lib/progress";
 import { useCourse } from "./CourseContext";
 import type { DaySummary } from "@/lib/types";
@@ -61,7 +61,7 @@ function Frame({ days, children }: { days: DaySummary[]; children: React.ReactNo
           <div className="mobile-bar">
             <button className="mb-btn" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
             <NavButtons inBar />
-            <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small></span>
+            <span className="mb-brand"><span className="te">{SITE_NAME_TE}</span> <small>{SITE_NAME_EN}</small><small className="mb-subtitle">{SUBTITLE}</small></span>
             <span className="mb-streak">{ready ? streak(progress, today, days.at(-1)?.date) : 0}🔥</span>
             <div className="mb-tag">by <b>{AUTHOR}</b></div>
           </div>

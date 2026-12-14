@@ -2,7 +2,7 @@ import Link from "next/link";
 import Contact from "./Contact";
 import VisitorCount from "./VisitorCount";
 import NavButtons from "./NavButtons";
-import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE } from "@/lib/dates";
+import { AUTHOR, SITE_NAME_EN, SITE_NAME_TE, SUBTITLE } from "@/lib/dates";
 
 /** Compact brand header shared by every section of Neti Bala Siksha. Below it: Back and Home (not on the home page). */
 export default function SiteHeader({ className = "", nav = true }: { className?: string; nav?: boolean }) {
@@ -20,6 +20,7 @@ export default function SiteHeader({ className = "", nav = true }: { className?:
             <span className="en">{SITE_NAME_EN}</span>
           </div>
         </Link>
+        <div className="sh-subtitle">✨ {SUBTITLE}</div>
         <div className="sh-sub">
           by <b>{AUTHOR}</b> <i>· AI for Better Life</i>
         </div>
