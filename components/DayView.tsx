@@ -11,7 +11,6 @@ import { speak } from "@/lib/speech";
 import Board, { SECTION_COUNT } from "./Board";
 import dynamic from "next/dynamic";
 import Contact from "./Contact";
-import Tabs from "./Tabs";
 import SiteHeader from "./SiteHeader";
 import NavButtons from "./NavButtons";
 import { downloadCard } from "./shareCard";
@@ -116,7 +115,6 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
     <div className="main day-page" style={{ ["--hero-bg" as string]: colour }}>
         {!display && <SiteHeader className="desk-header" />}
 
-        {!display && <Tabs active="words" only />}
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
