@@ -34,7 +34,8 @@ const greeting = () => {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" })) % 24;
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 };
-const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=0&enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}${vs.length > 1 ? `&playlist=${vs.slice(1).map((x) => x.id).join(",")}` : ""}`;
+// The first video must also be in "playlist", or the player starts at the second one.
+const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=0&enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}${vs.length > 1 ? `&playlist=${vs.map((x) => x.id).join(",")}` : ""}`;
 
 /** A short burst of radio static while the needle moves. */
 function tuningNoise() {
