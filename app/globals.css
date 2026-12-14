@@ -1399,3 +1399,33 @@ img, iframe, video { max-width: 100%; }
 .radio-item audio { margin-top: 8px; }
 .radio-opening { text-align: center; color: var(--accent, #1f3a2e); }
 .radio-now iframe { margin-top: 6px; }
+
+/* School Radio set */
+.radio-set { margin-top: 16px; background: linear-gradient(#6b4a2b, #4a321c); border-radius: 18px; padding: 16px; color: #f6e9c8; box-shadow: 0 6px 18px rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.15); }
+.radio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; letter-spacing: .5px; }
+.radio-brand { font-size: .85rem; opacity: .9; }
+.radio-light { color: #5a1d1d; font-size: .8rem; }
+.radio-light.on { color: #ff4d4d; text-shadow: 0 0 8px #ff4d4d; animation: radioBlink 1.6s infinite; }
+@keyframes radioBlink { 50% { opacity: .45; } }
+.radio-freq { font-family: ui-monospace, monospace; background: #1b1408; color: #7dffb0; padding: 2px 10px; border-radius: 6px; text-shadow: 0 0 6px #3dff8a; }
+.radio-dial { position: relative; margin: 14px 8px 8px; height: 74px; background: linear-gradient(#f9eccb, #eed9a6); border-radius: 10px; border: 3px solid #2d1f10; }
+.radio-scale { position: absolute; inset: 0 34px; }
+.radio-scale button { position: absolute; top: 8px; transform: translateX(-50%); background: none; border: 0; color: #3a2a14; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: .8rem; padding: 0; }
+.radio-scale button::before { content: ""; width: 2px; height: 12px; background: #3a2a14; margin-bottom: 4px; }
+.radio-scale button.on { color: #b3261e; }
+.radio-scale small { font-size: .65rem; opacity: .8; }
+.radio-needle { position: absolute; top: -4px; bottom: -4px; width: 3px; transform: translateX(-50%); background: #d12b2b; box-shadow: 0 0 6px #d12b2b; transition: left .9s cubic-bezier(.3,1.4,.5,1); }
+.radio-screen { background: #1b1408; color: #c9f7d8; border-radius: 10px; padding: 10px 14px; min-height: 70px; font-family: ui-monospace, monospace; }
+.radio-screen p { margin: 4px 0; }
+.radio-title { color: #7dffb0; font-weight: 700; }
+.radio-sub { font-size: .9rem; }
+.radio-list { color: #c9f7d8; margin: 6px 0 0 18px; }
+.radio-eq { display: flex; gap: 4px; height: 22px; align-items: flex-end; margin: 4px 0; }
+.radio-eq i { width: 6px; background: #3dff8a; animation: radioEq .9s infinite ease-in-out; }
+.radio-eq i:nth-child(2) { animation-delay: .2s } .radio-eq i:nth-child(3) { animation-delay: .4s } .radio-eq i:nth-child(4) { animation-delay: .1s } .radio-eq i:nth-child(5) { animation-delay: .3s }
+.radio-eq.speaking i { background: #ffd166; }
+@keyframes radioEq { 0%,100% { height: 4px } 50% { height: 22px } }
+.radio-knobs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.radio-audio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; left: -9999px; }
+.radio-audio.shown { position: static; width: 100%; height: 80px; opacity: 1; pointer-events: auto; margin-top: 10px; border-radius: 8px; }
+.radio-set { position: relative; }

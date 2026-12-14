@@ -12,7 +12,70 @@ const greeting = () => {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" })) % 24;
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 };
-const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=1&rel=0${vs.length > 1 ? `&playlist=${vs.slice(1).map((x) => x.id).join(",")}` : ""}`;
+const embed = (vs: Video[]) => `https://www.youtube-nocookie.com/embed/${vs[0].id}?autoplay=1&rel=0&controls=0${vs.length > 1 ? `&playlist=${vs.slice(1).map((x) => x.id).join(",")}` : ""}`;
+
+/** A short burst of radio static while the needle moves. */
+function tuningNoise() {
+  try {
+    const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new C();
+    const len = ctx.sampleRate * 0.9;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.5 + 0.5 * Math.sin(i / 900)) * (1 - i / len);
+    const src = ctx.createBufferSource();
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 0.7;
+    const g = ctx.createGain(); g.gain.value = 0.25;
+    src.buffer = buf; src.connect(f).connect(g).connect(ctx.destination); src.start();
+    src.onended = () => ctx.close();
+  } catch { /* no sound effects: fine */ }
+}
+
+const freq = (i: number) => (88.5 + i * 3.7).toFixed(1);
+
+type Active = { label: string; videos: Video[]; speaking: boolean; row: number } | null;
+
+/** The radio set: a dial with one station per programme, ON AIR light, and the sound only (the video is hidden). */
+function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; active: Active; onTune: (i: number) => void; onSkip: () => void; onStop: () => void }) {
+  const row = active?.row ?? -1;
+  const pos = row < 0 ? 0 : (row / (slots.length - 1)) * 100;
+  const now = active ? slots[row] : null;
+  const [show, setShow] = useState(false);
+  return (
+    <div className="radio-set">
+      <div className="radio-top">
+        <span className={`radio-light${active ? " on" : ""}`}>● ON AIR</span>
+        <span className="radio-brand">NETI BALA SIKSHA · SCHOOL RADIO</span>
+        <span className="radio-freq">{active ? `${freq(row)} FM` : "-- FM"}</span>
+      </div>
+      <div className="radio-dial">
+        <div className="radio-scale">{slots.map((s, i) => <button key={i} style={{ left: `${(i / (slots.length - 1)) * 100}%` }} className={i === row ? "on" : ""} onClick={() => onTune(i)} title={s.title}><b>{freq(i)}</b><small>{s.time.split("–")[0]}</small></button>)}</div>
+        <div className="radio-needle" style={{ left: `calc(34px + (100% - 68px) * ${pos / 100})`, opacity: active ? 1 : 0.35 }} />
+      </div>
+      <div className="radio-screen">
+        {!active ? <p>📻 Choose a station on the dial, or press ▶ Play now in the timetable.</p> : (
+          <>
+            <p className="radio-title">{now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
+            <p className="radio-sub">{active.speaking ? "🎙️ Anchor announcement…" : active.videos.length ? `🎵 ${active.videos[0].title}` : "✅ Done"}</p>
+            {active.speaking ? <div className="radio-eq speaking"><i /><i /><i /><i /><i /></div> : active.videos.length > 0 && <div className="radio-eq"><i /><i /><i /><i /><i /></div>}
+            {!active.speaking && active.videos.length > 1 && <ol className="small radio-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span className="muted">· {x.len}</span></li>)}</ol>}
+          </>
+        )}
+      </div>
+      <div className="radio-knobs">
+        <button className="btn" disabled={row <= 0} onClick={() => onTune(row - 1)}>⏮ Prev</button>
+        {active ? <button className="btn" onClick={onStop}>⏹ Stop</button> : <button className="btn primary" onClick={() => onTune(0)}>▶ Switch on</button>}
+        {active?.speaking && <button className="btn" onClick={onSkip}>⏭ Skip announcement</button>}
+        {active && !active.speaking && active.videos.length > 0 && <button className="btn" onClick={() => setShow(!show)}>{show ? "Hide player" : "🔈 No sound? Tap here"}</button>}
+        <button className="btn" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)}>Next ⏭</button>
+      </div>
+      {/* The programme's sound: the player is kept off-screen so it sounds like a radio. */}
+      {active && !active.speaking && active.videos.length > 0 && (
+        <iframe key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" />
+      )}
+    </div>
+  );
+}
 
 /** The day's broadcast: Play speaks the announcement (with the live time), then plays the programme's videos in order. */
 export default function ScheduleTable({ days, initial }: { days: DayPlan[]; initial: number }) {
@@ -33,6 +96,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     stop.current();
     const slots = rows.map((i) => day.slots[i]);
     const videos = slots.flatMap((s) => s.videos);
+    tuningNoise();
     setActive({ label, videos: [], speaking: true, row: rows[0] });
     setTimeout(() => player.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
     const lines = slots.filter((s) => s.say).map((s) => ({ text: `${s.title}. ${say(s)}`, rate: 0.92 }));
@@ -71,18 +135,7 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
         </tbody>
       </table></div>
       <div ref={player}>
-        {active && (
-          <div className="panel radio-now">
-            <h3>📻 Now playing: {active.label}</h3>
-            {active.speaking ? <p>🎙️ Announcement… (the programme starts after it) {active.videos.length === 0 && <button className="btn" onClick={() => skip.current()}>⏭ Skip announcement</button>}</p> : active.videos.length ? (
-              <>
-                <iframe title={active.label} src={embed(active.videos)} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{ width: "100%", aspectRatio: "16/9", border: 0, borderRadius: 8 }} />
-                <ol className="small">{active.videos.map((x) => <li key={x.id + x.title}><a href={`https://www.youtube.com/watch?v=${x.id}`} target="_blank" rel="noreferrer">{x.title}</a> · {x.channel} · {x.len}</li>)}</ol>
-                <p className="muted small">The videos play one after another. If sound does not start, tap ▶ on the player once.</p>
-              </>
-            ) : <p>✅ Done.</p>}
-          </div>
-        )}
+        <RadioSet slots={day.slots} active={active} onTune={(i) => play([i], `${day.slots[i].time} · ${day.slots[i].title}`)} onSkip={() => skip.current()} onStop={halt} />
       </div>
     </div>
   );
