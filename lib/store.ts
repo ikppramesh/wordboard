@@ -57,6 +57,7 @@ function setup() {
     await sql`CREATE TABLE IF NOT EXISTS chats (day DATE NOT NULL, kind TEXT NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`;
     await sql`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT NOT NULL, rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5), message TEXT NOT NULL, token_hash TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reply TEXT`;
+    await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reaction TEXT`;
     await sql`ALTER TABLE spell_marks ADD COLUMN IF NOT EXISTS gold INT`;
     await sql`ALTER TABLE spell_marks ADD COLUMN IF NOT EXISTS silver INT`;
     await sql`CREATE TABLE IF NOT EXISTS spell_marks (student_id TEXT NOT NULL, grade INT NOT NULL, area TEXT NOT NULL, score REAL NOT NULL, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (student_id, grade, area))`;
@@ -504,8 +505,8 @@ const readReviewsFile = (): ReviewRow[] => (fs.existsSync(REVIEWS_FILE) ? JSON.p
 export async function getReviews(limit = 100): Promise<Review[]> {
   if (sql) {
     await setup();
-    const rows = (await sql`SELECT id, name, rating, message, created, reply FROM reviews ORDER BY created DESC LIMIT ${limit}`) as { id: string; name: string; rating: number; message: string; created: string | Date; reply: string | null }[];
-    return rows.map((r) => ({ id: r.id, name: r.name, rating: r.rating, message: r.message, created: new Date(r.created).toISOString(), reply: r.reply ?? undefined }));
+    const rows = (await sql`SELECT id, name, rating, message, created, reply, reaction FROM reviews ORDER BY created DESC LIMIT ${limit}`) as { id: string; name: string; rating: number; message: string; created: string | Date; reply: string | null; reaction: string | null }[];
+    return rows.map((r) => ({ id: r.id, name: r.name, rating: r.rating, message: r.message, created: new Date(r.created).toISOString(), reply: r.reply ?? undefined, reaction: r.reaction ?? undefined }));
   }
   return readReviewsFile()
     .sort((a, b) => b.created.localeCompare(a.created))
@@ -535,6 +536,21 @@ export async function replyReview(id: string, reply: string): Promise<boolean> {
   const r = all.find((x) => x.id === id);
   if (!r) return false;
   r.reply = reply || undefined;
+  fs.writeFileSync(REVIEWS_FILE, JSON.stringify(all, null, 1));
+  return true;
+}
+
+/** Sets (or with an empty value clears) the author's reaction to a review. */
+export async function reactReview(id: string, reaction: string): Promise<boolean> {
+  if (sql) {
+    await setup();
+    const rows = await sql`UPDATE reviews SET reaction = ${reaction || null} WHERE id = ${id} RETURNING id`;
+    return rows.length > 0;
+  }
+  const all = readReviewsFile();
+  const r = all.find((x) => x.id === id);
+  if (!r) return false;
+  r.reaction = reaction || undefined;
   fs.writeFileSync(REVIEWS_FILE, JSON.stringify(all, null, 1));
   return true;
 }
@@ -715,3 +731,19 @@ export const getRadioItems = async () => [...(await radioGet("items"))].sort((a,
 export const saveRadioItems = (v: RadioItem[]) => radioPut("items", v);
 export const getRadioSuggestions = async () => [...(await radioGet("suggestions"))].sort((a, b) => b.at.localeCompare(a.at));
 export const saveRadioSuggestions = (v: RadioSuggestion[]) => radioPut("suggestions", v.slice(0, 300));
+
+/* ---------------- "On this day" highlights (refreshed by the daily cron) ---------------- */
+
+export async function getHistoryOverrides(): Promise<Record<string, import("./history").Highlight[]>> {
+  if (!sql) return {};
+  await setup();
+  const rows = (await sql`SELECT value FROM settings WHERE key = 'history_days'`) as { value: Record<string, import("./history").Highlight[]> }[];
+  return rows[0]?.value ?? {};
+}
+
+export async function saveHistoryOverrides(add: Record<string, import("./history").Highlight[]>) {
+  if (!sql) return;
+  const all = { ...(await getHistoryOverrides()), ...add };
+  await sql`INSERT INTO settings (key, value) VALUES ('history_days', ${JSON.stringify(all)}::jsonb)
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}

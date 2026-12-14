@@ -115,7 +115,7 @@ export default function WeeklyTest({ words, week, serverNow, forceOpen }: { word
           <div className="wk-day results"><small>Sun</small><b>Results</b><span aria-hidden>🏆</span></div>
         </div>
         {phase === "learn" && (
-          <p className="wk-banner">📚 Learn the words from Monday to Friday. The test opens on <b>Saturday at 12:00 AM</b> (India time).<br />⏳ Opens in <Countdown to={times.opensAt} serverNow={serverNow} /></p>
+          <p className="wk-banner">📚 Learn the words from Monday to Friday. The test opens on <b>Saturday at 00:00 (IST)</b>.<br />⏳ Opens in <Countdown to={times.opensAt} serverNow={serverNow} /></p>
         )}
         {phase === "open" && (
           <p className="wk-banner open">🟢 The test is open today! {!forceOpen && <>⏳ Closes in <Countdown to={times.closesAt} serverNow={serverNow} /></>}</p>

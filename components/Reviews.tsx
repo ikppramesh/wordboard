@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Review } from "@/lib/reviews";
+import { REACTIONS, type Review } from "@/lib/reviews";
 import { AUTHOR } from "@/lib/dates";
 
 const TOKENS_KEY = "nbs_review_tokens";
@@ -82,6 +82,18 @@ export default function Reviews({ initial }: { initial: Review[] }) {
     setReplying(null);
   }
 
+  const [picker, setPicker] = useState<string | null>(null);
+
+  async function react(id: string, reaction: string) {
+    setPicker(null);
+    const r = await fetch("/api/reviews", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, reaction }) });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      return alert(j.error || "Could not save the reaction");
+    }
+    setItems((xs) => xs.map((x) => (x.id === id ? { ...x, reaction: reaction || undefined } : x)));
+  }
+
   const avg = items.length ? items.reduce((s, x) => s + x.rating, 0) / items.length : 0;
 
   return (
@@ -132,6 +144,22 @@ export default function Reviews({ initial }: { initial: Review[] }) {
                 )}
               </div>
               <p>{r.message}</p>
+              {r.reaction && <span className="rv-reaction" title={`${AUTHOR} reacted`}>{r.reaction} <small>{AUTHOR}</small></span>}
+              {teacher && (
+                <div className="rv-react">
+                  {["👍", "👎"].map((e) => (
+                    <button type="button" key={e} className={r.reaction === e ? "on" : ""} aria-pressed={r.reaction === e} aria-label={e === "👍" ? "Like" : "Dislike"} onClick={() => react(r.id, r.reaction === e ? "" : e)}>{e}</button>
+                  ))}
+                  <button type="button" className={picker === r.id ? "on" : ""} aria-expanded={picker === r.id} aria-label="More reactions" onClick={() => setPicker(picker === r.id ? null : r.id)}>😊＋</button>
+                  {picker === r.id && (
+                    <div className="rv-picker" role="menu">
+                      {REACTIONS.filter((e) => e !== "👍" && e !== "👎").map((e) => (
+                        <button type="button" role="menuitem" key={e} className={r.reaction === e ? "on" : ""} onClick={() => react(r.id, r.reaction === e ? "" : e)}>{e}</button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
               {r.reply && replying?.id !== r.id && (
                 <div className="rv-reply">
                   <b>↪ {AUTHOR}</b> <span className="rv-badge">Author</span>

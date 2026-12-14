@@ -1574,3 +1574,30 @@ body { background-image: linear-gradient(120deg, #ffd1dc, #ffe8a3, #c8f7c5, #b5e
 @media (prefers-reduced-motion: reduce) { .hero-go { animation: none; } }
 html { background: none; } body { min-height: 100vh; }
 img.cl-core { width: calc(var(--r) * 1.35); height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.18)); }
+
+/* Home: "On this day" endless ticker */
+.ticker { display: flex; align-items: stretch; margin: 0 0 16px; border-radius: 18px; overflow: hidden; background: #1d1550; color: #fff; border: 4px solid #ffd84d; box-shadow: 0 10px 24px -14px rgba(20,30,60,.7); }
+.tk-label { flex: none; display: flex; flex-direction: column; justify-content: center; padding: 8px 14px; background: linear-gradient(135deg, #ff3d7a, #ff9f43); font-family: var(--chalkfont); font-weight: 800; font-size: 1.05rem; line-height: 1.1; white-space: nowrap; }
+.tk-label small { font-size: .8rem; opacity: .95; }
+.tk-track { flex: 1; overflow: hidden; display: flex; align-items: center; min-width: 0; }
+.tk-move { display: flex; width: max-content; animation: tkScroll 90s linear infinite; }
+.tk-move > span[aria-hidden] { display: flex; }
+.ticker:hover .tk-move { animation-play-state: paused; }
+.tk-item { white-space: nowrap; padding: 10px 28px 10px 0; font-size: 1rem; }
+.tk-item::after { content: "✦"; color: #ffd84d; margin-left: 28px; }
+.tk-year { color: #ffd84d; font-family: var(--chalkfont); margin-right: 4px; }
+@keyframes tkScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 600px) { .tk-label { padding: 6px 10px; font-size: .9rem; } .tk-item { font-size: .92rem; } .tk-move { animation-duration: 70s; } }
+@media (prefers-reduced-motion: reduce) { .tk-move { animation-duration: 240s; } }
+
+/* Reviews: author's reaction (like, dislike, emoji) */
+.rv-reaction { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; background: #fff4dc; border: 1px solid #f0d9a4; font-size: 1.1rem; }
+.rv-reaction small { font-size: .75rem; color: #7a5a10; }
+.rv-react { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.rv-react > button, .rv-picker button { border: 2px solid var(--line); background: #fff; border-radius: 99px; padding: 3px 10px; font-size: 1.1rem; cursor: pointer; transition: transform .15s; }
+.rv-react button:hover { transform: scale(1.15); }
+.rv-react button.on { border-color: #ff9f43; background: #fff1a8; }
+.rv-picker { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 14px; background: #fff; border: 2px solid #ffd84d; box-shadow: 0 8px 20px -10px rgba(0,0,0,.4); }
+/* Home tiles: clear white buttons with black text so everyone sees where to tap. */
+.kid-tile .btn.primary { background: #fff; color: #111 !important; border: 2px solid #fff; font-weight: 800; box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
+.kid-tile:hover .btn.primary { background: #ffd84d; border-color: #ffd84d; }

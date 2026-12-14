@@ -4,7 +4,7 @@ import { MAKER } from "@/lib/seo";
 export default function MadeBy() {
   return (
     <p className="made-by">
-      Website made by <a href={MAKER.url} target="_blank" rel="noreferrer">{MAKER.name}</a>
+      Website made by <b>{MAKER.name}</b>
     </p>
   );
 }

@@ -11,6 +11,8 @@ import { courseToday, getReviews, wordsForDate } from "@/lib/store";
 import MadeBy from "@/components/MadeBy";
 import Reviews from "@/components/Reviews";
 import { pageAlternates } from "@/lib/seo";
+import HistoryTicker from "@/components/HistoryTicker";
+import { todayHighlights } from "@/lib/history";
 
 export const dynamic = "force-dynamic";
 
@@ -45,13 +47,15 @@ const FAQ = [
 /** Home page: today's word as the hero, then six section tiles. */
 export default async function Home() {
   const today = courseToday();
-  const [words, reviews] = await Promise.all([wordsForDate(today), getReviews().catch(() => [])]);
+  const [words, reviews, history] = await Promise.all([wordsForDate(today), getReviews().catch(() => []), todayHighlights()]);
   const anyWord = words[1] ?? words[2] ?? words[3];
 
   return (
     <div className="main home-main">
       <SiteHeader />
       <h1 className="sr-only">Neti Bala Siksha · నేటి బాల శిక్ష</h1>
+
+      <HistoryTicker label={history.label} items={history.items} />
 
       <section className="home-hero" aria-label="English Word of the Day">
         <div className="hero-head">

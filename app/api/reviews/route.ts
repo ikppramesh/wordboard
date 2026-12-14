@@ -2,8 +2,8 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { limited } from "@/lib/rateLimit";
 import { teacherAuthed } from "@/lib/session";
-import { addReview, deleteReview, getReviews, replyReview } from "@/lib/store";
-import type { Review } from "@/lib/reviews";
+import { addReview, deleteReview, getReviews, reactReview, replyReview } from "@/lib/store";
+import { REACTIONS, type Review } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -35,12 +35,18 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true, item: review, token }, { headers: noStore });
 }
 
-/** Reply as the author: only someone signed in to the Control Center. */
+/** Reply or react as the author: only someone signed in to the Control Center. */
 export async function PATCH(req: Request) {
   if (!teacherAuthed(req)) return NextResponse.json({ error: "Sign in at the Control Center to reply" }, { status: 401, headers: noStore });
   const b = await req.json().catch(() => ({}));
   const id = String(b.id ?? "");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400, headers: noStore });
+  if ("reaction" in b) {
+    const reaction = String(b.reaction ?? "");
+    if (reaction && !REACTIONS.includes(reaction)) return NextResponse.json({ error: "Unknown reaction" }, { status: 400, headers: noStore });
+    const done = await reactReview(id, reaction);
+    return done ? NextResponse.json({ ok: true }, { headers: noStore }) : NextResponse.json({ error: "Review not found" }, { status: 404, headers: noStore });
+  }
   const ok = await replyReview(id, String(b.reply ?? "").trim().slice(0, 1000));
   return ok ? NextResponse.json({ ok: true }, { headers: noStore }) : NextResponse.json({ error: "Review not found" }, { status: 404, headers: noStore });
 }
