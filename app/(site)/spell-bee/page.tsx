@@ -17,7 +17,7 @@ export default function SpellBee() {
         {GRADES.map((g) => (
           <article key={g} className={`sb-card g${g}`}>
             <Link href={`/spell-bee/${g}`} className="sb-card-head">
-              <img src={`/spellbee/covers/grade-${g}.jpg`} alt="" loading="lazy" />
+              <img src={`/spellbee/covers/grade-${g}.jpg`} alt={`Spell Bee Grade ${g} book cover`} loading="lazy" />
               <span><small>Spell Bee</small><b>Grade {g}</b><em>50 marks</em></span>
             </Link>
             <Link className="sb-btn main" href={`/spell-bee/${g}`}>🎯 Practise</Link>
