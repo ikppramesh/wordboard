@@ -27,6 +27,23 @@ if (typeof window !== "undefined" && window.speechSynthesis) {
 
 const norm = (lang: string) => lang.replace("_", "-").toLowerCase();
 
+// Indian female voices (Mac, Windows, Chrome, Android) for the School Radio anchor.
+const INDIAN_FEMALE = ["Tara", "Neerja", "Isha", "Veena", "Sangeeta", "Heera", "Kalpana", "Swara", "Lekha", "Shruti", "Chitra", "Vani", "Google English (India)", "Google हिन्दी", "Google తెలుగు"];
+const MALE = /prabhat|rishi|ravi|aman|madhur|hemant|mohan|valluvar|\bmale\b/i;
+
+/** An Indian female voice for "en-IN", "hi-IN" or "te-IN" (any female voice of that language if no known name). */
+export function indianFemaleVoice(lang = "en-IN"): SpeechSynthesisVoice | undefined {
+  const all = voices();
+  const want = norm(lang);
+  const sameLang = all.filter((v) => norm(v.lang) === want);
+  for (const name of INDIAN_FEMALE) { const v = sameLang.find((x) => x.name.includes(name)); if (v) return v; }
+  const f = sameLang.find((v) => /female/i.test(v.name)) || sameLang.find((v) => !MALE.test(v.name));
+  if (f) return f;
+  // No female Indian English voice: a Hindi female voice reads English with an Indian accent.
+  if (want === "en-in") return indianFemaleVoice("hi-IN");
+  return sameLang[0];
+}
+
 /** Picks the best voice for a language; for "en-GB" (the default) and "en-IN" prefers natural voices of that accent. */
 export function pickVoice(lang = "en-GB"): SpeechSynthesisVoice | undefined {
   const all = voices();
@@ -233,7 +250,7 @@ export function heardWord(heard: string, target: string): boolean {
  * Reads several lines one after another (the Word Buddy). `onLine(i)` fires as each line starts,
  * `onEnd` when all are read or stopped. Returns a stop function.
  */
-export function speakAll(lines: { text: string; lang?: string; rate?: number }[], onLine: (i: number) => void, onEnd: () => void): () => void {
+export function speakAll(lines: { text: string; lang?: string; rate?: number }[], onLine: (i: number) => void, onEnd: () => void, opts: { indianFemale?: boolean } = {}): () => void {
   let stopped = false;
   const app = androidBridge();
   if (app?.speakQueue) {
@@ -272,7 +289,7 @@ export function speakAll(lines: { text: string; lang?: string; rate?: number }[]
   plan.forEach(({ l, i }, k) => {
     const u = new SpeechSynthesisUtterance(l.text);
     const lang = l.lang ?? "en-GB";
-    const voice = pickVoice(lang) || (lang.startsWith("en") ? pickVoice("en-GB") : undefined);
+    const voice = (opts.indianFemale && indianFemaleVoice(lang)) || pickVoice(lang) || (lang.startsWith("en") ? pickVoice("en-GB") : undefined);
     if (voice) u.voice = voice;
     u.lang = lang;
     u.rate = l.rate ?? 0.9;

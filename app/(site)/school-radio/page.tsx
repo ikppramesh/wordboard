@@ -51,7 +51,7 @@ export default async function Page() {
 
   const nav: [string, string][] = [["today", "▶ Today’s broadcast"], ["week", "Weekly plan"], ["stories", "Stories"], ["lunch", "Shlokas"], ["afternoon", "Life skills & sports"], ["resources", "Resources"], ["students", "Students"], ["listen", "Our recordings"], ["notes", "Teacher notes"], ["suggest", "Suggest"]];
   return (
-    <div className="main sec-main">
+    <div className="main sec-main radio-page">
       <SiteHeader />
       <h1>📻 NETI BALA SIKSHA SCHOOL RADIO</h1>
       <p><b>{TAGLINE}</b></p>

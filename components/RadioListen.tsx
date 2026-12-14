@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { PLAYLISTS, audioKind, type RadioItem } from "@/lib/radio";
 import { youtubeId } from "@/lib/activities";
-import { speak } from "@/lib/speech";
+import { speakAll } from "@/lib/speech";
 
 function Player({ it }: { it: RadioItem }) {
   const kind = audioKind(it.url);
@@ -34,7 +34,7 @@ export function RadioListen({ items }: { items: RadioItem[] }) {
 }
 
 export function ReadAloud({ text, label = "🔊 Read aloud" }: { text: string; label?: string }) {
-  return <button className="btn" onClick={() => speak(text, 0.9)}>{label}</button>;
+  return <button className="btn" onClick={() => speakAll([{ text, lang: "en-IN", rate: 0.92 }], () => {}, () => {}, { indianFemale: true })}>{label}</button>;
 }
 
 export function SuggestForm() {

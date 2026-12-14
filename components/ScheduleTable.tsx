@@ -31,14 +31,12 @@ function tuningNoise() {
   } catch { /* no sound effects: fine */ }
 }
 
-const freq = (i: number) => (88.5 + i * 3.7).toFixed(1);
 
 type Active = { label: string; videos: Video[]; speaking: boolean; row: number } | null;
 
 /** The radio set: a dial with one station per programme, ON AIR light, and the sound only (the video is hidden). */
-function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; active: Active; onTune: (i: number) => void; onSkip: () => void; onStop: () => void }) {
+function RadioSet({ slots, active, clock, onTune, onSkip, onStop }: { slots: Slot[]; active: Active; clock: string; onTune: (i: number) => void; onSkip: () => void; onStop: () => void }) {
   const row = active?.row ?? -1;
-  const pos = row < 0 ? 0 : (row / (slots.length - 1)) * 100;
   const now = active ? slots[row] : null;
   const [show, setShow] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -50,35 +48,52 @@ function RadioSet({ slots, active, onTune, onSkip, onStop }: { slots: Slot[]; ac
     const ts = [0, 600, 1500, 3000].map((t) => setTimeout(go, t));
     return () => ts.forEach(clearTimeout);
   }, [active]);
+  const ICON = ["🇮🇳", "🔤", "📚", "🍱", "🏃", "🇮🇳"];
+  const SHORT = ["Vande Mataram", "Word of the Day", "Learning Hour", "Lunch", "Life Skills", "Jana Gana Mana"];
+  const on = !!active;
+  const playing = active && !active.speaking && active.videos.length > 0;
   return (
-    <div className="radio-set">
-      <div className="radio-top">
-        <span className={`radio-light${active ? " on" : ""}`}>● ON AIR</span>
-        <span className="radio-brand">NETI BALA SIKSHA · SCHOOL RADIO</span>
-        <span className="radio-freq">{active ? `${freq(row)} FM` : "-- FM"}</span>
+    <div className={`rset${on ? " on" : ""}${playing ? " playing" : ""}`}>
+      <div className="rset-antenna" aria-hidden />
+      <div className="rset-body">
+        <div className="rset-head">
+          <span className="rset-light">● ON AIR</span>
+          <span className="rset-brand">NETI BALA SIKSHA <small>SCHOOL RADIO</small></span>
+        </div>
+        <div className="rset-main">
+          <div className="rset-speaker" aria-hidden><div className="rset-cone" /></div>
+          <div className="rset-panel">
+            <div className="rset-lcd">
+              <div className="rset-lcd-top"><span className="rset-clock">{clock || "--:--"}</span><span className="rset-state">{!on ? "STANDBY" : active.speaking ? "ANNOUNCING" : playing ? "LIVE" : "DONE"}</span></div>
+              {!on ? <p className="rset-title">📻 Tap a time on the dial to tune in</p> : (
+                <>
+                  <p className="rset-title">{now?.time} · {now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
+                  <p className="rset-sub">{active.speaking ? "🎙️ శుభోదయం… anchor announcement" : playing ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Programme finished"}</p>
+                  <div className={`rset-eq${active.speaking ? " speaking" : ""}${on ? "" : " off"}`}>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 137) % 900}ms` }} />)}</div>
+                </>
+              )}
+            </div>
+            <div className="rset-dial">
+              {slots.map((s, i) => (
+                <button key={i} className={i === row ? "on" : ""} onClick={() => onTune(i)} title={s.title}>
+                  <span className="ico">{ICON[i]}</span><b>{s.time.split("–")[0].replace(/ ?(AM|PM)/, "")}</b><small>{SHORT[i]}</small>
+                </button>
+              ))}
+              <div className="rset-needle" style={{ left: `${((Math.max(row, 0) + 0.5) / slots.length) * 100}%`, opacity: on ? 1 : 0.3 }} />
+            </div>
+          </div>
+        </div>
+        <div className="rset-controls">
+          <button className="rknob" disabled={row <= 0} onClick={() => onTune(row - 1)} aria-label="Previous programme">⏮</button>
+          {on ? <button className="rknob big" onClick={onStop} aria-label="Stop">⏹</button> : <button className="rknob big go" onClick={() => onTune(0)} aria-label="Switch on">⏻</button>}
+          <button className="rknob" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)} aria-label="Next programme">⏭</button>
+        </div>
+        <div className="rset-extra">
+          {active?.speaking && <button className="btn" onClick={onSkip}>⏭ Skip announcement</button>}
+          {playing && <button className="btn" onClick={() => setShow(!show)}>{show ? "Hide player" : "🔈 No sound? Tap here"}</button>}
+        </div>
+        {playing && active.videos.length > 1 && <ol className="rset-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span>· {LANG_FLAG[x.lang]} · {x.len}</span></li>)}</ol>}
       </div>
-      <div className="radio-dial">
-        <div className="radio-scale">{slots.map((s, i) => <button key={i} style={{ left: `${(i / (slots.length - 1)) * 100}%` }} className={i === row ? "on" : ""} onClick={() => onTune(i)} title={s.title}><b>{freq(i)}</b><small>{s.time.split("–")[0]}</small></button>)}</div>
-        <div className="radio-needle" style={{ left: `calc(34px + (100% - 68px) * ${pos / 100})`, opacity: active ? 1 : 0.35 }} />
-      </div>
-      <div className="radio-screen">
-        {!active ? <p>📻 Choose a station on the dial, or press ▶ Play now in the timetable.</p> : (
-          <>
-            <p className="radio-title">{now?.title}{active.label.startsWith("Whole") ? " · whole day" : ""}</p>
-            <p className="radio-sub">{active.speaking ? "🎙️ Anchor announcement…" : active.videos.length ? `🎵 ${active.videos[0].title} · ${LANG_FLAG[active.videos[0].lang]}` : "✅ Done"}</p>
-            {active.speaking ? <div className="radio-eq speaking"><i /><i /><i /><i /><i /></div> : active.videos.length > 0 && <div className="radio-eq"><i /><i /><i /><i /><i /></div>}
-            {!active.speaking && active.videos.length > 1 && <ol className="small radio-list">{active.videos.map((x, i) => <li key={x.id + i}>{x.title} <span className="muted">· {LANG_FLAG[x.lang]} · {x.len} · {x.channel}</span></li>)}</ol>}
-          </>
-        )}
-      </div>
-      <div className="radio-knobs">
-        <button className="btn" disabled={row <= 0} onClick={() => onTune(row - 1)}>⏮ Prev</button>
-        {active ? <button className="btn" onClick={onStop}>⏹ Stop</button> : <button className="btn primary" onClick={() => onTune(0)}>▶ Switch on</button>}
-        {active?.speaking && <button className="btn" onClick={onSkip}>⏭ Skip announcement</button>}
-        {active && !active.speaking && active.videos.length > 0 && <button className="btn" onClick={() => setShow(!show)}>{show ? "Hide player" : "🔈 No sound? Tap here"}</button>}
-        <button className="btn" disabled={row >= slots.length - 1} onClick={() => onTune(row + 1)}>Next ⏭</button>
-      </div>
-      {/* The programme's sound: the player is kept off-screen so it sounds like a radio. */}
       {active && active.videos.length > 0 && (
         <iframe ref={frame} key={active.label} className={show ? "radio-audio shown" : "radio-audio"} title="radio audio" src={embed(active.videos)} allow="autoplay; encrypted-media" />
       )}
@@ -105,8 +120,8 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     const te = greeting() === "Good morning" ? "శుభోదయం పిల్లలూ!" : "శుభ మధ్యాహ్నం పిల్లలూ!";
     return [
       { text: te, lang: "te-IN", rate: 0.9 },
-      { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${nowIST()}. Today is ${day.day}, and our theme is ${day.theme}.`, rate: 0.92 },
-      ...slots.map((s) => ({ text: `${s.title}. ${s.say}${s.videos.length ? ` Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.` : ""}`, rate: 0.92 })),
+      { text: `Welcome to Neti Bala Siksha School Radio. The time now is ${nowIST()}. Today is ${day.day}, and our theme is ${day.theme}.`, lang: "en-IN", rate: 0.92 },
+      ...slots.map((s) => ({ text: `${s.title}. ${s.say}${s.videos.length ? ` Now we are going to play: ${list(s.videos.map((x) => x.title.replace(/\s*\(.*?\)/g, "")))}.` : ""}`, lang: "en-IN", rate: 0.92 })),
     ];
   }
 
@@ -124,14 +139,13 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
     const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
     clearTimeout(timer.current);
     timer.current = setTimeout(start, (words / 2.2) * 1000 + 4000);
-    const cancel = speakAll(lines, () => {}, start);
+    const cancel = speakAll(lines, () => {}, start, { indianFemale: true });
     stop.current = () => { clearTimeout(timer.current); cancel(); };
   }
   const halt = () => { stop.current(); setActive(null); };
 
   return (
     <div>
-      <p className="muted small">Current time (India): <b>{clock}</b></p>
       <p className="rep-btns">
         {days.map((x, i) => <button key={x.day} className={`btn${i === d ? " primary" : ""}`} onClick={() => { halt(); setD(i); }}>{x.day.slice(0, 3)}</button>)}
       </p>
@@ -140,21 +154,21 @@ export default function ScheduleTable({ days, initial }: { days: DayPlan[]; init
         <button className="btn primary" onClick={() => play(day.slots.map((_, i) => i), `Whole day · ${day.day}`)}>▶ Play the whole day</button>
         {active && <button className="btn" onClick={halt}>⏹ Stop</button>}
       </p>
-      <div className="grid-wrap"><table>
-        <thead><tr><th>Time</th><th>Programme</th><th>Duration</th><th>Today’s content</th><th>Play</th></tr></thead>
+      <div ref={player}>
+        <RadioSet clock={clock} slots={day.slots} active={active} onTune={(i) => play([i], `${day.slots[i].time} · ${day.slots[i].title}`)} onSkip={() => skip.current()} onStop={halt} />
+      </div>
+      <div className="grid-wrap"><table className="radio-table">
+        <thead><tr><th>Time</th><th>Programme</th><th>Today’s content</th><th>Play</th></tr></thead>
         <tbody>
           {day.slots.map((s, i) => (
             <tr key={i} className={active?.row === i ? "lb-top" : ""}>
-              <td><b>{s.time}</b></td><td><b>{s.title}</b></td><td>{s.duration}</td>
-              <td>{s.content}{s.videos.length > 0 && <div className="muted small">{s.lang && <b>{s.lang} · </b>}{s.videos.map((x) => `${x.title} (${LANG_FLAG[x.lang]}, ${x.len})`).join(" · ")}</div>}</td>
-              <td><button className="btn" onClick={() => play([i], `${s.time} · ${s.title}`)}>▶ Play now</button></td>
+              <td data-l="Time"><b>{s.time}</b></td><td data-l="Programme"><b>{s.title}</b> <span className="muted small">({s.duration})</span></td>
+              <td data-l="Content">{s.content}{s.videos.length > 0 && <div className="muted small">{s.lang && <b>{s.lang} · </b>}{s.videos.map((x) => `${x.title} (${LANG_FLAG[x.lang]}, ${x.len})`).join(" · ")}</div>}</td>
+              <td data-l=""><button className="btn" onClick={() => play([i], `${s.time} · ${s.title}`)}>▶ Play now</button></td>
             </tr>
           ))}
         </tbody>
       </table></div>
-      <div ref={player}>
-        <RadioSet slots={day.slots} active={active} onTune={(i) => play([i], `${day.slots[i].time} · ${day.slots[i].title}`)} onSkip={() => skip.current()} onStop={halt} />
-      </div>
     </div>
   );
 }
