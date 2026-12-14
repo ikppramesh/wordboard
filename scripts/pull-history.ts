@@ -1,5 +1,6 @@
 // Pulls "On this day" highlights for all 366 days into lib/history-days.json.
-// Run: node scripts/pull-history.ts   (the site also refreshes each day live; this file is the fallback)
+// Run: node scripts/pull-history.ts   (FORCE=1 node scripts/pull-history.ts to refresh every day)
+// Old:   (the site also refreshes each day live; this file is the fallback)
 import { readFileSync, writeFileSync } from "node:fs";
 // @ts-ignore: Node runs the .ts file directly
 import { pickHighlights, FEED_URL, type Highlight } from "../lib/history.ts";
@@ -12,7 +13,7 @@ const keys: [string, string][] = [];
 for (let m = 1; m <= 12; m++) for (let d = 1; d <= days[m - 1]; d++) keys.push([String(m).padStart(2, "0"), String(d).padStart(2, "0")]);
 
 async function one([mm, dd]: [string, string]) {
-  if (out[`${mm}-${dd}`]?.length) return;
+  if (!process.env.FORCE && out[`${mm}-${dd}`]?.length) return; // FORCE=1 re-fetches every day (failed days keep their old items)
   for (let tries = 0; tries < 8; tries++) {
     try {
       const r = await fetch(FEED_URL(mm, dd), { headers: { "User-Agent": "SchoolSite-OnThisDay/1.0" }, signal: AbortSignal.timeout(20000) });
