@@ -65,8 +65,8 @@ export default async function Page() {
 
       <section id="today" className="panel">
         <h2>🎙️ Daily broadcast</h2>
-        <p className="muted small">Press <b>▶ Play now</b> on any programme: the anchor announces it, then the programme plays. {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
-        <ScheduleTable days={days} initial={initial} />
+        <p className="muted small">{admin ? <>Teachers: press <b>▶ Play now</b> to test any programme.</> : <>Press <b>⏻</b> on the radio: it plays each programme at its time (India time), Monday to Saturday.</>} {weekday === 0 && "Today is Sunday (no broadcast), so Monday’s plan is shown."}</p>
+        <ScheduleTable days={days} initial={initial} admin={admin} />
         <p className="muted small">💡 {TIP}</p>
         <p className="muted small">📺 All programmes come from {CHANNELS.map(([n, u], i) => <span key={u}>{i ? " and " : ""}<a href={u} target="_blank" rel="noreferrer">{n}</a></span>)}, in English, Hindi and Telugu by turns.</p>
       </section>
