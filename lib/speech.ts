@@ -33,6 +33,11 @@ export function pickVoice(lang = "en-GB"): SpeechSynthesisVoice | undefined {
   const want = norm(lang);
   const sameLang = all.filter((v) => norm(v.lang) === want);
   if (want === "en-in" || want === "en-gb") {
+    // Alex is always preferred for British English, wherever the device has it.
+    if (want === "en-gb") {
+      const alex = all.find((x) => x.name.includes("Alex") && norm(x.lang).startsWith("en"));
+      if (alex) return alex;
+    }
     const names = want === "en-gb" ? UK_VOICE_NAMES : INDIAN_VOICE_NAMES;
     // Natural / neural Indian voices sound far less robotic: use one if the device has it.
     // Only voices stored on the device: online voices sound nice but take seconds to start on phones.
@@ -50,7 +55,7 @@ export function pickVoice(lang = "en-GB"): SpeechSynthesisVoice | undefined {
 export function ukVoiceName(): string | null {
   if (androidBridge()) return "Android (UK)";
   const v = pickVoice("en-GB");
-  return v && norm(v.lang) === "en-gb" ? v.name : null;
+  return v ? v.name : null;
 }
 
 export function speak(text: string, rate = 0.9, lang = "en-GB") {
