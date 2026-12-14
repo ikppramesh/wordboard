@@ -46,7 +46,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
 
 function Message({ title, text }: { title: string; text: string }) {
   return (
-    <div className="main">
+    <div className="main day-main">
       <SiteHeader />
       <div style={{ maxWidth: 640, margin: "6vh auto" }}>
         <div className="panel">
