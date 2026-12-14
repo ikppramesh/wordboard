@@ -44,7 +44,7 @@ export default async function Page() {
         { time: TIMETABLE[2][0], title: "Morning Learning Hour", duration: "15 min", content: d.morning, say: `${d.morning}.`, videos: p.morning, ...lang("morning") },
         { time: TIMETABLE[3][0], title: "Lunch with Learning", duration: "45 min", content: d.lunch, say: "Let us eat with gratitude.", videos: p.lunch, ...lang("lunch") },
         { time: TIMETABLE[4][0], title: "Life Skills & Sports Hour", duration: "10 min", content: d.afternoon, say: `${d.afternoon}.`, videos: p.afternoon, ...lang("afternoon") },
-        { time: TIMETABLE[5][0], title: "Jana Gana Mana", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
+        { time: TIMETABLE[5][0], title: "National Anthem", duration: "4 min", content: "National anthem", say: "Thank you for listening today. Please stand for our national anthem.", videos: JANA_GANA_MANA },
       ],
     };
   });
@@ -71,7 +71,7 @@ export default async function Page() {
         <Table head={["Day", "Theme", "Main focus"]} rows={WEEK.map((d) => [d.day, d.theme, d.focus])} />
         <h3>Detailed weekly programme</h3>
         <Table head={["Day", "10:40–10:55 AM Morning", "12:15–1:00 PM Lunch", "2:30–2:40 PM Afternoon"]} rows={WEEK.map((d) => [d.day, d.morning, d.lunch, d.afternoon])} />
-        <p className="muted small">Daily fixed programmes: Vande Mataram and Word of the Day in the morning; Jana Gana Mana at the end of the school day.</p>
+        <p className="muted small">Daily fixed programmes: Vande Mataram and Word of the Day in the morning; the National Anthem at the end of the school day.</p>
       </section>
 
       <section id="stories" className="panel">

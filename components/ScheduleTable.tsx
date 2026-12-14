@@ -49,7 +49,7 @@ function RadioSet({ slots, active, clock, onTune, onSkip, onStop }: { slots: Slo
     return () => ts.forEach(clearTimeout);
   }, [active]);
   const ICON = ["🇮🇳", "🔤", "📚", "🍱", "🏃", "🇮🇳"];
-  const SHORT = ["Vande Mataram", "Word of the Day", "Learning Hour", "Lunch", "Life Skills", "Jana Gana Mana"];
+  const SHORT = ["Vande Mataram", "Word of the Day", "Learning Hour", "Lunch", "Life Skills", "National Anthem"];
   const on = !!active;
   const playing = active && !active.speaking && active.videos.length > 0;
   return (

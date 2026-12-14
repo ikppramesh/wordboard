@@ -13,7 +13,7 @@ export const TIMETABLE: [string, string, string, string][] = [
   ["10:40–10:55 AM", "Morning Learning Hour", "15 min", "Moral stories, knowledge, science, expert talks and weekly theme"],
   ["12:15–1:00 PM", "Lunch with Learning", "45 min", "Anna Prarthana, Sanskrit shlokas, moral thoughts, stories and soft instrumental music"],
   ["2:30–2:40 PM", "Life Skills & Sports Hour", "10 min", "Behavioural talks, good habits, sports, motivation and teamwork"],
-  ["3:56–4:00 PM", "Jana Gana Mana", "4 min", "National anthem"],
+  ["3:56–4:00 PM", "National Anthem", "4 min", "National anthem"],
 ];
 export const TIP = "Keep individual audio items between 3 and 7 minutes. Use remaining time for introductions, announcements, student participation and transitions. During lunch, keep the volume comfortable and include quiet intervals.";
 
@@ -26,9 +26,9 @@ const v = (id: string, title: string, channel: string, len: string, lang: Lang):
 export const CHANNELS: [string, string][] = [["NCERT Official", "https://www.youtube.com/@ncertofficial"], ["DIKSHA Andhra Pradesh", "https://www.youtube.com/@DIKSHA_ANDHRA_PRADESH"]];
 export const LANG_FLAG: Record<Lang, string> = { English: "🇬🇧 English", Hindi: "हिंदी Hindi", Telugu: "తెలుగు Telugu", Sanskrit: "संस्कृत Sanskrit", Music: "🎵 Music" };
 
-export const VANDE_MATARAM = [v("-3GwAV_iI5c", "Vande Mataram (Aao Milkar Gaayein)", N, "1:47", "Sanskrit")];
-export const JANA_GANA_MANA = [v("uOEXNsPgvJ0", "Raashtra Gaan – Jana Gana Mana (Aao Milkar Gaayein)", N, "1:01", "Hindi")];
-const TELUGU_SONG = v("ud4TC8pKBcU", "Pillallara Pappallara (Aao Milkar Gaayein)", N, "4:12", "Telugu");
+export const VANDE_MATARAM = [v("-3GwAV_iI5c", "Vande Mataram (Sing Along With Me)", N, "1:47", "Sanskrit")];
+export const JANA_GANA_MANA = [v("uOEXNsPgvJ0", "National Anthem (Sing Along With Me)", N, "1:01", "English")];
+const TELUGU_SONG = v("ud4TC8pKBcU", "Pillallara Pappallara (Sing Along With Me)", N, "4:12", "Telugu");
 
 /** Language of the anchor's opening line for each programme of the day (Hindi, English and Telugu by turns). */
 export const SLOT_LANG: Record<string, { morning: Lang; lunch: Lang; afternoon: Lang }> = {
@@ -48,7 +48,7 @@ export const PROGRAMME: Record<string, { morning: Video[]; lunch: Video[]; after
   },
   Tuesday: {
     morning: [v("zjfB_myi0sw", "Air Exerts Pressure", N, "4:05", "English"), v("8iC6tKl57tE", "Light travels in a straight line", N, "1:20", "English"), v("BBpQsrx5K6c", "Image formation by a concave mirror", N, "7:01", "English"), v("tbFesWjmP0k", "Dr. A.P.J. Abdul Kalam", N, "1:23", "English")],
-    lunch: [v("tCaWaK1IKSU", "Hind Desh Ke Nivasi (Aao Milkar Gaayein)", N, "4:00", "Hindi"), v("rMChOLrMbFA", "Birbal's Khichdi", N, "5:54", "Hindi"), v("fiRfulUvldU", "Rag Malkauns (instrumental)", N, "9:16", "Music")],
+    lunch: [v("tCaWaK1IKSU", "Hind Desh Ke Nivasi (Sing Along With Me)", N, "4:00", "Hindi"), v("rMChOLrMbFA", "Birbal's Khichdi", N, "5:54", "Hindi"), v("fiRfulUvldU", "Rag Malkauns (instrumental)", N, "9:16", "Music")],
     afternoon: [v("Dc42DYan9DY", "Khel Yatra – Warm up and Cool Down", N, "8:26", "English")],
   },
   Wednesday: {
@@ -63,7 +63,7 @@ export const PROGRAMME: Record<string, { morning: Video[]; lunch: Video[]; after
   },
   Friday: {
     morning: [v("O3DhsP7kWQU", "Subramania Bharathi", N, "7:16", "English"), v("gh8rrb7ohG4", "Maulana Abul Kalam Azad", N, "7:48", "Hindi")],
-    lunch: [v("5jxDuE34HV4", "Jai Jan Bharat Jan Man Abhimat", N, "3:53", "Hindi"), v("F4uC_sh20X8", "Sare Jahan Se Achcha (Aao Milkar Gaayein)", N, "3:35", "Hindi"), v("5kBIJPEl9q4", "Honge Kaamyab (Aao Milkar Gaayein)", N, "3:14", "Hindi"), v("t-9oyWXc4jU", "Rag Vrindawani Sarang (instrumental)", N, "7:19", "Music")],
+    lunch: [v("5jxDuE34HV4", "Jai Jan Bharat Jan Man Abhimat", N, "3:53", "Hindi"), v("F4uC_sh20X8", "Sare Jahan Se Achcha (Sing Along With Me)", N, "3:35", "Hindi"), v("5kBIJPEl9q4", "Honge Kaamyab (Sing Along With Me)", N, "3:14", "Hindi"), v("t-9oyWXc4jU", "Rag Vrindawani Sarang (instrumental)", N, "7:19", "Music")],
     afternoon: [v("8scsV4kTcM8", "Jojo on the road (road safety)", N, "7:39", "English"), v("CPKfnaspgo8", "Water Conservation", N, "1:41", "English")],
   },
   Saturday: {
