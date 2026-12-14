@@ -14,7 +14,7 @@ import { START_DATE, courseToday, getActivities, getIssueIntros, getNews, wordsI
 import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Educational Magazine · విద్యా వికాస పత్రిక", alternates: pageAlternates("/newsletter") };
+export const metadata = { title: "Neti Bala Siksha Educational Magazine · విద్యా వికాస పత్రిక", alternates: pageAlternates("/newsletter") };
 
 const shortDate = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 /** "Children Activities · పిల్లల కార్యకలాపాలు" -> English and Telugu parts */
@@ -67,7 +67,7 @@ export default async function Magazine({ searchParams }: { searchParams: Promise
           </div>
           <h1 className="np-title">
             <span className="np-te te">విద్యా వికాస పత్రిక</span>
-            <span className="np-en">Educational Magazine</span>
+            <span className="np-en">Neti Bala Siksha Educational Magazine</span>
           </h1>
           <div className="np-dateline">
             <span>{title?.en ?? ""}</span>
