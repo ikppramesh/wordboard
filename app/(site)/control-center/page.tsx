@@ -5,6 +5,7 @@ import AdminGate from "@/components/AdminGate";
 
 const TOOLS = [
   { href: "/admin", icon: "📘", title: "Manage words", te: "పదాలు నిర్వహణ", desc: "Add, edit and reorder upcoming words. Set each word’s level: Easy, Medium or Higher." },
+  { href: "/admin/radio", icon: "📻", title: "School Radio", te: "స్కూల్ రేడియో", desc: "Add radio programmes (audio or YouTube links) and read topic suggestions." },
   { href: "/admin/activities", icon: "🎨", title: "Children Activities", te: "పిల్లల కార్యకలాపాలు", desc: "Add activity links from Instagram, YouTube or other pages." },
   { href: "/admin/news", icon: "📰", title: "Educational Magazine", te: "విద్యా వికాస పత్రిక", desc: "Stories, reels and events for the magazine page." },
   { href: "/teacher", icon: "👩‍🏫", title: "Teacher dashboard", te: "ఉపాధ్యాయ డాష్‌బోర్డ్", desc: "Create classes, share class codes, see who learned, and send missed days on WhatsApp." },

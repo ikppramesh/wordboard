@@ -1,4 +1,5 @@
 "use client";
+import ClassBoard from "./ClassBoard";
 import { useEffect, useRef, useState } from "react";
 import { JoinClass } from "./Sidebar";
 import { useProgress } from "@/lib/progress";
@@ -117,6 +118,7 @@ export default function SpellPractice({ grade }: { grade: number }) {
           <SpellLog log={log.filter((x) => x.grade === grade)} />
         </div>
       )}
+      {student && <ClassBoard studentId={student.id} kind="spell" reload={reload} />}
     </>
   );
 }

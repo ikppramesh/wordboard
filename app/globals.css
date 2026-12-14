@@ -1383,3 +1383,17 @@ img, iframe, video { max-width: 100%; }
 .wk-timer { font-family: "Fredoka", sans-serif; font-size: 1.25rem; color: #13235b; font-variant-numeric: tabular-nums; }
 .wk-lock { padding: 12px 14px; border-radius: 12px; background: #fff7d6; }
 @media (max-width: 520px) { .wk-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Printing: only the .print-target block */
+.print-only { display: none; }
+@media print {
+  body.print-mode * { visibility: hidden !important; }
+  body.print-mode .print-target, body.print-mode .print-target * { visibility: visible !important; }
+  body.print-mode .print-target { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; }
+  body.print-mode .print-only { display: block !important; }
+  body.print-mode .no-print { display: none !important; }
+}
+.rep-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.radio-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.radio-cats .panel { margin: 0; }
+.radio-item audio { margin-top: 8px; }

@@ -19,7 +19,7 @@ export async function downloadCard(w: DayWord, format: "png" | "pdf" = "png", sh
   await deliver(blob, `${name}.${format}`, format === "png" ? "image/png" : "application/pdf", share, `📘 Word of the Day: ${w.word.toUpperCase()} — ${w.meaning}`);
 }
 
-async function deliver(blob: Blob, file: string, mime: string, share: boolean, text: string) {
+export async function deliver(blob: Blob, file: string, mime: string, share: boolean, text: string) {
   // 1. Our Android app: hand the file to the app (WebViews cannot download blobs).
   if (window.NBSAndroid?.saveFile) {
     const b64 = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
@@ -92,7 +92,7 @@ async function drawCard(w: DayWord) {
 }
 
 /** A one-page PDF that holds the JPEG flyer at full size (no library needed). */
-function jpegToPdf(jpeg: Uint8Array, W: number, H: number): Blob {
+export function jpegToPdf(jpeg: Uint8Array, W: number, H: number): Blob {
   const enc = new TextEncoder();
   const parts: BlobPart[] = [];
   const offsets: number[] = [];

@@ -150,7 +150,7 @@ export default async function Home() {
               <div className="ht-te">పాఠశాల రేడియో</div>
             </div>
           </div>
-          <p className="ht-desc">Coming soon: audio programmes from our school.</p>
+          <p className="ht-desc">Listen • Learn • Laugh • Lead: stories, talks and daily programmes.</p>
           <span className="ht-actions"><span className="btn primary">Listen ▶</span></span>
         </Link>
         <Link href="/library" className="home-tile t-lib home-tile-link">

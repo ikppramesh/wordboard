@@ -8,6 +8,9 @@ import { phaseAt, weekTimes } from "@/lib/weekly";
 import { useLevelChoice } from "@/lib/levelChoice";
 import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
 import { speak } from "@/lib/speech";
+import ClassBoard from "./ClassBoard";
+import { printElement } from "@/lib/print";
+import { saveReport } from "./reportCard";
 import { WEEKLY_GRADE, WEEKLY_MARKS, coinsOf, type SpellAttempt, type SpellMark, type WrongAnswer } from "@/lib/spellbee";
 import type { DayWord, DaySummary } from "@/lib/types";
 
@@ -73,7 +76,7 @@ export default function WeeklyTest({ words, week, serverNow, forceOpen }: { word
   const week0 = words[level];
   const byDate = new Map(week0.map((w) => [w.date, w]));
 
-  if (started) return <Test key={level} words={week0} week={week} level={level} studentId={student?.id} onDone={() => setReload((x) => x + 1)} onBack={() => setStarted(false)} />;
+  if (started) return <Test key={level} words={week0} week={week} level={level} studentId={student?.id} studentName={student?.name} onDone={() => setReload((x) => x + 1)} onBack={() => setStarted(false)} />;
 
   return (
     <>
@@ -128,11 +131,12 @@ export default function WeeklyTest({ words, week, serverNow, forceOpen }: { word
           <SpellLog log={log} />
         </div>
       )}
+      {student && <ClassBoard studentId={student.id} kind="weekly" reload={reload} />}
     </>
   );
 }
 
-function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWord[]; week: string; level: Level; studentId?: string; onDone: () => void; onBack: () => void }) {
+function Test({ words, week, level, studentId, studentName, onDone, onBack }: { words: DayWord[]; week: string; level: Level; studentId?: string; studentName?: string; onDone: () => void; onBack: () => void }) {
   const make = () => makeTest(words);
   const [qs, setQs] = useState(make);
   const [n, setN] = useState(0);
@@ -201,6 +205,9 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
     setCoins({ gold: 0, silver: 0 }); setPicked(null); setHidden([]); setStopped(false); setSaved(""); setN(0); setQs(make());
   }
 
+  const weekLabel = new Date(week.slice(1) + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const report = { name: studentName ?? "Student", title: "Weekly test report", sub: `Week of ${weekLabel} · Level ${level}`, scoreText: fmtMarks(coins.gold + coins.silver / 2), total: qs.length, answered: answeredRef.current, right: answeredRef.current - wrongRef.current.length, wrong: wrongRef.current };
+
   if (done)
     return (
       <div className="panel sb-q">
@@ -208,7 +215,16 @@ function Test({ words, week, level, studentId, onDone, onBack }: { words: DayWor
         <p className="sb-total sb-big"><Marks {...coins} /> / {qs.length}</p>
         <p>{answeredRef.current} of {qs.length} answered · {answeredRef.current - wrongRef.current.length} right · {wrongRef.current.length} wrong</p>
         <p>{saved}</p>
-        <WrongList wrong={wrongRef.current} />
+        <div className="print-target">
+          <h3 className="print-only">Neti Bala Siksha · Weekly test report</h3>
+          <p className="print-only"><b>{studentName ?? "Student"}</b> · week of {weekLabel} · Level {level} · Marks: {fmtMarks(coins.gold + coins.silver / 2)} / {qs.length}</p>
+          <WrongList wrong={wrongRef.current} />
+        </div>
+        <div className="rep-btns no-print">
+          <button className="btn" onClick={() => saveReport(report, false)}>⬇️ Save report (PDF)</button>
+          <button className="btn" onClick={() => saveReport(report, true)}>📤 Share report</button>
+          {typeof window !== "undefined" && !window.NBSAndroid && <button className="btn" onClick={() => printElement()}>🖨️ Print</button>}
+        </div>
         <button className="btn primary" onClick={again}>🔁 Try again</button>{" "}
         <button className="btn" onClick={onBack}>← Back</button>
       </div>

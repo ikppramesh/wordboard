@@ -27,7 +27,7 @@ export const SPELL_LOG_LIMIT = 200;
 
 /** The weekly test is stored like an activity of "grade 0": its area is `w` + the Monday of that week. */
 export const WEEKLY_GRADE = 0;
-export const WEEKLY_MARKS = 10;
+export const WEEKLY_MARKS = 20;
 export const isWeeklyArea = (key: string) => /^w\d{4}-\d{2}-\d{2}$/.test(key);
 export const weeklyAreaFor = (date: string) => {
   const d = new Date(date + "T00:00:00Z");

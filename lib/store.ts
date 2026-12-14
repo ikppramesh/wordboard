@@ -7,6 +7,7 @@ import type { Activity } from "./activities";
 import { openClassNumber } from "./classes";
 import { SPELL_LOG_LIMIT, type SpellAttempt, type SpellMark } from "./spellbee";
 import type { Review } from "./reviews";
+import type { RadioItem, RadioSuggestion } from "./radio";
 import { toLevel, type Level } from "./levels";
 import type { NewsItem } from "./news";
 import type { IssueIntro } from "./magazine";
@@ -662,3 +663,55 @@ async function chatTotals(): Promise<{ answered: number; refused: number }> {
   return totals;
 }
 
+
+/* leaderboard a student may see: only the classmates of the student asking (no ids) */
+export type ClassBoardRow = { name: string; gold: number; silver: number; me: boolean };
+
+export async function classBoard(studentId: string, kind: "spell" | "weekly", week: string): Promise<{ className: string; rows: ClassBoardRow[] } | null> {
+  let className = "", list: { id: string; name: string; gold: number; silver: number }[] = [];
+  if (sql) {
+    await setup();
+    const me = (await sql`SELECT s.class_code AS code, c.name FROM students s JOIN classes c ON c.code = s.class_code WHERE s.id = ${studentId}`) as { code: string; name: string }[];
+    if (!me.length) return null;
+    className = me[0].name;
+    list = (kind === "weekly"
+      ? await sql`SELECT s.id, s.name, COALESCE(m.gold, FLOOR(m.score)::int, 0)::int AS gold, COALESCE(m.silver, CASE WHEN m.score::numeric % 1 > 0 THEN 1 ELSE 0 END, 0)::int AS silver
+          FROM students s JOIN spell_marks m ON m.student_id = s.id AND m.grade = 0 AND m.area = ${week} WHERE s.class_code = ${me[0].code}`
+      : await sql`SELECT s.id, s.name, COALESCE(SUM(COALESCE(m.gold, FLOOR(m.score)::int, 0)), 0)::int AS gold, COALESCE(SUM(COALESCE(m.silver, CASE WHEN m.score::numeric % 1 > 0 THEN 1 ELSE 0 END, 0)), 0)::int AS silver
+          FROM students s LEFT JOIN spell_marks m ON m.student_id = s.id AND m.grade > 0 WHERE s.class_code = ${me[0].code} GROUP BY s.id, s.name`) as typeof list;
+  } else {
+    const db = readFileDB();
+    const s = db.students.find((x) => x.id === studentId);
+    if (!s) return null;
+    className = db.classes.find((c) => c.code === s.classCode)?.name ?? s.classCode;
+    const marks = readSpellFile();
+    list = db.students.filter((x) => x.classCode === s.classCode).flatMap((x) => {
+      const mine = marks.filter((m) => m.studentId === x.id && (kind === "weekly" ? m.grade === 0 && m.area === week : m.grade > 0));
+      if (kind === "weekly" && !mine.length) return [];
+      return [{ id: x.id, name: x.name, gold: mine.reduce((a, m) => a + (m.gold ?? Math.floor(m.score)), 0), silver: mine.reduce((a, m) => a + (m.silver ?? (m.score % 1 ? 1 : 0)), 0) }];
+    });
+  }
+  list.sort((a, b) => b.gold + b.silver / 2 - (a.gold + a.silver / 2) || a.name.localeCompare(b.name));
+  return { className, rows: list.map((r) => ({ name: r.name, gold: r.gold, silver: r.silver, me: r.id === studentId })) };
+}
+
+/* ---------------- school radio ---------------- */
+
+const RADIO_FILE = path.join(DATA, "radio.json");
+const readRadioFile = (): { items: RadioItem[]; suggestions: RadioSuggestion[] } => (fs.existsSync(RADIO_FILE) ? JSON.parse(fs.readFileSync(RADIO_FILE, "utf8")) : { items: [], suggestions: [] });
+
+async function radioGet<K extends "items" | "suggestions">(k: K): Promise<K extends "items" ? RadioItem[] : RadioSuggestion[]> {
+  if (!sql) return readRadioFile()[k] as never;
+  await setup();
+  const rows = (await sql`SELECT value FROM settings WHERE key = ${"radio_" + k}`) as { value: unknown }[];
+  return (rows.length ? rows[0].value : []) as never;
+}
+async function radioPut(k: "items" | "suggestions", v: unknown[]) {
+  if (!sql) return fs.writeFileSync(RADIO_FILE, JSON.stringify({ ...readRadioFile(), [k]: v }, null, 1));
+  await setup();
+  await sql`INSERT INTO settings (key, value) VALUES (${"radio_" + k}, ${JSON.stringify(v)}::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
+export const getRadioItems = async () => [...(await radioGet("items"))].sort((a, b) => b.date.localeCompare(a.date));
+export const saveRadioItems = (v: RadioItem[]) => radioPut("items", v);
+export const getRadioSuggestions = async () => [...(await radioGet("suggestions"))].sort((a, b) => b.at.localeCompare(a.at));
+export const saveRadioSuggestions = (v: RadioSuggestion[]) => radioPut("suggestions", v.slice(0, 300));

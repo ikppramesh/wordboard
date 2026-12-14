@@ -12,6 +12,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob: https://i.ytimg.com",
+  "media-src 'self' https:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   `frame-src ${YOUTUBE}`,
   "frame-ancestors 'none'",
