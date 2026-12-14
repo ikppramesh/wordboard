@@ -6,9 +6,8 @@ import TodayFlyer from "@/components/TodayFlyer";
 import ChatbotLoader from "@/components/ChatbotLoader";
 import NextWord from "@/components/NextWord";
 import CallLink from "@/components/CallLink";
-import { platformOf } from "@/lib/activities";
 import { LEVELS } from "@/lib/levels";
-import { courseToday, getActivities, getReviews, wordsForDate } from "@/lib/store";
+import { courseToday, getReviews, wordsForDate } from "@/lib/store";
 import MadeBy from "@/components/MadeBy";
 import Reviews from "@/components/Reviews";
 import { pageAlternates } from "@/lib/seo";
@@ -43,126 +42,88 @@ const FAQ = [
   },
 ];
 
-/** Home page: three tiles — today's word, children activities, and the Educational Magazine. */
+/** Home page: today's word as the hero, then six section tiles. */
 export default async function Home() {
   const today = courseToday();
-  const [words, activities, reviews] = await Promise.all([wordsForDate(today), getActivities(), getReviews().catch(() => [])]);
+  const [words, reviews] = await Promise.all([wordsForDate(today), getReviews().catch(() => [])]);
   const anyWord = words[1] ?? words[2] ?? words[3];
-  const latest = activities[0];
-  const latestPlatform = latest && platformOf(latest.link);
 
   return (
     <div className="main home-main">
       <SiteHeader />
       <h1 className="sr-only">Neti Bala Siksha · నేటి బాల శిక్ష</h1>
 
-      <section className="home-tiles" aria-label="Sections">
-        <article className="home-tile t-word">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>📘</span>
-            <div>
-              <h2>English Word of the Day</h2>
-              <div className="ht-te">నేటి ఆంగ్ల పదం</div>
+      <section className="home-hero" aria-label="English Word of the Day">
+        <div className="hero-head">
+          <span className="hero-ico" aria-hidden>🌟</span>
+          <div>
+            <h2>English Word of the Day</h2>
+            <div className="ht-te">నేటి ఆంగ్ల పదం</div>
+          </div>
+        </div>
+        {anyWord ? (
+          <>
+            <ul className="hero-words" aria-label="Today’s words">
+              {([1, 2, 3] as const).map((lv) => words[lv] && (
+                <li key={lv} className={`hw hw-${lv}`}>
+                  <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>
+                  <b className="hw-word">{words[lv]!.word}</b>
+                </li>
+              ))}
+            </ul>
+            <div className="hero-foot">
+              <Link className="btn primary hero-go" href="/day/today">Open today’s word ▶</Link>
+              <span className="ht-desc"><NextWord /></span>
             </div>
-          </div>
-          {anyWord ? (
-            <>
-              <ul className="ht-levels" aria-label="Today’s words">
-                {([1, 2, 3] as const).map((lv) => words[lv] && (
-                  <li key={lv}>
-                    <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>{" "}
-                    <b className="ht-word">{words[lv]!.word}</b>
-                  </li>
-                ))}
-              </ul>
-              <p className="ht-desc"><NextWord /></p>
-              <div className="ht-actions">
-                <Link className="btn primary" href="/day/today">Open today’s word ▶</Link>
-              </div>
-              <TodayFlyer words={words} />
-            </>
-          ) : (
-            <p className="ht-desc">Today’s word will appear soon.</p>
-          )}
-        </article>
-
-        <article className="home-tile t-act">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>🎨</span>
-            <div>
-              <h2>Children Activities</h2>
-              <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
-            </div>
-          </div>
-          <p className="ht-desc">Activities from our Instagram and YouTube for learning English in class and at home. Each card links to the original post.</p>
-          {latest && latestPlatform && (
-            <a className="ht-latest" href={latest.link} target="_blank" rel="noreferrer">
-              <span className={`act-badge ${latestPlatform.key}`}>{latestPlatform.icon} {latestPlatform.name}</span>
-              <b>{latest.title}</b> <span aria-hidden>↗</span>
-            </a>
-          )}
-          <div className="ht-actions">
-            <Link className="btn primary" href="/activities">All activities ▶</Link>
-          </div>
-        </article>
-
-        <Link href="/newsletter" className="home-tile t-news home-tile-link" aria-label="Educational Magazine: open the magazine">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>📰</span>
-            <div>
-              <h2>Educational Magazine</h2>
-              <div className="ht-te">విద్యా వికాస పత్రిక</div>
-            </div>
-          </div>
-          <p className="ht-desc">Our educational magazine with stories, reels and events from the Neti Bala Siksha family.</p>
-          <span className="ht-actions"><span className="btn primary">Open the magazine ▶</span></span>
-        </Link>
+            <TodayFlyer words={words} />
+          </>
+        ) : (
+          <p className="ht-desc">Today’s word will appear soon.</p>
+        )}
       </section>
 
-      <section className="home-tiles more" aria-label="More sections">
-        <Link href="/join" className="home-tile t-join home-tile-link">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>🏫</span>
-            <div>
-              <h2>Join your class</h2>
-              <div className="ht-te">మీ తరగతిలో చేరండి</div>
-            </div>
-          </div>
-          <p className="ht-desc">Enter your name, choose your class and start the activities.</p>
-          <span className="ht-actions"><span className="btn primary">Join ▶</span></span>
+      <section className="home-tiles kid-grid" aria-label="Sections">
+        <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>🎨</span>
+          <h2>Activities</h2>
+          <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
+          <p className="ht-desc">Fun ways to learn English.</p>
+          <span className="btn primary">Play ▶</span>
         </Link>
-        <Link href="/spell-bee" className="home-tile t-bee home-tile-link">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>🐝</span>
-            <div>
-              <h2>Spell Bee</h2>
-              <div className="ht-te">స్పెల్ బీ</div>
-            </div>
-          </div>
-          <p className="ht-desc">Study material for grades 6 to 10.</p>
-          <span className="ht-actions"><span className="btn primary">Practise ▶</span></span>
+        <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>📰</span>
+          <h2>Magazine</h2>
+          <div className="ht-te">విద్యా వికాస పత్రిక</div>
+          <p className="ht-desc">Stories, reels and events.</p>
+          <span className="btn primary">Read ▶</span>
         </Link>
-        <Link href="/school-radio" className="home-tile t-radio home-tile-link">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>📻</span>
-            <div>
-              <h2>School Radio</h2>
-              <div className="ht-te">పాఠశాల రేడియో</div>
-            </div>
-          </div>
-          <p className="ht-desc">Listen • Learn • Think • Grow: daily programmes, stories and shlokas.</p>
-          <span className="ht-actions"><span className="btn primary">Listen ▶</span></span>
+        <Link href="/join" className="home-tile t-join home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>🏫</span>
+          <h2>Join your class</h2>
+          <div className="ht-te">మీ తరగతిలో చేరండి</div>
+          <p className="ht-desc">Enter your name and class.</p>
+          <span className="btn primary">Join ▶</span>
         </Link>
-        <Link href="/library" className="home-tile t-lib home-tile-link">
-          <div className="ht-head">
-            <span className="ht-ico" aria-hidden>📚</span>
-            <div>
-              <h2>Library</h2>
-              <div className="ht-te">గ్రంథాలయం</div>
-            </div>
-          </div>
-          <p className="ht-desc">Pick a book from the shelf and read it.</p>
-          <span className="ht-actions"><span className="btn primary">Visit ▶</span></span>
+        <Link href="/spell-bee" className="home-tile t-bee home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>🐝</span>
+          <h2>Spell Bee</h2>
+          <div className="ht-te">స్పెల్ బీ</div>
+          <p className="ht-desc">Grades 6 to 10.</p>
+          <span className="btn primary">Practise ▶</span>
+        </Link>
+        <Link href="/school-radio" className="home-tile t-radio home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>📻</span>
+          <h2>School Radio</h2>
+          <div className="ht-te">పాఠశాల రేడియో</div>
+          <p className="ht-desc">Listen • Learn • Grow.</p>
+          <span className="btn primary">Listen ▶</span>
+        </Link>
+        <Link href="/library" className="home-tile t-lib home-tile-link kid-tile">
+          <span className="kt-ico" aria-hidden>📚</span>
+          <h2>Library</h2>
+          <div className="ht-te">గ్రంథాలయం</div>
+          <p className="ht-desc">Pick a book and read.</p>
+          <span className="btn primary">Visit ▶</span>
         </Link>
       </section>
 
