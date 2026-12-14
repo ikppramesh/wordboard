@@ -7,13 +7,14 @@ import { pickHighlights, FEED_URL, type Highlight } from "../lib/history.ts";
 
 // Days already saved are kept, so a re-run only fetches the missing ones.
 const FILE = new URL("../lib/history-days.json", import.meta.url);
-const out: Record<string, Highlight[]> = JSON.parse(readFileSync(FILE, "utf8"));
+// FORCE=1 starts from scratch (after a filter change); otherwise saved days are kept and only missing ones fetched.
+const out: Record<string, Highlight[]> = process.env.FORCE ? {} : JSON.parse(readFileSync(FILE, "utf8"));
 const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const keys: [string, string][] = [];
 for (let m = 1; m <= 12; m++) for (let d = 1; d <= days[m - 1]; d++) keys.push([String(m).padStart(2, "0"), String(d).padStart(2, "0")]);
 
 async function one([mm, dd]: [string, string]) {
-  if (!process.env.FORCE && out[`${mm}-${dd}`]?.length) return; // FORCE=1 re-fetches every day (failed days keep their old items)
+  if (out[`${mm}-${dd}`]?.length) return;
   for (let tries = 0; tries < 8; tries++) {
     try {
       const r = await fetch(FEED_URL(mm, dd), { headers: { "User-Agent": "SchoolSite-OnThisDay/1.0" }, signal: AbortSignal.timeout(20000) });

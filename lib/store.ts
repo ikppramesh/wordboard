@@ -737,13 +737,13 @@ export const saveRadioSuggestions = (v: RadioSuggestion[]) => radioPut("suggesti
 export async function getHistoryOverrides(): Promise<Record<string, import("./history").Highlight[]>> {
   if (!sql) return {};
   await setup();
-  const rows = (await sql`SELECT value FROM settings WHERE key = 'history_days'`) as { value: Record<string, import("./history").Highlight[]> }[];
+  const rows = (await sql`SELECT value FROM settings WHERE key = 'history_days_india'`) as { value: Record<string, import("./history").Highlight[]> }[];
   return rows[0]?.value ?? {};
 }
 
 export async function saveHistoryOverrides(add: Record<string, import("./history").Highlight[]>) {
   if (!sql) return;
   const all = { ...(await getHistoryOverrides()), ...add };
-  await sql`INSERT INTO settings (key, value) VALUES ('history_days', ${JSON.stringify(all)}::jsonb)
+  await sql`INSERT INTO settings (key, value) VALUES ('history_days_india', ${JSON.stringify(all)}::jsonb)
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
