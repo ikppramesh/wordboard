@@ -913,6 +913,8 @@ img, iframe, video { max-width: 100%; }
 .lt b { font-weight: 800; }
 .lt .te { font-family: var(--font-telugu), "Noto Sans Telugu", system-ui, sans-serif; font-size: .85em; font-weight: 600; opacity: .9; }
 .lt.on { background: var(--lv); color: #fff; box-shadow: 0 10px 18px -12px rgba(0,0,0,.5); }
+/* darker shades of the level colours, so the L1 / L2 / L3 text reads clearly on white and on the selected colour */
+.lt.lv1 { --lv: #1f7a40; } .lt.lv2 { --lv: #8a6100; } .lt.lv3 { --lv: #a3207f; }
 .lt:focus-visible { outline: 3px solid #ffe94d; outline-offset: 2px; }
 @media (max-width: 560px) {
   .level-tabs { flex-wrap: nowrap; gap: 6px; }
