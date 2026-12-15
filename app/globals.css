@@ -1667,3 +1667,42 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
 @keyframes tkWave { 0%,100% { transform: perspective(80px) rotateY(0deg) skewY(0deg); } 50% { transform: perspective(80px) rotateY(-18deg) skewY(-3deg); } }
 @media (max-width: 600px) { .tk-flag { width: 32px; height: 21px; } }
 @media (prefers-reduced-motion: reduce) { .tk-flag { animation: none; } }
+
+/* ===== Compact Word of the Day hero (tiles visible without scrolling) ===== */
+.home-hero { padding: clamp(10px, 1.6vw, 16px) clamp(12px, 2vw, 22px); border-width: 6px; border-radius: 20px; }
+.hero-ico { font-size: 1.8rem; }
+.hero-head h2 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+.hero-words { margin: 8px 0; gap: 10px; }
+.hw { padding: 8px 10px; gap: 4px; border-radius: 14px; }
+.hw-word { font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
+.hero-foot { margin-bottom: 0; gap: 8px 14px; }
+.hero-go { font-size: 1rem; padding: 7px 18px; }
+.home-tiles.kid-grid { margin-top: 12px; }
+@media (max-width: 600px) { .hw { padding: 6px 12px; } }
+@media (max-width: 600px) {
+  .hero-words { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hw { flex-direction: column; justify-content: center; padding: 6px 4px; }
+  .hw .level-badge { font-size: .6rem; }
+  .hw-word { font-size: 1.05rem; }
+}
+@media (min-width: 900px) {
+  .home-hero { display: grid; grid-template-columns: minmax(220px, auto) 1fr; grid-template-areas: "head words" "foot flyer"; align-items: center; column-gap: 18px; row-gap: 8px; }
+  .home-hero > .hero-head { grid-area: head; }
+  .home-hero > .hero-words { grid-area: words; margin: 0; }
+  .home-hero > .hero-foot { grid-area: foot; }
+  .home-hero > .ht-actions { grid-area: flyer; margin: 0; justify-content: flex-end; }
+}
+.home-hero > .ht-actions .btn { padding: 5px 12px; font-size: .9rem; }
+.kid-tile { padding: 10px 8px 12px; gap: 3px; }
+.kt-ico.kt-anim { width: 56px; height: 56px; padding: 6px; }
+@media (max-width: 600px) { .kt-ico.kt-anim { width: 46px; height: 46px; } }
+.kid-tile h2 { font-size: 1.15rem; }
+.kid-tile .ht-desc { font-size: .82rem; }
+@media (max-width: 600px) {
+  .home-hero .hero-head h2 { font-size: 1.1rem; }
+  .hero-ico { font-size: 1.4rem; }
+  .hero-go { font-size: .95rem; padding: 6px 14px; }
+  .hero-foot .ht-desc { font-size: .78rem; }
+  .home-hero > .ht-actions { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 6px; }
+  .home-hero > .ht-actions .btn { flex: 1; padding: 4px 6px; font-size: .74rem; white-space: nowrap; }
+}
