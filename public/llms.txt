@@ -14,4 +14,4 @@ A new word appears automatically at 6:00 AM India time every day, and every past
 - [AI Knowledge Center](https://netibalasiksha.vercel.app/ai-knowledge): how this website was built, AI for teachers and AI tools
 - [Sitemap](https://netibalasiksha.vercel.app/sitemap.xml)
 
-Made by Madhavi Varigonda, Teacher, Mentor and State Awardee.
+Made by [Ramesh Inampudi](https://iramesh.com). The site is run by Madhavi Varigonda, Teacher, Mentor and State Awardee.
