@@ -1,10 +1,10 @@
-import { MAKER } from "@/lib/seo";
+import { AUTHOR } from "@/lib/dates";
 
 /** Footer credit: who built the website. */
 export default function MadeBy() {
   return (
     <p className="made-by">
-      Website made by <a href={MAKER.url} target="_blank" rel="noreferrer"><b>{MAKER.name}</b></a>
+      Website made by <b>{AUTHOR}</b>
     </p>
   );
 }
