@@ -13,7 +13,7 @@ export default function ChalkLoader({ label = "Loading…", full = false }: { la
             <b>{ch}</b>
           </span>
         ))}
-        <img className="cl-core" src="/logo.webp" alt="" width={240} height={192} />
+        <img className="cl-core" src="/logo.webp" alt="Neti Bala Siksha logo" width={240} height={192} />
       </div>
       <div className="cl-text">
         <span className="cl-te">నేటి బాల శిక్ష</span>
