@@ -11,7 +11,8 @@ const contentSecurityPolicy = [
   // React writes inline style attributes and next/font adds an inline stylesheet.
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob: https://i.ytimg.com",
+  // Newsletter and magazine pictures are https links an admin pastes in, so any https host has to load.
+  "img-src 'self' data: blob: https:",
   "media-src 'self' https:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   `frame-src ${YOUTUBE}`,
