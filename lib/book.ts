@@ -245,7 +245,7 @@ export const BOOK: BookPage[] = [
         "Site header: the Neti Bala Siksha logo, title in Telugu and English, 'by Madhavi Varigonda', visitor count, and buttons for AI Knowledge, email, Instagram, YouTube, Facebook and the Android app download.",
         "Back and Home buttons: on every page except the home page, so no one gets lost.",
         "Page loader: a short chalkboard animation of Telugu and English letters while a page opens.",
-        "Footer credit: 'Website made by Madhavi Varigonda'.",
+        "Footer credit: 'Website developed by Madhavi Varigonda'.",
         "Installable: phones can 'Add to Home screen'; the site has its own నే icon.",
       ] },
     ],

@@ -4,7 +4,7 @@ import { CONTACT } from "./dates";
 export const SITE_URL = "https://netibalasiksha.vercel.app";
 
 /** Who built the website and is named as its author (footer credit, llms.txt, JSON-LD). */
-export const MAKER = { name: "Ramesh Inampudi", url: "https://iramesh.com" };
+export const MAKER = { name: "Madhavi Varigonda", url: undefined as string | undefined };
 
 /** Canonical link and hreflang for one page. The site is in English only, so x-default is the same page. */
 export function pageAlternates(path: string) {
