@@ -1712,4 +1712,4 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
 .contact .apk-qr:hover { transform-origin: top right; transform: scale(1.8); position: relative; z-index: 5; }
 .contact .apk-qr img { width: 64px; height: 64px; display: block; image-rendering: pixelated; }
 .contact .apk-qr small { font: 700 .6rem "Fredoka", sans-serif; color: #073b1f; white-space: nowrap; }
-@media (max-width: 900px) { .contact .apk-qr { display: none; } }
+@media (max-width: 900px) { .contact .apk-qr img { width: 56px; height: 56px; } .contact .apk-qr:hover { transform: none; } }
