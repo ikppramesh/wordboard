@@ -1720,3 +1720,21 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
   .contact .apk-qr img { width: 48px; height: 48px; }
 }
 .contact .apk-group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+/* Mobile header: QR in the top-right corner, gear + socials + app button flow in rows */
+@media (max-width: 900px) {
+  .site-header { position: relative; }
+  .site-header .sh-text { padding-right: 78px; }
+  .site-header .contact .apk-qr { position: absolute; top: 10px; right: 10px; }
+  .site-header .sh-contact { align-items: center; }
+  .site-header .sh-contact > .contact { display: contents; }
+  .site-header .apk-group { display: contents; }
+}
+@media (max-width: 900px) {
+  .site-header .sh-contact { gap: 5px; }
+  .site-header .sh-cc { margin-right: 0; }
+  .site-header .sh-cc, .site-header .contact .soc, .site-header .contact .mail { width: 38px; height: 38px; min-width: 38px; min-height: 38px; padding: 0; justify-content: center; }
+  .site-header .contact .apk { padding: 3px 8px 3px 4px; gap: 5px; }
+  .site-header .contact .apk b { font-size: .78rem; }
+  .site-header .contact .apk small { font-size: .62rem; }
+}
+@media (max-width: 900px) { .site-header .sh-text { flex: 0 1 calc(100% - 165px); padding-right: 0; } }
