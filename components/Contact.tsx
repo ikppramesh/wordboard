@@ -33,18 +33,18 @@ export default function Contact({ compact = false, qr = false }: { compact?: boo
           {l.icon}
         </a>
       ))}
-      {!inApp && (
+      {!inApp && (<span className="apk-group">
         <a className="apk" href={APK_URL} download="neti-bala-siksha.apk" title="Download the Android app (APK)">
           <span className="ai">🤖</span>
           <span><b>Android app</b><small>Download APK</small></span>
         </a>
-      )}
-      {!inApp && qr && (
+      {qr && (
         <a className="apk-qr" href={APK_URL} download="neti-bala-siksha.apk" title="Scan with your phone to download the Android app">
           <img src="/apk-qr.svg" alt="QR code to download the Android app" width={64} height={64} />
           <small>Scan to get app</small>
         </a>
       )}
+      </span>)}
     </div>
   );
 }

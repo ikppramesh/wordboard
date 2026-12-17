@@ -1713,3 +1713,10 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
 .contact .apk-qr img { width: 64px; height: 64px; display: block; image-rendering: pixelated; }
 .contact .apk-qr small { font: 700 .6rem "Fredoka", sans-serif; color: #073b1f; white-space: nowrap; }
 @media (max-width: 900px) { .contact .apk-qr img { width: 56px; height: 56px; } .contact .apk-qr:hover { transform: none; } }
+@media (max-width: 900px) {
+  .contact .apk { order: 10; }
+  .contact .apk-qr { order: 11; }
+  .contact .apk + .apk-qr { margin-left: 0; }
+  .contact .apk-qr img { width: 48px; height: 48px; }
+}
+.contact .apk-group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
