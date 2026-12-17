@@ -13,7 +13,7 @@ const ICON: Record<string, React.ReactNode> = {
 };
 
 /** Email + social buttons + Android app download. Empty links are hidden; the download is hidden inside the app. */
-export default function Contact({ compact = false }: { compact?: boolean }) {
+export default function Contact({ compact = false, qr = false }: { compact?: boolean; qr?: boolean }) {
   const [inApp, setInApp] = useState(false);
   useEffect(() => setInApp(/NetiBalaSikshaApp/.test(navigator.userAgent)), []);
   const links = [
@@ -37,6 +37,12 @@ export default function Contact({ compact = false }: { compact?: boolean }) {
         <a className="apk" href={APK_URL} download="neti-bala-siksha.apk" title="Download the Android app (APK)">
           <span className="ai">🤖</span>
           <span><b>Android app</b><small>Download APK</small></span>
+        </a>
+      )}
+      {!inApp && qr && (
+        <a className="apk-qr" href={APK_URL} download="neti-bala-siksha.apk" title="Scan with your phone to download the Android app">
+          <img src="/apk-qr.svg" alt="QR code to download the Android app" width={64} height={64} />
+          <small>Scan to get app</small>
         </a>
       )}
     </div>

@@ -29,7 +29,7 @@ export default function SiteHeader({ className = "", nav = true }: { className?:
       <div className="sh-contact">
         <Link href="/ai-knowledge" className="sh-ai">🧠 AI Knowledge</Link>
         <Link href="/control-center" className="sh-cc" title="Control Center" aria-label="Control Center">⚙️</Link>
-        <Contact compact />
+        <Contact compact qr />
       </div>
     </header>
     {nav && <div className="nav-wrap"><NavButtons /></div>}
