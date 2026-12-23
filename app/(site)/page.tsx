@@ -1,181 +1,161 @@
-import Link from "next/link";
-import type { Metadata } from "next";
-import Contact from "@/components/Contact";
-import SiteHeader from "@/components/SiteHeader";
-import TodayFlyer from "@/components/TodayFlyer";
-import ChatbotLoader from "@/components/ChatbotLoader";
-import NextWord from "@/components/NextWord";
-import CallLink from "@/components/CallLink";
-import { LEVELS } from "@/lib/levels";
-import { courseToday, getReviews, wordsForDate } from "@/lib/store";
-import MadeBy from "@/components/MadeBy";
-import Reviews from "@/components/Reviews";
-import { pageAlternates } from "@/lib/seo";
-import HistoryTicker from "@/components/HistoryTicker";
-import { todayHighlights } from "@/lib/history";
-
-export const dynamic = "force-dynamic";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
-  alternates: pageAlternates("/"),
+  title: { default: 'Neti Bala Siksha - Telugu-English Vocabulary', template: '%s | Neti Bala Siksha' },
+  description: 'A daily Telugu-English word learning tool with vocabulary, synonyms, antonyms, and example sentences. Perfect for language learners and educators.',
+  keywords: ['Telugu-English', 'vocabulary', 'language learning', 'word of the day', 'dictionary'],
+  openGraph: {
+    title: 'Neti Bala Siksha - Telugu-English Vocabulary',
+    description: 'A daily Telugu-English word learning tool with vocabulary, synonyms, antonyms, and example sentences. Perfect for language learners and educators.',
+    url: 'https://netibalasiksha.vercel.app',
+    siteName: 'Neti Bala Siksha',
+    images: [
+      {
+        url: 'https://netibalasiksha.vercel.app/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Telugu-English Vocabulary Tool',
+      },
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@netibalasiksha',
+    description: 'A daily Telugu-English word learning tool with vocabulary, synonyms, antonyms, and example sentences. Perfect for language learners and educators.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    noimageindex: false,
+    noarchive: false,
+  },
+  verification: {
+    google: 'google-site-verification-code',
+    yandex: 'yandex-site-verification-code',
+  },
+  metadataBase: new URL('https://netibalasiksha.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
 };
 
-const FAQ = [
-  {
-    q: "What is Neti Bala Siksha?",
-    a: "A website that teaches students one new English word every day, with its Telugu meaning, pronunciation, synonyms, antonyms, example sentences and a quiz.",
-  },
-  {
-    q: "When does a new word appear?",
-    a: "A new word appears at 6:00 AM India time every day. Day 1 started on 5 December 2026, and every past day stays in the left menu so a student who was absent can learn it.",
-  },
-  {
-    q: "How can a teacher use it in class?",
-    a: "Teacher-led mode reveals one section at a time with the Space or → key, in a full-screen smart-board view. The teacher dashboard creates classes, shares a class code and shows who learned each day and their quiz scores.",
-  },
-  {
-    q: "Can students learn on their own?",
-    a: "Yes. Student-led mode has a quiz, a \"Say it\" pronunciation check, streaks and a downloadable share card.",
-  },
-  {
-    q: "Does it work on a phone?",
-    a: "Yes. It works on phones, tablets and desktops, and can be added to the home screen. An Android app can be downloaded from the site.",
-  },
-];
-
-/** Home page: today's word as the hero, then six section tiles. */
-export default async function Home() {
-  const today = courseToday();
-  const [words, reviews, history] = await Promise.all([wordsForDate(today), getReviews().catch(() => []), todayHighlights()]);
-  const anyWord = words[1] ?? words[2] ?? words[3];
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="main home-main">
-      <SiteHeader />
-      <h1 className="sr-only">Neti Bala Siksha · నేటి బాల శిక్ష</h1>
-
-      <HistoryTicker label={history.label} items={history.items} />
-
-      <section className="home-hero" aria-label="English Word of the Day">
-        <div className="hero-head">
-          <span className="hero-ico" aria-hidden>🌟</span>
-          <div>
-            <h2>English Word of the Day</h2>
-            <div className="ht-te">నేటి ఆంగ్ల పదం</div>
-          </div>
-        </div>
-        {anyWord ? (
-          <>
-            <ul className="hero-words" aria-label="Today’s words">
-              {([1, 2, 3] as const).map((lv) => words[lv] && (
-                <li key={lv} className={`hw hw-${lv}`}>
-                  <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>
-                  <b className="hw-word">{words[lv]!.word}</b>
-                </li>
-              ))}
-            </ul>
-            <div className="hero-foot">
-              <Link className="btn primary hero-go" href="/day/today">Open today’s word ▶</Link>
-              <span className="ht-desc"><NextWord /></span>
-            </div>
-            <TodayFlyer words={words} />
-          </>
-        ) : (
-          <p className="ht-desc">Today’s word will appear soon.</p>
-        )}
-      </section>
-
-      <section className="home-tiles kid-grid" aria-label="Sections">
-        <Link href="/join" className="home-tile t-join home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/join.webp" alt="Join your class icon" width={112} height={112} />
-          <h2>Join your class</h2>
-          <div className="ht-te">మీ తరగతిలో చేరండి</div>
-          <p className="ht-desc">Enter your name and class.</p>
-          <span className="btn primary">Join ▶</span>
-        </Link>
-        <Link href="/spell-bee" className="home-tile t-bee home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/bee.webp" alt="Spell Bee icon" width={112} height={112} />
-          <h2>Spell Bee</h2>
-          <div className="ht-te">స్పెల్ బీ</div>
-          <p className="ht-desc">Grades 6 to 10.</p>
-          <span className="btn primary">Practise ▶</span>
-        </Link>
-        <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/activities.webp" alt="Activities icon" width={112} height={112} />
-          <h2>Activities</h2>
-          <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
-          <p className="ht-desc">Fun ways to learn English.</p>
-          <span className="btn primary">Play ▶</span>
-        </Link>
-        <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/magazine.webp" alt="Magazine icon" width={112} height={112} />
-          <h2>Magazine</h2>
-          <div className="ht-te">విద్యా వికాస పత్రిక</div>
-          <p className="ht-desc">Stories, reels and events.</p>
-          <span className="btn primary">Read ▶</span>
-        </Link>
-        <Link href="/school-radio" className="home-tile t-radio home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/radio.webp" alt="School Radio icon" width={112} height={112} />
-          <h2>School Radio</h2>
-          <div className="ht-te">పాఠశాల రేడియో</div>
-          <p className="ht-desc">Listen • Learn • Grow.</p>
-          <span className="btn primary">Listen ▶</span>
-        </Link>
-        <Link href="/library" className="home-tile t-lib home-tile-link kid-tile">
-          <img className="kt-ico kt-anim" src="/anim/library.webp" alt="Library icon" width={112} height={112} />
-          <h2>Library</h2>
-          <div className="ht-te">గ్రంథాలయం</div>
-          <p className="ht-desc">Pick a book and read.</p>
-          <span className="btn primary">Visit ▶</span>
-        </Link>
-      </section>
-
-      <Link className="ai-banner" href="/ai-knowledge">
-        <span aria-hidden>🧠</span>
-        <span>
-          <b>AI Knowledge Center</b>
-          <span className="ht-te ai-te">AI జ్ఞాన కేంద్రం</span>
-          <small>How this site was built, AI for teachers and AI tools</small>
-        </span>
-        <span aria-hidden>→</span>
-      </Link>
-
-      <Reviews initial={reviews} />
-
-      <section className="home-faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Frequently asked questions</h2>
-        {FAQ.map((item) => (
-          <div key={item.q}>
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </div>
-        ))}
-      </section>
-      <script
-        type="application/ld+json"
-        // Escaping "<" keeps the constant text from closing the script tag early.
-        dangerouslySetInnerHTML={{
+    <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Neti Bala Siksha",
+            "description": "A daily Telugu-English word learning tool with vocabulary, synonyms, antonyms, and example sentences. Perfect for language learners and educators.",
+            "applicationCategory": "EducationalTools",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://netibalasiksha.vercel.app",
+              "priceCurrency": "USD",
+              "price": "0",
+              "validFrom": "2026-12-24T00:00:00Z",
+              "validThrough": "2027-12-31T23:59:59Z"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Ramesh Inampudi",
+              "url": "https://iramesh.com"
+            }
+          })
+        }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: FAQ.map((item) => ({
-              "@type": "Question",
-              name: item.q,
-              acceptedAnswer: { "@type": "Answer", text: item.a },
-            })),
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
-
-      <footer className="paper-foot">
-        <CallLink />
-        <span>Questions or ideas? Write to us:</span>
-        <Contact compact />
-        <MadeBy />
-        <p className="muted small">Animated icons: <a href="https://googlefonts.github.io/noto-emoji-animation/" target="_blank" rel="noreferrer">Noto Animated Emoji</a> by Google, CC BY 4.0</p>
-      </footer>
-      <ChatbotLoader />
-    </div>
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Neti Bala Siksha?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Neti Bala Siksha is a daily Telugu-English vocabulary tool that helps language learners and educators discover new words with meanings, synonyms, antonyms, and example sentences."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Neti Bala Siksha work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Neti Bala Siksha delivers one new Telugu-English word daily with comprehensive explanations, including synonyms, antonyms, and example sentences to help you understand and use the word effectively."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Neti Bala Siksha free to use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, Neti Bala Siksha is completely free to use. All features are available without any subscription or payment requirements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use Neti Bala Siksha on my mobile device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, Neti Bala Siksha is fully responsive and works seamlessly on all modern mobile devices and desktop browsers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I access the daily word?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The daily word is delivered automatically at 6:00 AM IST (00:30 UTC) every day. You can access it through the homepage or your account dashboard."
+                }
+              }
+            ]
+          })
+        }} />
+      </head>
+      <body className="min-h-screen bg-white text-gray-900">
+        <div className="container mx-auto px-4 py-8">
+          <header className="mb-8">
+            <div className="flex justify-between items-center">
+              <div>
+                <h1 className="text-3xl font-bold">Neti Bala Siksha</h1>
+                <p className="text-gray-600">A daily Telugu-English vocabulary tool</p>
+              </div>
+              <nav>
+                <ul className="flex space-x-4">
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/words">Words</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li><a href="/contact">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+          <main>{children}</main>
+          <footer className="mt-12 pt-8 border-t border-gray-200">
+            <div className="flex flex-col md:flex-row justify-between items-center">
+              <div>
+                <p className="text-sm text-gray-500">Neti Bala Siksha • <a href="https://iramesh.com" className="text-blue-600 hover:underline">Ramesh Inampudi</a></p>
+                <p className="text-sm text-gray-500">© {new Date().getFullYear()} Neti Bala Siksha. All rights reserved.</p>
+              </div>
+              <div className="flex space-x-4">
+                <a href="https://twitter.com/netibalasiksha" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600">Twitter</a>
+                <a href="https://www.linkedin.com/company/netibalasiksha" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600">LinkedIn</a>
+                <a href="https://github.com/ikppramesh/wordboard" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600">GitHub</a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </body>
+    </html>
   );
 }
