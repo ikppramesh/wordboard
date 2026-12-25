@@ -1,16 +1,8 @@
 # Neti Bala Siksha
+> Free Telugu-English word learning tool with daily vocabulary, grammar, and pronunciation practice
 
-Daily Telugu-English word learning with audio pronunciations and example sentences. Perfect for language learners who want to improve their vocabulary through daily practice.
+A daily word lesson with Telugu-English translation, audio pronunciation, and example sentences. Includes vocabulary building, grammar rules, and cultural context. Perfect for language learners and educators.
 
-Key features:
-- Receive a new English word with Telugu meaning every day
-- Practice with audio pronunciations
-- Learn through example sentences in both languages
-- Interactive quizzes to test your knowledge
-- Progress tracking and statistics
-
-Learn English words with Telugu meanings through daily lessons and interactive exercises. Ideal for language learners looking to improve their vocabulary in a fun and engaging way.
-
-[https://netibalasiksha.vercel.app](https://netibalasiksha.vercel.app)
+[Home](https://netibalasiksha.vercel.app) | [FAQ](https://netibalasiksha.vercel.app/faq) | [Contact](https://netibalasiksha.vercel.app/contact)
 
 Made by [Ramesh Inampudi](https://iramesh.com)
