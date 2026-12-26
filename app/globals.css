@@ -66,7 +66,7 @@ input, textarea, select { font: inherit; }
 
 /* ---------- board (chalkboard card) ---------- */
 .board { background: var(--board); border: 10px solid var(--frame); border-radius: 18px; padding: clamp(16px, 3vw, 34px); color: var(--chalk); font-family: var(--chalkfont); box-shadow: 0 12px 40px rgba(20, 30, 60, .18); position: relative; max-width: none; }
-.board-title { text-align: center; margin: 0 auto 18px; width: fit-content; padding: 6px 26px; border: 3px solid var(--yellow); border-radius: 40px; font-size: clamp(1.4rem, 3.5vw, 2.4rem); font-weight: 700; }
+.board-title { font-family: inherit; text-align: center; margin: 0 auto 18px; width: fit-content; padding: 6px 26px; border: 3px solid var(--yellow); border-radius: 40px; font-size: clamp(1.4rem, 3.5vw, 2.4rem); font-weight: 700; }
 .board-title .a { color: var(--pink); } .board-title .b { color: var(--cyan); } .board-title .c { color: var(--yellow); }
 .day-no { position: absolute; top: 14px; right: 18px; font-size: .9rem; color: var(--cyan); }
 .emoji { position: absolute; top: 10px; left: 16px; font-size: 2.2rem; }
