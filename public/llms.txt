@@ -1,8 +1,18 @@
 # Neti Bala Siksha
-> Free Telugu-English word learning tool with daily vocabulary, grammar, and pronunciation practice
 
-A daily word lesson with Telugu-English translation, audio pronunciation, and example sentences. Includes vocabulary building, grammar rules, and cultural context. Perfect for language learners and educators.
+> Website that teaches students one new English word every day, with the Telugu meaning, pronunciation, and example sentences.
 
-[Home](https://netibalasiksha.vercel.app) | [FAQ](https://netibalasiksha.vercel.app/faq) | [Contact](https://netibalasiksha.vercel.app/contact)
+Neti Bala Siksha (నేటి బాల శిక్ష) is a website that teaches students one new English word every day. Each word comes with its Telugu meaning, audio pronunciation (normal and slow, US and UK voices), the pronunciation written in Telugu script, synonyms, antonyms, example sentences and a quiz. A new word appears automatically at 6:00 AM India time (IST) every day. Past days stay in the History menu, so a student who was absent can learn a missed word. Teachers can use a full-screen smart-board view in class, and a teacher dashboard shows who learned or missed each day and their quiz scores. The website works on phones, tablets and desktops.
 
-Made by [Ramesh Inampudi](https://iramesh.com)
+## Key pages
+
+- [Word of the Day](https://netibalasiksha.vercel.app/): today's English word with its Telugu meaning, audio and quiz
+- [Spell Bee](https://netibalasiksha.vercel.app/spell-bee): spelling study material for Grades 6–10
+- [Weekly test](https://netibalasiksha.vercel.app/weekly-test): a weekly test
+- [Worksheet](https://netibalasiksha.vercel.app/worksheet): a printable weekly worksheet
+- [Activities](https://netibalasiksha.vercel.app/activities): children's activities
+- [Newsletter](https://netibalasiksha.vercel.app/newsletter): the Neti Bala Siksha educational magazine
+- [AI Knowledge Center](https://netibalasiksha.vercel.app/ai-knowledge): how AI helps teachers, and the tools worth trying
+- [Sitemap](https://netibalasiksha.vercel.app/sitemap.xml): every public page
+
+Website developed by Madhavi Varigonda.
