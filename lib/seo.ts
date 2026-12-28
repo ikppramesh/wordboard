@@ -16,7 +16,7 @@ export function pageAlternates(path: string) {
 export function siteJsonLd(description: string, siteName: string, siteNameTe: string, teacher: string) {
   const personId = `${SITE_URL}/#person`;
   const sameAs = [CONTACT.facebook, CONTACT.instagram, CONTACT.youtube].filter(Boolean);
-  const author = { "@type": "Person", name: MAKER.name, url: MAKER.url ?? SITE_URL };
+  const author = { "@type": "Person", name: MAKER.name, url: MAKER.url };
   return {
     "@context": "https://schema.org",
     "@graph": [

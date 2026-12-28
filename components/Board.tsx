@@ -89,9 +89,9 @@ export default function Board({
     <article className="board" aria-label={`Word of the day: ${w.word}`}>
       <div className="emoji" aria-hidden>{w.emoji}</div>
       <div className="day-no">Day {w.day} / 366</div>
-      <h1 className="board-title">
+      <div className="board-title">
         <span className="a">Word </span><span className="b">of the </span><span className="c">day</span>
-      </h1>
+      </div>
       <div className={`level-badge ${LEVELS[w.level].cls}`} title="Word level">
         Level {w.level} · {LEVELS[w.level].en} <span className="te">{LEVELS[w.level].te}</span>
       </div>

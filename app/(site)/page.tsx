@@ -1,100 +1,181 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import AppShell from "@/components/AppShell";
-import DayView from "@/components/DayView";
+import Contact from "@/components/Contact";
+import SiteHeader from "@/components/SiteHeader";
+import TodayFlyer from "@/components/TodayFlyer";
+import ChatbotLoader from "@/components/ChatbotLoader";
+import NextWord from "@/components/NextWord";
+import CallLink from "@/components/CallLink";
+import { LEVELS } from "@/lib/levels";
+import { courseToday, getReviews, wordsForDate } from "@/lib/store";
 import MadeBy from "@/components/MadeBy";
-import { SITE_URL, pageAlternates } from "@/lib/seo";
-import { courseToday, publishedDays, publishToday, wordsForDate } from "@/lib/store";
+import Reviews from "@/components/Reviews";
+import { pageAlternates } from "@/lib/seo";
+import HistoryTicker from "@/components/HistoryTicker";
+import { todayHighlights } from "@/lib/history";
 
 export const dynamic = "force-dynamic";
 
-const DESCRIPTION = "A daily Telugu-English word learning tool with vocabulary, synonyms, antonyms, and example sentences. Perfect for language learners and educators.";
-
 export const metadata: Metadata = {
-  title: { absolute: "Neti Bala Siksha - Telugu-English Vocabulary" },
-  description: DESCRIPTION,
-  openGraph: {
-    title: "Neti Bala Siksha - Telugu-English Vocabulary",
-    description: DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Neti Bala Siksha",
-    images: [{ url: `${SITE_URL}/logo.png`, width: 893, height: 714, alt: "Neti Bala Siksha logo" }],
-    type: "website",
-  },
+  title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
   alternates: pageAlternates("/"),
 };
 
-// The questions people ask about this kind of tool. Each answer only states what the site does.
 const FAQ = [
   {
-    question: "What is Neti Bala Siksha?",
-    answer: "Neti Bala Siksha is a website that teaches students one new English word every day, with the Telugu meaning, pronunciation, synonyms, antonyms and example sentences.",
+    q: "What is Neti Bala Siksha?",
+    a: "A website that teaches students one new English word every day, with its Telugu meaning, pronunciation, synonyms, antonyms, example sentences and a quiz.",
   },
   {
-    question: "When does the new word appear?",
-    answer: "A new word appears automatically at 6:00 AM India time (IST) every day. Past days stay in the History menu, so a student who was absent can go back and learn a missed word.",
+    q: "When does a new word appear?",
+    a: "A new word appears at 6:00 AM India time every day. Day 1 started on 5 December 2026, and every past day stays in the left menu so a student who was absent can learn it.",
   },
   {
-    question: "Does it help with pronunciation?",
-    answer: "Yes. Each word has audio in normal and slow speed, with US and UK voices, plus the pronunciation written in Telugu script. Students can also practise saying the word with the 🎤 \"Say it\" check.",
+    q: "How can a teacher use it in class?",
+    a: "Teacher-led mode reveals one section at a time with the Space or → key, in a full-screen smart-board view. The teacher dashboard creates classes, shares a class code and shows who learned each day and their quiz scores.",
   },
   {
-    question: "Is there a quiz?",
-    answer: "Yes. Each day has a quiz, and students who study on their own can see their streaks and download a share card.",
+    q: "Can students learn on their own?",
+    a: "Yes. Student-led mode has a quiz, a \"Say it\" pronunciation check, streaks and a downloadable share card.",
   },
   {
-    question: "Can I use it on a phone or a tablet?",
-    answer: "Yes. It works on phones, tablets and desktops, and phones and tablets can add it to the home screen as an app.",
-  },
-  {
-    question: "Can teachers use it in class?",
-    answer: "Yes. In teacher-led mode the teacher reveals one section at a time, with a full-screen view for a smart board. The teacher dashboard shows who learned or missed each day and their quiz scores.",
+    q: "Does it work on a phone?",
+    a: "Yes. It works on phones, tablets and desktops, and can be added to the home screen. An Android app can be downloaded from the site.",
   },
 ];
 
+/** Home page: today's word as the hero, then six section tiles. */
 export default async function Home() {
   const today = courseToday();
-  await publishToday();
-  const words = await wordsForDate(today);
-  const days = await publishedDays();
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
+  const [words, reviews, history] = await Promise.all([wordsForDate(today), getReviews().catch(() => []), todayHighlights()]);
+  const anyWord = words[1] ?? words[2] ?? words[3];
 
   return (
-    <AppShell days={days}>
+    <div className="main home-main">
+      <SiteHeader />
+      <h1 className="sr-only">Neti Bala Siksha · నేటి బాల శిక్ష</h1>
+
+      <HistoryTicker label={history.label} items={history.items} />
+
+      <section className="home-hero" aria-label="English Word of the Day">
+        <div className="hero-head">
+          <span className="hero-ico" aria-hidden>🌟</span>
+          <div>
+            <h2>English Word of the Day</h2>
+            <div className="ht-te">నేటి ఆంగ్ల పదం</div>
+          </div>
+        </div>
+        {anyWord ? (
+          <>
+            <ul className="hero-words" aria-label="Today’s words">
+              {([1, 2, 3] as const).map((lv) => words[lv] && (
+                <li key={lv} className={`hw hw-${lv}`}>
+                  <span className={`level-badge inline ${LEVELS[lv].cls}`}>L{lv} · {LEVELS[lv].en}</span>
+                  <b className="hw-word">{words[lv]!.word}</b>
+                </li>
+              ))}
+            </ul>
+            <div className="hero-foot">
+              <Link className="btn primary hero-go" href="/day/today">Open today’s word ▶</Link>
+              <span className="ht-desc"><NextWord /></span>
+            </div>
+            <TodayFlyer words={words} />
+          </>
+        ) : (
+          <p className="ht-desc">Today’s word will appear soon.</p>
+        )}
+      </section>
+
+      <section className="home-tiles kid-grid" aria-label="Sections">
+        <Link href="/join" className="home-tile t-join home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/join.webp" alt="Join your class icon" width={112} height={112} />
+          <h2>Join your class</h2>
+          <div className="ht-te">మీ తరగతిలో చేరండి</div>
+          <p className="ht-desc">Enter your name and class.</p>
+          <span className="btn primary">Join ▶</span>
+        </Link>
+        <Link href="/spell-bee" className="home-tile t-bee home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/bee.webp" alt="Spell Bee icon" width={112} height={112} />
+          <h2>Spell Bee</h2>
+          <div className="ht-te">స్పెల్ బీ</div>
+          <p className="ht-desc">Grades 6 to 10.</p>
+          <span className="btn primary">Practise ▶</span>
+        </Link>
+        <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/activities.webp" alt="Activities icon" width={112} height={112} />
+          <h2>Activities</h2>
+          <div className="ht-te">పిల్లల కార్యకలాపాలు</div>
+          <p className="ht-desc">Fun ways to learn English.</p>
+          <span className="btn primary">Play ▶</span>
+        </Link>
+        <Link href="/newsletter" className="home-tile t-news home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/magazine.webp" alt="Magazine icon" width={112} height={112} />
+          <h2>Magazine</h2>
+          <div className="ht-te">విద్యా వికాస పత్రిక</div>
+          <p className="ht-desc">Stories, reels and events.</p>
+          <span className="btn primary">Read ▶</span>
+        </Link>
+        <Link href="/school-radio" className="home-tile t-radio home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/radio.webp" alt="School Radio icon" width={112} height={112} />
+          <h2>School Radio</h2>
+          <div className="ht-te">పాఠశాల రేడియో</div>
+          <p className="ht-desc">Listen • Learn • Grow.</p>
+          <span className="btn primary">Listen ▶</span>
+        </Link>
+        <Link href="/library" className="home-tile t-lib home-tile-link kid-tile">
+          <img className="kt-ico kt-anim" src="/anim/library.webp" alt="Library icon" width={112} height={112} />
+          <h2>Library</h2>
+          <div className="ht-te">గ్రంథాలయం</div>
+          <p className="ht-desc">Pick a book and read.</p>
+          <span className="btn primary">Visit ▶</span>
+        </Link>
+      </section>
+
+      <Link className="ai-banner" href="/ai-knowledge">
+        <span aria-hidden>🧠</span>
+        <span>
+          <b>AI Knowledge Center</b>
+          <span className="ht-te ai-te">AI జ్ఞాన కేంద్రం</span>
+          <small>How this site was built, AI for teachers and AI tools</small>
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
+
+      <Reviews initial={reviews} />
+
+      <section className="home-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        {FAQ.map((item) => (
+          <div key={item.q}>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </section>
       <script
         type="application/ld+json"
-        // Escaping "<" keeps the constant FAQ text from closing the script tag early.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+        // Escaping "<" keeps the constant text from closing the script tag early.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
       />
-      {words[1] || words[2] || words[3] ? (
-        <DayView words={words} days={days} display={false} />
-      ) : (
-        <div className="panel">
-          <h2>✍️ Word not added yet</h2>
-          <p>Today&apos;s word has not been added yet. Please check back later.</p>
-        </div>
-      )}
-      <div className="main">
-        <section className="panel" aria-labelledby="faq-heading">
-          <h2 id="faq-heading">Frequently asked questions</h2>
-          {FAQ.map((item) => (
-            <div key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
-        </section>
-        <footer className="muted small" style={{ marginTop: 24 }}>
-          <MadeBy />
-        </footer>
-      </div>
-    </AppShell>
+
+      <footer className="paper-foot">
+        <CallLink />
+        <span>Questions or ideas? Write to us:</span>
+        <Contact compact />
+        <MadeBy />
+        <p className="muted small">Animated icons: <a href="https://googlefonts.github.io/noto-emoji-animation/" target="_blank" rel="noreferrer">Noto Animated Emoji</a> by Google, CC BY 4.0</p>
+      </footer>
+      <ChatbotLoader />
+    </div>
   );
 }

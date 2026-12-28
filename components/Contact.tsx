@@ -40,7 +40,7 @@ export default function Contact({ compact = false, qr = false }: { compact?: boo
         </a>
       {qr && (
         <a className="apk-qr" href={APK_URL} download="neti-bala-siksha.apk" title="Scan with your phone to download the Android app">
-          <img src="/apk-qr.svg" alt="QR code to download the Android app" width={64} height={64} loading="lazy" />
+          <img src="/apk-qr.svg" alt="QR code to download the Android app" width={64} height={64} />
           <small>Scan to get app</small>
         </a>
       )}
