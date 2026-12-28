@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { gradeName } from "@/lib/spellbee";
 
 /** Shares a link to one Spell Bee class: the phone's share sheet, or (on computers) copies it. */
 export default function ShareLink({ grade, className = "sb-btn share" }: { grade: number; className?: string }) {
@@ -8,7 +9,7 @@ export default function ShareLink({ grade, className = "sb-btn share" }: { grade
   async function share() {
     const url = `${location.origin}/spell-bee/${grade}`;
     // No "text" here: some apps glue it onto the end of the link, which breaks it.
-    const data = { title: `Spell Bee · Grade ${grade}`, url };
+    const data = { title: `Spell Bee · ${gradeName(grade)}`, url };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
     }

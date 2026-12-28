@@ -98,7 +98,7 @@ export default async function Home() {
           <img className="kt-ico kt-anim" src="/anim/bee.webp" alt="Spell Bee icon" width={112} height={112} />
           <h2>Spell Bee</h2>
           <div className="ht-te">స్పెల్ బీ</div>
-          <p className="ht-desc">Grades 6 to 10.</p>
+          <p className="ht-desc">Grades 6 to 10 and Junior Inter.</p>
           <span className="btn primary">Practise ▶</span>
         </Link>
         <Link href="/activities" className="home-tile t-act home-tile-link kid-tile">

@@ -2,10 +2,11 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import ShareLink from "@/components/ShareLink";
 import { pageAlternates } from "@/lib/seo";
+import { SPELL_GRADES, gradeName } from "@/lib/spellbee";
 
-export const metadata = { title: "Spell Bee study material (Grades 6–10)", alternates: pageAlternates("/spell-bee") };
+export const metadata = { title: "Spell Bee study material (Grades 6–10 and Junior Inter)", alternates: pageAlternates("/spell-bee") };
 
-const GRADES = [6, 7, 8, 9, 10];
+const GRADES = SPELL_GRADES;
 
 export default function SpellBee() {
   return (
@@ -17,8 +18,8 @@ export default function SpellBee() {
         {GRADES.map((g) => (
           <article key={g} className={`sb-card g${g}`}>
             <Link href={`/spell-bee/${g}`} className="sb-card-head">
-              <img src={`/spellbee/covers/grade-${g}.jpg`} alt={`Spell Bee Grade ${g} book cover`} loading="lazy" />
-              <span><small>Spell Bee</small><b>Grade {g}</b><em>50 marks</em></span>
+              <img src={`/spellbee/covers/grade-${g}.jpg`} alt={`Spell Bee ${gradeName(g)} book cover`} loading="lazy" />
+              <span><small>Spell Bee</small><b>{gradeName(g)}</b><em>50 marks</em></span>
             </Link>
             <Link className="sb-btn main" href={`/spell-bee/${g}`}>🎯 Practise</Link>
             <div className="sb-row">

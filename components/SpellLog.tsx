@@ -1,5 +1,5 @@
 "use client";
-import { WEEKLY_GRADE, findArea, coinsOf, type SpellAttempt, type WrongAnswer } from "@/lib/spellbee";
+import { WEEKLY_GRADE, findArea, coinsOf, gradeName, type SpellAttempt, type WrongAnswer } from "@/lib/spellbee";
 import { speak } from "@/lib/speech";
 
 /** 7.5 → "7½", 0.5 → "½". */
@@ -38,7 +38,7 @@ export default function SpellLog({ log, names }: { log: SpellAttempt[]; names?: 
           <li key={`${a.studentId}-${a.at}`}>
             <div className="sb-log-row">
               {names && <b>{names[a.studentId] ?? "?"}</b>}
-              <span>{a.grade === WEEKLY_GRADE ? `Weekly test · week of ${a.area.slice(1)}` : `Grade ${a.grade} · ${title}`}</span>
+              <span>{a.grade === WEEKLY_GRADE ? `Weekly test · week of ${a.area.slice(1)}` : `${gradeName(a.grade)} · ${title}`}</span>
               <b className="sb-log-score"><Marks {...coinsOf(a)} /> / {a.total}</b><span className="small">{a.answered} of {a.total} answered</span>
               <span className="muted small">{when(a.at)}{a.answered < a.total ? " · stopped early" : ""}</span>
             </div>

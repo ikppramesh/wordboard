@@ -8,8 +8,14 @@ export const SPELL_AREAS: Record<number, { key: string; title: string; marks: nu
     8: [...first("Spelling"), a("affix", "Suffix / Prefix", 5), a("sentence", "Sentence Completion", 5), a("vocab", "Vocabulary Challenge", 5), a("jumbled", "Jumbled Letters", 5)],
     9: [...first("Spelling"), a("vocab", "Vocabulary Challenge", 5), a("oneword", "One Word Substitutions", 5), a("phrasal", "Phrasal Verbs / Idioms", 5), a("homo", "Homophones / Homonyms", 5)],
     10: [...first("Spelling"), a("rapid", "Rapid Fire Round", 5), a("meaning", "Meaning to Word", 5), a("formation", "Word Formation", 5), a("phrasal", "Phrasal Verbs / Idioms", 5)],
+    11: [...first("Oral Spelling"), a("silent", "Silent Letters", 5), a("synant", "Synonyms / Antonyms", 5), a("phonetic", "Phonetic Transcription", 5), a("pos", "Parts of Speech", 5)],
   };
 })();
+
+/** Spell Bee books in order. 11 is Junior Intermediate (1st year). */
+export const SPELL_GRADES = [6, 7, 8, 9, 10, 11];
+/** "Grade 6" … "Grade 10", and "Junior Inter" for 11. */
+export const gradeName = (g: number | string) => (Number(g) === 11 ? "Junior Inter" : `Grade ${g}`);
 
 /** A full answer counts 1 mark ("gold"); an answer won with the hint counts ½ mark ("silver"). */
 export type Coins = { gold: number; silver: number };

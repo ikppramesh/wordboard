@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import PdfFlipbook from "./PdfFlipbook";
+import { SPELL_GRADES, gradeName } from "@/lib/spellbee";
 
 /** Add a book: put the PDF and a cover picture in public/, then add one line here. */
-const BOOKS = [6, 7, 8, 9, 10].map((g) => ({
-  title: `Spell Bee · Grade ${g}`,
+const BOOKS = SPELL_GRADES.map((g) => ({
+  title: `Spell Bee · ${gradeName(g)}`,
   by: "AP SCERT study material",
   src: `/spellbee/spell-bee-grade-${g}.pdf`,
   cover: `/spellbee/covers/grade-${g}.jpg`,

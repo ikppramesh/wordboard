@@ -13,7 +13,7 @@ type Question = Item & { choices?: string[] };
 
 const ICONS: Record<string, string> = {
   dictation: "🎧", spelling: "🔤", meaning: "💡", building: "🧱", synant: "🔁", vowel: "🗣️", pos: "🧩", family: "👨‍👩‍👧",
-  affix: "🔗", sentence: "✏️", vocab: "📚", jumbled: "🔀", oneword: "☝️", phrasal: "💬", homo: "👯", rapid: "⚡", formation: "🛠️",
+  affix: "🔗", sentence: "✏️", vocab: "📚", jumbled: "🔀", oneword: "☝️", phrasal: "💬", homo: "👯", rapid: "⚡", formation: "🛠️", silent: "🤫", phonetic: "🔊",
 };
 
 const shuffle = <T,>(x: T[]) => {

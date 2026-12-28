@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JoinClass } from "@/components/Sidebar";
 import { openClassNumber } from "@/lib/classes";
 import { useProgress } from "@/lib/progress";
+import { gradeName } from "@/lib/spellbee";
 
 export default function JoinForm() {
   const { progress, ready, setStudent } = useProgress();
@@ -20,7 +21,7 @@ export default function JoinForm() {
           <h2>{n ? `Class ${n} activities` : "Your activities"}</h2>
           <div className="join-acts">
             <Link className="btn primary" href="/day/today">📘 Today’s word and quiz</Link>
-            {n && !bee ? null : <Link className="btn primary" href={bee ? `/spell-bee/${bee}` : "/spell-bee"}>🐝 Spell Bee{bee ? ` · Grade ${bee}` : ""}</Link>}
+            {n && !bee ? null : <Link className="btn primary" href={bee ? `/spell-bee/${bee}` : "/spell-bee"}>🐝 Spell Bee{bee ? ` · ${gradeName(bee)}` : ""}</Link>}
             <Link className="btn primary" href="/weekly-test">📝 Weekly test</Link>
             <Link className="btn" href="/library">📚 Library</Link>
           </div>
