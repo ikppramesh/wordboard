@@ -5,7 +5,7 @@ import { JoinClass } from "./Sidebar";
 import { useProgress } from "@/lib/progress";
 import SpellLog, { Marks, WrongList, fmtMarks } from "./SpellLog";
 import { SPELL_AREAS, coinsOf, type SpellAttempt, type SpellMark, type WrongAnswer } from "@/lib/spellbee";
-import { heardWord, listenOnce, speak, speechRecognitionSupported, stopListening } from "@/lib/speech";
+import { heardWord, listenOnce, speak, speechRecognitionSupported, stopListening, stopSpeaking } from "@/lib/speech";
 
 type Item = { q?: string; a: string; hint?: string; p?: string; accept?: string[]; options?: string[] };
 type Area = { key: string; title: string; marks: number; mode: "dictation" | "spell" | "choose" | "type"; items: Item[] };
@@ -43,7 +43,7 @@ function isHeard(mode: Area["mode"], q: Question, heard: string) {
 
 /** What the bot reads out for a question. */
 const prompt = (area: Area, q: Question) =>
-  area.mode === "dictation" ? q.a : area.mode === "spell" ? `${q.a}. ${q.hint ?? ""}` : (q.q ?? "").replace(/_+/g, " blank ").replace(/[“”]/g, "");
+  area.mode === "dictation" ? q.a : area.mode === "spell" ? `${q.a}. ${q.hint ?? ""}` : (q.q ?? "").replace(/^Unjumble:.*/, "Unjumble the letters on the screen.");
 
 export default function SpellPractice({ grade }: { grade: number }) {
   const { progress, ready, setStudent } = useProgress();
@@ -59,7 +59,7 @@ export default function SpellPractice({ grade }: { grade: number }) {
   useEffect(() => {
     fetch(`/spellbee/data/grade-${grade}.json`).then((r) => r.json()).then(setAreas).catch(() => setError(true));
     setMic(speechRecognitionSupported());
-    return () => stopListening();
+    return () => { stopListening(); stopSpeaking(); };
   }, [grade]);
   useEffect(() => {
     if (!student?.id) { setMarks([]); setLog([]); return; }
@@ -144,7 +144,7 @@ function Learn({ area, mic, onBack }: { area: Area; mic: boolean; onBack: () => 
 
   return (
     <div>
-      <button className="btn" onClick={onBack}>← All activities</button>
+      <button className="btn" onClick={() => { stopSpeaking(); onBack(); }}>← All activities</button>
       <h2>📖 {area.title}</h2>
       <input className="sb-input" placeholder="Search…" aria-label="Search words" value={search} onChange={(e) => setSearch(e.target.value)} />
       <ul className="sb-list">
@@ -154,7 +154,7 @@ function Learn({ area, mic, onBack }: { area: Area; mic: boolean; onBack: () => 
             <b className="sb-word">{it.a}</b>
             {it.hint && <div className="small">{it.hint}</div>}
             <div>
-              <button className="btn" onClick={() => speak([it.q?.replace(/_+/g, " blank "), it.a, it.hint].filter(Boolean).join(". "), 0.85)}>🔊 Listen</button>{" "}
+              <button className="btn" onClick={() => speak([it.q, it.a, it.hint].filter(Boolean).join(". "), 0.85)}>🔊 Listen</button>{" "}
               {mic && <button className="btn" onClick={() => say(i, it)}>🎤 Say it</button>} <span className="small">{result[i]}</span>
             </div>
           </li>
@@ -241,6 +241,7 @@ function Test({ grade, area, mic, studentId, onBack, onSaved }: { grade: number;
   /** Stop early: what was answered still counts and is logged. */
   function stop() {
     stopListening();
+    stopSpeaking();
     if (!answeredRef.current) return onBack();
     setStopped(true);
     finish();

@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PLAYLISTS, audioKind, type RadioItem } from "@/lib/radio";
 import { youtubeId } from "@/lib/activities";
-import { speakAll } from "@/lib/speech";
+import { speakAll, stopSpeaking } from "@/lib/speech";
 
 function Player({ it }: { it: RadioItem }) {
   const kind = audioKind(it.url);
@@ -34,6 +34,7 @@ export function RadioListen({ items }: { items: RadioItem[] }) {
 }
 
 export function ReadAloud({ text, label = "🔊 Read aloud" }: { text: string; label?: string }) {
+  useEffect(() => () => stopSpeaking(), []); // leaving the page stops the voice
   return <button className="btn" onClick={() => speakAll([{ text, lang: "en-IN", rate: 0.92 }], () => {}, () => {}, { indianFemale: true })}>{label}</button>;
 }
 

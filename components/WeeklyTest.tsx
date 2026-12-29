@@ -7,7 +7,7 @@ import { learnedOn, useProgress } from "@/lib/progress";
 import { phaseAt, weekTimes } from "@/lib/weekly";
 import { useLevelChoice } from "@/lib/levelChoice";
 import { LEVELS, LEVEL_LIST, type Level } from "@/lib/levels";
-import { speak } from "@/lib/speech";
+import { speak, stopSpeaking } from "@/lib/speech";
 import ClassBoard from "./ClassBoard";
 import { printElement } from "@/lib/print";
 import { saveReport } from "./reportCard";
@@ -62,6 +62,7 @@ export default function WeeklyTest({ words, week, serverNow, forceOpen }: { word
   const [marks, setMarks] = useState<SpellMark[]>([]);
   const [log, setLog] = useState<SpellAttempt[]>([]);
   const [reload, setReload] = useState(0);
+  useEffect(() => () => stopSpeaking(), []); // leaving the page stops the voice
   const [started, setStarted] = useState(false);
 
   useEffect(() => {

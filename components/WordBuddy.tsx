@@ -13,7 +13,7 @@ type State = "idle" | "speaking" | "listening" | "thinking";
 const TE = (text: string, show?: string): Line => ({ text, lang: "te-IN", rate: 0.9, show: show ?? text });
 
 function cardLines(w: DayWord): Line[] {
-  const say = w.easy.replace(/-/g, " ");
+  const say = w.easy.replace(/-/g, " ").toLowerCase(); // capitals like "BRED" can be read letter by letter
   return [
     { text: `Hello children! Namaskaram! Today our new word is… ${w.word}. Once more… ${w.word}.`, rate: 0.85, show: `🔤 ${w.word}` },
     TE("ఈ రోజు మనం ఈ కొత్త ఇంగ్లీష్ పదం నేర్చుకుందాం."),

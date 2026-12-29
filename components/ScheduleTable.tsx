@@ -195,7 +195,7 @@ export default function ScheduleTable({ days, initial, admin = false }: { days: 
     // If the phone has no voice or never reports the end, start the programme anyway.
     const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
     clearTimeout(timer.current);
-    timer.current = setTimeout(start, (words / 2.2) * 1000 + 4000);
+    timer.current = setTimeout(start, (words / 1.3) * 1000 + 8000);
     const cancel = speakAll(lines, () => {}, start, { indianFemale: true });
     stop.current = () => { clearTimeout(timer.current); cancel(); };
   }
