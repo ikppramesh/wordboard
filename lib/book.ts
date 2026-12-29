@@ -324,7 +324,7 @@ export const BOOK: BookPage[] = [
         ["Sentences", "Two example sentences, each with a 🔊 button."],
         ["Memory trick", "A short tip to remember the word."],
       ] } },
-      { p: "In Teacher-led mode the rows appear one at a time (Space or → reveals the next), and the 📺 Smart-board view fills the classroom screen." },
+      { p: "In Teacher-led mode the rows appear one at a time (Space or → reveals the next), and the 📺 Classroom panel view fills an interactive flat panel or smart board at any size, with big touch buttons and no scrolling." },
     ],
   },
   {

@@ -17,6 +17,7 @@ import { downloadCard } from "./shareCard";
 import ShareWhatsApp from "./ShareWhatsApp";
 import LevelTabs from "./LevelTabs";
 import WordBuddy from "./WordBuddy";
+import PanelBoard, { PanelLink } from "./PanelBoard";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
 import type { Level } from "@/lib/levels";
 import { LEVELS } from "@/lib/levels";
@@ -33,7 +34,8 @@ export default function DayView({ words, days, display }: { words: Record<Level,
   const levelDays = useMemo(() => atLevel(days, level), [days, level]);
   // Chips and links find a word at any level, so index every day's words, not just this level's.
   const wordIndex = useMemo(() => Object.fromEntries(days.flatMap((d) => Object.values(d.words).map((x) => [x!.word.toLowerCase(), d.date]))), [days]);
-  const tabs = display ? null : <LevelTabs level={level} onChange={setLevel} />;
+  if (display) return <PanelBoard words={words} level={level} setLevel={setLevel} days={levelDays} />;
+  const tabs = <LevelTabs level={level} onChange={setLevel} />;
   if (!w)
     return (
       <div className="day-page main" style={{ ["--hero-bg" as string]: "#5c6bd8" }}>
@@ -44,10 +46,10 @@ export default function DayView({ words, days, display }: { words: Record<Level,
         </div>
       </div>
     );
-  return <DayBody w={w} words={words} level={level} days={levelDays} display={display} wordIndex={wordIndex} levelTabs={tabs} />;
+  return <DayBody w={w} words={words} level={level} days={levelDays} wordIndex={wordIndex} levelTabs={tabs} />;
 }
 
-function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: DayWord; words: Record<Level, DayWord | null>; level: Level; days: DaySummary[]; display: boolean; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
+function DayBody({ w, words, level, days, wordIndex, levelTabs }: { w: DayWord; words: Record<Level, DayWord | null>; level: Level; days: DaySummary[]; wordIndex: Record<string, string>; levelTabs: React.ReactNode }) {
   const router = useRouter();
   const { progress, ready, markLearned, saveQuiz } = useProgress();
   const [mode, setMode] = useState<Mode>("student");
@@ -58,9 +60,9 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
 
   // Remember Teacher-led / Student-led choice
   useEffect(() => {
-    const m = display ? "teacher" : (localStorage.getItem("wordboard-mode") as Mode) || "student";
+    const m = (localStorage.getItem("wordboard-mode") as Mode) || "student";
     setMode(m);
-  }, [display]);
+  }, []);
   useEffect(() => {
     localStorage.setItem("wordboard-mode", mode);
     setRevealed(mode === "teacher" ? 1 : SECTION_COUNT);
@@ -114,13 +116,14 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
 
   return (
     <div className="main day-page" style={{ ["--hero-bg" as string]: colour }}>
-        {!display && <SiteHeader className="desk-header" />}
+        <SiteHeader className="desk-header" />
 
         <div className="daystrip">
           <span className={`pill`}>{isToday ? "🟢 Today" : "📅"} · {prettyDate(w.date, { weekday: "short", day: "numeric", month: "short" })}<span className="long"> {w.date.slice(0, 4)}</span></span>
           <span className="pill long">Day {w.day} of 366</span>
           {ready && learned && <span className="pill">✓ Learned{progress.quiz[lvKey(w.date, level)] !== undefined ? ` · quiz ${progress.quiz[lvKey(w.date, level)]}/5` : ""}</span>}
           <span className="spacer" />
+          <PanelLink date={w.date} className="btn panel-link" />
           <div className="mode" role="tablist" aria-label="Learning mode">
             <button className={mode === "teacher" ? "on" : ""} onClick={() => setMode("teacher")}>👩‍🏫 Teacher<span className="long">-led</span></button>
             <button className={mode === "student" ? "on" : ""} onClick={() => setMode("student")}>🧑‍🎓 Student<span className="long">-led</span></button>
@@ -140,7 +143,6 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
             <button className="btn primary" onClick={() => setRevealed((r) => Math.min(SECTION_COUNT, r + 1))} disabled={revealed >= SECTION_COUNT}>Reveal next ▶</button>
             <button className="btn" onClick={() => setRevealed(SECTION_COUNT)}>Show all</button>
             <button className="btn" onClick={() => setRevealed(1)}>Reset</button>
-            <Link className="btn" href={display ? `/day/${w.date}` : `/day/${w.date}?display=1`}>{display ? "⤢ Exit full screen" : "📺 Smart-board view"}</Link>
             <span className="muted small">Step {revealed}/{SECTION_COUNT} · tip: press Space or → to reveal</span>
           </div>
         )}
@@ -149,7 +151,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
         <div onTouchStart={(e) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })} onTouchEnd={onTouchEnd}>
         <Board w={w} wordIndex={wordIndex} revealed={revealed} onSpoke={() => markLearned(w.date, level)} />
         </div>
-        {!display && (
+        {(
           <nav className="quick-links tiles study" aria-label="Practise">
             <button type="button" className="ql ql-quiz" onClick={openQuiz}>
               <span className="ql-ic" aria-hidden="true">📝</span><span className="ql-txt">Take the quiz <span className="te">క్విజ్ రాయండి</span></span>
@@ -182,7 +184,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
           <span className="spacer" />
           {newer && <Link className="btn" href={`/day/${newer.date}`}>Next day · {newer.word} ▶</Link>}
         </div>
-        {!display && (
+        {(
           <nav className="bottom-bar" aria-label="Quick actions">
             {older ? <Link href={`/day/${older.date}`} aria-label="Previous day">◀<small>Prev</small></Link> : <span className="off">◀<small>Prev</small></span>}
             <button onClick={() => speak(w.word, 0.85)}>🔊<small>Listen</small></button>

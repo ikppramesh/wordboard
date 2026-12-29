@@ -7,7 +7,7 @@ import { celebrate, tryAgain } from "@/lib/celebrate";
 import { heardWord, ukVoiceName, listenOnce, speak, speechRecognitionSupported, stopListening, stopSpeaking } from "@/lib/speech";
 
 /** Highlights the stressed (CAPITAL) syllable in the easy spelling, e.g. OP-yoo-lunt */
-function Easy({ text }: { text: string }) {
+export function Easy({ text }: { text: string }) {
   return (
     <>
       {text.split("-").map((part, i) => (
@@ -18,6 +18,41 @@ function Easy({ text }: { text: string }) {
       ))}
     </>
   );
+}
+
+/** The "Say it" check: listens for the word and says how it went. Leaving the page or the word stops the mic and the voice. */
+export function useSayIt(w: DayWord, onSpoke?: () => void) {
+  const [mic, setMic] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [listening, setListening] = useState(false);
+  const [canMic, setCanMic] = useState(false);
+  useEffect(() => setCanMic(speechRecognitionSupported()), []);
+  useEffect(() => setMic(null), [w.date, w.level]);
+  useEffect(() => () => { stopListening(); stopSpeaking(); }, []); // leaving the page stops the mic and the voice
+  useEffect(() => { stopListening(); setListening(false); }, [w.date, w.level]);
+
+  async function sayIt() {
+    if (listening) return; // one listening session at a time
+    setMic(null);
+    setListening(true);
+    try {
+      const heard = await listenOnce((h) => heardWord(h, w.word));
+      const ok = heard.some((h) => heardWord(h, w.word));
+      if (ok) {
+        onSpoke?.();
+        celebrate(w.word);
+        setMic({ ok, msg: `✅ Excellent! You said “${w.word}” correctly — marked as done for this day.` });
+      } else {
+        tryAgain(heard.length > 0);
+        setMic({ ok, msg: heard.length ? `🙂 Almost! I heard “${heard[0]}”. Please say it again: “${w.easy}”. Tap 🔊 Listen first if you like.` : "🙂 I didn’t hear anything. Please say it again, a little louder and close to the microphone." });
+      }
+    } catch (e) {
+      setMic({ ok: false, msg: (e as Error).message });
+    } finally {
+      setListening(false);
+    }
+  }
+
+  return { mic, listening, canMic, sayIt };
 }
 
 export const SECTION_COUNT = 8;
@@ -33,43 +68,15 @@ export default function Board({
   revealed?: number;
   onSpoke?: () => void;
 }) {
-  const [mic, setMic] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [listening, setListening] = useState(false);
-  const [canMic, setCanMic] = useState(false);
+  const { mic, listening, canMic, sayIt } = useSayIt(w, onSpoke);
   const [inVoice, setInVoice] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    setCanMic(speechRecognitionSupported());
     const check = () => setInVoice(ukVoiceName());
     check();
     const t = setTimeout(check, 1200); // voices load late on some browsers
     window.speechSynthesis?.addEventListener?.("voiceschanged", check);
     return () => { clearTimeout(t); window.speechSynthesis?.removeEventListener?.("voiceschanged", check); };
   }, []);
-  useEffect(() => setMic(null), [w.date]);
-  useEffect(() => () => { stopListening(); stopSpeaking(); }, []); // leaving the page stops the mic and the voice
-  useEffect(() => { stopListening(); setListening(false); }, [w.date]);
-
-  async function sayIt() {
-    if (listening) return; // one listening session at a time
-    setMic(null);
-    setListening(true);
-    try {
-      const heard = await listenOnce((h) => heardWord(h, w.word));
-      const ok = heard.some((h) => heardWord(h, w.word));
-      if (ok) {
-        onSpoke?.();
-        celebrate(w.word);
-        setMic({ ok, msg: `✅ Excellent! You said “${w.word}” correctly — marked as done for this day.` });
-      } else {
-        tryAgain(heard.length > 0);
-        setMic({ ok, msg: heard.length ? `🙂 Almost! I heard “${heard[0]}”. Please say it again: “${w.easy}”. Tap 🔊 Listen first if you like.` : "🙂 I didn’t hear anything. Please say it again, a little louder and close to the phone." });
-      }
-    } catch (e) {
-      setMic({ ok: false, msg: (e as Error).message });
-    } finally {
-      setListening(false);
-    }
-  }
 
   const show = (n: number) => revealed > n;
   const chip = (word: string, kind: "syn" | "ant") => {

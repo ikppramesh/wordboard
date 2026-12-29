@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
+import { PanelLink } from "@/components/PanelBoard";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
 import ChatbotLoader from "@/components/ChatbotLoader";
 import NextWord from "@/components/NextWord";
@@ -38,7 +39,7 @@ const FAQ = [
   },
   {
     q: "How can a teacher use it in class?",
-    a: "Teacher-led mode reveals one section at a time with the Space or → key, in a full-screen smart-board view. The teacher dashboard creates classes, shares a class code and shows who learned each day and their quiz scores.",
+    a: "Teacher-led mode reveals one section at a time with the Space or → key. The Classroom panel view fills an interactive flat panel or smart board: tap a card to reveal it, with no scrolling. The teacher dashboard creates classes, shares a class code and shows who learned each day and their quiz scores.",
   },
   {
     q: "Can students learn on their own?",
@@ -83,6 +84,7 @@ export default async function Home() {
             </ul>
             <div className="hero-foot">
               <Link className="btn primary hero-go" href="/day/today">Open today’s word ▶</Link>
+              <PanelLink date={today} className="btn panel-link" />
               <ShareWhatsApp date={today} words={([1, 2, 3] as const).flatMap((l) => words[l]?.word ?? [])} />
               <span className="ht-desc"><NextWord /></span>
             </div>

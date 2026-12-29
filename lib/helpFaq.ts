@@ -2,7 +2,7 @@
  * {START} is replaced with the course start date. Keep answers short. */
 export const HELP_FAQ: { text: string }[] = [
   { text: "AI Knowledge Center: a page of cards (linked from the header, the menu and the home page). It explains how this website was built, which AI tools were used to build the interface, the site's unique features, how AI helps educators with responsible use, and AI tools for educators with their official links." },
-  { text: "How to use: Teacher-led mode (👩‍🏫) lets the teacher reveal one section at a time with the Space or → key, go back with ←, and open the Smart-board view. Student-led mode (🧑‍🎓) is for self-study with the quiz, Say it and the share card. The choice is remembered." },
+  { text: "How to use: Teacher-led mode (👩‍🏫) lets the teacher reveal one section at a time with the Space or → key, go back with ←, and open 📺 Classroom panel (full screen for interactive flat panels and smart boards: tap a card or Next ▶ to reveal, switch L1/L2/L3, no scrolling). Student-led mode (🧑‍🎓) is for self-study with the quiz, Say it and the share card. The choice is remembered." },
   { text: "How to use: Missed a day? Open that date from the left menu history, or use 🧭 Catch up on missed days, which goes through missed days oldest first. Days you missed show ✗ in the menu." },
   { text: "How to use: The weekly worksheet lists the last 7 words for printing (teachers open it from the Control Center). Use the Print button, or save it as a PDF." },
   { text: "How to use: In student mode, 📝 Take the quiz asks 5 questions about the word. The score is saved for that day." },
