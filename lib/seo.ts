@@ -12,6 +12,18 @@ export function pageAlternates(path: string) {
   return { canonical: url, languages: { en: url, "x-default": url } };
 }
 
+/** Link preview (WhatsApp, Facebook, X) that shows a day's words: the picture has the logo and all three words. */
+export function wordPreview(path: string, date: string, words: { word: string }[]) {
+  const list = words.map((w) => w.word.charAt(0).toUpperCase() + w.word.slice(1)).join(" · ");
+  const title = `📘 Words of the Day: ${list}`;
+  const description = "Learn today’s English words with Telugu meaning, pronunciation and a quiz. By Madhavi Varigonda.";
+  const image = { url: `${SITE_URL}/share/${date}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: `Words of the Day: ${list}` };
+  return {
+    openGraph: { type: "website" as const, siteName: "Neti Bala Siksha", locale: "en_IN", url: `${SITE_URL}${path}`, title, description, images: [image] },
+    twitter: { card: "summary_large_image" as const, title, description, images: [image.url] },
+  };
+}
+
 /** Schema.org data for the site: a WebApplication and a WebSite by MAKER, plus the teacher as a Person. */
 export function siteJsonLd(description: string, siteName: string, siteNameTe: string, teacher: string) {
   const personId = `${SITE_URL}/#person`;

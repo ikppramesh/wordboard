@@ -14,6 +14,7 @@ import Contact from "./Contact";
 import SiteHeader from "./SiteHeader";
 import NavButtons from "./NavButtons";
 import { downloadCard } from "./shareCard";
+import ShareWhatsApp from "./ShareWhatsApp";
 import LevelTabs from "./LevelTabs";
 import WordBuddy from "./WordBuddy";
 import { atLevel, useLevelChoice } from "@/lib/levelChoice";
@@ -169,10 +170,7 @@ function DayBody({ w, words, level, days, display, wordIndex, levelTabs }: { w: 
               <button className="btn" onClick={() => downloadCard(w)}>🖼️ Download card</button>
               <button className="btn" onClick={() => downloadCard(w, "png", true)}>📤 Share card</button>
               <button className="btn" onClick={() => downloadCard(w, "pdf")}>📄 Download PDF</button>
-              <a className="btn" target="_blank" rel="noreferrer"
-                href={`https://wa.me/?text=${encodeURIComponent(`📘 Word of the Day (${prettyDate(w.date)}): ${w.word.toUpperCase()} — ${w.meaning}\nLearn here: ${typeof window !== "undefined" ? location.origin : ""}/day/${w.date}`)}`}>
-                💬 Share on WhatsApp
-              </a>
+              <ShareWhatsApp date={w.date} words={([1, 2, 3] as const).flatMap((l) => words[l]?.word ?? [])} />
               {nextMissed && <Link className="btn" href={`/day/${nextMissed.date}`}>🧭 Next missed day: {nextMissed.word}</Link>}
             </div>
             {quiz && <Quiz w={w} pool={days} onDone={(s) => saveQuiz(w.date, s, level)} />}

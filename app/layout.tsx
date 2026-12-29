@@ -7,7 +7,8 @@ import Tracker from "@/components/Tracker";
 import TopProgress from "@/components/TopProgress";
 
 const DESCRIPTION = `By ${AUTHOR} · ${SUBTITLE} — learn one new English word every day with Telugu meaning and pronunciation.`;
-const LOGO = `${SITE_URL}/logo.png`;
+// Pages without a picture of their own show today's words (with the logo) when their link is shared.
+const PREVIEW = `${SITE_URL}/share/today.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: SITE_NAME,
     description: DESCRIPTION,
-    images: [{ url: LOGO, width: 893, height: 714, alt: `${SITE_NAME_TE} | ${SITE_NAME_EN} logo` }],
+    images: [{ url: PREVIEW, width: 1200, height: 630, type: "image/jpeg", alt: `${SITE_NAME_TE} | ${SITE_NAME_EN}: Words of the Day` }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: DESCRIPTION,
-    images: [LOGO],
+    images: [PREVIEW],
   },
 };
 // Telugu script font (chalkboard-friendly). Self-hosted, so it also loads in the Android app.

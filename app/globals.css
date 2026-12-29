@@ -1738,3 +1738,15 @@ img.kt-anim { padding: 8px; border-radius: 50%; background: radial-gradient(circ
   .site-header .contact .apk small { font-size: .62rem; }
 }
 @media (max-width: 900px) { .site-header .sh-text { flex: 0 1 calc(100% - 165px); padding-right: 0; } }
+
+/* ===== Share on WhatsApp (sends the day's photo) ===== */
+.btn.wa-share { display: inline-flex; align-items: center; gap: 8px; background: #25d366; border-color: #128c4a; color: #06351c; font-weight: 700; }
+.btn.wa-share:hover { background: #3be67b; }
+@media (min-width: 900px) {
+  .home-hero { grid-template-columns: minmax(220px, auto) 1fr auto; grid-template-areas: "head words words" "foot foot flyer"; }
+}
+/* Phones: a round button beside "Open today's word", so the box stays short */
+@media (max-width: 600px) {
+  .hero-foot .wa-share { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.3rem; }
+  .hero-foot .wa-share span { display: none; }
+}

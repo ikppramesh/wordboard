@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import TodayFlyer from "@/components/TodayFlyer";
+import ShareWhatsApp from "@/components/ShareWhatsApp";
 import ChatbotLoader from "@/components/ChatbotLoader";
 import NextWord from "@/components/NextWord";
 import CallLink from "@/components/CallLink";
@@ -10,16 +11,21 @@ import { LEVELS } from "@/lib/levels";
 import { courseToday, getReviews, wordsForDate } from "@/lib/store";
 import MadeBy from "@/components/MadeBy";
 import Reviews from "@/components/Reviews";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, wordPreview } from "@/lib/seo";
 import HistoryTicker from "@/components/HistoryTicker";
 import { todayHighlights } from "@/lib/history";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
-  alternates: pageAlternates("/"),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const today = courseToday();
+  const words = Object.values(await wordsForDate(today)).filter((w) => !!w);
+  return {
+    title: { absolute: "English Word of the Day in Telugu | Neti Bala Siksha" },
+    alternates: pageAlternates("/"),
+    ...(words.length ? wordPreview("/", today, words) : {}),
+  };
+}
 
 const FAQ = [
   {
@@ -77,6 +83,7 @@ export default async function Home() {
             </ul>
             <div className="hero-foot">
               <Link className="btn primary hero-go" href="/day/today">Open today’s word ▶</Link>
+              <ShareWhatsApp date={today} words={([1, 2, 3] as const).flatMap((l) => words[l]?.word ?? [])} />
               <span className="ht-desc"><NextWord /></span>
             </div>
             <TodayFlyer words={words} />

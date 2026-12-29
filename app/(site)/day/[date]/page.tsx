@@ -5,7 +5,7 @@ import DayView from "@/components/DayView";
 import AppShell from "@/components/AppShell";
 import { isValidDate, prettyDate } from "@/lib/dates";
 import { courseToday, publishedDays, publishToday, START_DATE, wordForDate, wordsForDate } from "@/lib/store";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, wordPreview } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -13,8 +13,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
   const { date: raw } = await params;
   const date = raw === "today" ? courseToday() : raw;
-  const w = isValidDate(date) && date <= courseToday() ? await wordForDate(date) : null;
-  return { title: w ? `${w.word} · ${prettyDate(date)}` : undefined, alternates: pageAlternates(`/day/${date}`) };
+  const open = isValidDate(date) && date <= courseToday();
+  const w = open ? await wordForDate(date) : null;
+  const words = open ? Object.values(await wordsForDate(date)).filter((x) => !!x) : [];
+  return { title: w ? `${w.word} · ${prettyDate(date)}` : undefined, alternates: pageAlternates(`/day/${date}`), ...(words.length ? wordPreview(`/day/${date}`, date, words) : {}) };
 }
 
 export default async function DayPage({ params, searchParams }: { params: Promise<{ date: string }>; searchParams: Promise<{ display?: string }> }) {

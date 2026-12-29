@@ -44,6 +44,8 @@ const permissionsPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Fonts and logo the share pictures are drawn with.
+  outputFileTracingIncludes: { "/share/[file]": ["./assets/fonts/*", "./public/logo.png"] },
   // The activities page is /activities; the new name also works, and so does the old one.
   async redirects() {
     return [
